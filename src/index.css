@@ -1,0 +1,1341 @@
+@import "tailwindcss" source("../src");
+@source "../index.html";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-off-white: #F9FAFB;
+  --color-warm-gray: #E5E7EB;
+  --color-warm-gray-50: #F9FAFB;
+  --color-warm-gray-100: #F3F4F6;
+  --color-warm-gray-200: #E5E7EB;
+  --color-warm-gray-300: #D1D5DB;
+  --color-warm-gray-400: #9CA3AF;
+  --color-warm-gray-500: #6B7280;
+  --color-warm-gray-600: #4B5563;
+  --color-warm-gray-700: #374151;
+  --color-warm-gray-800: #1F2937;
+  --color-warm-gray-900: #111827;
+  --color-warm-gray-950: #030712;
+}
+
+/* ========================================================================= */
+/* 1. JAMEEL NOORI NASTALEEQ — EXCLUSIVE URDU FONT (NO OTHER URDU FALLBACKS) */
+/* ========================================================================= */
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  src: local('Jameel Noori Nastaleeq'),
+       local('Jameel-Noori-Nastaleeq'),
+       local('JameelNooriNastaleeq'),
+       url('/fonts/Jameel-Noori-Nastaleeq.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  src: local('Jameel Noori Nastaleeq Bold'),
+       local('Jameel-Noori-Nastaleeq-Bold'),
+       local('Jameel Noori Nastaleeq'),
+       url('/fonts/Jameel-Noori-Nastaleeq.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --bg-page: #F9FAFB;
+    --border-warm: #E5E7EB;
+    --text-primary: #111827;
+    --text-secondary: #4B5563;
+    --surface-card: #FFFFFF;
+
+    /* Global Typography System Variables */
+    --portal-min-font-size: 16px;
+    --portal-font-small: var(--portal-min-font-size);
+    --portal-font-body: var(--portal-min-font-size);
+    --portal-font-card-title: calc(var(--portal-min-font-size) * 1.18);
+    --portal-font-sub-heading: calc(var(--portal-min-font-size) * 1.34);
+    --portal-font-section-heading: calc(var(--portal-min-font-size) * 1.56);
+    --portal-font-page-heading: calc(var(--portal-min-font-size) * 2.0);
+
+    /* English fonts include Jameel Noori Nastaleeq so inline Urdu in English views never uses OS Naskh */
+    --font-sans: 'Plus Jakarta Sans', 'Jameel Noori Nastaleeq', system-ui, -apple-system, sans-serif;
+    --font-serif: 'EB Garamond', 'Jameel Noori Nastaleeq', Georgia, Cambria, serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    /* Exclusive Urdu font stack — zero fallback to Noto Nastaliq, Gulzar, Nafees, Alvi, or Naskh */
+    --font-urdu: 'Jameel Noori Nastaleeq', 'Plus Jakarta Sans', sans-serif;
+
+    /* Bind Tailwind v4 text scale tokens to the Global Minimum Font Size & Heading Hierarchy */
+    --text-xs: var(--portal-min-font-size);
+    --text-sm: var(--portal-min-font-size);
+    --text-base: max(1rem, var(--portal-font-body));
+    --text-lg: max(1.125rem, var(--portal-font-card-title));
+    --text-xl: max(1.25rem, var(--portal-font-sub-heading));
+    --text-2xl: max(1.5rem, var(--portal-font-section-heading));
+    --text-3xl: max(1.875rem, calc(var(--portal-font-section-heading) * 1.15));
+    --text-4xl: max(2.25rem, var(--portal-font-page-heading));
+    --text-5xl: max(3rem, calc(var(--portal-font-page-heading) * 1.24));
+  }
+
+  .dark {
+    --bg-page: #0B1120;
+    --border-warm: #374151;
+    --text-primary: #F9FAFB;
+    --text-secondary: #9CA3AF;
+    --surface-card: #1E293B;
+  }
+
+  html {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--portal-font-body);
+    font-variant-numeric: lining-nums tabular-nums;
+    min-height: 100vh;
+  }
+
+  p, td, th, li, label, input, select, textarea, small {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+
+/* ========================================================================= */
+/* 2. GLOBAL MINIMUM FONT SIZE FLOOR & PROPORTIONAL HEADING HIERARCHY        */
+/* ========================================================================= */
+/* Guarantee arbitrary small Tailwind pixel utilities never drop below Minimum Font Size */
+:where(
+  .text-\[8px\],
+  .text-\[9px\],
+  .text-\[10px\],
+  .text-\[10\.5px\],
+  .text-\[11px\],
+  .text-\[11\.5px\],
+  .text-\[12px\],
+  .text-\[13px\],
+  .text-\[14px\],
+  .text-\[15px\]
+):not([data-typography-preview="true"]):not([data-typography-preview="true"] *):not(#printable-cv-document[data-cv-scale] *):not(#printable-legal-document):not(#printable-legal-document *):not(.printable-document):not(.printable-document *) {
+  font-size: var(--portal-min-font-size) !important;
+}
+
+/* Restore exact print-proportional Tailwind type scale inside legal documents & printable sheets
+   so portal accessibility font scaling never blows up A4/Legal paper headers, metadata, or signature boxes */
+#printable-legal-document,
+.printable-document {
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+}
+
+/* Explicit reusable semantic typography hierarchy utilities */
+.typo-page-heading {
+  font-size: var(--portal-font-page-heading);
+  line-height: 1.45;
+  font-weight: 700;
+}
+.typo-section-heading {
+  font-size: var(--portal-font-section-heading);
+  line-height: 1.5;
+  font-weight: 700;
+}
+.typo-sub-heading {
+  font-size: var(--portal-font-sub-heading);
+  line-height: 1.55;
+  font-weight: 700;
+}
+.typo-card-title {
+  font-size: var(--portal-font-card-title);
+  line-height: 1.55;
+  font-weight: 700;
+}
+.typo-body {
+  font-size: var(--portal-font-body);
+  line-height: 1.75;
+}
+.typo-small-label {
+  font-size: var(--portal-font-small);
+  line-height: 1.6;
+}
+
+/* ========================================================================= */
+/* 3. UNIVERSAL URDU TYPOGRAPHY: EXCLUSIVE JAMEEL NOORI NASTALEEQ            */
+/* ========================================================================= */
+html[lang="ur"],
+html[dir="rtl"],
+html.urdu-active,
+body.urdu-active,
+[dir="rtl"],
+[dir="rtl"] body,
+[dir="rtl"] #root,
+.font-urdu {
+  font-family: var(--font-urdu) !important;
+}
+
+/* In Urdu / RTL mode, enforce Jameel Noori Nastaleeq across all text elements */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6,
+[dir="rtl"] p,
+[dir="rtl"] span,
+[dir="rtl"] a,
+[dir="rtl"] button,
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select,
+[dir="rtl"] label,
+[dir="rtl"] table,
+[dir="rtl"] th,
+[dir="rtl"] td,
+[dir="rtl"] li,
+[dir="rtl"] ul,
+[dir="rtl"] ol,
+[dir="rtl"] .font-serif,
+[dir="rtl"] .font-sans,
+[dir="rtl"] .font-nastaleeq,
+.urdu-active h1,
+.urdu-active h2,
+.urdu-active h3,
+.urdu-active h4,
+.urdu-active h5,
+.urdu-active h6,
+.urdu-active p,
+.urdu-active span,
+.urdu-active a,
+.urdu-active button,
+.urdu-active input,
+.urdu-active textarea,
+.urdu-active select,
+.urdu-active label,
+.urdu-active .font-serif,
+.urdu-active .font-sans,
+.urdu-active .font-nastaleeq,
+.font-urdu,
+.font-urdu * {
+  font-family: var(--font-urdu) !important;
+}
+
+/* Keep Latin brand marks and English segments clean across RTL/LTR toggles */
+.brand-latin,
+[dir="rtl"] .brand-latin,
+.urdu-active .brand-latin,
+[dir="ltr"] {
+  font-family: var(--font-sans);
+}
+
+.brand-latin,
+[dir="rtl"] .brand-latin,
+.urdu-active .brand-latin {
+  font-family: var(--font-sans) !important;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.brand-urdu,
+[dir="rtl"] .brand-urdu,
+.urdu-active .brand-urdu {
+  font-family: var(--font-urdu) !important;
+}
+
+/* Nastaleeq line-height adjustments — exclude compact header, logo lockups, and banners so RTL/LTR sizes match identically */
+[dir="rtl"] h1:not(.banner-fixed-lh),
+[dir="rtl"] h2:not(.banner-fixed-lh),
+[dir="rtl"] h3:not(.banner-fixed-lh),
+.urdu-active h1:not(.banner-fixed-lh),
+.urdu-active h2:not(.banner-fixed-lh),
+.urdu-active h3:not(.banner-fixed-lh) {
+  line-height: 1.55 !important;
+}
+
+[dir="rtl"] p:not(.banner-fixed-lh),
+[dir="rtl"] label:not(.banner-fixed-lh),
+.urdu-active p:not(.banner-fixed-lh),
+.urdu-active label:not(.banner-fixed-lh) {
+  line-height: 1.75;
+}
+
+header button {
+  min-height: 2rem;
+}
+
+/* Shared Layout-Consistent Component Classes (Identical Dimensions in Urdu RTL & English LTR) */
+.portal-logo-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 40px;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+  line-height: 1.2 !important;
+}
+
+.portal-logo-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+}
+
+.portal-hero-banner {
+  width: 100%;
+  position: relative;
+  overflow: visible;
+}
+
+.portal-hero-banner-inner {
+  width: 100%;
+  max-width: 80rem; /* max-w-7xl */
+  margin-inline: auto;
+  padding: 14px 16px;
+  min-height: 164px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .portal-hero-banner-inner {
+    padding: 16px 24px;
+    min-height: 170px;
+    gap: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+  .portal-hero-banner-inner {
+    flex-direction: row;
+    align-items: center;
+    padding: 18px 24px;
+    min-height: 174px;
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portal-hero-banner-inner {
+    padding: 18px 24px;
+    min-height: 180px;
+    gap: 32px;
+  }
+}
+
+.portal-hero-banner-inner--compact {
+  padding: 10px 16px;
+  min-height: 88px;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .portal-hero-banner-inner--compact {
+    padding: 10px 24px;
+    min-height: 88px;
+    gap: 12px;
+  }
+}
+
+@media (min-width: 768px) {
+  .portal-hero-banner-inner--compact {
+    padding: 10px 24px;
+    min-height: 92px;
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portal-hero-banner-inner--compact {
+    padding: 10px 24px;
+    min-height: 96px;
+    gap: 20px;
+  }
+}
+
+.portal-banner-seal {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (min-width: 768px) {
+  .portal-banner-seal {
+    width: 256px;
+    min-height: 0;
+    padding: 10px 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portal-banner-seal {
+    width: 278px;
+    min-height: 0;
+    padding: 11px 16px;
+  }
+}
+
+.portal-banner-seal--compact {
+  min-height: 54px;
+  padding: 7px 12px;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .portal-banner-seal--compact {
+    width: 228px;
+    min-height: 56px;
+    padding: 7px 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portal-banner-seal--compact {
+    width: 252px;
+    min-height: 58px;
+    padding: 8px 14px;
+  }
+}
+
+.portal-page-banner {
+  width: 100%;
+  min-height: 112px;
+  line-height: 1.4;
+}
+
+.portal-hero-banner button,
+.portal-page-banner button,
+header button {
+  line-height: 1.25;
+}
+
+/* Keep monospace strictly for numerical serial numbers, timestamps, and code badges */
+[dir="rtl"] .font-mono,
+[dir="rtl"] code,
+[dir="rtl"] pre,
+.urdu-active .font-mono,
+.urdu-active code,
+.urdu-active pre {
+  font-family: var(--font-mono) !important;
+  line-height: normal;
+}
+
+.font-legal {
+  font-family: var(--font-serif);
+}
+
+.print-only {
+  display: none;
+}
+
+/* CV Maker typography & density scale (applies equally to preview, print, and PDF) */
+#printable-cv-document[data-cv-scale="compact"] [data-cv-content-root="true"] {
+  font-size: 11px !important;
+  line-height: 1.42 !important;
+}
+
+#printable-cv-document[data-cv-scale="compact"] h1 {
+  font-size: 1.4rem !important;
+}
+
+#printable-cv-document[data-cv-scale="compact"] h2,
+#printable-cv-document[data-cv-scale="compact"] h3 {
+  font-size: 0.72rem !important;
+}
+
+#printable-cv-document[data-cv-scale="compact"] .space-y-6 > :not(:first-child) {
+  margin-top: 0.95rem !important;
+}
+
+#printable-cv-document[data-cv-scale="compact"] .space-y-5 > :not(:first-child) {
+  margin-top: 0.75rem !important;
+}
+
+#printable-cv-document[data-cv-scale="compact"] .space-y-4 > :not(:first-child) {
+  margin-top: 0.62rem !important;
+}
+
+#printable-cv-document[data-cv-scale="compact"] .space-y-3\.5 > :not(:first-child),
+#printable-cv-document[data-cv-scale="compact"] .space-y-3 > :not(:first-child) {
+  margin-top: 0.45rem !important;
+}
+
+#printable-cv-document[data-cv-scale="comfortable"] [data-cv-content-root="true"] {
+  font-size: 13.5px !important;
+  line-height: 1.66 !important;
+}
+
+#printable-cv-document[data-cv-scale="comfortable"] .space-y-5 > :not(:first-child) {
+  margin-top: 1.4rem !important;
+}
+
+/* CV Maker accent themes (applies equally across ATS, Europass, Pakistan Normal in preview, print & PDF) */
+#printable-cv-document[data-cv-theme="classic"] header,
+#printable-cv-document[data-cv-theme="classic"] .border-\[\#003399\],
+#printable-cv-document[data-cv-theme="classic"] .border-emerald-900 {
+  border-color: #1e3a8a !important;
+}
+
+#printable-cv-document[data-cv-theme="classic"] .bg-emerald-950 {
+  background-color: #1e3a8a !important;
+}
+
+#printable-cv-document[data-cv-theme="classic"] h2,
+#printable-cv-document[data-cv-theme="classic"] h3 {
+  color: #1e3a8a !important;
+  border-color: #1e3a8a !important;
+}
+
+#printable-cv-document[data-cv-theme="classic"] .bg-emerald-950 h2 {
+  color: #ffffff !important;
+}
+
+#printable-cv-document[data-cv-theme="minimal"] .bg-emerald-950 {
+  background-color: #18181b !important;
+}
+
+#printable-cv-document[data-cv-theme="minimal"] h2,
+#printable-cv-document[data-cv-theme="minimal"] h3,
+#printable-cv-document[data-cv-theme="minimal"] .text-\[\#003399\],
+#printable-cv-document[data-cv-theme="minimal"] .text-emerald-900,
+#printable-cv-document[data-cv-theme="minimal"] .text-emerald-800 {
+  color: #18181b !important;
+  border-color: #3f3f46 !important;
+}
+
+#printable-cv-document[data-cv-theme="minimal"] .bg-emerald-950 h2 {
+  color: #ffffff !important;
+}
+
+#printable-cv-document[data-cv-theme="executive"] header,
+#printable-cv-document[data-cv-theme="executive"] .border-\[\#003399\],
+#printable-cv-document[data-cv-theme="executive"] .border-emerald-900 {
+  border-color: #7c2d12 !important;
+}
+
+#printable-cv-document[data-cv-theme="executive"] .bg-emerald-950 {
+  background-color: #0f172a !important;
+  border-bottom: 2px solid #b45309 !important;
+}
+
+#printable-cv-document[data-cv-theme="executive"] h2,
+#printable-cv-document[data-cv-theme="executive"] h3 {
+  color: #7c2d12 !important;
+  border-color: #b45309 !important;
+}
+
+#printable-cv-document[data-cv-theme="executive"] .bg-emerald-950 h2 {
+  color: #fde68a !important;
+}
+
+/* Preserve crisp light typography inside dark-surface sidebars/headers across all color themes */
+#printable-cv-document[data-cv-theme="classic"] .cv-dark-surface {
+  background-color: #172554 !important;
+}
+#printable-cv-document[data-cv-theme="minimal"] .cv-dark-surface {
+  background-color: #18181b !important;
+}
+#printable-cv-document[data-cv-theme="executive"] .cv-dark-surface {
+  background-color: #0f172a !important;
+}
+#printable-cv-document[data-cv-theme] .cv-dark-surface h2,
+#printable-cv-document[data-cv-theme] .cv-dark-surface h3 {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+#printable-cv-document[data-cv-theme="executive"] .cv-dark-surface h2,
+#printable-cv-document[data-cv-theme="executive"] .cv-dark-surface h3 {
+  color: #fde68a !important;
+  border-color: rgba(253, 230, 138, 0.35) !important;
+}
+
+/* Top-level default @page rule (per CSS Paged Media spec; overridden by per-document @page rules) */
+@page {
+  size: A4 portrait;
+  margin: 15mm 15mm 16mm 15mm;
+}
+
+@media print {
+  /* Lock root rem baseline so accessibility font scaling never distorts A4 paper dimensions */
+  html {
+    font-size: 16px !important;
+  }
+
+  #printable-cv-document-zoom-shell {
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    color-scheme: light !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    zoom: 100% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* 1. Globally hide outer app navigation bars, sidebars, headers, footers & UI buttons
+        while preserving <header>, <aside>, and <footer> inside printable CV/legal/office sheets */
+  .no-print,
+  header:not(#printable-legal-document header):not(#printable-cv-document header):not(.printable-document header),
+  nav:not(#printable-legal-document nav):not(#printable-cv-document nav):not(.printable-document nav),
+  aside:not(#printable-legal-document aside):not(#printable-cv-document aside):not(.printable-document aside),
+  footer:not(.print-keep):not(#printable-legal-document footer):not(#printable-cv-document footer):not(.printable-document footer),
+  button:not(.print-keep),
+  [role="navigation"],
+  [role="toolbar"],
+  [role="tablist"],
+  .portal-hero-banner,
+  .portal-page-banner,
+  .print-hide-ui {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  ::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* 2. Remove modal viewport clipping / scrollbars so multi-page drafts flow naturally across printed pages */
+  .print-modal-root,
+  .print-modal-shell {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    display: block !important;
+  }
+
+  /* 3. When an unlocked drafted document, CV, receipt, or verification slip is present,
+        hide all surrounding dashboard/portal DOM branches so no extra blank pages or chrome print */
+  body:has(#printable-legal-document, #printable-cv-document, .printable-document:not(.no-print))
+    :is(div, section, article, main, form, table, ul, ol, aside, header, nav, footer):not(
+      :has(#printable-legal-document, #printable-cv-document, .printable-document:not(.no-print))
+    ):not(#printable-legal-document):not(#printable-cv-document):not(.printable-document):not(
+      #printable-legal-document *
+    ):not(#printable-cv-document *):not(.printable-document *) {
+    display: none !important;
+  }
+
+  html:has(#printable-legal-document, #printable-cv-document, .printable-document:not(.no-print)),
+  body:has(#printable-legal-document, #printable-cv-document, .printable-document:not(.no-print)),
+  #root:has(#printable-legal-document, #printable-cv-document, .printable-document:not(.no-print)),
+  :is(div, main, section, article, form):has(#printable-legal-document, #printable-cv-document, .printable-document:not(.no-print)) {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    display: block !important;
+  }
+
+  /* 4. Crisp high-contrast white paper styling for drafted documents & printable sheets.
+        Force display:block on outer print sheets so Chrome/Edge paginate multi-page A4 cleanly
+        without flex-container clipping, and let @page margins govern every page consistently. */
+  body:has(#printable-legal-document) .printable-document:not(#printable-legal-document) {
+    display: none !important;
+  }
+
+  #printable-legal-document,
+  #printable-cv-document,
+  .printable-document:not(.no-print) {
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    color-scheme: light !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  /* Guarantee dark-mode modal styles never bleed dark backgrounds/white text onto printed paper */
+  .dark #printable-legal-document,
+  .dark .printable-document:not(.no-print) {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .dark .printable-document:not(.no-print) .print-force-light {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .dark .printable-document:not(.no-print) .print-force-light * {
+    color: #0f172a !important;
+  }
+
+  #printable-cv-document-zoom-shell {
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  /* 5. Structured Header, Title Banner, Body, Watermark, QR & Footer Spacing for All Draft Categories */
+  .print-watermark {
+    position: fixed !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Top-corner QR badge: anchored cleanly inside page 1 header safe zone without shifting centered headings */
+  .print-top-qr {
+    position: absolute !important;
+    top: 0 !important;
+    inset-inline-end: 0 !important;
+    margin: 0 !important;
+    z-index: 20 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-header-qr-safe {
+    padding-inline-end: 66pt !important;
+    padding-inline-start: 66pt !important;
+    min-height: 62pt !important;
+  }
+
+  .print-doc-header {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    margin-top: 0 !important;
+    margin-bottom: 10pt !important;
+    padding-bottom: 8pt !important;
+  }
+
+  /* Preserve symmetrical horizontal & vertical padding for office letterhead headers & bodies */
+  .print-office-header {
+    margin-bottom: 10pt !important;
+    padding: 10pt 12pt !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .print-office-header--minimal {
+    padding: 6pt 0 10pt 0 !important;
+  }
+
+  .print-office-body {
+    padding: 6pt 0 10pt 0 !important;
+  }
+
+  .print-office-footer {
+    margin-top: 12pt !important;
+    padding: 8pt 0 0 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-doc-title-banner {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    margin-top: 4pt !important;
+    margin-bottom: 10pt !important;
+    padding: 6pt 10pt !important;
+    clear: both !important;
+  }
+
+  #printable-legal-document .legal-draft-body,
+  .print-doc-body {
+    orphans: 3;
+    widows: 3;
+    clear: both;
+    margin-top: 8pt !important;
+    margin-bottom: 10pt !important;
+    color: #000000 !important;
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+  }
+
+  #printable-legal-document .legal-draft-body {
+    font-size: 11.25pt !important;
+    line-height: 1.68 !important;
+    direction: ltr;
+  }
+
+  #printable-legal-document[dir="rtl"] .legal-draft-body,
+  #printable-legal-document .legal-draft-body.font-urdu {
+    font-size: 14pt !important;
+    line-height: 2.02 !important;
+    direction: rtl;
+  }
+
+  /* Semantic block-level pagination inside PrintableLegalBody */
+  .print-clause-heading {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    margin-top: 9pt !important;
+    margin-bottom: 3pt !important;
+    color: #020617 !important;
+  }
+
+  .print-clause-heading:first-child {
+    margin-top: 0 !important;
+  }
+
+  .print-meta-line {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-top: 0 !important;
+    margin-bottom: 3pt !important;
+  }
+
+  .print-paragraph {
+    orphans: 3;
+    widows: 3;
+    break-inside: auto;
+    page-break-inside: auto;
+    margin-top: 0 !important;
+    margin-bottom: 6pt !important;
+    padding-top: 1pt;
+    padding-bottom: 1pt;
+  }
+
+  [dir="rtl"] .print-paragraph.text-justify,
+  .font-urdu .print-paragraph.text-justify {
+    text-align: justify !important;
+    text-justify: inter-word !important;
+  }
+
+  .print-divider {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    margin-top: 6pt !important;
+    margin-bottom: 6pt !important;
+    border-top: 0.75pt solid #cbd5e1 !important;
+  }
+
+  #printable-legal-document p,
+  .printable-document p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Bilingual side-by-side layout: table-cell fragmentation avoids Chromium grid clipping on page 2+ */
+  .print-bilingual-grid {
+    display: table !important;
+    table-layout: fixed !important;
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    margin-top: 8pt !important;
+    margin-bottom: 10pt !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .print-bilingual-col {
+    display: table-cell !important;
+    width: 50% !important;
+    vertical-align: top !important;
+    box-sizing: border-box !important;
+  }
+
+  .print-bilingual-col--en {
+    padding-right: 10pt !important;
+    border-right: 0.75pt solid #cbd5e1 !important;
+  }
+
+  .print-bilingual-col--ur {
+    padding-left: 10pt !important;
+  }
+
+  .print-bilingual-grid .legal-draft-body {
+    font-size: 10pt !important;
+    line-height: 1.62 !important;
+    margin-top: 4pt !important;
+    margin-bottom: 4pt !important;
+  }
+
+  .print-bilingual-grid .legal-draft-body.font-urdu {
+    font-size: 12.5pt !important;
+    line-height: 1.95 !important;
+  }
+
+  /* Execution / Party & Witness Signature Grid:
+     Keep heading paired with row 1 and never split an individual signature/thumb card,
+     while allowing graceful breaks BETWEEN rows when 4-6+ boxes sit near page bottom. */
+  .print-doc-execution {
+    margin-top: 14pt !important;
+    padding-top: 8pt !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .print-doc-execution-heading {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    margin-bottom: 8pt !important;
+  }
+
+  .print-doc-execution-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8pt !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .print-execution-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    min-height: 82pt !important;
+    padding: 7pt !important;
+  }
+
+  /* Never truncate long Urdu/English party or witness names with ellipsis on printed paper */
+  .print-execution-card .truncate {
+    overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    word-break: break-word !important;
+  }
+
+  /* Document Footer & QR Verification Strip: clean consistent spacing, never split mid-block */
+  .print-footer-group {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-top: 12pt !important;
+  }
+
+  .print-doc-footer {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-top: 12pt !important;
+    padding-top: 8pt !important;
+    padding-bottom: 2pt !important;
+  }
+
+  .print-footer-group > .print-doc-footer:first-child {
+    margin-top: 0 !important;
+  }
+
+  .print-qr-footer {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-top: 8pt !important;
+    padding-top: 7pt !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* 6. Clean Table Pagination across ALL printable documents (Invoices, Reports, Schedules, CV, Profiles) */
+  .printable-document table,
+  #printable-legal-document table,
+  #printable-cv-document table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .printable-document thead,
+  #printable-legal-document thead,
+  #printable-cv-document thead {
+    display: table-header-group !important;
+  }
+
+  .printable-document tfoot,
+  #printable-legal-document tfoot,
+  #printable-cv-document tfoot {
+    display: table-footer-group !important;
+  }
+
+  #printable-cv-document .overflow-x-auto,
+  .printable-document .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  #printable-cv-document table.cv-print-shell-table {
+    table-layout: fixed !important;
+    width: 100% !important;
+  }
+
+  #printable-cv-document tr.cv-print-shell-row {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  #tax-receipt-container,
+  #sharia-print-sheet {
+    outline: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  #sharia-print-sheet th,
+  #sharia-print-sheet td {
+    border: 1px solid #334155 !important;
+    color: #0f172a !important;
+    padding: 5px 6px !important;
+  }
+
+  #sharia-print-sheet thead th {
+    background: #e2e8f0 !important;
+    color: #0f172a !important;
+  }
+
+  #sharia-print-sheet tfoot td {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-weight: 800 !important;
+  }
+
+  #printable-legal-document textarea,
+  .printable-document:not(.no-print) textarea {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    resize: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 7. Explicit Page-Break Control & Orphan Prevention */
+  .print-page-break,
+  .page-break-before {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .avoid-break,
+  .print-keep-together,
+  .break-inside-avoid,
+  .cv-entry-item,
+  tr:not(.cv-print-shell-row) {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-section-heading,
+  .cv-section-header,
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.6);
+}
+
+/* ========================================================================= */
+/* 3. ADMIN PANEL LIGHT MODE ADAPTATION (Harmonizes with First-Page Design)  */
+/* ========================================================================= */
+html:not(.dark) .admin-light-scope .bg-gradient-to-r.from-slate-900 {
+  background-image: linear-gradient(to right, #ecfdf5, #ffffff, #fffbeb) !important;
+}
+
+html:not(.dark) .admin-light-scope .bg-slate-900,
+html:not(.dark) .admin-light-scope .bg-slate-900\/60,
+html:not(.dark) .admin-light-scope .bg-slate-900\/70,
+html:not(.dark) .admin-light-scope .bg-slate-900\/90 {
+  background-color: #ffffff !important;
+}
+
+html:not(.dark) .admin-light-scope .bg-slate-950:not(.fixed),
+html:not(.dark) .admin-light-scope .bg-slate-950\/40:not(.fixed),
+html:not(.dark) .admin-light-scope .bg-slate-950\/50:not(.fixed),
+html:not(.dark) .admin-light-scope .bg-slate-950\/60:not(.fixed),
+html:not(.dark) .admin-light-scope .bg-slate-950\/70:not(.fixed),
+html:not(.dark) .admin-light-scope .bg-slate-950\/80:not(.fixed),
+html:not(.dark) .admin-light-scope .bg-slate-950\/85:not(.fixed),
+html:not(.dark) .admin-light-scope .bg-slate-950\/90:not(.fixed) {
+  background-color: #f8fafc !important;
+}
+
+html:not(.dark) .admin-light-scope .bg-slate-800,
+html:not(.dark) .admin-light-scope .bg-slate-800\/30,
+html:not(.dark) .admin-light-scope .bg-slate-800\/35,
+html:not(.dark) .admin-light-scope .bg-slate-800\/40,
+html:not(.dark) .admin-light-scope .bg-slate-800\/50,
+html:not(.dark) .admin-light-scope .bg-slate-800\/60,
+html:not(.dark) .admin-light-scope .bg-slate-800\/70,
+html:not(.dark) .admin-light-scope .bg-slate-800\/80,
+html:not(.dark) .admin-light-scope .bg-slate-700 {
+  background-color: #f1f5f9 !important;
+}
+
+html:not(.dark) .admin-light-scope .hover\:bg-slate-800:hover,
+html:not(.dark) .admin-light-scope .hover\:bg-slate-800\/30:hover,
+html:not(.dark) .admin-light-scope .hover\:bg-slate-800\/35:hover,
+html:not(.dark) .admin-light-scope .hover\:bg-slate-800\/40:hover,
+html:not(.dark) .admin-light-scope .hover\:bg-slate-800\/50:hover,
+html:not(.dark) .admin-light-scope .hover\:bg-slate-800\/60:hover,
+html:not(.dark) .admin-light-scope .hover\:bg-slate-800\/70:hover,
+html:not(.dark) .admin-light-scope .hover\:bg-slate-800\/80:hover,
+html:not(.dark) .admin-light-scope .hover\:bg-slate-700:hover,
+html:not(.dark) .admin-light-scope .hover\:bg-slate-900:hover,
+html:not(.dark) .admin-light-scope .hover\:bg-slate-950:hover,
+html:not(.dark) .admin-light-scope .hover\:bg-slate-600:hover {
+  background-color: #e2e8f0 !important;
+}
+
+html:not(.dark) .admin-light-scope .border-slate-800,
+html:not(.dark) .admin-light-scope .border-slate-800\/60,
+html:not(.dark) .admin-light-scope .border-slate-800\/70,
+html:not(.dark) .admin-light-scope .border-slate-800\/80 {
+  border-color: #e5e7eb !important;
+}
+
+html:not(.dark) .admin-light-scope .border-slate-700,
+html:not(.dark) .admin-light-scope .border-slate-700\/60,
+html:not(.dark) .admin-light-scope .border-slate-700\/80,
+html:not(.dark) .admin-light-scope .border-slate-600 {
+  border-color: #cbd5e1 !important;
+}
+
+html:not(.dark) .admin-light-scope .divide-slate-800 > :not(:first-child),
+html:not(.dark) .admin-light-scope .divide-slate-800\/60 > :not(:first-child),
+html:not(.dark) .admin-light-scope .divide-slate-800\/70 > :not(:first-child),
+html:not(.dark) .admin-light-scope .divide-slate-800\/80 > :not(:first-child) {
+  border-color: #e5e7eb !important;
+}
+
+/* Text readability on white/light surfaces (exclude solid colored CTA buttons) */
+html:not(.dark) .admin-light-scope .text-white:not(.bg-emerald-600):not(.bg-emerald-700):not(.bg-emerald-800):not(.bg-rose-600):not(.bg-rose-700):not(.bg-sky-500):not(.bg-sky-600):not(.bg-sky-700):not(.bg-sky-800):not(.bg-amber-600):not(.bg-amber-700):not(.bg-indigo-600):not(.bg-violet-600):not(.bg-purple-600),
+html:not(.dark) .admin-light-scope .hover\:text-white:hover:not(.bg-emerald-600):not(.bg-emerald-700):not(.bg-emerald-800):not(.bg-rose-600):not(.bg-rose-700):not(.bg-sky-500):not(.bg-sky-600):not(.bg-sky-700):not(.bg-sky-800):not(.bg-amber-600):not(.bg-amber-700):not(.bg-indigo-600):not(.bg-violet-600):not(.bg-purple-600),
+html:not(.dark) .admin-light-scope .text-slate-100,
+html:not(.dark) .admin-light-scope .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .admin-light-scope .bg-emerald-600 .text-white,
+html:not(.dark) .admin-light-scope .bg-emerald-700 .text-white,
+html:not(.dark) .admin-light-scope .bg-emerald-800 .text-white,
+html:not(.dark) .admin-light-scope .bg-rose-600 .text-white,
+html:not(.dark) .admin-light-scope .bg-rose-700 .text-white,
+html:not(.dark) .admin-light-scope .bg-sky-500 .text-white,
+html:not(.dark) .admin-light-scope .bg-sky-600 .text-white,
+html:not(.dark) .admin-light-scope .bg-sky-700 .text-white,
+html:not(.dark) .admin-light-scope .bg-sky-800 .text-white,
+html:not(.dark) .admin-light-scope .bg-amber-600 .text-white,
+html:not(.dark) .admin-light-scope .bg-amber-700 .text-white,
+html:not(.dark) .admin-light-scope .bg-indigo-600 .text-white,
+html:not(.dark) .admin-light-scope .bg-violet-600 .text-white,
+html:not(.dark) .admin-light-scope .bg-purple-600 .text-white {
+  color: #ffffff !important;
+}
+
+html:not(.dark) .admin-light-scope .text-slate-300,
+html:not(.dark) .admin-light-scope .hover\:text-slate-300:hover {
+  color: #334155 !important;
+}
+
+html:not(.dark) .admin-light-scope .text-slate-400 {
+  color: #475569 !important;
+}
+
+html:not(.dark) .admin-light-scope .text-slate-500 {
+  color: #64748b !important;
+}
+
+html:not(.dark) .admin-light-scope .text-amber-200,
+html:not(.dark) .admin-light-scope .text-amber-300,
+html:not(.dark) .admin-light-scope .text-amber-300\/90,
+html:not(.dark) .admin-light-scope .text-amber-400,
+html:not(.dark) .admin-light-scope .text-amber-400\/80,
+html:not(.dark) .admin-light-scope .text-amber-400\/90,
+html:not(.dark) .admin-light-scope .hover\:text-amber-200:hover,
+html:not(.dark) .admin-light-scope .hover\:text-amber-300:hover,
+html:not(.dark) .admin-light-scope .hover\:text-amber-400:hover {
+  color: #b45309 !important;
+}
+
+html:not(.dark) .admin-light-scope .text-emerald-200,
+html:not(.dark) .admin-light-scope .text-emerald-300,
+html:not(.dark) .admin-light-scope .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html:not(.dark) .admin-light-scope .text-sky-200,
+html:not(.dark) .admin-light-scope .text-sky-300,
+html:not(.dark) .admin-light-scope .text-sky-300\/90,
+html:not(.dark) .admin-light-scope .text-sky-400,
+html:not(.dark) .admin-light-scope .hover\:text-sky-200:hover,
+html:not(.dark) .admin-light-scope .hover\:text-sky-300:hover {
+  color: #0369a1 !important;
+}
+
+html:not(.dark) .admin-light-scope .text-rose-200,
+html:not(.dark) .admin-light-scope .text-rose-300,
+html:not(.dark) .admin-light-scope .text-rose-400,
+html:not(.dark) .admin-light-scope .text-rose-400\/90,
+html:not(.dark) .admin-light-scope .hover\:text-rose-300:hover,
+html:not(.dark) .admin-light-scope .hover\:text-rose-400:hover {
+  color: #be123c !important;
+}
+
+html:not(.dark) .admin-light-scope .text-purple-200,
+html:not(.dark) .admin-light-scope .text-purple-300,
+html:not(.dark) .admin-light-scope .text-violet-400,
+html:not(.dark) .admin-light-scope .text-indigo-400 {
+  color: #6d28d9 !important;
+}
+
+/* Tinted semantic containers in Light Mode */
+html:not(.dark) .admin-light-scope .bg-emerald-900,
+html:not(.dark) .admin-light-scope .bg-emerald-900\/60,
+html:not(.dark) .admin-light-scope .bg-emerald-950,
+html:not(.dark) .admin-light-scope .bg-emerald-950\/30,
+html:not(.dark) .admin-light-scope .bg-emerald-950\/50,
+html:not(.dark) .admin-light-scope .bg-emerald-950\/60,
+html:not(.dark) .admin-light-scope .bg-emerald-950\/70,
+html:not(.dark) .admin-light-scope .bg-emerald-950\/90,
+html:not(.dark) .admin-light-scope .bg-emerald-500\/10,
+html:not(.dark) .admin-light-scope .bg-emerald-500\/15,
+html:not(.dark) .admin-light-scope .bg-emerald-400\/10,
+html:not(.dark) .admin-light-scope .bg-emerald-600\/20 {
+  background-color: #ecfdf5 !important;
+}
+
+html:not(.dark) .admin-light-scope .bg-amber-950,
+html:not(.dark) .admin-light-scope .bg-amber-950\/20,
+html:not(.dark) .admin-light-scope .bg-amber-950\/50,
+html:not(.dark) .admin-light-scope .bg-amber-500\/10,
+html:not(.dark) .admin-light-scope .bg-amber-500\/15,
+html:not(.dark) .admin-light-scope .bg-amber-400\/10,
+html:not(.dark) .admin-light-scope .bg-amber-400\/15,
+html:not(.dark) .admin-light-scope .bg-amber-400\/20 {
+  background-color: #fffbeb !important;
+}
+
+html:not(.dark) .admin-light-scope .bg-rose-950,
+html:not(.dark) .admin-light-scope .bg-rose-950\/10,
+html:not(.dark) .admin-light-scope .bg-rose-950\/20,
+html:not(.dark) .admin-light-scope .bg-rose-950\/40,
+html:not(.dark) .admin-light-scope .bg-rose-950\/50,
+html:not(.dark) .admin-light-scope .bg-rose-950\/60,
+html:not(.dark) .admin-light-scope .bg-rose-950\/70,
+html:not(.dark) .admin-light-scope .bg-rose-950\/90,
+html:not(.dark) .admin-light-scope .bg-rose-900\/60,
+html:not(.dark) .admin-light-scope .bg-rose-500\/10,
+html:not(.dark) .admin-light-scope .bg-rose-500\/20,
+html:not(.dark) .admin-light-scope .bg-rose-400\/10,
+html:not(.dark) .admin-light-scope .bg-rose-600\/20 {
+  background-color: #fff1f2 !important;
+}
+
+html:not(.dark) .admin-light-scope .bg-sky-900,
+html:not(.dark) .admin-light-scope .bg-sky-950,
+html:not(.dark) .admin-light-scope .bg-sky-950\/40,
+html:not(.dark) .admin-light-scope .bg-sky-950\/50,
+html:not(.dark) .admin-light-scope .bg-sky-950\/70,
+html:not(.dark) .admin-light-scope .bg-sky-500\/10,
+html:not(.dark) .admin-light-scope .bg-sky-500\/15,
+html:not(.dark) .admin-light-scope .bg-sky-400\/10 {
+  background-color: #f0f9ff !important;
+}
+
+html:not(.dark) .admin-light-scope .bg-purple-950,
+html:not(.dark) .admin-light-scope .bg-purple-600\/25,
+html:not(.dark) .admin-light-scope .bg-violet-400\/10 {
+  background-color: #f5f3ff !important;
+}
+

@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مکمل وثیقہ نویس و ای اسٹامپ چالان - Mujahid Revenue Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jameel+Noori+Nastaleeq&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+    <style>
+        :root {
+            --bg-app: #f1f5f9;
+            --bg-panel: #ffffff;
+            --accent: #0f172a;
+            --gold: #d97706;
+            --border: #cbd5e1;
+            --stamp-top: 4.0in;
+            --stamp-right: 0.7in;
+            --stamp-bottom: 1.5in;
+            --stamp-left: 0.7in;
+            --stamp-page2-top: 16mm;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Jameel Noori Nastaleeq', Arial, sans-serif;
+        }
+        body {
+            background: var(--bg-app);
+            color: #0f172a;
+            direction: rtl;
+        }
+        .en-font { font-family: 'Segoe UI', Tahoma, Arial, sans-serif !important; }
+
+        .topbar {
+            background: linear-gradient(135deg, #022c22 0%, #065f46 100%);
+            color: #ffffff;
+            padding: 8px 16px;
+            border-bottom: 3px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+        .topbar-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+        .topbar-title-left { display: flex; align-items: center; gap: 10px; }
+        .topbar-title h1 { font-size: 18px; color: #fcd34d; }
+        .topbar-badge {
+            font-size: 11.5px;
+            background: rgba(245, 158, 11, 0.16);
+            color: #fde68a;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .header-btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .header-setup-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 7px;
+            padding: 2px 7px;
+            flex-shrink: 0;
+        }
+        .header-setup-label { color: #fde68a; font-size: 11.5px; font-weight: bold; white-space: nowrap; }
+        .paper-select,
+        .margin-select {
+            width: auto !important;
+            min-width: 94px;
+            max-width: 118px;
+            height: 26px;
+            padding: 1px 6px !important;
+            border-radius: 5px;
+            border: 1px solid #475569;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 11.5px !important;
+            font-weight: bold;
+            cursor: pointer;
+            flex: 0 0 auto;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 7px;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: opacity 0.15s;
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn-gold { background: #f59e0b; color: #0f172a; }
+        .btn-emerald { background: #059669; color: #ffffff; }
+        .btn-slate { background: #1e293b; color: #fcd34d; border: 1px solid #334155; }
+        .btn-blue { background: #2563eb; color: #ffffff; }
+        .btn-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+        .cat-bar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 7px 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+            gap: 6px;
+            align-items: stretch;
+        }
+        .cat-btn {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 4px 8px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: bold;
+            line-height: 1.35 !important;
+            width: 100%;
+            height: 100%;
+            min-height: 32px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 5px;
+        }
+        .cat-btn.active {
+            background: #0f172a;
+            color: #fcd34d;
+            border-color: #f59e0b;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(470px, 560px) 1fr;
+            gap: 16px;
+            padding: 14px 16px 28px 16px;
+            align-items: start;
+        }
+        .workspace.full-form {
+            grid-template-columns: 1fr;
+        }
+        .workspace.full-form .preview-wrap {
+            margin-top: 8px;
+        }
+        .workspace.full-form .grid-2 {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px 14px;
+        }
+        .workspace.full-form .grid-2 .full-span {
+            grid-column: 1 / -1;
+        }
+        @media (max-width: 1120px) {
+            .workspace { grid-template-columns: 1fr; }
+        }
+
+        .form-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        }
+        .sec-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #0f172a;
+            border-bottom: 2px solid #f59e0b;
+            padding-bottom: 4px;
+            margin: 10px 0 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sec-title:first-child { margin-top: 0; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .fg { margin-bottom: 8px; }
+        .fg label { display: block; font-size: 13px; font-weight: bold; color: #334155; margin-bottom: 2px; }
+        .fg input, .fg select, .fg textarea {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 5px 8px;
+            font-size: 14px;
+            background: #f8fafc;
+            outline: none;
+        }
+        .fg input:focus, .fg select:focus, .fg textarea:focus {
+            background: #ffffff;
+            border-color: #f59e0b;
+        }
+        .fg textarea { min-height: 54px; resize: vertical; }
+
+        .stamp-bar {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 9px;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            font-size: 12.5px;
+        }
+        .stamp-bar label { display: inline-flex; align-items: center; gap: 5px; font-weight: bold; cursor: pointer; }
+        .stamp-margins-box { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #fcd34d; font-size: 11.5px; color: #334155; }
+        .stamp-margins-title { display: flex; justify-content: space-between; align-items: center; font-weight: bold; margin-bottom: 5px; font-size: 11.5px; color: #0f172a; }
+        .stamp-margins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 7px; }
+        .stamp-margin-tab { display: flex; align-items: center; justify-content: space-between; gap: 4px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 2px 6px; min-height: 29px; line-height: 1.3 !important; transition: border-color 0.15s ease; }
+        .stamp-margin-tab:focus-within { border-color: #d97706; box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.15); }
+        .stamp-margin-tab label { margin: 0; font-size: 11px; font-weight: bold; color: #334155; white-space: nowrap; line-height: 1.25 !important; }
+        .stamp-margin-input-wrap { display: flex; align-items: center; gap: 3px; direction: ltr; }
+        .stamp-margin-tab input[type="number"] {
+            width: 52px; padding: 2px 3px; border: 1px solid #cbd5e1; border-radius: 5px;
+            background: #f8fafc; color: #0f172a; font-size: 12px; font-weight: 700;
+            text-align: center; direction: ltr; font-family: 'Segoe UI', Tahoma, sans-serif !important;
+            font-variant-numeric: tabular-nums; outline: none;
+        }
+        .stamp-margin-tab input[type="number"]:focus { border-color: #d97706; background: #ffffff; }
+        .stamp-margin-unit { font-size: 10.5px; font-weight: 700; color: #64748b; font-family: 'Segoe UI', Tahoma, sans-serif !important; }
+        .party-tools-bar {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 9px;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        .party-tools-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .mini-tool-btn {
+            border: 1px solid #0f766e;
+            background: #ffffff;
+            color: #0f766e;
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 11.5px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .mini-tool-btn:hover { background: #ccfbf1; }
+        .mini-tool-btn-amber {
+            border-color: #d97706;
+            color: #92400e;
+            background: #fffbeb;
+        }
+        .mini-tool-btn-amber:hover { background: #fef3c7; }
+        .extra-parties-drawer {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #86efac;
+            display: none;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .extra-parties-drawer.open { display: flex; }
+        .extra-party-item {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 6px 8px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+        }
+        .extra-party-item-head {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        .extra-party-item input {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 3px 6px;
+            font-size: 12.5px;
+            background: #f8fafc;
+        }
+        .extra-party-del {
+            border: none;
+            background: #fee2e2;
+            color: #b91c1c;
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .urdu-words-hint {
+            font-size: 11.5px;
+            font-weight: bold;
+            color: #065f46;
+            margin-top: 2px;
+            min-height: 15px;
+        }
+
+        .preview-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        .paper-sheet {
+            width: 8.27in;
+            min-height: 11.69in;
+            background: #ffffff;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            padding: 0.45in var(--stamp-right, 0.7in) var(--stamp-bottom, 0.55in) var(--stamp-left, 0.7in);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .paper-sheet.legal-size { width: 8.5in; min-height: 14in; }
+
+        .stamp-guide-zone {
+            height: var(--stamp-top);
+            border-bottom: 1.5px dashed #cbd5e1;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .stamp-guide-zone.hidden-zone { display: none; }
+        .stamp-sign-guide-zone {
+            height: var(--stamp-bottom, 1.5in);
+            min-height: 0.5in;
+            border-top: 1.5px dashed #f59e0b;
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(254, 243, 199, 0.35),
+                rgba(254, 243, 199, 0.35) 10px,
+                rgba(255, 251, 235, 0.55) 10px,
+                rgba(255, 251, 235, 0.55) 20px
+            );
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #92400e;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 6px;
+            padding: 4px 10px;
+            user-select: none;
+        }
+        .stamp-sign-guide-zone.hidden-zone { display: none; }
+
+        .draft-watermark {
+            display: none;
+            position: absolute;
+            inset: 0;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .draft-watermark span {
+            font-size: 72px;
+            font-weight: bold;
+            color: rgba(185, 28, 28, 0.10);
+            border: 6px solid rgba(185, 28, 28, 0.10);
+            padding: 8px 32px;
+            border-radius: 16px;
+            transform: rotate(-28deg);
+        }
+        .paper-sheet.show-draft .draft-watermark { display: flex; }
+
+        .doc-body {
+            flex: 1;
+            font-size: 19px;
+            line-height: 2.05;
+            text-align: justify;
+            color: #000000;
+            position: relative;
+            z-index: 3;
+        }
+        .doc-body:focus { outline: 2px dashed #f59e0b; background: #fffdf5; }
+        .doc-title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+        .doc-heading-box {
+            text-align: center;
+            font-size: 21px;
+            font-weight: bold;
+            border: 1.5px solid #000;
+            background: #f8fafc;
+            padding: 3px 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+        }
+        .hudood-table, .estamp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 16.5px;
+            line-height: 1.75;
+        }
+        .hudood-table th, .hudood-table td,
+        .estamp-table th, .estamp-table td {
+            border: 1px solid #000;
+            padding: 4px 8px;
+        }
+        .hudood-table th, .estamp-table th { background: #f1f5f9; font-weight: bold; }
+
+        .sig-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 26px;
+            font-size: 17px;
+            line-height: 1.85;
+        }
+        .user-data { font-weight: bold; }
+        .missing-text { color: #94a3b8; }
+
+        table.print-frame-table { width: 100%; border-collapse: collapse; }
+        table.print-frame-table > tbody > tr > td { padding: 0; border: none; vertical-align: top; }
+        table.print-frame-table > tfoot { display: none; }
+        .print-footer-spacer { height: calc(var(--stamp-bottom, 1.5in) + 11mm); }
+        .company-footer {
+            margin-top: 16px;
+            padding-top: 6px;
+            border-top: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #334155;
+            position: relative;
+            z-index: 3;
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            text-align: left;
+        }
+        .company-footer > div { direction: ltr; unicode-bidi: isolate; text-align: left; }
+        .company-footer strong, .company-footer .cf-brand, .company-footer .cf-address { unicode-bidi: isolate; }
+        .company-footer.cf-hidden { display: none !important; }
+        .cf-contact { direction: ltr; unicode-bidi: embed; font-weight: bold; font-family: 'Segoe UI', Arial, sans-serif !important; }
+
+        .toast-notice {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #fde68a;
+            border: 1px solid #f59e0b;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s;
+        }
+        .toast-notice.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @page { size: A4 portrait; margin: 16mm 8mm 8mm 8mm; }
+        @page :first { margin-top: 8mm; }
+        @media print {
+            .no-print, .stamp-sign-guide-zone { display: none !important; }
+            body { background: #ffffff !important; padding: 0 !important; }
+            .workspace { display: block !important; padding: 0 !important; }
+            .paper-sheet {
+                box-shadow: none !important;
+                margin: 0 !important;
+                width: 100% !important;
+                min-height: auto !important;
+                padding: 0 var(--stamp-right, 0.7in) 0 var(--stamp-left, 0.7in) !important;
+                page-break-after: auto !important;
+                display: block !important;
+            }
+            .paper-sheet.stamp-paper-active .stamp-guide-zone {
+                height: max(0px, calc(var(--stamp-top, 4.0in) - 8mm)) !important;
+                margin-bottom: 0 !important;
+                border-bottom-color: transparent !important;
+                color: transparent !important;
+            }
+            .stamp-guide-zone { border-bottom-color: transparent !important; color: transparent !important; }
+            .doc-body { outline: none !important; background: transparent !important; }
+            table.print-frame-table { width: 100% !important; border-collapse: collapse !important; }
+            body:not(.no-print-footer) table.print-frame-table > tfoot,
+            body.stamp-mode-on table.print-frame-table > tfoot { display: table-footer-group !important; }
+            body.no-print-footer:not(.stamp-mode-on) table.print-frame-table > tfoot { display: none !important; }
+            body.stamp-mode-on:not(.no-print-footer) .print-footer-spacer {
+                height: calc(var(--stamp-bottom, 1.5in) + 11mm) !important;
+            }
+            body:not(.stamp-mode-on):not(.no-print-footer) .print-footer-spacer {
+                height: 14mm !important;
+            }
+            body.no-print-footer.stamp-mode-on .print-footer-spacer {
+                height: var(--stamp-bottom, 1.5in) !important;
+            }
+            table.print-frame-table > tfoot td { padding: 0 !important; border: none !important; background: transparent !important; }
+            body:not(.no-print-footer) .company-footer:not(.cf-hidden) {
+                display: flex !important;
+                position: fixed !important;
+                bottom: 2mm !important;
+                left: 14mm !important;
+                right: 14mm !important;
+                height: 8mm !important;
+                margin: 0 !important;
+                padding: 3px 0 0 0 !important;
+                border-top: 1px solid #000000 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                z-index: 50 !important;
+                font-size: 10px !important;
+            }
+            .company-footer * { color: #000000 !important; }
+        }
+    </style>
+    <style id="dynamic-print-style">@page { size: A4 portrait; margin: 16mm 8mm 8mm 8mm; } @page :first { margin-top: 8mm; }</style>
+  <style id="mae-jameel-local-font">@font-face{font-family:'Jameel Noori Nastaleeq';src:local('Jameel Noori Nastaleeq'),url('/fonts/Jameel-Noori-Nastaleeq.ttf') format('truetype');font-weight:400 700;font-style:normal;font-display:swap;}html,body{font-variant-numeric:lining-nums tabular-nums;}</style>
+</head>
+<body>
+    <header class="topbar no-print">
+        <div class="topbar-title">
+            <div class="topbar-title-left">
+                <i class="fa-solid fa-scroll" style="font-size:20px; color:#f59e0b;"></i>
+                <h1>مکمل وثیقہ نویس و ای-اسٹامپ چالان</h1>
+            </div>
+            <span class="topbar-badge">اسٹامپ پیپر مارجن ریڈی</span>
+        </div>
+        <div class="topbar-actions">
+            <div class="header-setup-group">
+                <label class="header-setup-label" for="paperSizeSelect">پیپر:</label>
+                <select id="paperSizeSelect" class="paper-select" onchange="changePaperSize()">
+                    <option value="A4" selected>A4 سائز</option>
+                    <option value="legal">Legal سائز</option>
+                </select>
+                <label class="header-setup-label" for="headerMarginSelect">مارجن:</label>
+                <select id="headerMarginSelect" class="margin-select" onchange="applyHeaderMarginPreset()">
+                    <option value="default" selected>معیاری اسٹامپ 4.0"</option>
+                    <option value="estamp43">ای اسٹامپ 4.3"</option>
+                    <option value="estamp45">اسٹامپ 4.5"</option>
+                    <option value="compact">کم مارجن (1.8")</option>
+                    <option value="plain">سادہ صفحہ (0.5")</option>
+                    <option value="custom">کسٹم</option>
+                </select>
+            </div>
+            <div class="header-btn-row">
+                <button type="button" class="btn btn-slate" onclick="toggleFullFormMode()" id="btnFullFormToggle">📝 پورا فارم کھولیں</button>
+                <button type="button" class="btn btn-slate" onclick="toggleDraftMode()" id="btnDraftToggle">🔖 مسودہ (DRAFT)</button>
+                <button type="button" class="btn btn-emerald" onclick="copyCurrentDoc()">📋 متن کاپی</button>
+                <button type="button" class="btn btn-gold" onclick="saveCurrentDoc(true)">💾 محفوظ کریں</button>
+                <button type="button" class="btn btn-blue" onclick="handleWaseeqaPrint()">🖨️ پرنٹ</button>
+                <button type="button" class="btn btn-red" onclick="resetCurrentCategory()">🔄 ری سیٹ</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="cat-bar no-print">
+        <button type="button" class="cat-btn active" onclick="switchCategory('sale', this)"><i class="fa-solid fa-house-chimney"></i> ۱۔ مکمل بیع نامہ</button>
+        <button type="button" class="cat-btn" onclick="switchCategory('gift', this)"><i class="fa-solid fa-gift"></i> ۲۔ مکمل ہبہ نامہ</button>
+        <button type="button" class="cat-btn" onclick="switchCategory('exchange', this)"><i class="fa-solid fa-right-left"></i> ۳۔ تبادلہ نامہ</button>
+        <button type="button" class="cat-btn" onclick="switchCategory('poa', this)"><i class="fa-solid fa-user-shield"></i> ۴۔ مختار نامہ عام/خاص</button>
+        <button type="button" class="cat-btn" onclick="switchCategory('court', this)"><i class="fa-solid fa-gavel"></i> ۵۔ ضمانت / سپرداری / راضی نامہ</button>
+        <button type="button" class="cat-btn" onclick="switchCategory('relinquish', this)"><i class="fa-solid fa-handshake-angle"></i> ۶۔ دستبرداری / فیملی سیٹلمنٹ</button>
+        <button type="button" class="cat-btn" onclick="switchCategory('revoke', this)"><i class="fa-solid fa-ban"></i> ۷۔ ابطال / منسوخی نامہ</button>
+        <button type="button" class="cat-btn" onclick="switchCategory('mortgage', this)"><i class="fa-solid fa-landmark"></i> ۸۔ رہن نامہ / فک الرہن</button>
+        <button type="button" class="cat-btn" onclick="switchCategory('estamp', this)"><i class="fa-solid fa-receipt"></i> ۹۔ ای-اسٹامپ چالان سلپ</button>
+    </div>
+
+    <div class="workspace">
+        <!-- LEFT FORM -->
+        <aside class="form-card no-print">
+            <div class="stamp-bar">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                    <label><input type="checkbox" id="chkStampMode" checked onchange="toggleStampMode()"> اسٹامپ پیپر اوپری مارجن موڈ</label>
+                    <label><input type="checkbox" id="chkFooterOnPlain" checked onchange="renderCompanyFooter()"> تمام صفحات پر کمپنی فوٹر</label>
+                </div>
+                <div class="stamp-margins-box">
+                    <div class="stamp-margins-title">
+                        <span>اسٹامپ پیپر مارجنز (انچ میں — اوپر E-Stamp):</span>
+                        <span class="en-font" style="font-size:10.5px; color:#64748b;">Inches (in)</span>
+                    </div>
+                    <div class="stamp-margins-grid">
+                        <div class="stamp-margin-tab">
+                            <label for="stampMarginRange">اوپر:</label>
+                            <div class="stamp-margin-input-wrap">
+                                <input type="number" id="stampMarginRange" min="0" max="7" step="0.05" value="4.0" oninput="updateStampMargins()">
+                                <span class="stamp-margin-unit">in</span>
+                            </div>
+                        </div>
+                        <div class="stamp-margin-tab">
+                            <label for="stampMarginBottom">نیچے (دستخط):</label>
+                            <div class="stamp-margin-input-wrap">
+                                <input type="number" id="stampMarginBottom" min="0" max="5" step="0.05" value="1.5" oninput="updateStampMargins()">
+                                <span class="stamp-margin-unit">in</span>
+                            </div>
+                        </div>
+                        <div class="stamp-margin-tab">
+                            <label for="stampMarginRight">دائیں:</label>
+                            <div class="stamp-margin-input-wrap">
+                                <input type="number" id="stampMarginRight" min="0" max="4" step="0.05" value="0.7" oninput="updateStampMargins()">
+                                <span class="stamp-margin-unit">in</span>
+                            </div>
+                        </div>
+                        <div class="stamp-margin-tab">
+                            <label for="stampMarginLeft">بائیں:</label>
+                            <div class="stamp-margin-input-wrap">
+                                <input type="number" id="stampMarginLeft" min="0" max="4" step="0.05" value="0.7" oninput="updateStampMargins()">
+                                <span class="stamp-margin-unit">in</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="party-tools-bar">
+                <div class="party-tools-head">
+                    <button type="button" class="mini-tool-btn mini-tool-btn-amber" onclick="swapParties()" title="فریق اول اور فریق دوم کا ڈیٹا آپس میں بدلیں">⇄ فریقین بدلیں (فریق ۱ ↔ ۲)</button>
+                    <button type="button" class="mini-tool-btn" onclick="toggleExtraPartiesDrawer()" id="btnExtraPartiesToggle">+ مزید فریقین / گواہان <span id="extraPartiesCountBadge" class="en-font"></span></button>
+                </div>
+                <div id="extraPartiesDrawer" class="extra-parties-drawer">
+                    <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                        <button type="button" class="mini-tool-btn" onclick="addExtraPerson('p1')">+ فریقِ اول</button>
+                        <button type="button" class="mini-tool-btn" onclick="addExtraPerson('p2')">+ فریقِ دوم</button>
+                        <button type="button" class="mini-tool-btn" onclick="addExtraPerson('w')">+ اضافی گواہ</button>
+                    </div>
+                    <div id="extraPartiesList"></div>
+                </div>
+            </div>
+
+            <!-- 1. SALE DEED -->
+            <div id="panel-sale" class="cat-panel">
+                <div class="sec-title"><span>۱۔ کوائفِ بیع نامہ (فروخت کنندہ و خریدار)</span></div>
+                <div class="grid-2">
+                    <div class="fg"><label>مقر / بائع (فروخت کنندہ):</label><input type="text" id="sl_seller" placeholder="نام و ولدیت بائع" oninput="renderDoc()"></div>
+                    <div class="fg"><label>شناختی کارڈ بائع:</label><input type="text" id="sl_seller_cnic" placeholder="37101-0000000-0" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="fg"><label>سکنہ بائع:</label><input type="text" id="sl_seller_addr" placeholder="پتہ بائع" oninput="renderDoc()"></div>
+
+                <div class="grid-2">
+                    <div class="fg"><label>مشتری (خریدار):</label><input type="text" id="sl_buyer" placeholder="نام و ولدیت خریدار" oninput="renderDoc()"></div>
+                    <div class="fg"><label>شناختی کارڈ خریدار:</label><input type="text" id="sl_buyer_cnic" placeholder="37101-0000000-0" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="fg"><label>سکنہ خریدار:</label><input type="text" id="sl_buyer_addr" placeholder="پتہ خریدار" oninput="renderDoc()"></div>
+
+                <div class="sec-title"><span>2۔ مکمل تفصیلِ جائیداد، ریونیو ریکارڈ و تعمیرات</span></div>
+                <div class="grid-2">
+                    <div class="fg">
+                        <label>قسمِ جائیداد:</label>
+                        <select id="sl_prop_type" onchange="renderDoc()">
+                            <option value="رہائشی مکان (پختہ تعمیر شدہ)">رہائشی مکان (پختہ تعمیر شدہ)</option>
+                            <option value="رہائشی پلاٹ">رہائشی پلاٹ</option>
+                            <option value="کمرشل دکان / پلازہ">کمرشل دکان / پلازہ</option>
+                            <option value="زرعی اراضی">زرعی اراضی</option>
+                            <option value="فلیٹ / اپارٹمنٹ">فلیٹ / اپارٹمنٹ</option>
+                        </select>
+                    </div>
+                    <div class="fg"><label>مکان / پلاٹ / دکان نمبر:</label><input type="text" id="sl_plot_no" placeholder="مثلاً: مکان نمبر 12 / پلاٹ 45-B" oninput="renderDoc()"></div>
+                    <div class="fg"><label>گلی، محلہ / ہاؤسنگ سوسائٹی:</label><input type="text" id="sl_street" placeholder="گلی نمبر، محلہ، سیکٹر یا کالونی" oninput="renderDoc()"></div>
+                    <div class="fg"><label>موضع، تحصیل و ضلع:</label><input type="text" id="sl_moza" value="موضع حضرو، تحصیل حضرو، ضلع اٹک" oninput="renderDoc()"></div>
+                    <div class="fg"><label>کھیوٹ / کھتونی / خسرہ نمبر:</label><input type="text" id="sl_khewat" placeholder="کھیوٹ 12، کھتونی 34، خسرہ 456" oninput="renderDoc()"></div>
+                    <div class="fg"><label>PT-1 / فرد آئی ڈی / سابقہ رجسٹری:</label><input type="text" id="sl_fard_ref" placeholder="فرد ID یا PT-1 / سابقہ رجسٹری نمبر و تاریخ" oninput="renderDoc()"></div>
+                    <div class="fg"><label>کل رقبہ (کنال / مرلہ / مربع فٹ):</label><input type="text" id="sl_area" placeholder="مثلاً: 5 مرلہ (1361 مربع فٹ)" oninput="renderDoc()"></div>
+                    <div class="fg"><label>پیمائش (فرنٹ × لمبائی فٹ):</label><input type="text" id="sl_dimensions" placeholder="مثلاً: فرنٹ 25 فٹ × لمبائی 54.5 فٹ" oninput="renderDoc()"></div>
+                    <div class="fg"><label>تعمیراتی تفصیل (منزلیں، کمرے، دکانیں):</label><input type="text" id="sl_construction" placeholder="مثلاً: دو منزلہ پختہ مکان، 4 کمرے، کچن، گیراج" oninput="renderDoc()"></div>
+                    <div class="fg"><label>سہولیات (بجلی، گیس، پانی میٹر و گلی):</label><input type="text" id="sl_utilities" placeholder="مثلاً: بجلی و گیس میٹر نصب، 16 فٹ پختہ گلی" oninput="renderDoc()"></div>
+                </div>
+
+                <div class="sec-title"><span>3۔ حدودِ اربعہ (چاروں سمتیں)</span></div>
+                <div class="grid-2">
+                    <div class="fg"><label>شرقاً (مشرق):</label><input type="text" id="sl_east" placeholder="راستہ / مکان..." oninput="renderDoc()"></div>
+                    <div class="fg"><label>غرباً (مغرب):</label><input type="text" id="sl_west" placeholder="مکان / پلاٹ..." oninput="renderDoc()"></div>
+                    <div class="fg"><label>شمالاً (شمال):</label><input type="text" id="sl_north" placeholder="شارع عام / گلی..." oninput="renderDoc()"></div>
+                    <div class="fg"><label>جنوباً (جنوب):</label><input type="text" id="sl_south" placeholder="پلاٹ / اراضی..." oninput="renderDoc()"></div>
+                </div>
+
+                <div class="sec-title"><span>4۔ زرِ بیع، ادائیگی، قبضہ و گواہان</span></div>
+                <div class="grid-2">
+                    <div class="fg"><label>کل زرِ بیع (قیمت روپے):</label><input type="text" id="sl_price" placeholder="مثلاً: 25,00,000/- روپے" oninput="renderDoc()"><div id="sl_price_words" class="urdu-words-hint"></div></div>
+                    <div class="fg">
+                        <label>نوعیت ادائیگی زرِ بیع:</label>
+                        <select id="sl_pay_mode" onchange="toggleSalePayMode(); renderDoc()">
+                            <option value="full">مکمل یکمشت ادائیگی (نقد / پے آرڈر)</option>
+                            <option value="advance">ایڈوانس وصول و بقایا بوقتِ رجسٹری</option>
+                            <option value="installments">ایڈوانس ادائیگی و اقساط پلان</option>
+                        </select>
+                    </div>
+                    <div class="fg"><label>وصول شدہ ایڈوانس / نقد رقم:</label><input type="text" id="sl_advance" placeholder="مثلاً: 10,00,000/- روپے" oninput="renderDoc()"><div id="sl_advance_words" class="urdu-words-hint"></div></div>
+                    <div class="fg">
+                        <label>حالتِ حوالگی قبضہ:</label>
+                        <select id="sl_possession" onchange="renderDoc()">
+                            <option value="آج موقع پر خالی و پُرامن قبضہ مع اصل کاغذات مشتری کے حوالے کر دیا گیا ہے">قبضہ موقع پر حوالے کر دیا گیا ہے</option>
+                            <option value="بقایا رقم کی وصولی اور رجسٹری/انتقال کے وقت خالی قبضہ مشتری کے حوالے کیا جائے گا">قبضہ بقایا ادائیگی / رجسٹری پر دیا جائے گا</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="fg"><label>ادائیگی / چیک / پے آرڈر / بینک تفصیل:</label><textarea id="sl_payment" oninput="renderDoc()">مکمل زرِ بیع نقد روبرو گواہان / بذریعہ بینک پے آرڈر صحیح و سالم وصول پا لی ہے</textarea></div>
+                <div id="sl_inst_box" class="fg" style="display:none;">
+                    <label>بقایا اقساط شیڈول (تواریخ و رقوم):</label>
+                    <textarea id="sl_installments" placeholder="قسط 1: 5,00,000/- مورخہ 01-01-2027&#10;قسط 2: 5,00,000/- مورخہ 01-03-2027&#10;آخری قسط: 5,00,000/- بوقت رجسٹری" oninput="renderDoc()"></textarea>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>گواہ اول (نام، ولدیت مع CNIC):</label><input type="text" id="sl_w1" placeholder="نام و شناختی کارڈ گواہ 1" oninput="renderDoc()"></div>
+                    <div class="fg"><label>گواہ دوم (نام، ولدیت مع CNIC):</label><input type="text" id="sl_w2" placeholder="نام و شناختی کارڈ گواہ 2" oninput="renderDoc()"></div>
+                </div>
+                <div class="fg"><label>تاریخ تحریر:</label><input type="text" id="sl_date" class="date-auto" oninput="renderDoc()"></div>
+            </div>
+
+            <!-- 2. GIFT DEED -->
+            <div id="panel-gift" class="cat-panel" style="display:none;">
+                <div class="sec-title"><span>1۔ کوائفِ ہبہ نامہ (واہب و موہوب الیہ)</span></div>
+                <div class="grid-2">
+                    <div class="fg"><label>واہب (دینے والا):</label><input type="text" id="gf_donor" placeholder="نام و ولدیت واہب" oninput="renderDoc()"></div>
+                    <div class="fg"><label>شناختی کارڈ واہب:</label><input type="text" id="gf_donor_cnic" placeholder="37101-0000000-0" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="fg"><label>سکنہ واہب:</label><input type="text" id="gf_donor_addr" placeholder="مکمل پتہ واہب" oninput="renderDoc()"></div>
+                <div class="grid-2">
+                    <div class="fg"><label>موہوب الیہ (پانے والا):</label><input type="text" id="gf_donee" placeholder="نام و ولدیت موہوب الیہ" oninput="renderDoc()"></div>
+                    <div class="fg"><label>رشتہ از واہب:</label><input type="text" id="gf_relation" placeholder="مثلاً: پسر حقیقی / دختر / زوجہ" oninput="renderDoc()"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>شناختی کارڈ موہوب الیہ:</label><input type="text" id="gf_donee_cnic" placeholder="37101-0000000-0" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                    <div class="fg"><label>سکنہ موہوب الیہ:</label><input type="text" id="gf_donee_addr" placeholder="پتہ موہوب الیہ" oninput="renderDoc()"></div>
+                </div>
+                <div class="sec-title"><span>2۔ مکمل تفصیلِ جائیدادِ موہوبہ و حدودِ اربعہ</span></div>
+                <div class="grid-2">
+                    <div class="fg">
+                        <label>قسمِ جائیداد:</label>
+                        <select id="gf_prop_type" onchange="renderDoc()">
+                            <option value="رہائشی مکان">رہائشی مکان</option>
+                            <option value="رہائشی پلاٹ">رہائشی پلاٹ</option>
+                            <option value="زرعی اراضی">زرعی اراضی</option>
+                            <option value="کمرشل دکان / پلازہ">کمرشل دکان / پلازہ</option>
+                        </select>
+                    </div>
+                    <div class="fg"><label>مکان / پلاٹ نمبر و گلی / محلہ:</label><input type="text" id="gf_plot_no" placeholder="مکان/پلاٹ نمبر، گلی، محلہ" oninput="renderDoc()"></div>
+                    <div class="fg"><label>موضع، تحصیل و ضلع:</label><input type="text" id="gf_moza" placeholder="موضع، تحصیل، ضلع" oninput="renderDoc()"></div>
+                    <div class="fg"><label>کھیوٹ / کھتونی / خسرہ / PT-1:</label><input type="text" id="gf_khewat" placeholder="کھیوٹ، خسرہ یا PT-1 نمبر" oninput="renderDoc()"></div>
+                    <div class="fg"><label>رقبہ ہبہ شدہ:</label><input type="text" id="gf_area" placeholder="مثلاً: 10 مرلہ / 2 کنال" oninput="renderDoc()"></div>
+                    <div class="fg"><label>پیمائش و تعمیراتی کیفیت:</label><input type="text" id="gf_construction" placeholder="فرنٹ×لمبائی، منزلیں، کمرے، میٹرز" oninput="renderDoc()"></div>
+                    <div class="fg"><label>تخمینی سرکاری مالیت (DC Rate):</label><input type="text" id="gf_val" placeholder="مثلاً: 10,00,000/- روپے" oninput="renderDoc()"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>شرقاً (مشرق):</label><input type="text" id="gf_east" oninput="renderDoc()"></div>
+                    <div class="fg"><label>غرباً (مغرب):</label><input type="text" id="gf_west" oninput="renderDoc()"></div>
+                    <div class="fg"><label>شمالاً (شمال):</label><input type="text" id="gf_north" oninput="renderDoc()"></div>
+                    <div class="fg"><label>جنوباً (جنوب):</label><input type="text" id="gf_south" oninput="renderDoc()"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>گواہ اول:</label><input type="text" id="gf_w1" oninput="renderDoc()"></div>
+                    <div class="fg"><label>گواہ دوم:</label><input type="text" id="gf_w2" oninput="renderDoc()"></div>
+                </div>
+                <div class="fg"><label>تاریخ تحریر:</label><input type="text" id="gf_date" class="date-auto" oninput="renderDoc()"></div>
+            </div>
+
+            <!-- 3. EXCHANGE DEED -->
+            <div id="panel-exchange" class="cat-panel" style="display:none;">
+                <div class="sec-title"><span>۳۔ کوائفِ تبادلہ نامہ اراضی</span></div>
+                <div class="grid-2">
+                    <div class="fg"><label>فریق اول (نام مع ولدیت):</label><input type="text" id="ex_p1" oninput="renderDoc()"></div>
+                    <div class="fg"><label>CNIC فریق اول:</label><input type="text" id="ex_p1_cnic" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="fg"><label>اراضی فریق اول (موضع، کھیوٹ، خسرہ، رقبہ و حدود):</label><textarea id="ex_prop1" oninput="renderDoc()"></textarea></div>
+                <div class="grid-2">
+                    <div class="fg"><label>فریق دوم (نام مع ولدیت):</label><input type="text" id="ex_p2" oninput="renderDoc()"></div>
+                    <div class="fg"><label>CNIC فریق دوم:</label><input type="text" id="ex_p2_cnic" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="fg"><label>اراضی فریق دوم (موضع، کھیوٹ، خسرہ، رقبہ و حدود):</label><textarea id="ex_prop2" oninput="renderDoc()"></textarea></div>
+                <div class="fg"><label>فرقِ مالیت / معاوضہ (اگر ہو):</label><input type="text" id="ex_diff" value="دونوں اراضیات ہم قیمت ہیں اور کوئی اضافی رقم واجب الادا نہیں ہے" oninput="renderDoc()"></div>
+                <div class="grid-2">
+                    <div class="fg"><label>گواہ اول:</label><input type="text" id="ex_w1" oninput="renderDoc()"></div>
+                    <div class="fg"><label>گواہ دوم:</label><input type="text" id="ex_w2" oninput="renderDoc()"></div>
+                </div>
+                <div class="fg"><label>تاریخ:</label><input type="text" id="ex_date" class="date-auto" oninput="renderDoc()"></div>
+            </div>
+
+            <!-- 4. POWER OF ATTORNEY -->
+            <div id="panel-poa" class="cat-panel" style="display:none;">
+                <div class="sec-title"><span>۴۔ کوائفِ مختار نامہ</span></div>
+                <div class="fg">
+                    <label>قسم مختار نامہ:</label>
+                    <select id="poa_type" onchange="renderDoc()">
+                        <option value="general">مختار نامہ عام (مع اختیارِ فروخت و ہبہ و پیروی)</option>
+                        <option value="special_no_sale">مختار نامہ خاص (صرف پیروی مقدمہ/انتقال — بلا اختیار فروخت)</option>
+                    </select>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>مقر / موکل (اصلی مالک):</label><input type="text" id="poa_principal" oninput="renderDoc()"></div>
+                    <div class="fg"><label>CNIC موکل:</label><input type="text" id="poa_p_cnic" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="fg"><label>سکنہ موکل:</label><input type="text" id="poa_p_addr" oninput="renderDoc()"></div>
+                <div class="grid-2">
+                    <div class="fg"><label>مختار (ایجنٹ / نامزد):</label><input type="text" id="poa_agent" oninput="renderDoc()"></div>
+                    <div class="fg"><label>CNIC مختار:</label><input type="text" id="poa_a_cnic" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="fg"><label>سکنہ مختار:</label><input type="text" id="poa_a_addr" oninput="renderDoc()"></div>
+                <div class="fg"><label>تفصیل جائیداد / مقدمہ (موضع، کھیوٹ، رقبہ):</label><textarea id="poa_prop" oninput="renderDoc()"></textarea></div>
+                <div class="grid-2">
+                    <div class="fg"><label>گواہ اول:</label><input type="text" id="poa_w1" oninput="renderDoc()"></div>
+                    <div class="fg"><label>گواہ دوم:</label><input type="text" id="poa_w2" oninput="renderDoc()"></div>
+                </div>
+                <div class="fg"><label>تاریخ:</label><input type="text" id="poa_date" class="date-auto" oninput="renderDoc()"></div>
+            </div>
+
+            <!-- 5. COURT BAIL / SUPERDARI / COMPROMISE -->
+            <div id="panel-court" class="cat-panel" style="display:none;">
+                <div class="sec-title"><span>۵۔ عدالتی ضمانت / سپرداری / راضی نامہ</span></div>
+                <div class="fg">
+                    <label>دستاویز منتخب کریں:</label>
+                    <select id="ct_kind" onchange="renderDoc()">
+                        <option value="bail">مچلکہ ضمانت نامہ (Surety Bond)</option>
+                        <option value="superdari">درخواست و مچلکہ سپرداری گاڑی/موٹرسائیکل</option>
+                        <option value="razinama">راضی نامہ / مصالحت نامہ مقدمہ</option>
+                    </select>
+                </div>
+                <div class="fg"><label>بعدالت جناب (نام عدالت):</label><input type="text" id="ct_court" value="علاقہ مجسٹریٹ / جوڈیشل مجسٹریٹ صاحب حضرو" oninput="renderDoc()"></div>
+                <div class="grid-2">
+                    <div class="fg"><label>مقدمہ نمبر / FIR و دفعات:</label><input type="text" id="ct_fir" placeholder="FIR No. / سال / دفعات" oninput="renderDoc()"></div>
+                    <div class="fg"><label>تھانہ:</label><input type="text" id="ct_ps" value="حضرو" oninput="renderDoc()"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>فریق اول / ملزم / سائل:</label><input type="text" id="ct_p1" oninput="renderDoc()"></div>
+                    <div class="fg"><label>CNIC:</label><input type="text" id="ct_p1_cnic" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>ضامن / فریق دوم:</label><input type="text" id="ct_p2" oninput="renderDoc()"></div>
+                    <div class="fg"><label>CNIC ضامن / فریق دوم:</label><input type="text" id="ct_p2_cnic" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>مالیت ضمانت / مچلکہ (روپے):</label><input type="text" id="ct_bond" value="50,000/- روپے" oninput="renderDoc()"></div>
+                    <div class="fg"><label>تفصیل گاڑی / جائیداد ضامن:</label><input type="text" id="ct_asset" placeholder="رجسٹریشن نمبر / کھیوٹ..." oninput="renderDoc()"></div>
+                </div>
+                <div class="fg"><label>تاریخ:</label><input type="text" id="ct_date" class="date-auto" oninput="renderDoc()"></div>
+            </div>
+
+            <!-- 6. RELINQUISHMENT / FAMILY SETTLEMENT -->
+            <div id="panel-relinquish" class="cat-panel" style="display:none;">
+                <div class="sec-title"><span>۶۔ دستبرداری نامہ / فیملی سیٹلمنٹ ڈیڈ</span></div>
+                <div class="fg">
+                    <label>قسمِ دستاویز:</label>
+                    <select id="rl_mode" onchange="renderDoc()">
+                        <option value="relinquish">دستبرداری نامہ از حقِ وراثت / مشترکہ حصہ (Relinquishment Deed)</option>
+                        <option value="family_settlement">فیملی سیٹلمنٹ ڈیڈ / خاندانی تصفیہ جائیداد</option>
+                    </select>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>فریق اول (دستبردار کنندہ):</label><input type="text" id="rl_relinquisher" placeholder="نام و ولدیت" oninput="renderDoc()"></div>
+                    <div class="fg"><label>CNIC فریق اول:</label><input type="text" id="rl_r_cnic" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="fg"><label>سکنہ فریق اول:</label><input type="text" id="rl_r_addr" oninput="renderDoc()"></div>
+                <div class="grid-2">
+                    <div class="fg"><label>فریق دوم (بحقِ / فائدہ پانے والا):</label><input type="text" id="rl_beneficiary" placeholder="نام و ولدیت" oninput="renderDoc()"></div>
+                    <div class="fg"><label>رشتہ / حیثیت:</label><input type="text" id="rl_b_rel" placeholder="مثلاً: سگا بھائی / شریک کھاتہ" oninput="renderDoc()"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>CNIC فریق دوم:</label><input type="text" id="rl_b_cnic" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                    <div class="fg"><label>موضع، کھیوٹ و خسرہ:</label><input type="text" id="rl_moza" placeholder="موضع، کھیوٹ، خسرہ" oninput="renderDoc()"></div>
+                </div>
+                <div class="fg"><label>رقبہ / حصہ دستبردار شدہ:</label><input type="text" id="rl_area" placeholder="مثلاً: حصہ قدرے 1 کنال 5 مرلہ" oninput="renderDoc()"></div>
+                <div class="fg"><label>نوعیتِ تصفیہ / معاوضہ (اگر ہو):</label><input type="text" id="rl_consideration" value="بلا مالی معاوضہ محض خاندانی صلح، محبت و باہمی تصفیہ کی بنیاد پر" oninput="renderDoc()"></div>
+                <div class="fg"><label>تفصیل جائیداد و حدود اربعہ (اختیاری):</label><textarea id="rl_prop_details" placeholder="حدودِ اربعہ یا دیگر جائیداد کی تفصیل..." oninput="renderDoc()"></textarea></div>
+                <div class="grid-2">
+                    <div class="fg"><label>گواہ اول:</label><input type="text" id="rl_w1" oninput="renderDoc()"></div>
+                    <div class="fg"><label>گواہ دوم:</label><input type="text" id="rl_w2" oninput="renderDoc()"></div>
+                </div>
+                <div class="fg"><label>تاریخ تحریر:</label><input type="text" id="rl_date" class="date-auto" oninput="renderDoc()"></div>
+            </div>
+
+            <!-- 7. REVOCATION / CANCELLATION DEED -->
+            <div id="panel-revoke" class="cat-panel" style="display:none;">
+                <div class="sec-title"><span>۷۔ ابطال / منسوخی مختار نامہ یا معاہدہ</span></div>
+                <div class="fg">
+                    <label>دستاویز کی نوعیت:</label>
+                    <select id="rv_kind" onchange="renderDoc()">
+                        <option value="poa_gen">ابطال / منسوخی مختار نامہ عام (Revocation of GPA)</option>
+                        <option value="poa_spec">ابطال / منسوخی مختار نامہ خاص (Revocation of SPA)</option>
+                        <option value="agreement">منسوخی / فسخ اقرار نامہ و معاہدہ (Cancellation Deed)</option>
+                    </select>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>مقر (منسوخ کنندہ / مالک):</label><input type="text" id="rv_executant" placeholder="نام و ولدیت" oninput="renderDoc()"></div>
+                    <div class="fg"><label>CNIC مقر:</label><input type="text" id="rv_e_cnic" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="fg"><label>سکنہ مقر:</label><input type="text" id="rv_e_addr" oninput="renderDoc()"></div>
+                <div class="grid-2">
+                    <div class="fg"><label>سابقہ مختار / فریق ثانی:</label><input type="text" id="rv_other" placeholder="جس کے اختیارات منسوخ ہو رہے ہیں" oninput="renderDoc()"></div>
+                    <div class="fg"><label>CNIC فریق ثانی:</label><input type="text" id="rv_o_cnic" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>سابقہ وثیقہ / دستاویز نمبر:</label><input type="text" id="rv_orig_no" placeholder="وثیقہ نمبر 145" oninput="renderDoc()"></div>
+                    <div class="fg"><label>بہی و جلد نمبر / تاریخ رجسٹری:</label><input type="text" id="rv_orig_ref" placeholder="بہی 4، جلد 12 مورخہ 10-02-2024" oninput="renderDoc()"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>دفترِ تصدیق (سب رجسٹرار):</label><input type="text" id="rv_office" value="جناب سب رجسٹرار صاحب حضرو" oninput="renderDoc()"></div>
+                    <div class="fg"><label>تاریخ ابطال:</label><input type="text" id="rv_date" class="date-auto" oninput="renderDoc()"></div>
+                </div>
+                <div class="fg"><label>وجہ منسوخی و تفصیل جائیداد:</label><textarea id="rv_reason" oninput="renderDoc()">اب من مقر اپنے تمام معاملات خود دیکھنے کا خواہشمند ہے اور سابقہ ضرورت و اعتماد ختم ہو چکا ہے</textarea></div>
+                <div class="grid-2">
+                    <div class="fg"><label>گواہ اول:</label><input type="text" id="rv_w1" oninput="renderDoc()"></div>
+                    <div class="fg"><label>گواہ دوم:</label><input type="text" id="rv_w2" oninput="renderDoc()"></div>
+                </div>
+            </div>
+
+            <!-- 8. MORTGAGE / REDEMPTION DEED -->
+            <div id="panel-mortgage" class="cat-panel" style="display:none;">
+                <div class="sec-title"><span>۸۔ رہن نامہ و فک الرہن (Mortgage / Redemption)</span></div>
+                <div class="fg">
+                    <label>دستاویز منتخب کریں:</label>
+                    <select id="mg_kind" onchange="renderDoc()">
+                        <option value="mortgage">رہن نامہ جائیداد / قرضہ گارنٹی (Mortgage Deed)</option>
+                        <option value="redemption">فک الرہن / خلاصیِ جائیداد (Redemption / Release Deed)</option>
+                    </select>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>راہن (مالک جائیداد / قرض لینے والا):</label><input type="text" id="mg_mortgagor" placeholder="نام و ولدیت" oninput="renderDoc()"></div>
+                    <div class="fg"><label>CNIC راہن:</label><input type="text" id="mg_m_cnic" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="fg"><label>سکنہ راہن:</label><input type="text" id="mg_m_addr" oninput="renderDoc()"></div>
+                <div class="grid-2">
+                    <div class="fg"><label>مرتہن (بینک / ادارہ / قرض خواہ):</label><input type="text" id="mg_mortgagee" placeholder="بینک یا شخص کا نام" oninput="renderDoc()"></div>
+                    <div class="fg"><label>CNIC / برانچ کوڈ مرتہن:</label><input type="text" id="mg_e_cnic" oninput="renderDoc()"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>زرِ رہن / رقم قرضہ (روپے):</label><input type="text" id="mg_amount" placeholder="15,00,000/- روپے" oninput="renderDoc()"></div>
+                    <div class="fg"><label>میعادِ رہن / سابقہ حوالہ نمبر:</label><input type="text" id="mg_tenure" placeholder="مدت 2 سال / وثیقہ رہن نمبر..." oninput="renderDoc()"></div>
+                </div>
+                <div class="fg"><label>تفصیل مرہونہ جائیداد (موضع، کھیوٹ، خسرہ، رقبہ و حدود):</label><textarea id="mg_prop" oninput="renderDoc()"></textarea></div>
+                <div class="grid-2">
+                    <div class="fg"><label>گواہ اول:</label><input type="text" id="mg_w1" oninput="renderDoc()"></div>
+                    <div class="fg"><label>گواہ دوم:</label><input type="text" id="mg_w2" oninput="renderDoc()"></div>
+                </div>
+                <div class="fg"><label>تاریخ تحریر:</label><input type="text" id="mg_date" class="date-auto" oninput="renderDoc()"></div>
+            </div>
+
+            <!-- 9. E-STAMP CHALLAN HELPER -->
+            <div id="panel-estamp" class="cat-panel" style="display:none;">
+                <div class="sec-title"><span>۹۔ ای-اسٹامپ چالان 32-A و سرکاری فیس ورک شیٹ</span></div>
+                <div class="grid-2">
+                    <div class="fg"><label>ضلع و تحصیل:</label><input type="text" id="es_loc" value="تحصیل حضرو، ضلع اٹک" oninput="renderDoc()"></div>
+                    <div class="fg">
+                        <label>قسمِ دستاویز / چالان:</label>
+                        <select id="es_deed_type" onchange="renderDoc()">
+                            <option value="sale">Sale Deed (بیع نامہ — 1.5% + 1%)</option>
+                            <option value="gift_heir">Gift to Legal Heirs (ہبہ وارثان — 1%)</option>
+                            <option value="relinquish">Relinquishment / Release Deed (دستبرداری نامہ)</option>
+                            <option value="mortgage">Mortgage / Redemption (رہن / فک الرہن)</option>
+                            <option value="revocation">Cancellation / Revocation Deed (ابطال نامہ)</option>
+                            <option value="agreement">Agreement / Bayana (اقرار نامہ / بیعانہ)</option>
+                            <option value="poa_gen">General POA (مختار نامہ عام)</option>
+                            <option value="rent">Rent / Lease Agreement (کرایہ نامہ)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>فریق اول (بائع / مقر):</label><input type="text" id="es_p1" oninput="renderDoc()"></div>
+                    <div class="fg"><label>CNIC فریق اول:</label><input type="text" id="es_p1_cnic" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>فریق دوم (مشتری / خریدار):</label><input type="text" id="es_p2" oninput="renderDoc()"></div>
+                    <div class="fg"><label>CNIC فریق دوم:</label><input type="text" id="es_p2_cnic" maxlength="15" oninput="fmtCnic(this); renderDoc()"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>سائل موبائل (OTP کے لیے):</label><input type="text" id="es_phone" placeholder="0300-0000000" oninput="renderDoc()"></div>
+                    <div class="fg"><label>علاقہ / موضع و کھیوٹ:</label><input type="text" id="es_moza" placeholder="موضع حضرو، کھیوٹ..." oninput="renderDoc()"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg"><label>کل ڈی سی ویلیو (روپے):</label><input type="number" id="es_val" value="1000000" oninput="renderDoc()"></div>
+                    <div class="fg">
+                        <label>حدود / لوکل ٹیکس:</label>
+                        <select id="es_rate_mode" onchange="renderDoc()">
+                            <option value="rural">دیہی (ضلع کونسل 1%)</option>
+                            <option value="urban">شہری (TMA ٹیکس 1%)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="fg">
+                        <label>بائع FBR 236C اسٹیٹس:</label>
+                        <select id="es_seller_tax" onchange="renderDoc()">
+                            <option value="0.045">فائلر (4.5%)</option>
+                            <option value="0.075">لیٹ فائلر (7.5%)</option>
+                            <option value="0.115">نان فائلر (11.5%)</option>
+                            <option value="0">مستثنیٰ / 0%</option>
+                        </select>
+                    </div>
+                    <div class="fg">
+                        <label>خریدار FBR 236K اسٹیٹس:</label>
+                        <select id="es_buyer_tax" onchange="renderDoc()">
+                            <option value="0.015">فائلر (1.5%)</option>
+                            <option value="0.045">لیٹ فائلر (4.5%)</option>
+                            <option value="0.105">نان فائلر (10.5%)</option>
+                            <option value="0">مستثنیٰ / 0%</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="fg"><label>شرائط و بینک چالان ہدایت:</label><textarea id="es_note" oninput="renderDoc()">ای-اسٹامپ چالان 32-A بینک آف پنجاب میں جمع کروا کر اصل اسٹامپ پیپر بمعہ بارکوڈ وصول کیا جائے۔ رجسٹریشن فیس و FBR 236C/236K کے CPR الگ بینک میں جمع ہوں گے۔</textarea></div>
+            </div>
+        </aside>
+
+        <!-- RIGHT LIVE PREVIEW -->
+        <main class="preview-area">
+            <div id="paperSheet" class="paper-sheet stamp-paper-active">
+                <div class="draft-watermark"><span>مسودہ / DRAFT</span></div>
+                <table class="print-frame-table">
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div id="stampGuideZone" class="stamp-guide-zone">▲ اوپر ای-اسٹامپ پیپر کا بارکوڈ / مہر والا حصہ (<span id="stampTopGuideVal" class="en-font" style="margin:0 4px;">4.0 in</span>) ▲</div>
+                                <div id="docPreview" class="doc-body" contenteditable="true" spellcheck="false"></div>
+                                <div id="stampSignGuideZone" class="stamp-sign-guide-zone no-print">▼ فریقین و گواہان کے دستخط / نشانِ انگوٹھا کی خالی جگہ (فوٹر سے اوپر <span id="stampBottomGuideVal" class="en-font" style="margin:0 4px;">1.5 in</span> — صفحہ اول و دوم پر لازمی) ▼</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td><div class="print-footer-spacer"></div></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div id="companyFooter" class="company-footer"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toastNotice" class="toast-notice no-print"></div>
+
+    <script>
+        let activeCategory = 'sale';
+        let isUserEdited = false;
+        let autoSaveTimer = null;
+        let toastTimer = null;
+
+        function esc(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+        function v(id, fallback = '________________') {
+            const el = document.getElementById(id);
+            const val = el ? (el.value || '').trim() : '';
+            return val ? `<span class="user-data">${esc(val)}</span>` : `<span class="missing-text">${fallback}</span>`;
+        }
+        function showToast(msg) {
+            const el = document.getElementById('toastNotice');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+        }
+        function fmtCnic(input) {
+            let d = input.value.replace(/\D/g, '').slice(0, 13);
+            let out = '';
+            if (d.length > 5) {
+                out = d.slice(0, 5) + '-' + d.slice(5, 12);
+                if (d.length > 12) out += '-' + d.slice(12);
+            } else out = d;
+            input.value = out;
+        }
+        const WASEEQA_MARGINS_KEY = 'saved_waseeqa_margins_v1';
+        const WASEEQA_MARGIN_PRESETS = {
+            default:  { top: 4.0, bottom: 1.5,  right: 0.7, left: 0.7, page1TopMm: '8mm', page2TopMm: '16mm', sideMm: '8mm', bottomMm: '8mm' },
+            estamp43: { top: 4.3, bottom: 1.5,  right: 0.7, left: 0.7, page1TopMm: '8mm', page2TopMm: '16mm', sideMm: '8mm', bottomMm: '8mm' },
+            estamp45: { top: 4.5, bottom: 1.5,  right: 0.6, left: 0.6, page1TopMm: '7mm', page2TopMm: '16mm', sideMm: '7mm', bottomMm: '8mm' },
+            compact:  { top: 1.8, bottom: 1.25, right: 0.5, left: 0.5, page1TopMm: '6mm', page2TopMm: '14mm', sideMm: '6mm', bottomMm: '7mm' },
+            plain:    { top: 0.5, bottom: 0.5,  right: 0.6, left: 0.6, page1TopMm: '14mm', page2TopMm: '14mm', sideMm: '8mm', bottomMm: '8mm' }
+        };
+
+        function clampWaseeqaMarginIn(val, fallback, maxVal) {
+            const num = parseFloat(val);
+            if (isNaN(num)) return fallback;
+            return Math.max(0, Math.min(maxVal, num));
+        }
+
+        function syncWaseeqaHeaderMarginPreset(topVal, bottomVal, rightVal, leftVal) {
+            const sel = document.getElementById('headerMarginSelect');
+            if (!sel) return;
+            const matchKey = Object.keys(WASEEQA_MARGIN_PRESETS).find(k => {
+                const p = WASEEQA_MARGIN_PRESETS[k];
+                return Math.abs(p.top - topVal) < 0.01 &&
+                       Math.abs(p.bottom - bottomVal) < 0.01 &&
+                       Math.abs(p.right - rightVal) < 0.01 &&
+                       Math.abs(p.left - leftVal) < 0.01;
+            });
+            sel.value = matchKey || 'custom';
+        }
+
+        function applyHeaderMarginPreset() {
+            const key = document.getElementById('headerMarginSelect')?.value;
+            const preset = WASEEQA_MARGIN_PRESETS[key];
+            if (!preset) {
+                changePaperSize(false);
+                return;
+            }
+            const setV = (id, val) => { const el = document.getElementById(id); if (el) el.value = String(val); };
+            setV('stampMarginRange', preset.top);
+            setV('stampMarginBottom', preset.bottom);
+            setV('stampMarginRight', preset.right);
+            setV('stampMarginLeft', preset.left);
+            updateStampMargins(false);
+            changePaperSize(false);
+        }
+
+        function updateStampMargins(skipSave = false) {
+            const topEl = document.getElementById('stampMarginRange');
+            const bottomEl = document.getElementById('stampMarginBottom');
+            const rightEl = document.getElementById('stampMarginRight');
+            const leftEl = document.getElementById('stampMarginLeft');
+
+            const topVal = clampWaseeqaMarginIn(topEl?.value, 4.0, 7);
+            const bottomVal = clampWaseeqaMarginIn(bottomEl?.value, 1.5, 5);
+            const rightVal = clampWaseeqaMarginIn(rightEl?.value, 0.7, 4);
+            const leftVal = clampWaseeqaMarginIn(leftEl?.value, 0.7, 4);
+
+            const root = document.documentElement.style;
+            root.setProperty('--stamp-top', topVal + 'in');
+            root.setProperty('--stamp-bottom', bottomVal + 'in');
+            root.setProperty('--stamp-right', rightVal + 'in');
+            root.setProperty('--stamp-left', leftVal + 'in');
+
+            const topGuide = document.getElementById('stampTopGuideVal');
+            if (topGuide) topGuide.textContent = `${topVal.toFixed(2).replace(/\.?0+$/, '')} in`;
+            const bottomGuide = document.getElementById('stampBottomGuideVal');
+            if (bottomGuide) bottomGuide.textContent = `${bottomVal.toFixed(2).replace(/\.?0+$/, '')} in`;
+
+            syncWaseeqaHeaderMarginPreset(topVal, bottomVal, rightVal, leftVal);
+
+            if (!skipSave) {
+                try {
+                    const raw = localStorage.getItem(WASEEQA_MARGINS_KEY);
+                    const prev = raw ? JSON.parse(raw) : {};
+                    localStorage.setItem(WASEEQA_MARGINS_KEY, JSON.stringify({
+                        ...prev,
+                        marginVersion: 2,
+                        top: String(topVal),
+                        bottom: String(bottomVal),
+                        right: String(rightVal),
+                        left: String(leftVal),
+                        paperSize: document.getElementById('paperSizeSelect')?.value || prev.paperSize || 'A4',
+                        marginPreset: document.getElementById('headerMarginSelect')?.value || 'default'
+                    }));
+                } catch (e) {}
+            }
+        }
+
+        function updateStampMargin(val) {
+            const topEl = document.getElementById('stampMarginRange');
+            if (topEl && val !== undefined) topEl.value = val;
+            updateStampMargins();
+        }
+
+        function loadStampMargins() {
+            try {
+                const raw = localStorage.getItem(WASEEQA_MARGINS_KEY);
+                if (raw) {
+                    const d = JSON.parse(raw);
+                    let nextTop = d.top;
+                    let nextBottom = d.bottom;
+                    let nextPreset = d.marginPreset;
+                    if (!d.marginVersion || Number(d.marginVersion) < 2) {
+                        if ((parseFloat(d.bottom) || 0) < 1.0 && d.marginPreset !== 'plain' && d.marginPreset !== 'custom') {
+                            nextBottom = '1.5';
+                        }
+                        if (d.marginPreset === 'estamp4') {
+                            nextPreset = 'default';
+                            nextTop = '4.0';
+                        }
+                    }
+                    const setV = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.value = val; };
+                    setV('stampMarginRange', nextTop);
+                    setV('stampMarginBottom', nextBottom);
+                    setV('stampMarginRight', d.right);
+                    setV('stampMarginLeft', d.left);
+                    if (d.paperSize) setV('paperSizeSelect', d.paperSize);
+                    if (nextPreset) setV('headerMarginSelect', nextPreset);
+                }
+            } catch (e) {}
+            updateStampMargins(true);
+            changePaperSize(true);
+        }
+        function changePaperSize(skipSave = false) {
+            const sz = document.getElementById('paperSizeSelect')?.value || 'A4';
+            document.getElementById('paperSheet')?.classList.toggle('legal-size', sz === 'legal');
+            const presetKey = document.getElementById('headerMarginSelect')?.value || 'default';
+            const preset = WASEEQA_MARGIN_PRESETS[presetKey] || WASEEQA_MARGIN_PRESETS.default;
+            const isStamp = document.getElementById('chkStampMode')?.checked ?? true;
+            const dyn = document.getElementById('dynamic-print-style');
+            if (dyn) {
+                const sizeCss = sz === 'legal' ? 'legal' : 'A4';
+                const p2Top = preset.page2TopMm || '16mm';
+                const sideMm = preset.sideMm || '8mm';
+                const botMm = preset.bottomMm || '8mm';
+                const p1Top = isStamp ? (preset.page1TopMm || '8mm') : p2Top;
+                dyn.textContent = `@page { size: ${sizeCss} portrait; margin: ${p2Top} ${sideMm} ${botMm} ${sideMm}; }\n@page :first { margin-top: ${p1Top}; }`;
+            }
+            if (!skipSave) {
+                try {
+                    const raw = localStorage.getItem(WASEEQA_MARGINS_KEY);
+                    const prev = raw ? JSON.parse(raw) : {};
+                    localStorage.setItem(WASEEQA_MARGINS_KEY, JSON.stringify({ ...prev, marginVersion: 2, paperSize: sz, marginPreset: presetKey }));
+                } catch (e) {}
+            }
+        }
+        function toggleDraftMode() {
+            const sheet = document.getElementById('paperSheet');
+            const active = sheet.classList.toggle('show-draft');
+            document.getElementById('btnDraftToggle').textContent = active ? '✅ مسودہ فعال (ہٹائیں)' : '🔖 مسودہ (DRAFT)';
+        }
+        function toggleStampMode() {
+            const isStamp = document.getElementById('chkStampMode').checked;
+            document.getElementById('paperSheet')?.classList.toggle('stamp-paper-active', isStamp);
+            document.body.classList.toggle('stamp-mode-on', isStamp);
+            document.getElementById('stampGuideZone').classList.toggle('hidden-zone', !isStamp);
+            document.getElementById('stampSignGuideZone')?.classList.toggle('hidden-zone', !isStamp);
+            changePaperSize(true);
+            renderCompanyFooter();
+        }
+        function renderCompanyFooter() {
+            const footer = document.getElementById('companyFooter');
+            if (!footer) return;
+            const showFooter = document.getElementById('chkFooterOnPlain')?.checked ?? true;
+            document.body.classList.toggle('no-print-footer', !showFooter);
+            if (!showFooter) {
+                footer.classList.add('cf-hidden');
+                return;
+            }
+            footer.classList.remove('cf-hidden');
+            const brand = (localStorage.getItem('hub_company_name') || localStorage.getItem('hub_subtitle') || 'MUJAHID REVENUE HUB').trim();
+            const phone = (localStorage.getItem('hub_company_phone') || '').trim();
+            const addr = (localStorage.getItem('hub_company_address') ?? 'Tehsil Hazro, District Attock').trim();
+            footer.innerHTML = `
+                <div><strong class="en-font">${esc(brand)}</strong> — <span class="en-font">${esc(addr)}</span></div>
+                <div class="cf-contact">Contact: ${phone ? esc(phone) : '__________________'}</div>
+            `;
+        }
+        function switchCategory(cat, btn) {
+            const panel = document.getElementById('panel-' + cat);
+            if (!panel) return;
+            activeCategory = cat;
+            isUserEdited = false;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            const targetBtn =
+                btn ||
+                document.querySelector(`.cat-btn[data-cat="${cat}"]`) ||
+                Array.from(document.querySelectorAll('.cat-btn')).find(b =>
+                    (b.getAttribute('onclick') || '').includes(`'${cat}'`)
+                );
+            if (targetBtn) targetBtn.classList.add('active');
+            document.querySelectorAll('.cat-panel').forEach(p => p.style.display = 'none');
+            panel.style.display = 'block';
+            const stampDefault = ['sale', 'gift', 'exchange', 'poa', 'court', 'relinquish', 'revoke', 'mortgage'].includes(cat);
+            const chk = document.getElementById('chkStampMode');
+            if (chk) chk.checked = stampDefault;
+            toggleStampMode();
+            renderDoc();
+        }
+
+        const WASEEQA_EXTRA_PARTIES_KEY = 'saved_waseeqa_extra_parties_v1';
+        let extraParties = { p1: [], p2: [], w: [] };
+
+        function loadExtraParties() {
+            try {
+                const raw = localStorage.getItem(WASEEQA_EXTRA_PARTIES_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    extraParties = {
+                        p1: Array.isArray(parsed.p1) ? parsed.p1 : [],
+                        p2: Array.isArray(parsed.p2) ? parsed.p2 : [],
+                        w: Array.isArray(parsed.w) ? parsed.w : []
+                    };
+                }
+            } catch (e) {}
+            renderExtraPartiesUI();
+        }
+
+        function saveExtraParties() {
+            try {
+                localStorage.setItem(WASEEQA_EXTRA_PARTIES_KEY, JSON.stringify(extraParties));
+            } catch (e) {}
+        }
+
+        function toggleExtraPartiesDrawer() {
+            document.getElementById('extraPartiesDrawer')?.classList.toggle('open');
+        }
+
+        function addExtraPerson(role) {
+            if (!extraParties[role]) extraParties[role] = [];
+            if (role === 'w') {
+                extraParties.w.push({ name: '', cnic: '' });
+            } else {
+                extraParties[role].push({ name: '', cnic: '', addr: '' });
+            }
+            document.getElementById('extraPartiesDrawer')?.classList.add('open');
+            saveExtraParties();
+            renderExtraPartiesUI();
+            renderDoc();
+        }
+
+        function removeExtraPerson(role, idx) {
+            if (!extraParties[role]) return;
+            extraParties[role].splice(idx, 1);
+            saveExtraParties();
+            renderExtraPartiesUI();
+            renderDoc();
+        }
+
+        function updateExtraPersonField(role, idx, field, val) {
+            if (!extraParties[role] || !extraParties[role][idx]) return;
+            extraParties[role][idx][field] = val;
+            saveExtraParties();
+            renderDoc();
+        }
+
+        function renderExtraPartiesUI() {
+            const badge = document.getElementById('extraPartiesCountBadge');
+            const total = extraParties.p1.length + extraParties.p2.length + extraParties.w.length;
+            if (badge) badge.textContent = total > 0 ? `(${total})` : '';
+
+            const box = document.getElementById('extraPartiesList');
+            if (!box) return;
+            if (total === 0) {
+                box.innerHTML = '<div style="font-size:11px; color:#64748b;">مشترکہ مالکان/خریدار یا تیسرا گواہ شامل کرنے کے لیے اوپر بٹن دبائیں۔</div>';
+                return;
+            }
+            const rows = [];
+            extraParties.p1.forEach((item, idx) => {
+                rows.push(`
+                    <div class="extra-party-item">
+                        <div class="extra-party-item-head"><span>اضافی فریقِ اول #${idx + 2}</span><button type="button" class="extra-party-del" onclick="removeExtraPerson('p1', ${idx})">حذف</button></div>
+                        <input type="text" value="${esc(item.name)}" placeholder="نام و ولدیت" oninput="updateExtraPersonField('p1', ${idx}, 'name', this.value)">
+                        <input type="text" value="${esc(item.cnic)}" placeholder="37101-0000000-0" maxlength="15" oninput="fmtCnic(this); updateExtraPersonField('p1', ${idx}, 'cnic', this.value)">
+                        <input type="text" style="grid-column:1/-1;" value="${esc(item.addr)}" placeholder="سکنہ / پتہ" oninput="updateExtraPersonField('p1', ${idx}, 'addr', this.value)">
+                    </div>
+                `);
+            });
+            extraParties.p2.forEach((item, idx) => {
+                rows.push(`
+                    <div class="extra-party-item">
+                        <div class="extra-party-item-head"><span>اضافی فریقِ دوم #${idx + 2}</span><button type="button" class="extra-party-del" onclick="removeExtraPerson('p2', ${idx})">حذف</button></div>
+                        <input type="text" value="${esc(item.name)}" placeholder="نام و ولدیت" oninput="updateExtraPersonField('p2', ${idx}, 'name', this.value)">
+                        <input type="text" value="${esc(item.cnic)}" placeholder="37101-0000000-0" maxlength="15" oninput="fmtCnic(this); updateExtraPersonField('p2', ${idx}, 'cnic', this.value)">
+                        <input type="text" style="grid-column:1/-1;" value="${esc(item.addr)}" placeholder="سکنہ / پتہ" oninput="updateExtraPersonField('p2', ${idx}, 'addr', this.value)">
+                    </div>
+                `);
+            });
+            extraParties.w.forEach((item, idx) => {
+                rows.push(`
+                    <div class="extra-party-item">
+                        <div class="extra-party-item-head"><span>اضافی گواہ #${idx + 3}</span><button type="button" class="extra-party-del" onclick="removeExtraPerson('w', ${idx})">حذف</button></div>
+                        <input type="text" value="${esc(item.name)}" placeholder="نام و ولدیت گواہ" oninput="updateExtraPersonField('w', ${idx}, 'name', this.value)">
+                        <input type="text" value="${esc(item.cnic)}" placeholder="37101-0000000-0" maxlength="15" oninput="fmtCnic(this); updateExtraPersonField('w', ${idx}, 'cnic', this.value)">
+                    </div>
+                `);
+            });
+            box.innerHTML = rows.join('');
+        }
+
+        function getCategoryPartyFieldMap(prefix) {
+            return {
+                sl: { p1: ['sl_seller', 'sl_seller_cnic', 'sl_seller_addr'], p2: ['sl_buyer', 'sl_buyer_cnic', 'sl_buyer_addr'], w: ['sl_w1', 'sl_w2'] },
+                gf: { p1: ['gf_donor', 'gf_donor_cnic', 'gf_donor_addr'], p2: ['gf_donee', 'gf_donee_cnic', ''], w: ['gf_w1', 'gf_w2'] },
+                ex: { p1: ['ex_p1', 'ex_p1_cnic', ''], p2: ['ex_p2', 'ex_p2_cnic', ''], w: ['ex_w1', 'ex_w2'] },
+                poa: { p1: ['poa_principal', 'poa_p_cnic', 'poa_p_addr'], p2: ['poa_agent', 'poa_a_cnic', 'poa_a_addr'], w: ['poa_w1', 'poa_w2'] },
+                ct: { p1: ['ct_p1', 'ct_p1_cnic', ''], p2: ['ct_p2', 'ct_p2_cnic', ''], w: [] },
+                rl: { p1: ['rl_relinquisher', 'rl_r_cnic', 'rl_r_addr'], p2: ['rl_beneficiary', 'rl_b_cnic', ''], w: ['rl_w1', 'rl_w2'] },
+                rv: { p1: ['rv_executant', 'rv_e_cnic', 'rv_e_addr'], p2: ['rv_other', 'rv_o_cnic', ''], w: ['rv_w1', 'rv_w2'] },
+                mg: { p1: ['mg_mortgagor', 'mg_m_cnic', 'mg_m_addr'], p2: ['mg_mortgagee', 'mg_e_cnic', ''], w: ['mg_w1', 'mg_w2'] },
+                es: { p1: ['es_p1', 'es_p1_cnic', ''], p2: ['es_p2', 'es_p2_cnic', ''], w: [] }
+            }[prefix];
+        }
+
+        function swapParties() {
+            const p = activeCategoryPrefix();
+            const map = getCategoryPartyFieldMap(p);
+            if (!map) return;
+            for (let i = 0; i < 3; i++) {
+                const el1 = map.p1[i] ? document.getElementById(map.p1[i]) : null;
+                const el2 = map.p2[i] ? document.getElementById(map.p2[i]) : null;
+                if (el1 && el2) {
+                    const tmp = el1.value;
+                    el1.value = el2.value;
+                    el2.value = tmp;
+                }
+            }
+            const tmpArr = extraParties.p1;
+            extraParties.p1 = extraParties.p2;
+            extraParties.p2 = tmpArr;
+            saveExtraParties();
+            renderExtraPartiesUI();
+            renderDoc(true);
+            showToast('⇄ فریقِ اول اور فریقِ دوم آپس میں تبدیل ہو گئے');
+        }
+
+        function formatExtraPartiesText(role) {
+            const list = (extraParties[role] || []).filter(item => (item.name || '').trim() || (item.cnic || '').trim());
+            if (!list.length) return '';
+            const urduDigits = ['۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            return list.map((item, idx) => {
+                const numLbl = urduDigits[idx] || String(idx + 2);
+                const cnicPart = item.cnic ? ` شناختی کارڈ نمبر <bdi class="en-font">${esc(item.cnic)}</bdi>` : '';
+                const addrPart = item.addr ? ` سکنہ <span class="user-data">${esc(item.addr)}</span>` : '';
+                return `، <strong>${numLbl}۔</strong> <span class="user-data">${esc(item.name || '________')}</span>${cnicPart}${addrPart}`;
+            }).join('');
+        }
+
+        function getAmountUrduWordsNote(rawVal) {
+            if (typeof window.mrhFormatRupeesUrduWords === 'function') {
+                const w = window.mrhFormatRupeesUrduWords(rawVal);
+                return w ? ` <span style="font-weight:bold;">(بلفظ: ${esc(w)})</span>` : '';
+            }
+            return '';
+        }
+
+        function syncUrduWordsHint(inputId, hintId) {
+            const inp = document.getElementById(inputId);
+            const hint = document.getElementById(hintId);
+            if (!inp || !hint) return;
+            const w = typeof window.mrhFormatRupeesUrduWords === 'function' ? window.mrhFormatRupeesUrduWords(inp.value) : '';
+            hint.textContent = w ? `بلفظ: ${w}` : '';
+        }
+
+        function handleWaseeqaPrint() {
+            if (typeof window.mrhValidateBeforePrint === 'function') {
+                const res = window.mrhValidateBeforePrint();
+                if (res.incompleteCnics.length > 0 || res.missingCount > 0) {
+                    const msgs = [];
+                    if (res.missingCount > 0) msgs.push(`${res.missingCount} خالی خانے باقی ہیں`);
+                    if (res.incompleteCnics.length > 0) msgs.push(`نامکمل شناختی کارڈ: ${res.incompleteCnics.join(', ')}`);
+                    showToast(`⚠️ انتباہ: ${msgs.join(' | ')}`);
+                }
+            }
+            window.print();
+        }
+
+        function sigBlock(p1Label, p2Label, includeWitnesses = true) {
+            const p = activeCategoryPrefix();
+            const extraP1Sigs = (extraParties.p1 || []).filter(x => (x.name || '').trim()).map((x, idx) =>
+                `<div><strong>دستخط و انگوٹھا ${p1Label} (${idx + 2}):</strong> <span class="user-data">${esc(x.name)}</span><br>___________________</div>`
+            ).join('');
+            const extraP2Sigs = (extraParties.p2 || []).filter(x => (x.name || '').trim()).map((x, idx) =>
+                `<div><strong>دستخط و انگوٹھا ${p2Label} (${idx + 2}):</strong> <span class="user-data">${esc(x.name)}</span><br>___________________</div>`
+            ).join('');
+            const extraWSigs = includeWitnesses ? (extraParties.w || []).filter(x => (x.name || '').trim()).map((x, idx) =>
+                `<div><strong>گواہ شد (${idx + 3}):</strong> <span class="user-data">${esc(x.name)}</span>${x.cnic ? ` (<bdi class="en-font">${esc(x.cnic)}</bdi>)` : ''}<br>دستخط: ___________________</div>`
+            ).join('') : '';
+
+            const wHtml = includeWitnesses ? `
+                <div><strong>گواہ شد (۱):</strong> ${v(p + '_w1')}<br>دستخط: ___________________</div>
+                <div><strong>گواہ شد (۲):</strong> ${v(p + '_w2')}<br>دستخط: ___________________</div>
+                ${extraWSigs}
+            ` : '';
+            return `
+                <div class="sig-grid">
+                    <div><strong>العبد / دستخط و انگوٹھا ${p1Label}:</strong><br>___________________</div>
+                    <div><strong>دستخط و انگوٹھا ${p2Label}:</strong><br>___________________</div>
+                    ${extraP1Sigs}
+                    ${extraP2Sigs}
+                    ${wHtml}
+                </div>
+            `;
+        }
+        function activeCategoryPrefix() {
+            return { sale: 'sl', gift: 'gf', exchange: 'ex', poa: 'poa', court: 'ct', relinquish: 'rl', revoke: 'rv', mortgage: 'mg', estamp: 'es' }[activeCategory];
+        }
+
+        function toggleFullFormMode() {
+            const ws = document.querySelector('.workspace');
+            const btn = document.getElementById('btnFullFormToggle');
+            if (!ws) return;
+            const isFull = ws.classList.toggle('full-form');
+            if (btn) btn.textContent = isFull ? '📄 سائیڈ بائی سائیڈ ویو' : '📝 پورا فارم کھولیں';
+        }
+
+        function toggleSalePayMode() {
+            const mode = document.getElementById('sl_pay_mode')?.value || 'full';
+            const instBox = document.getElementById('sl_inst_box');
+            if (instBox) instBox.style.display = mode === 'installments' ? 'block' : 'none';
+        }
+
+        function renderDoc(force = false) {
+            if (force) isUserEdited = false;
+            const body = document.getElementById('docPreview');
+            if (!body) return;
+            syncUrduWordsHint('sl_price', 'sl_price_words');
+            syncUrduWordsHint('sl_advance', 'sl_advance_words');
+            const p1Extra = formatExtraPartiesText('p1');
+            const p2Extra = formatExtraPartiesText('p2');
+            let html = '';
+
+            if (activeCategory === 'sale') {
+                const payMode = document.getElementById('sl_pay_mode')?.value || 'full';
+                const priceInputVal = document.getElementById('sl_price')?.value || '';
+                const priceNum = typeof window.mrhParseAmountNumber === 'function'
+                    ? (window.mrhParseAmountNumber(priceInputVal) || 0)
+                    : (parseFloat(priceInputVal.replace(/[^\d.]/g, '')) || 0);
+                const priceWordsNote = getAmountUrduWordsNote(priceInputVal);
+                const halfNum = Math.floor(priceNum / 2);
+                const halfWords = typeof window.mrhNumberToUrduWords === 'function' && halfNum > 0
+                    ? ` یعنی ${esc(window.mrhNumberToUrduWords(halfNum))} روپے`
+                    : '';
+                const halfNote = priceNum > 0 ? ` (نصف جن کے <span class="user-data en-font">${halfNum.toLocaleString()}</span>/- روپے${halfWords} ہوتے ہیں)` : '';
+                const advWordsNote = getAmountUrduWordsNote(document.getElementById('sl_advance')?.value || '');
+                const instText = (document.getElementById('sl_installments')?.value || '').trim().replace(/\n/g, '<br>');
+                const propType = document.getElementById('sl_prop_type')?.value || 'جائیداد / اراضی';
+                const possText = document.getElementById('sl_possession')?.value || 'آج موقع پر خالی و پُرامن قبضہ مع اصل کاغذات مشتری کے حوالے کر دیا گیا ہے';
+
+                let paymentClause = '';
+                if (payMode === 'installments') {
+                    paymentClause = `
+                        <li><strong>وصولی ایڈوانس و شیڈول اقساط:</strong> کل طے شدہ زرِ بیع میں سے بطورِ ایڈوانس / پیشگی رقم مبلغ ${v('sl_advance')}${advWordsNote} (${v('sl_payment')}) روبرو گواہانِ حاشیہ وصول پا لی گئی ہے، جبکہ بقیہ رقم حسبِ ذیل <strong>شیڈول اقساط</strong> کے مطابق ادا کی جائے گی:<br>
+                        <div style="margin:4px 0; padding:6px 10px; border:1px solid #000; background:#f8fafc; font-size:16px; line-height:1.7;">${instText || '<span class="missing-text">بقایا اقساط کی تواریخ و رقوم یہاں درج کریں</span>'}</div>
+                        بقایا اقساط کی مکمل ادائیگی پر بائع فوری طور پر رجسٹری/انتقال مشتری کے نام تصدیق کروانے کا پابند ہوگا۔</li>
+                    `;
+                } else if (payMode === 'advance') {
+                    paymentClause = `
+                        <li><strong>وصولی ایڈوانس و ادائیگی بقایا:</strong> کل طے شدہ زرِ بیع میں سے مبلغ ${v('sl_advance')}${advWordsNote} بطورِ ایڈوانس / بیعانہ (${v('sl_payment')}) روبرو گواہانِ حاشیہ وصول پا لی گئی ہے، جبکہ بقیہ زرِ بیع بوقتِ تصدیق رجسٹری / انتقال روبرو سب رجسٹرار یا تحصیلدار ادا کی جائے گی۔</li>
+                    `;
+                } else {
+                    paymentClause = `
+                        <li><strong>مکمل وصولی زرِ بیع و بے باقی:</strong> کل زرِ بیع مبلغ ${v('sl_price')}${priceWordsNote} بحق بائع (${v('sl_payment')}) روبرو گواہانِ حاشیہ صحیح و سالم، بے عذر و بے باقی وصول پا لی گئی ہے اور اب بائع کا کوئی روپیہ پیسہ خریدار کے ذمہ باقی نہ رہا ہے۔</li>
+                    `;
+                }
+
+                html = `
+                    <div class="doc-title">﴿ بیع نامہ قطعی مع مکمل تفصیلِ جائیداد و شرائطِ بیع ﴾</div>
+                    <p><strong>بائع / فروخت کنندہ (فریق اول):</strong> ${v('sl_seller')}، شناختی کارڈ نمبر <bdi class="en-font">${v('sl_seller_cnic')}</bdi>، سکنہ ${v('sl_seller_addr')}${p1Extra}۔</p>
+                    <p><strong>مشتری / خریدار (فریق دوم):</strong> ${v('sl_buyer')}، شناختی کارڈ نمبر <bdi class="en-font">${v('sl_buyer_cnic')}</bdi>، سکنہ ${v('sl_buyer_addr')}${p2Extra}۔</p>
+                    <p style="margin-top:8px; text-indent:28px;">
+                        من بائع (فریق اول) بقائمی ہوش و حواس خمسہ، بلا کسی جبر، اکراہ، دباؤ، لالچ یا غلط فہمی کے برضا و رغبت اقرارِ صحیحِ شرعی و قانونی کرتا ہوں کہ میں ذیل میں درج شدہ <strong>${esc(propType)}</strong> تعدادی ${v('sl_area')} واقع ${v('sl_moza')} کا بلا شرکتِ غیرے تنہا، شرعی و قانونی مالک و قابض ہوں۔ آج میں نے مذکورہ جائیداد مع جملہ حقوقِ مالکانہ، تعمیرات، ملحقات، راستہ، گزرگاہ، نل، بجلی، گیس و پانی کنکشنز بحق فریق دوم (مشتری) بعوض کل زرِ بیع مبلغ ${v('sl_price')}${priceWordsNote}${halfNote} قطعی و دائمی طور پر فروخت کر دی ہے۔
+                    </p>
+                    <table class="hudood-table" style="margin-top:8px;">
+                        <tr><th colspan="4" style="text-align:center; background:#f1f5f9;">جدولِ تفصیلِ جائیدادِ مبیعہ و حدودِ اربعہ</th></tr>
+                        <tr><th>قسمِ جائیداد:</th><td>${esc(propType)}</td><th>مکان / پلاٹ / دکان نمبر:</th><td>${v('sl_plot_no')}</td></tr>
+                        <tr><th>گلی / محلہ / سوسائٹی:</th><td>${v('sl_street')}</td><th>موضع، تحصیل و ضلع:</th><td>${v('sl_moza')}</td></tr>
+                        <tr><th>کھیوٹ / کھتونی / خسرہ:</th><td>${v('sl_khewat')}</td><th>PT-1 / فرد / سابقہ رجسٹری:</th><td>${v('sl_fard_ref')}</td></tr>
+                        <tr><th>کل رقبہ:</th><td>${v('sl_area')}</td><th>پیمائش (فرنٹ × لمبائی):</th><td>${v('sl_dimensions')}</td></tr>
+                        <tr><th>تعمیراتی تفصیل:</th><td>${v('sl_construction')}</td><th>میٹرز و سہولیات:</th><td>${v('sl_utilities')}</td></tr>
+                        <tr><th>شرقاً (مشرق):</th><td>${v('sl_east')}</td><th>غرباً (مغرب):</th><td>${v('sl_west')}</td></tr>
+                        <tr><th>شمالاً (شمال):</th><td>${v('sl_north')}</td><th>جنوباً (جنوب):</th><td>${v('sl_south')}</td></tr>
+                    </table>
+                    <ol style="margin:8px 26px 8px 0; font-size:17px; line-height:1.9;">
+                        ${paymentClause}
+                        <li><strong>حوالگی قبضہ و اصل دستاویزات:</strong> ${esc(possText)}۔ آج کے بعد مشتری کو اس جائیداد پر ہر قسم کا مالکانہ تصرف مثلاً رہائش، تعمیر، کرایہ، فروخت، ہبہ یا محکمہ مال / ایکسائز / سوسائٹی میں انتقال و ریکارڈ کی تبدیلی کروانے کا مکمل اختیار حاصل ہے۔</li>
+                        <li><strong>ملکیت کی ضمانت اور عدمِ بار:</strong> بائع ضمانت و یقین دہانی کراتا ہے کہ مبیعہ جائیداد ہر قسم کے سابقہ بیع، ہبہ، رہن، بینک قرض، کفالت، خاندانی تنازعہ، سرکاری قرقی یا عدالتی حکمِ امتناعی (Stay Order) سے بالکل پاک و صاف ہے۔ اگر آئندہ کوئی نقصِ ملکیت، کمیِ رقبہ یا تیسرا دعویدار برآمد ہو تو بائع اپنی ذات و دیگر جملہ منقولہ و غیر منقولہ جائیداد سے نقصان و ہرجانہ کی تلافی کا ذمہ دار و ضامن ہوگا۔</li>
+                        <li><strong>سابقہ واجبات و یوٹیلیٹی بلز:</strong> تاریخِ حوالگی قبضہ تک کے تمام سابقہ بجلی، گیس، پانی، پراپرٹی ٹیکس و سرکاری واجبات بائع کے ذمہ ہوں گے جبکہ قبضہ کے بعد کے تمام واجبات مشتری ادا کرے گا۔</li>
+                        <li><strong>لا تعلقیِ بائع و ورثاء:</strong> اس بیع قطعی کے بعد من بائع یا میرے دیگر شرعی و قانونی ورثاء کا مبیعہ جائیداد سے کسی قسم کا کوئی حق، دعویٰ، نفع و نقصان یا واسطہ باقی نہ رہا ہے، اور اگر کوئی عذر یا دعویٰ کرے تو وہ شرعاً و قانوناً باطل و کالعدم تصور ہوگا۔</li>
+                    </ol>
+                    <p style="margin-top:6px;">لہٰذا یہ چند سطور بطور بیع نامہ قطعی بقائمی ہوش و حواس مورخہ <bdi class="en-font">${v('sl_date')}</bdi> روبرو گواہانِ حاشیہ تحریر کر دی گئی ہیں تاکہ سند رہے اور بوقتِ ضرورت کام آوے۔</p>
+                    ${sigBlock('بائع (فروخت کنندہ)', 'مشتری (خریدار)', true)}
+                `;
+            } else if (activeCategory === 'gift') {
+                const gfWords = getAmountUrduWordsNote(document.getElementById('gf_val')?.value || '');
+                const gfPropType = document.getElementById('gf_prop_type')?.value || 'جائیداد / اراضی';
+                html = `
+                    <div class="doc-title">﴿ ہبہ نامہ قطعی و شرعی مع مکمل تفصیلِ جائیداد ﴾</div>
+                    <p><strong>واہب (ہبہ کنندہ):</strong> ${v('gf_donor')}، شناختی کارڈ نمبر <bdi class="en-font">${v('gf_donor_cnic')}</bdi>، سکنہ ${v('gf_donor_addr')}${p1Extra}۔</p>
+                    <p><strong>موہوب الیہ (قبول کنندہ):</strong> ${v('gf_donee')} (رشتہ: <strong>${v('gf_relation')}</strong>)، شناختی کارڈ نمبر <bdi class="en-font">${v('gf_donee_cnic')}</bdi>، سکنہ ${v('gf_donee_addr')}${p2Extra}۔</p>
+                    <p style="margin-top:8px; text-indent:28px;">
+                        من واہب بقائمی ہوش و حواس خمسہ بلا کسی جبر، لالچ، دھوکہ دہی یا دباؤ کے اقرارِ صحیح و شرعی کرتا ہوں کہ ذیل میں درج شدہ <strong>${esc(gfPropType)}</strong> تعدادی ${v('gf_area')} واقع ${v('gf_moza')} (تخمینی سرکاری مالیت ${v('gf_val')}${gfWords}) جس کا میں بلا شرکتِ غیرے تنہا مالک و قابض ہوں، آج از روئے محبت، شفقت و صلہ رحمی بلا کسی مالی معاوضہ، عوض یا قیمت کے بحق اپنے <strong>${v('gf_relation')}</strong> مسمی/مسماۃ ${v('gf_donee')} (موہوب الیہ) ہبہ قطعی و تملیک کر دی ہے۔
+                    </p>
+                    <table class="hudood-table" style="margin-top:8px;">
+                        <tr><th colspan="4" style="text-align:center; background:#f1f5f9;">جدولِ تفصیلِ جائیدادِ موہوبہ و حدودِ اربعہ</th></tr>
+                        <tr><th>قسمِ جائیداد:</th><td>${esc(gfPropType)}</td><th>مکان / پلاٹ و محلہ:</th><td>${v('gf_plot_no')}</td></tr>
+                        <tr><th>موضع، تحصیل و ضلع:</th><td>${v('gf_moza')}</td><th>کھیوٹ / خسرہ / PT-1:</th><td>${v('gf_khewat')}</td></tr>
+                        <tr><th>کل رقبہ:</th><td>${v('gf_area')}</td><th>پیمائش و تعمیرات:</th><td>${v('gf_construction')}</td></tr>
+                        <tr><th>شرقاً (مشرق):</th><td>${v('gf_east')}</td><th>غرباً (مغرب):</th><td>${v('gf_west')}</td></tr>
+                        <tr><th>شمالاً (شمال):</th><td>${v('gf_north')}</td><th>جنوباً (جنوب):</th><td>${v('gf_south')}</td></tr>
+                    </table>
+                    <ol style="margin:8px 26px 8px 0; font-size:17px; line-height:1.9;">
+                        <li><strong>تکمیلِ ارکانِ ہبہ (ایجاب، قبول و حوالگی قبضہ):</strong> واہب نے جائیدادِ موہوبہ کا صریح ایجاب کیا، موہوب الیہ نے برسرِ مجلس ہبہ ہذا کو بخوشی قبول کر لیا اور واہب نے جائیداد کا حقیقی، خالی و پُرامن قبضہ موقع پر مع جملہ حقوقِ مالکانہ موہوب الیہ کے سپرد کر دیا ہے، جس سے ہبہ شرعاً و قانوناً مکمل ہو گیا ہے۔</li>
+                        <li><strong>عدمِ بار و ضمانت:</strong> جائیدادِ موہوبہ ہر قسم کے سابقہ بیع، رہن، قرض، خاندانی تنازعہ یا سرکاری بار سے بالکل آزاد ہے۔</li>
+                        <li><strong>ناقابلِ تنسیخ و عدمِ اعتراضِ ورثاء:</strong> چوں کہ ہبہ ہذا مکمل قبضہ کے ساتھ رشتہ داری و صلہ رحمی کی بنیاد پر کیا گیا ہے، لہٰذا شرعاً و قانوناً آئندہ واہب خود یا واہب کا کوئی دیگر وارث اس ہبہ کو منسوخ کرنے، رجوع کرنے یا کسی عدالت و دفترِ مال میں چیلنج کرنے کا ہرگز حقدار نہ ہوگا۔</li>
+                        <li><strong>انتقال و ریکارڈ کی تبدیلی:</strong> موہوب الیہ مجاز ہے کہ محکمہ مال، اراضی ریکارڈ سنٹر، ایکسائز (PT-1) و سب رجسٹرار آفس میں اس ہبہ نامہ کے مطابق اپنے نام انتقال/رجسٹری درج کروائے۔</li>
+                    </ol>
+                    <p style="margin-top:6px;">لہٰذا یہ ہبہ نامہ مورخہ <bdi class="en-font">${v('gf_date')}</bdi> روبرو گواہانِ حاشیہ تحریر کر دیا گیا ہے تاکہ سند رہے۔</p>
+                    ${sigBlock('واہب (دینے والا)', 'موہوب الیہ (قبول کنندہ)', true)}
+                `;
+            } else if (activeCategory === 'exchange') {
+                html = `
+                    <div class="doc-title">﴿ تبادلہ نامہ اراضی / جائیداد مع شرائطِ تبادلہ ﴾</div>
+                    <p style="text-indent:28px;">
+                        یہ دستاویز تبادلہ نامہ مابین <strong>فریق اول:</strong> ${v('ex_p1')} (شناختی کارڈ <bdi class="en-font">${v('ex_p1_cnic')}</bdi>)${p1Extra} اور <strong>فریق دوم:</strong> ${v('ex_p2')} (شناختی کارڈ <bdi class="en-font">${v('ex_p2_cnic')}</bdi>)${p2Extra} آج مورخہ <bdi class="en-font">${v('ex_date')}</bdi> بقائمی ہوش و حواس برضا و رغبت تحریر پاتی ہے۔
+                    </p>
+                    <p style="margin-top:8px;"><strong>۱۔ جائیدادِ فریق اول (جو بذریعہ تبادلہ فریق دوم کو منتقل کی گئی):</strong> ${v('ex_prop1')}</p>
+                    <p style="margin-top:6px;"><strong>۲۔ جائیدادِ فریق دوم (جو بذریعہ تبادلہ فریق اول کو منتقل کی گئی):</strong> ${v('ex_prop2')}</p>
+                    <ol style="margin:8px 26px 8px 0; font-size:17.5px; line-height:1.9;">
+                        <li><strong>باہمی تبادلہ و تصفیہ فرقِ مالیت:</strong> فریقین نے اپنی باہمی رضامندی اور فائدہ کے پیشِ نظر متذکرہ بالا جائیدادوں کا قطعی تبادلہ کر لیا ہے۔ ${v('ex_diff')}۔</li>
+                        <li><strong>حوالگی قبضہ جات:</strong> دونوں فریقین نے اپنی اپنی سابقہ جائیداد کا حقیقی و موقع کا قبضہ مع جملہ حقوقِ مالکانہ و راستہ ایک دوسرے کے حوالے کر دیا ہے۔</li>
+                        <li><strong>ضمانتِ نقصِ ملکیت:</strong> ہر فریق اپنی دی گئی جائیداد کے بے بار ہونے کا ذمہ دار و ضامن ہے۔ اگر آئندہ کسی فریق کی دی گئی جائیداد میں کوئی قانونی نقص، استحقاقِ غیر یا رقبہ کی کمی ثابت ہو تو متاثرہ فریق کو اپنی دی گئی جائیداد واپس لینے یا مساوی نقصان وصول کرنے کا مکمل قانونی حق حاصل ہوگا۔</li>
+                        <li><strong>پابندیِ ورثاء و انتقال:</strong> دونوں فریقین دفترِ مال / رجسٹری آفس میں تبادلہ کے انتقالات کی تصدیق کروانے کے پابند ہوں گے اور ان کے ورثاء بھی اس تبادلہ سے انحراف نہیں کر سکیں گے۔</li>
+                    </ol>
+                    ${sigBlock('فریق اول', 'فریق دوم', true)}
+                `;
+            } else if (activeCategory === 'poa') {
+                const isGen = document.getElementById('poa_type').value === 'general';
+                const clauses = isGen
+                    ? `
+                        <li>مختارِ مذکور کو میری طرف سے جملہ امورِ انتظام و انصرام، کاغذاتِ مال، اراضی ریکارڈ سنٹر (PLRA) سے حصولِ فرد و نقول، سب رجسٹرار آفس میں بیع نامہ، ہبہ نامہ، تبادلہ نامہ، رہن یا پٹہ کی تحریر و تکمیل، وصولی زرِ بیع و اقرارِ وصولی، اور موقع پر قبضہ دینے کے مکمل اختیارات حاصل ہوں گے۔</li>
+                        <li>مختارِ مذکور میری طرف سے کسی بھی دیوانی، فوجداری یا ریونیو عدالت (تحت تحصیلدار تا ہائی کورٹ و سپریم کورٹ) میں دعویٰ دائر کرنے، جواب دعویٰ دینے، بیان حلفی، وکیل مقرر کرنے، راضی نامہ کرنے اور اپیل یا نگرانی دائر کرنے کا مجاز ہوگا۔</li>
+                        <li>مختارِ مذکور میرے بینک/محکمہ بجلی/گیس/بلدیہ امور کی انجام دہی و این او سی حاصل کرنے کا بھی اختیار رکھے گا۔</li>
+                        <li>مختارِ مذکور اپنے ہر لین دین و وصول شدہ رقوم کا موکل کو حساب دینے کا پابند (پابندِ حسابات) ہوگا۔</li>
+                    `
+                    : `
+                        <li>مختارِ مذکور کو صرف مذکورہ جائیداد / مقدمہ کی حد تک عدالت ہائے دیوانی یا محکمہ مال / اراضی ریکارڈ سنٹر میں درخواست گزاری، پیروی مقدمہ، حصولِ مصدقہ نقول و فرد، نشان دہی یا وکیل مقرر کرنے کے اختیارات حاصل ہوں گے۔</li>
+                        <li><strong>ممنوعہ اختیارات:</strong> مختارِ خاص کو مذکورہ جائیداد کسی بھی صورت فروخت کرنے، ہبہ کرنے، تبادلہ یا رہن رکھنے یا کسی کی حق تلفی میں بیان/اقبال دعویٰ دینے کا ہرگز کوئی اختیار حاصل نہ ہوگا۔</li>
+                        <li>مختارِ مذکور ہر پیشی اور کارروائی سے موکل کو آگاہ رکھنے کا پابند ہوگا۔</li>
+                    `;
+                html = `
+                    <div class="doc-title">﴿ ${isGen ? 'مختار نامہ عام مع مکمل اختیارات' : 'مختار نامہ خاص (بلا اختیارِ فروخت)'} ﴾</div>
+                    <p style="text-indent:28px;">
+                        منکہ ${v('poa_principal')} شناختی کارڈ نمبر <bdi class="en-font">${v('poa_p_cnic')}</bdi> سکنہ ${v('poa_p_addr')}${p1Extra} (موکل) بقائمی ہوش و حواس بلا کسی جبر و اکراہ کے مسمی/مسماۃ ${v('poa_agent')} شناختی کارڈ نمبر <bdi class="en-font">${v('poa_a_cnic')}</bdi> سکنہ ${v('poa_a_addr')}${p2Extra} کو اپنا سچا، جائز و قانونی مختار مقرر کرتا ہوں۔
+                    </p>
+                    <p style="margin-top:8px;"><strong>تفصیل جائیداد / امرِ مختار:</strong> ${v('poa_prop')}</p>
+                    <ol style="margin:8px 26px 8px 0; font-size:17.5px; line-height:1.9;">${clauses}</ol>
+                    <p style="margin-top:6px;">مختارِ مذکور کے حدودِ اختیار کے اندر کیے ہوئے تمام جائز افعال مجھ موکل کے ذاتی افعال تصور ہوں گے۔ مورخہ: <bdi class="en-font">${v('poa_date')}</bdi></p>
+                    ${sigBlock('موکل (مقر)', 'مختار (قبول کنندہ)', true)}
+                `;
+            } else if (activeCategory === 'court') {
+                const kind = document.getElementById('ct_kind').value;
+                const ctWords = getAmountUrduWordsNote(document.getElementById('ct_bond')?.value || '');
+                if (kind === 'bail') {
+                    html = `
+                        <div class="doc-heading-box">بعدالت جناب ${v('ct_court')}</div>
+                        <div class="doc-title">مچلکہ ضمانت نامہ (Surety Bond — زیر دفعہ 497/499 ض ف)</div>
+                        <p style="text-indent:28px;">
+                            مقدمہ نمبر <bdi class="en-font">${v('ct_fir')}</bdi> تھانہ ${v('ct_ps')} بنام سرکار و ملزم ${v('ct_p1')} (شناختی کارڈ <bdi class="en-font">${v('ct_p1_cnic')}</bdi>)${p1Extra}۔
+                        </p>
+                        <p style="margin-top:8px;">
+                            منکہ ${v('ct_p2')} شناختی کارڈ نمبر <bdi class="en-font">${v('ct_p2_cnic')}</bdi>${p2Extra} بحیثیت ضامن بقائمی ہوش و حواس اقرار و تحریر کرتا ہوں کہ ملزم مذکورہ جس کی ضمانت عدالتِ عالیہ سے منظور ہوئی ہے، دورانِ سماعت ہر تاریخِ پیشی پر عدالتِ عالیہ یا جس عدالت میں مقدمہ منتقل ہو، باقاعدگی سے حاضر ہوگا۔ اگر ملزم کسی پیشی پر غیر حاضر ہوا یا فرار ہوا تو من ضامن مبلغ <strong>${v('ct_bond')}${ctWords}</strong> بطورِ تاوانِ ضمانت سرکار میں بلا عذر ادا کرنے کا پابند ہوں گا، بصورتِ عدمِ ادائیگی عدالت عالیہ کو اختیار ہوگا کہ میری جائیداد تفصیل ${v('ct_asset')} قرقی و نیلام کروا کر رقم سرکاری خزانہ میں جمع کروائے۔
+                        </p>
+                        <p style="margin-top:10px;">مورخہ: <bdi class="en-font">${v('ct_date')}</bdi></p>
+                        ${sigBlock('ضامن (Surety)', 'ملزم / شناخت کنندہ', false)}
+                    `;
+                } else if (kind === 'superdari') {
+                    html = `
+                        <div class="doc-heading-box">بعدالت جناب ${v('ct_court')}</div>
+                        <div class="doc-title">مچلکہ سپرداری گاڑی / مال مقدمہ (زیر دفعہ 516-A ض ف)</div>
+                        <p style="text-indent:28px;">
+                            مقدمہ نمبر <bdi class="en-font">${v('ct_fir')}</bdi> تھانہ ${v('ct_ps')}۔ منکہ ${v('ct_p1')} شناختی کارڈ نمبر <bdi class="en-font">${v('ct_p1_cnic')}</bdi>${p1Extra} بموجب حکمِ عدالت عالیہ گاڑی / مال تفصیل ${v('ct_asset')} بطورِ امانت و سپرددار مبلغ <strong>${v('ct_bond')}${ctWords}</strong> کے مچلکہ پر حاصل کرتا ہوں اور درج ذیل شرائط کا پابند ہوں:
+                        </p>
+                        <ol style="margin:8px 26px 8px 0; font-size:17.5px; line-height:1.9;">
+                            <li>یہ کہ جب بھی عدالتِ عالیہ طلب فرمائے گی، میں گاڑی / مال مذکورہ اپنے ذاتی خرچ پر ہو بہو اصلی حالت میں پیش کروں گا۔</li>
+                            <li>یہ کہ مقدمہ کے حتمی فیصلے تک میں گاڑی / مال کو فروخت، ہبہ، رہن، تبدیل یا خرد برد نہیں کروں گا اور نہ ہی اس کے رنگ، انجن یا چیسز نمبر میں کوئی تبدیلی کروں گا۔</li>
+                            <li>یہ کہ خلاف ورزی کی صورت میں مچلکہ کی رقم ${v('ct_bond')}${ctWords} بطورِ تاوان سرکار میں ضبط ہوگی (ضامن: ${v('ct_p2')} CNIC: <bdi class="en-font">${v('ct_p2_cnic')}</bdi>${p2Extra})۔</li>
+                        </ol>
+                        <p style="margin-top:10px;">مورخہ: <bdi class="en-font">${v('ct_date')}</bdi></p>
+                        ${sigBlock('سپرددار (سائل)', 'ضامن', false)}
+                    `;
+                } else {
+                    html = `
+                        <div class="doc-heading-box">بعدالت جناب ${v('ct_court')}</div>
+                        <div class="doc-title">راضی نامہ / مصالحت نامہ (زیر دفعہ 345 ض ف)</div>
+                        <p style="text-indent:28px;">
+                            مقدمہ نمبر <bdi class="en-font">${v('ct_fir')}</bdi> تھانہ ${v('ct_ps')} مابین فریق اول (مدعی/سائل) ${v('ct_p1')} (CNIC <bdi class="en-font">${v('ct_p1_cnic')}</bdi>)${p1Extra} و فریق دوم (ملزم) ${v('ct_p2')} (CNIC <bdi class="en-font">${v('ct_p2_cnic')}</bdi>)${p2Extra} میں معززینِ علاقہ و رشتہ داران کی مداخلت سے فریقین کے مابین برضا و رغبت بلا کسی خوف، لالچ یا دباؤ کے کامل مصالحت / راضی نامہ طے پا گیا ہے۔
+                        </p>
+                        <ol style="margin:8px 26px 8px 0; font-size:17.5px; line-height:1.9;">
+                            <li>یہ کہ فریق اول نے اللہ کی رضا و معززین کے کہنے پر فریق دوم کو معاف کر دیا ہے اور آپس کے جملہ تنازعات و رنجشیں ختم ہو گئی ہیں۔</li>
+                            <li>یہ کہ فریق اول مقدمہ ہذا کی مزید پیروی نہیں کرنا چاہتا اور نہ ہی فریق دوم کے خلاف کوئی شہادت پیش کرنا چاہتا ہے۔</li>
+                            <li>یہ کہ اگر عدالتِ عالیہ راضی نامہ ہذا کی روشنی میں فریق دوم کو مقدمہ ہذا سے بری / خارج از مقدمہ فرما دے تو فریق اول کو ہرگز کوئی عذر یا اعتراض نہ ہوگا۔</li>
+                        </ol>
+                        <p style="margin-top:10px;">مورخہ: <bdi class="en-font">${v('ct_date')}</bdi></p>
+                        ${sigBlock('فریق اول (مدعی / سائل)', 'فریق دوم (ملزم)', false)}
+                    `;
+                }
+            } else if (activeCategory === 'relinquish') {
+                const mode = document.getElementById('rl_mode')?.value || 'relinquish';
+                const isSettlement = mode === 'family_settlement';
+                html = `
+                    <div class="doc-title">﴿ ${isSettlement ? 'فیملی سیٹلمنٹ ڈیڈ / خاندانی تصفیہ جائیداد' : 'دستبرداری نامہ از حقِ وراثت و مشترکہ حصہ'} ﴾</div>
+                    <p style="text-indent:28px;">
+                        منکہ ${v('rl_relinquisher')} شناختی کارڈ نمبر <bdi class="en-font">${v('rl_r_cnic')}</bdi> سکنہ ${v('rl_r_addr')}${p1Extra} (جسے بعد ازاں فریق اول / دستبردار کنندہ پکارا جائے گا) بقائمی ہوش و حواس خمسہ، بلا کسی جبر، اکراہ، دھوکہ دہی یا دباؤ کے اقرارِ صحیح و قانونی کرتا/کرتی ہوں کہ اراضی / جائیداد واقع ${v('rl_moza')} تعدادی ${v('rl_area')} مشترکہ خاندانی / موروثی کھاتہ میں شامل ہے، جس میں فریق اول بحیثیتِ شریک / وارث حصہ دار ہے۔
+                    </p>
+                    <p style="margin-top:6px;">
+                        آج فریق اول نے اپنے تمام خاندانی و باہمی معاملات خوش اسلوبی سے طے کرتے ہوئے ${v('rl_consideration')} مذکورہ بالا جائیداد/حصہ بحق اپنے <strong>${v('rl_b_rel')}</strong> مسمی/مسماۃ ${v('rl_beneficiary')} شناختی کارڈ نمبر <bdi class="en-font">${v('rl_b_cnic')}</bdi>${p2Extra} (فریق دوم) کے حق میں قطعی و ہمیشہ کے لیے <strong>دستبرداری (Release / Relinquish)</strong> کر دی ہے۔
+                    </p>
+                    <p style="margin-top:6px;"><strong>تفصیل جائیداد و حدود:</strong> ${v('rl_prop_details', 'بمطابق ریکارڈ مال و مشترکہ کھاتہ تفصیلاتِ بالا')}</p>
+                    <ol style="margin:8px 26px 8px 0; font-size:17.5px; line-height:1.9;">
+                        <li><strong>لا تعلقیِ کامل و قبضہ:</strong> آج کے بعد فریق اول کا مذکورہ رقبہ / حصہ سے کوئی حق، دعویٰ، نفع و نقصان یا ملکیتی تعلق باقی نہ رہا ہے اور فریق دوم مکمل مالک و قابض تصور ہوگا۔</li>
+                        <li><strong>انتقال و ریکارڈ کی درستگی:</strong> فریق دوم مجاز ہے کہ اس دستبرداری نامہ / فیملی سیٹلمنٹ کی روشنی میں دفترِ مال / اراضی ریکارڈ سنٹر و سب رجسٹرار آفس میں اپنے نام انتقال یا ریکارڈ کی تصدیق کروائے، جس پر فریق اول کو ہرگز کوئی عذر نہ ہوگا۔</li>
+                        <li><strong>ناقابلِ تنسیخ و پابندیِ ورثاء:</strong> آئندہ فریق اول خود یا فریق اول کا کوئی شرعی یا قانونی وارث کسی دیوانی یا ریونیو عدالت میں اس دستبرداری کو چیلنج کرنے کا حقدار نہ ہوگا۔</li>
+                    </ol>
+                    <p style="margin-top:6px;">لہٰذا یہ دستاویز مورخہ <bdi class="en-font">${v('rl_date')}</bdi> روبرو گواہانِ حاشیہ تحریر کر دی گئی تاکہ سند رہے۔</p>
+                    ${sigBlock('فریق اول (دستبردار کنندہ)', 'فریق دوم (قبول کنندہ)', true)}
+                `;
+            } else if (activeCategory === 'revoke') {
+                const kind = document.getElementById('rv_kind')?.value || 'poa_gen';
+                const docLabel = kind === 'poa_gen' ? 'مختار نامہ عام' : kind === 'poa_spec' ? 'مختار نامہ خاص' : 'اقرار نامہ / معاہدہ';
+                html = `
+                    <div class="doc-title">﴿ ابطال / منسوخی ${docLabel} (Cancellation Deed) ﴾</div>
+                    <p style="text-indent:28px;">
+                        منکہ ${v('rv_executant')} شناختی کارڈ نمبر <bdi class="en-font">${v('rv_e_cnic')}</bdi> سکنہ ${v('rv_e_addr')}${p1Extra} (مقر) بقائمی ہوش و حواس خمسہ بلا کسی جبر و اکراہ کے تحریر و اقرار کرتا ہوں کہ میں نے قبل ازیں ایک عدد <strong>${docLabel}</strong> مصدقہ ${v('rv_office')} وثیقہ / دستاویز نمبر <bdi class="en-font">${v('rv_orig_no')}</bdi> (${v('rv_orig_ref')}) بحق مسمی/مسماۃ ${v('rv_other')} شناختی کارڈ نمبر <bdi class="en-font">${v('rv_o_cnic')}</bdi>${p2Extra} تحریر و رجسٹرڈ کروایا تھا۔
+                    </p>
+                    <p style="margin-top:8px;"><strong>وجہ ابطال و تفصیل:</strong> ${v('rv_reason')}۔</p>
+                    <ol style="margin:8px 26px 8px 0; font-size:17.5px; line-height:1.9;">
+                        <li><strong>مکمل منسوخیِ اختیارات:</strong> آج مورخہ <bdi class="en-font">${v('rv_date')}</bdi> سے مذکورہ بالا ${docLabel} وثیقہ نمبر ${v('rv_orig_no')} کو قطعی طور پر <strong>منسوخ و کالعدم (Revoked / Cancelled)</strong> قرار دیا جاتا ہے۔</li>
+                        <li><strong>آئندہ کارروائی باطل تصور ہوگی:</strong> آج کے بعد سابقہ مختار / فریق ثانی کو میری کسی جائیداد، بینک اکاؤنٹ، مقدمہ یا کاغذات پر دستخط کرنے، فروخت، ہبہ، رہن، قبضہ لینے یا بیان دینے کا ہرگز کوئی اختیار حاصل نہ رہا ہے۔</li>
+                        <li><strong>نوٹس برائے دفاتر و عوام الناس:</strong> اس ابطال نامہ کی اطلاع سابقہ فریق ثانی اور متعلقہ دفاتر (سب رجسٹرار، تحصیلدار، اراضی ریکارڈ سنٹر) کو دی جا رہی ہے؛ اگر کوئی شخص اب بھی سابقہ دستاویز کی بنیاد پر کوئی لین دین کرے گا تو وہ تمام تر باطل اور غیر قانونی ہوگا اور من مقر اس کا ذمہ دار نہ ہوگا۔</li>
+                    </ol>
+                    <div style="margin-top:10px; padding:8px 12px; border:1.5px solid #000; background:#f8fafc; border-radius:6px; font-size:16px; line-height:1.8;">
+                        <strong>📢 مسودہ اشتہارِ عام / پبلک نوٹس (برائے اخبار و اطلاعِ عام):</strong><br>
+                        عوام الناس، محکمہ مال، سب رجسٹرار و جملہ خریداران کو مطلع کیا جاتا ہے کہ میں نے (${v('rv_executant')}) اپنا سابقہ ${docLabel} دستاویز نمبر ${v('rv_orig_no')} بحق ${v('rv_other')} آج مورخہ <bdi class="en-font">${v('rv_date')}</bdi> سے باقاعدہ منسوخ کر دیا ہے۔ اب ان سے کوئی معاہدہ یا خریداری نہ کی جائے۔
+                    </div>
+                    ${sigBlock('مقر (منسوخ کنندہ)', 'شناخت کنندہ / گواہ', true)}
+                `;
+            } else if (activeCategory === 'mortgage') {
+                const kind = document.getElementById('mg_kind')?.value || 'mortgage';
+                const mgWords = getAmountUrduWordsNote(document.getElementById('mg_amount')?.value || '');
+                if (kind === 'mortgage') {
+                    html = `
+                        <div class="doc-title">﴿ رہن نامہ جائیداد (Mortgage Deed) ﴾</div>
+                        <p style="text-indent:28px;">
+                            منکہ ${v('mg_mortgagor')} شناختی کارڈ نمبر <bdi class="en-font">${v('mg_m_cnic')}</bdi> سکنہ ${v('mg_m_addr')}${p1Extra} (جسے بعد ازاں <strong>راہن</strong> پکارا جائے گا) بقائمی ہوش و حواس خمسہ اقرار کرتا ہوں کہ میں نے اپنی کاروباری / ذاتی ضرورت کے تحت <strong>${v('mg_mortgagee')}</strong> (<bdi class="en-font">${v('mg_e_cnic')}</bdi>${p2Extra} — مرتہن) سے مبلغ <strong>${v('mg_amount')}${mgWords}</strong> بطورِ قرض / زرِ رہن حاصل کیے ہیں، جس کے عوض و ضمانت میں اپنی بلا شرکتِ غیرے ملکیتی جائیداد تفصیل ذیل بحق مرتہن رہن رکھتا ہوں:
+                        </p>
+                        <p style="margin-top:8px;"><strong>تفصیل مرہونہ جائیداد:</strong> ${v('mg_prop')}</p>
+                        <ol style="margin:8px 26px 8px 0; font-size:17.5px; line-height:1.9;">
+                            <li><strong>واپسی زرِ رہن و میعاد:</strong> راہن مقررہ شرائط و میعاد (${v('mg_tenure')}) کے اندر کل زرِ رہن / واجبات مع شرائط مرتہن کو واپس ادا کرنے کا پابند ہوگا۔</li>
+                            <li><strong>عدمِ فروخت و پابندی:</strong> جب تک قرض / زرِ رہن مکمل بے باق نہ ہو جائے، راہن اس مرہونہ جائیداد کو آگے فروخت، ہبہ، تبادلہ یا کسی دوسرے شخص کے پاس مزید رہن رکھنے کا مجاز نہ ہوگا۔</li>
+                            <li><strong>اندراجِ رہن و خلاصی (فک الرہن):</strong> اس رہن کا باقاعدہ اندراج رجسٹری دفتر / اراضی ریکارڈ سنٹر (PLRA) میں کروایا جائے گا اور مکمل رقم کی واپسی پر مرتہن فوری طور پر فک الرہن (Redemption) جاری کر کے اصل کاغذات واپس لوٹانے کا پابند ہوگا۔</li>
+                            <li><strong>بصورتِ عدمِ ادائیگی:</strong> اگر راہن مقررہ مدت پر ادائیگی میں ناکام رہا تو مرتہن قانون کے مطابق مرہونہ جائیداد سے اپنی رقم وصول کرنے کا حقدار ہوگا۔</li>
+                        </ol>
+                        <p style="margin-top:6px;">تحریر مورخہ: <bdi class="en-font">${v('mg_date')}</bdi></p>
+                        ${sigBlock('راہن (مالک جائیداد)', 'مرتہن / نمائندہ', true)}
+                    `;
+                } else {
+                    html = `
+                        <div class="doc-title">﴿ فک الرہن / دستاویز خلاصیِ جائیداد (Redemption Deed) ﴾</div>
+                        <p style="text-indent:28px;">
+                            منکہ / منجانب <strong>${v('mg_mortgagee')}</strong> (<bdi class="en-font">${v('mg_e_cnic')}</bdi>${p2Extra} — مرتہن) بقائمی ہوش و حواس و اختیارِ قانونی اقرار و تصدیق کرتا ہوں کہ راہن مسمی/مسماۃ ${v('mg_mortgagor')} شناختی کارڈ نمبر <bdi class="en-font">${v('mg_m_cnic')}</bdi> سکنہ ${v('mg_m_addr')}${p1Extra} کی جائیداد تفصیل ذیل جو کہ بذریعہ دستاویز رہن / انتقال نمبر ${v('mg_tenure')} مبلغ ${v('mg_amount')}${mgWords} کے عوض بحق مرتہن رہن / گروی رکھی گئی تھی، اس کی مکمل واجب الادا رقم / قرضہ صحیح و سالم وصول ہو کر مکمل طور پر <strong>بے باق (Clear / Adjusted)</strong> ہو چکا ہے۔
+                        </p>
+                        <p style="margin-top:8px;"><strong>تفصیل واگزار شدہ جائیداد:</strong> ${v('mg_prop')}</p>
+                        <ol style="margin:8px 26px 8px 0; font-size:17.5px; line-height:1.9;">
+                            <li><strong>فک الرہن (مکمل آزادیِ جائیداد):</strong> آج مورخہ <bdi class="en-font">${v('mg_date')}</bdi> سے مذکورہ جائیداد کو قرض / رہن کے بار سے مکمل طور پر آزاد و واگزار (Redeem / Release) کیا جاتا ہے۔</li>
+                            <li><strong>واپسی اصل کاغذات و عدمِ دعویٰ:</strong> جائیداد کے تمام اصل ملکیتی کاغذات / فرد / رجسٹری راہن کے حوالے کر دیے گئے ہیں اور آئندہ مرتہن کا مذکورہ جائیداد یا راہن کے ذمہ کوئی روپیہ یا حق باقی نہ رہا ہے۔</li>
+                            <li><strong>درستگی ریکارڈِ مال و رجسٹری:</strong> سب رجسٹرار آفس، تحصیلدار صاحب و اراضی ریکارڈ سنٹر (PLRA) اس فک الرہن کی روشنی میں ریکارڈ سے بارِ رہن (Charge / Lien) خارج فرمانے کے مجاز ہیں۔</li>
+                        </ol>
+                        ${sigBlock('مرتہن / مجاز آفیسر (واگزار کنندہ)', 'راہن (وصول کنندہ)', true)}
+                    `;
+                }
+            } else if (activeCategory === 'estamp') {
+                const val = Math.max(0, parseFloat(document.getElementById('es_val')?.value) || 0);
+                const deedTypeSel = document.getElementById('es_deed_type');
+                const deedType = deedTypeSel?.value || 'sale';
+                const deedLabel = deedTypeSel?.options[deedTypeSel.selectedIndex]?.text || 'Sale Deed';
+                const isUrban = document.getElementById('es_rate_mode').value === 'urban';
+                const sRate = parseFloat(document.getElementById('es_seller_tax')?.value) || 0;
+                const bRate = parseFloat(document.getElementById('es_buyer_tax')?.value) || 0;
+
+                let stamp = 0;
+                let localTax = 0;
+                let regFee = 0;
+                let plraFee = 0;
+
+                if (deedType === 'sale') {
+                    stamp = Math.round(val * 0.015);
+                    localTax = Math.round(val * 0.01);
+                    regFee = val > 500000 ? 1000 : 500;
+                    plraFee = Math.round(val * 0.002);
+                } else if (deedType === 'gift_heir') {
+                    stamp = Math.round(val * 0.01);
+                    localTax = 0;
+                    regFee = 1000;
+                    plraFee = 1000;
+                } else if (deedType === 'relinquish' || deedType === 'revocation') {
+                    stamp = 3000;
+                    localTax = 0;
+                    regFee = 1000;
+                    plraFee = deedType === 'relinquish' ? 1000 : 0;
+                } else if (deedType === 'mortgage') {
+                    stamp = Math.max(3000, Math.round(val * 0.0025));
+                    localTax = 0;
+                    regFee = 1000;
+                    plraFee = 1000;
+                } else if (deedType === 'agreement' || deedType === 'rent') {
+                    stamp = 3000;
+                } else if (deedType === 'poa_gen') {
+                    stamp = 3000;
+                    regFee = 1000;
+                }
+
+                const tax236C = deedType === 'sale' ? Math.round(val * sRate) : 0;
+                const tax236K = deedType === 'sale' ? Math.round(val * bRate) : 0;
+                const challan32A = stamp + localTax;
+                const grandTotal = challan32A + tax236C + tax236K + regFee + plraFee;
+
+                html = `
+                    <div class="doc-heading-box">مکمل ای-اسٹامپ چالان 32-A و سرکاری ٹیکس ورک شیٹ (پنجاب)</div>
+                    <table class="estamp-table">
+                        <tr><th>ضلع و تحصیل:</th><td>${v('es_loc')}</td><th>موضع / علاقہ و کھیوٹ:</th><td>${v('es_moza')}</td></tr>
+                        <tr><th>قسمِ دستاویز:</th><td class="en-font">${esc(deedLabel)}</td><th>سائل موبائل (OTP):</th><td class="en-font" dir="ltr">${v('es_phone')}</td></tr>
+                        <tr><th>فریق اول (بائع / مقر):</th><td>${v('es_p1')}</td><th>CNIC فریق اول:</th><td class="en-font">${v('es_p1_cnic')}</td></tr>
+                        <tr><th>فریق دوم (مشتری / بحق):</th><td>${v('es_p2')}</td><th>CNIC فریق دوم:</th><td class="en-font">${v('es_p2_cnic')}</td></tr>
+                        <tr><th>طے شدہ مالیت / ڈی سی ویلیو:</th><td colspan="3" class="en-font" style="font-weight:bold;">Rs. ${val.toLocaleString()}/-</td></tr>
+                        <tr><th colspan="4" style="text-align:center; background:#e2e8f0;">تفصیل مدّات چالان 32-A و FBR ٹیکسز</th></tr>
+                        <tr><th>ای-اسٹامپ ڈیوٹی (Head B-02304):</th><td class="en-font font-bold">Rs. ${stamp.toLocaleString()}/-</td><th>${isUrban ? 'TMA ٹیکس (1%)' : 'ضلع کونسل ٹیکس (1%)'}:</th><td class="en-font font-bold">Rs. ${localTax.toLocaleString()}/-</td></tr>
+                        <tr style="background:#fef3c7;"><th>کل چالان 32-A رقم (BOP Deposit):</th><td colspan="3" class="en-font" style="font-weight:bold; font-size:18px;">Rs. ${challan32A.toLocaleString()}/-</td></tr>
+                        <tr><th>FBR 236C بائع (${(sRate * 100).toFixed(1)}%):</th><td class="en-font font-bold">Rs. ${tax236C.toLocaleString()}/-</td><th>FBR 236K خریدار (${(bRate * 100).toFixed(1)}%):</th><td class="en-font font-bold">Rs. ${tax236K.toLocaleString()}/-</td></tr>
+                        <tr><th>تخمینی رجسٹریشن فیس:</th><td class="en-font font-bold">Rs. ${regFee.toLocaleString()}/-</td><th>تخمینی PLRA / اراضی ریکارڈ فیس:</th><td class="en-font font-bold">Rs. ${plraFee.toLocaleString()}/-</td></tr>
+                        <tr style="background:#dcfce7;"><th>مجموعی سرکاری اخراجات (کل میزان):</th><td colspan="3" class="en-font" style="font-size:20px; font-weight:bold;">Rs. ${grandTotal.toLocaleString()}/-</td></tr>
+                        <tr><th>شرائط و بینک ہدایات:</th><td colspan="3">${v('es_note')}</td></tr>
+                    </table>
+                    <div style="margin-top:10px; font-size:15px; line-height:1.8; border:1px dashed #64748b; padding:6px 10px; border-radius:6px;">
+                        <strong>اقرارِ سائل:</strong> تصدیق کرتا ہوں کہ چالان 32-A کے لیے درج کردہ تمام کوائف (CNIC، موبائل نمبر، موضع اور ڈی سی ویلیو) ریکارڈ کے مطابق درست ہیں۔ اگر کوئی ٹیکس یا ڈی سی ریٹ فرق نکلا تو اضافی رقم جمع کروانے کا پابند ہوں گا۔
+                        <div style="display:flex; justify-content:space-between; margin-top:12px;">
+                            <span><strong>دستخط درخواست گزار:</strong> ___________________</span>
+                            <span><strong>تاریخ:</strong> <span class="en-font">${new Date().toLocaleDateString('en-GB')}</span></span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            body.innerHTML = html;
+        }
+
+        function saveCurrentDoc(notice = true) {
+            const html = document.getElementById('docPreview')?.innerHTML || '';
+            localStorage.setItem(`saved_waseeqa_${activeCategory}_html`, html);
+            if (notice) showToast('💾 وثیقہ محفوظ ہو گیا!');
+        }
+        function copyCurrentDoc() {
+            const txt = document.getElementById('docPreview')?.innerText || '';
+            navigator.clipboard.writeText(txt).then(() => showToast('✔ مکمل متن کاپی ہو گیا!')).catch(() => showToast('کاپی میں دشواری آئی'));
+        }
+        function resetCurrentCategory() {
+            const panel = document.getElementById('panel-' + activeCategory);
+            if (panel) {
+                panel.querySelectorAll('input, textarea').forEach(el => {
+                    if (!el.classList.contains('date-auto') && el.defaultValue === '') el.value = '';
+                });
+                panel.querySelectorAll('select').forEach(s => { s.selectedIndex = 0; });
+                if (window.mrhFillAllDatesWithToday) {
+                    window.mrhFillAllDatesWithToday(panel, { silent: true });
+                }
+            }
+            if (activeCategory === 'sale' && typeof toggleSalePayMode === 'function') {
+                toggleSalePayMode();
+            }
+            localStorage.removeItem(`saved_waseeqa_${activeCategory}_html`);
+            renderDoc(true);
+            showToast('🔄 موجودہ فارم صاف ہو گیا');
+        }
+
+        window.__mrhOnNewCase = function () {
+            document.querySelectorAll('.cat-panel').forEach(panel => {
+                panel.querySelectorAll('input, textarea').forEach(el => {
+                    if (!el.classList.contains('date-auto') && el.defaultValue === '') el.value = '';
+                });
+                panel.querySelectorAll('select').forEach(s => { s.selectedIndex = 0; });
+            });
+            extraParties = { p1: [], p2: [], w: [] };
+            localStorage.removeItem(WASEEQA_EXTRA_PARTIES_KEY);
+            renderExtraPartiesUI();
+            Object.keys(localStorage).forEach(k => {
+                if (k.startsWith('saved_waseeqa_')) localStorage.removeItem(k);
+            });
+            if (window.mrhFillAllDatesWithToday) {
+                window.mrhFillAllDatesWithToday(document, { silent: true });
+            }
+            if (activeCategory === 'sale' && typeof toggleSalePayMode === 'function') {
+                toggleSalePayMode();
+            }
+            renderDoc(true);
+            showToast('🆕 نیا کیس شروع کر دیا گیا');
+        };
+
+        function fillWaseeqaClientByRole(c, role) {
+            const p = activeCategoryPrefix();
+            const mapObj = getCategoryPartyFieldMap(p);
+            if (!mapObj) return;
+            const r = role || 'party1';
+            if (r === 'party1' || r === 'party2') {
+                const targetFields = r === 'party1' ? mapObj.p1 : mapObj.p2;
+                if (targetFields[0] && document.getElementById(targetFields[0])) document.getElementById(targetFields[0]).value = c.fullName || '';
+                if (targetFields[1] && document.getElementById(targetFields[1])) document.getElementById(targetFields[1]).value = c.cnic || '';
+                if (targetFields[2] && document.getElementById(targetFields[2])) document.getElementById(targetFields[2]).value = c.address || '';
+                if (p === 'es' && r === 'party1' && document.getElementById('es_phone')) document.getElementById('es_phone').value = c.phone || '';
+                if (p === 'sl' && c.moza && document.getElementById('sl_moza') && !document.getElementById('sl_moza').value.trim()) document.getElementById('sl_moza').value = c.moza;
+                renderDoc(true);
+                showToast(`✔ "${c.fullName || ''}" کو ${r === 'party1' ? 'فریقِ اول' : 'فریقِ دوم'} میں پُر کر دیا گیا!`);
+            } else if (r === 'witness1' || r === 'witness2') {
+                const wIdx = r === 'witness1' ? 0 : 1;
+                const combined = [c.fullName || '', c.cnic ? `CNIC: ${c.cnic}` : ''].filter(Boolean).join(' — ');
+                const wId = mapObj.w && mapObj.w[wIdx];
+                if (wId && document.getElementById(wId)) {
+                    document.getElementById(wId).value = combined;
+                    renderDoc(true);
+                    showToast(`✔ "${c.fullName || ''}" کو گواہ ${wIdx + 1} میں پُر کر دیا گیا!`);
+                } else {
+                    extraParties.w.push({ name: c.fullName || '', cnic: c.cnic || '' });
+                    saveExtraParties();
+                    renderExtraPartiesUI();
+                    renderDoc(true);
+                    showToast(`✔ "${c.fullName || ''}" کو اضافی گواہ میں شامل کر دیا گیا!`);
+                }
+            }
+        }
+
+        window.onload = function () {
+            loadStampMargins();
+            loadExtraParties();
+            if (window.mrhFillAllDatesWithToday) {
+                window.mrhFillAllDatesWithToday(document, { onlyIfEmpty: true, silent: true });
+            } else {
+                const now = new Date();
+                const dd = String(now.getDate()).padStart(2, '0');
+                const mm = String(now.getMonth() + 1).padStart(2, '0');
+                const today = `${dd}-${mm}-${now.getFullYear()}`;
+                document.querySelectorAll('.date-auto').forEach(el => { if (!el.value) el.value = today; });
+            }
+            const urlCat = new URLSearchParams(window.location.search).get('cat');
+            if (urlCat && document.getElementById('panel-' + urlCat)) {
+                switchCategory(urlCat);
+            } else {
+                toggleStampMode();
+                renderDoc();
+            }
+            renderCompanyFooter();
+
+            const preview = document.getElementById('docPreview');
+            if (preview) {
+                preview.addEventListener('input', () => {
+                    isUserEdited = true;
+                    clearTimeout(autoSaveTimer);
+                    autoSaveTimer = setTimeout(() => saveCurrentDoc(false), 300);
+                });
+            }
+            window.addEventListener('storage', e => { if (e.key && e.key.startsWith('hub_')) renderCompanyFooter(); });
+            window.addEventListener('message', e => {
+                if (!e.data) return;
+                if (e.data.action === 'SYNC_COMPANY_CONTACT') renderCompanyFooter();
+                if (e.data.action === 'SAVE_TEXT') saveCurrentDoc(true);
+                if (e.data.action === 'TOGGLE_DRAFT') toggleDraftMode();
+                if (e.data.action === 'LOAD_TEMPLATE' && e.data.content) {
+                    const p = document.getElementById('docPreview');
+                    if (p) {
+                        p.innerHTML = e.data.content;
+                        isUserEdited = true;
+                        saveCurrentDoc(false);
+                        showToast(`📚 ٹیمپلیٹ "${e.data.title || ''}" لوڈ ہو گیا`);
+                    }
+                }
+                if (e.data.action === 'FILL_CLIENT_PROFILE' && e.data.client) {
+                    fillWaseeqaClientByRole(e.data.client, e.data.role || 'party1');
+                }
+                if (e.data.action === 'FILL_CLIENT_PROFILE_ROLE' && e.data.client && e.data.role) {
+                    window.__mrhHandledRoleFill = true;
+                    setTimeout(() => { window.__mrhHandledRoleFill = false; }, 120);
+                    fillWaseeqaClientByRole(e.data.client, e.data.role);
+                }
+            });
+        };
+    </script>
+<script src="assets/smart-urdu.js"></script>
+</body>
+</html>

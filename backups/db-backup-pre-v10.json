@@ -1,0 +1,2327 @@
+{
+  "exported_at": "2026-11-13T08:38:30.725Z",
+  "portal": "DEED WRITER | وثیقہ نویس",
+  "data": {
+    "users": [
+      {
+        "id": "usr-admin-1",
+        "email": "admin@mujahidayub.com",
+        "password": "admin123",
+        "full_name": "Mujahid Ayub (Super Admin)",
+        "mobile": "+92 300 1234567",
+        "business_name": "Mujahid Ayub Enterprises",
+        "address": "Executive Chambers, Lahore",
+        "role": "super_admin",
+        "status": "active",
+        "created_at": "2026-01-01T00:00:00Z"
+      },
+      {
+        "id": "usr-vendor-1",
+        "email": "vendor@tariqlaw.com",
+        "password": "vendor123",
+        "full_name": "Advocate Malik Tariq Mahmood",
+        "mobile": "+92 321 9876543",
+        "business_name": "Tariq Mahmood & Co. Law Chambers",
+        "address": "High Court Bar Plaza, Lahore",
+        "role": "vendor",
+        "status": "active",
+        "vendor_code": "V001",
+        "package_id": "pkg-standard",
+        "package_name": "Standard Chamber",
+        "package_start_date": "2026-02-01",
+        "package_expiry_date": "2026-12-31",
+        "max_documents": 100,
+        "used_documents": 18,
+        "created_at": "2026-02-01T10:00:00Z",
+        "approved_at": "2026-02-01T10:00:00Z",
+        "approved_by": "Mujahid Ayub (Super Admin)",
+        "current_subscription_id": "sub-seed-v001",
+        "payment_status": "Paid",
+        "allow_pdf_download": true,
+        "allow_print": true,
+        "allow_saved_documents": true,
+        "package_status": "active"
+      },
+      {
+        "id": "usr-vendor-2",
+        "email": "pending@kamran.com",
+        "password": "pending123",
+        "full_name": "Kamran Ali Qureshi",
+        "mobile": "+92 333 5558899",
+        "business_name": "Kamran Real Estate & Documentation Services",
+        "address": "Commercial Market, Karachi",
+        "role": "vendor",
+        "status": "pending",
+        "vendor_code": "V002",
+        "created_at": "2026-11-08T14:30:00Z",
+        "package_status": "none"
+      },
+      {
+        "id": "usr-vendor-3",
+        "email": "noman@bashirlaw.com",
+        "password": "vendor123",
+        "full_name": "Advocate Noman Bashir",
+        "mobile": "+92 301 4443322",
+        "business_name": "Bashir & Sons Legal Associates",
+        "address": "District Courts Complex, Faisalabad",
+        "role": "vendor",
+        "status": "pending",
+        "vendor_code": "V003",
+        "created_at": "2026-11-08T18:00:00Z",
+        "package_status": "none"
+      },
+      {
+        "id": "usr-vendor-4",
+        "email": "sheikh@consultancy.pk",
+        "password": "vendor123",
+        "full_name": "Asadullah Sheikh",
+        "mobile": "+92 345 7776655",
+        "business_name": "Sheikh Legal & Tax Consultancy",
+        "address": "Saddar, Rawalpindi",
+        "role": "vendor",
+        "status": "suspended",
+        "vendor_code": "V004",
+        "package_id": "pkg-basic",
+        "package_name": "Basic Vendor",
+        "package_start_date": "2026-01-01",
+        "package_expiry_date": "2026-02-01",
+        "max_documents": 25,
+        "used_documents": 25,
+        "admin_notes": "Account suspended due to quota exhaustion and renewal pending.",
+        "created_at": "2026-01-01T12:00:00Z",
+        "current_subscription_id": "sub-seed-v004",
+        "payment_status": "Paid",
+        "package_status": "expired"
+      },
+      {
+        "id": "usr-vendor-5",
+        "email": "farhan@apexdocs.com",
+        "password": "vendor123",
+        "full_name": "Farhan Akhtar",
+        "mobile": "+92 312 9998877",
+        "business_name": "Apex Documentation Centre",
+        "address": "Katchery Road, Multan",
+        "role": "vendor",
+        "status": "rejected",
+        "vendor_code": "V005",
+        "admin_notes": "Business license registration certificate was unverified.",
+        "created_at": "2026-11-07T09:00:00Z",
+        "package_status": "none"
+      }
+    ],
+    "packages": [
+      {
+        "id": "pkg-basic",
+        "name": "Basic Vendor",
+        "name_ur": "بیسک وینڈر پیکج",
+        "tier_type": "basic",
+        "description": "For independent practitioners and small business documentation.",
+        "description_ur": "انفرادی وکلاء اور چھوٹے کاروباری افراد کے لیے موزوں۔",
+        "duration_type": "monthly",
+        "duration_days": 30,
+        "max_documents": 25,
+        "price_amount": 3500,
+        "price_pkr": "Rs. 3,500",
+        "popular": false,
+        "is_active": true,
+        "allow_pdf_download": true,
+        "allow_print": true,
+        "allow_saved_documents": true,
+        "export_allowed": true,
+        "allow_clause_library": true,
+        "allowed_category_ids": [
+          "cat-affidavits",
+          "cat-tenancy"
+        ],
+        "allowed_subcategory_ids": [
+          "sub-aff-general",
+          "sub-aff-lost",
+          "sub-ten-res"
+        ],
+        "features": [
+          "25 Legal Documents per Month",
+          "Affidavits & Notices templates",
+          "Vendor-Wise Serial Sequence",
+          "Standard PDF & Print Export",
+          "Urdu & English support"
+        ],
+        "features_ur": [
+          "25 قانونی مسودات ماہانہ",
+          "بیان حلفی و قانونی نوٹسز ٹیمپلیٹس",
+          "منفرد وینڈر سیریل نمبر سسٹم",
+          "پی ڈی ایف اور پرنٹ ایکسپورٹ",
+          "اردو و انگریزی مکمل سپورٹ"
+        ]
+      },
+      {
+        "id": "pkg-standard",
+        "name": "Standard Chamber",
+        "name_ur": "اسٹینڈرڈ چیمبر پیکج",
+        "tier_type": "standard",
+        "description": "For growing law chambers, corporate consultants, and deed writers.",
+        "description_ur": "لا چیمبرز، کنسلٹنٹس اور وثیقہ نویسوں کے لیے موزوں ترین۔",
+        "duration_type": "custom",
+        "duration_days": 60,
+        "max_documents": 100,
+        "price_amount": 8500,
+        "price_pkr": "Rs. 8,500",
+        "popular": true,
+        "is_active": true,
+        "allow_pdf_download": true,
+        "allow_print": true,
+        "allow_saved_documents": true,
+        "export_allowed": true,
+        "allow_clause_library": true,
+        "allowed_category_ids": [
+          "cat-affidavits",
+          "cat-tenancy",
+          "cat-contracts",
+          "cat-notices"
+        ],
+        "allowed_subcategory_ids": [
+          "sub-aff-general",
+          "sub-aff-bayana",
+          "sub-aff-lost",
+          "sub-aff-undertaking",
+          "sub-ten-res",
+          "sub-ten-com",
+          "sub-con-part",
+          "sub-con-sale",
+          "sub-not-rec",
+          "sub-not-evict"
+        ],
+        "features": [
+          "100 Legal Documents / 60 Days",
+          "Tenancy & Commercial Lease Deeds",
+          "Contract & Partnership Agreements",
+          "Vendor-Wise Serial Number Lock",
+          "Priority Admin Approval & Support"
+        ],
+        "features_ur": [
+          "100 قانونی مسودات برائے 60 ایام",
+          "کرایہ نامہ و کمرشل لیز ڈیڈز",
+          "کاروباری معاہدات و پارٹنرشپ ڈیڈ",
+          "محفوظ وینڈر وائز سیریل نمبر",
+          "ترجیحی ایڈمن سپورٹ"
+        ]
+      },
+      {
+        "id": "pkg-premium",
+        "name": "Premium Enterprise",
+        "name_ur": "پریمیم انٹرپرائز پیکج",
+        "tier_type": "premium",
+        "description": "Unlimited capacity for established corporate firms and high-volume vendor networks.",
+        "description_ur": "بڑے کارپوریٹ اداروں اور ہائی والیوم وینڈر نیٹ ورکس کے لیے۔",
+        "duration_type": "yearly",
+        "duration_days": 365,
+        "max_documents": 1000,
+        "price_amount": 25000,
+        "price_pkr": "Rs. 25,000",
+        "popular": false,
+        "is_active": true,
+        "allow_pdf_download": true,
+        "allow_print": true,
+        "allow_saved_documents": true,
+        "export_allowed": true,
+        "allow_clause_library": true,
+        "allowed_category_ids": [
+          "cat-affidavits",
+          "cat-tenancy",
+          "cat-contracts",
+          "cat-notices",
+          "cat-poa"
+        ],
+        "allowed_subcategory_ids": [
+          "sub-aff-general",
+          "sub-aff-bayana",
+          "sub-aff-lost",
+          "sub-aff-undertaking",
+          "sub-ten-res",
+          "sub-ten-com",
+          "sub-ten-evict",
+          "sub-con-part",
+          "sub-con-sale",
+          "sub-con-serv",
+          "sub-con-nda",
+          "sub-not-rec",
+          "sub-not-def",
+          "sub-not-evict",
+          "sub-poa-gen",
+          "sub-poa-spec"
+        ],
+        "features": [
+          "1,000 Documents / Annual License",
+          "Full Access to All 50+ Legal Templates",
+          "High Court Pleadings & Injunctions",
+          "Dedicated Serial Number Range",
+          "Court PDF & Print Export",
+          "24/7 Priority Support"
+        ],
+        "features_ur": [
+          "1,000 مسودات سالانہ لائسنس",
+          "تمام 50+ قانونی فارمز تک رسائی",
+          "ہائی کورٹ بیانات و حکم امتناعی",
+          "مخصوص وینڈر سیریل رینج",
+          "کورٹ پی ڈی ایف و پرنٹ ایکسپورٹ",
+          "24/7 سپیشل سپورٹ"
+        ]
+      }
+    ],
+    "subscriptions": [
+      {
+        "id": "sub-seed-v001",
+        "vendor_id": "usr-vendor-1",
+        "vendor_name": "Advocate Malik Tariq Mahmood",
+        "vendor_code": "V001",
+        "package_id": "pkg-standard",
+        "package_name": "Standard Chamber",
+        "package_name_ur": "اسٹینڈرڈ چیمبر پیکج",
+        "duration_type": "custom",
+        "duration_days": 334,
+        "start_date": "2026-02-01",
+        "end_date": "2026-12-31",
+        "max_documents": 100,
+        "original_price": 8500,
+        "discount_amount": 0,
+        "final_amount": 8500,
+        "status": "active",
+        "action_type": "seed",
+        "admin_notes": "Initial verified chamber subscription.",
+        "assigned_by": "Mujahid Ayub (Super Admin)",
+        "allow_pdf_download": true,
+        "allow_print": true,
+        "allow_saved_documents": true,
+        "export_allowed": true,
+        "created_at": "2026-02-01T10:00:00Z"
+      },
+      {
+        "id": "sub-seed-v004",
+        "vendor_id": "usr-vendor-4",
+        "vendor_name": "Asadullah Sheikh",
+        "vendor_code": "V004",
+        "package_id": "pkg-basic",
+        "package_name": "Basic Vendor",
+        "package_name_ur": "بیسک وینڈر پیکج",
+        "duration_type": "monthly",
+        "duration_days": 31,
+        "start_date": "2026-01-01",
+        "end_date": "2026-02-01",
+        "max_documents": 25,
+        "used_documents_at_end": 25,
+        "original_price": 3500,
+        "discount_amount": 0,
+        "final_amount": 3500,
+        "status": "expired",
+        "action_type": "seed",
+        "admin_notes": "Initial package expired; renewal awaiting.",
+        "assigned_by": "Mujahid Ayub (Super Admin)",
+        "allow_pdf_download": true,
+        "allow_print": true,
+        "allow_saved_documents": true,
+        "export_allowed": true,
+        "created_at": "2026-01-01T12:00:00Z"
+      }
+    ],
+    "payments": [
+      {
+        "id": "pay-seed-v001",
+        "subscription_id": "sub-seed-v001",
+        "vendor_id": "usr-vendor-1",
+        "vendor_name": "Advocate Malik Tariq Mahmood",
+        "vendor_code": "V001",
+        "package_id": "pkg-standard",
+        "package_name": "Standard Chamber",
+        "original_price": 8500,
+        "discount_amount": 0,
+        "final_amount": 8500,
+        "paid_amount": 8500,
+        "remaining_amount": 0,
+        "payment_method": "Bank Transfer",
+        "transaction_reference": "TXN-MAE-2026-001",
+        "payment_date": "2026-02-01",
+        "payment_status": "Paid",
+        "confirmed_by": "Mujahid Ayub (Super Admin)",
+        "confirmed_at": "2026-02-01T10:05:00Z",
+        "admin_notes": "Confirmed initial bank deposit.",
+        "created_at": "2026-02-01T10:00:00Z"
+      },
+      {
+        "id": "pay-seed-v004",
+        "subscription_id": "sub-seed-v004",
+        "vendor_id": "usr-vendor-4",
+        "vendor_name": "Asadullah Sheikh",
+        "vendor_code": "V004",
+        "package_id": "pkg-basic",
+        "package_name": "Basic Vendor",
+        "original_price": 3500,
+        "discount_amount": 0,
+        "final_amount": 3500,
+        "paid_amount": 3500,
+        "remaining_amount": 0,
+        "payment_method": "Cash",
+        "payment_date": "2026-01-01",
+        "payment_status": "Paid",
+        "confirmed_by": "Mujahid Ayub (Super Admin)",
+        "confirmed_at": "2026-01-01T12:00:00Z",
+        "created_at": "2026-01-01T12:00:00Z"
+      }
+    ],
+    "renewal_requests": [],
+    "status_history": [],
+    "notifications": [],
+    "categories": [
+      {
+        "id": "cat-affidavits",
+        "name": "Court Pleadings & Affidavits",
+        "name_ur": "عدالتی بیانات و حلف نامے",
+        "icon": "Scale",
+        "description": "Oath Commissioner affidavits, stay injunctions, and civil court statements.",
+        "description_ur": "اوتھ کمشنر تصدیق شدہ حلف نامے، اسٹے آرڈر اور جواب دعویٰ۔",
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "id": "cat-tenancy",
+        "name": "Tenancy & Property Deeds",
+        "name_ur": "کرایہ نامہ و دستاویزات جائیداد",
+        "icon": "Building",
+        "description": "Commercial tenancy, residential lease, bayana agreement, and possession deeds.",
+        "description_ur": "کمرشل و رہائشی کرایہ نامہ، اقرار نامہ بیعانہ اور قبضہ نامہ۔",
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "id": "cat-contracts",
+        "name": "Contracts & Agreements",
+        "name_ur": "کاروباری معاہدات و پارٹنرشپ",
+        "icon": "FileText",
+        "description": "Commercial sales, partnership deeds, NDAs, and service level agreements.",
+        "description_ur": "کاروباری خریدو فروخت، پارٹنرشپ ڈیڈ اور رازداری کے اقرار نامے۔",
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "id": "cat-notices",
+        "name": "Legal Notices of Demand",
+        "name_ur": "قانونی نوٹسز برائے وصولی واجبات",
+        "icon": "AlertCircle",
+        "description": "Pre-litigation recovery notice under Contract Act, eviction notices, and breach warnings.",
+        "description_ur": "بقایاجات کی وصولی، مکان خالی کرانے کا نوٹس اور وارننگ نوٹسز۔",
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "id": "cat-poa",
+        "name": "Powers of Attorney (POA)",
+        "name_ur": "مختار نامہ عام و خاص",
+        "icon": "FileCheck",
+        "description": "General and special powers of attorney for property and court representation.",
+        "description_ur": "مختار نامہ عام (General POA) اور خاص برائے جائیداد و عدالت۔",
+        "sort_order": 5,
+        "is_active": true
+      }
+    ],
+    "subcategories": [
+      {
+        "id": "sub-aff-general",
+        "category_id": "cat-affidavits",
+        "name": "General Oath Affidavit",
+        "name_ur": "عمومی بیانِ حلفی (General Affidavit)",
+        "description": "Standard affidavit under Oath Act for official and court submissions.",
+        "description_ur": "اوتھ ایکٹ کے تحت عام عدالتی و سرکاری مقاصد کے لیے تصدیق شدہ بیانِ حلفی۔",
+        "icon": "Scale",
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "id": "sub-ten-res",
+        "category_id": "cat-tenancy",
+        "name": "Residential Rent Agreement",
+        "name_ur": "معاہدہ کرایہ داری برائے رہائشی مکان / فلیٹ",
+        "description": "Comprehensive 11-month lease agreement with security deposit and maintenance clauses.",
+        "description_ur": "رہائشی مکان، فلیٹ یا پورشن کا 11 ماہ کا قانونی معاہدہ کرایہ داری۔",
+        "icon": "Building",
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "id": "sub-con-part",
+        "category_id": "cat-contracts",
+        "name": "Partnership Deed (Partnership Act 1932)",
+        "name_ur": "معاہدہ شراکت داری (Partnership Deed)",
+        "description": "Form C registration deed specifying profit/loss ratios, banking, and dissolution.",
+        "description_ur": "پارٹنرشپ ایکٹ 1932 کے تحت شراکت داری، منافع و نقصان کا باضابطہ معاہدہ۔",
+        "icon": "Users",
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "id": "sub-not-rec",
+        "category_id": "cat-notices",
+        "name": "Legal Demand Notice for Payment Recovery",
+        "name_ur": "قانونی نوٹس برائے وصولی واجبات و رقم",
+        "description": "Formal 14-day legal notice under Contract Act before civil suit filing.",
+        "description_ur": "واجب الادا رقم کی ادائیگی کے لیے 14 روزہ باضابطہ عدالتی قانونی نوٹس۔",
+        "icon": "AlertCircle",
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "id": "sub-poa-gen",
+        "category_id": "cat-poa",
+        "name": "General Power of Attorney (Mukhtar Nama Aam)",
+        "name_ur": "مختار نامہ عام (General POA)",
+        "description": "Broad executive authority to manage properties, bank accounts, and representations.",
+        "description_ur": "جائیداد کے جملہ اختیارات، منتقلی اور دیکھ بھال کے لیے مختار نامہ عام۔",
+        "icon": "FileCheck",
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "id": "sub-aff-bayana",
+        "category_id": "cat-affidavits",
+        "name": "Bayana & Property Affidavit",
+        "name_ur": "بیانِ حلفی برائے بیعانہ و منتقلی جائیداد",
+        "description": "Affidavit affirming earnest money payment and title ownership.",
+        "description_ur": "جائیداد کی خرید و فروخت پر بیعانہ کی ادائیگی اور حق ملکیت کا حلف نامہ۔",
+        "icon": "Building",
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "id": "sub-ten-com",
+        "category_id": "cat-tenancy",
+        "name": "Commercial Shop / Office Lease",
+        "name_ur": "معاہدہ کرایہ داری دکان و تجارتی دفتر",
+        "description": "Commercial tenancy with goodwill, rent revision, and operational covenants.",
+        "description_ur": "تجارتی پلازہ، دکان یا کارپوریٹ دفتر کا تفصیلی کاروباری لیز ایگریمنٹ۔",
+        "icon": "Briefcase",
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "id": "sub-con-sale",
+        "category_id": "cat-contracts",
+        "name": "Agreement to Sell Immovable Property",
+        "name_ur": "اقرار نامہ بیعانہ و معاہدہ فروخت جائیداد",
+        "description": "Binding property sale agreement with payment milestones and default remedies.",
+        "description_ur": "اراضی یا مکان کی خرید و فروخت پر بیعانہ کی ادائیگی اور رجسٹری کی تاریخ کا اقرار نامہ۔",
+        "icon": "Building",
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "id": "sub-not-def",
+        "category_id": "cat-notices",
+        "name": "Defamation Notice (Defamation Ordinance)",
+        "name_ur": "قانونی نوٹس برائے ہتکِ عزت",
+        "description": "Notice demanding unconditional apology and damages for false allegations.",
+        "description_ur": "بے بنیاد الزامات اور شہرت کو نقصان پہنچانے پر معافی اور ہرجانے کا قانونی نوٹس۔",
+        "icon": "Scale",
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "id": "sub-poa-spec",
+        "category_id": "cat-poa",
+        "name": "Special Power of Attorney (Mukhtar Nama Khas)",
+        "name_ur": "مختار نامہ خاص برائے مخصوص جائیداد / عدالت",
+        "description": "Specific representation mandate limited to court appearances or one property deed.",
+        "description_ur": "کسی ایک مخصوص پلاٹ یا عدالتی مقدمے میں پیروی کے لیے مختار نامہ خاص۔",
+        "icon": "FileText",
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "id": "sub-aff-lost",
+        "category_id": "cat-affidavits",
+        "name": "Lost Documents / CNIC Affidavit",
+        "name_ur": "بیانِ حلفی گمشدگی دستاویزات و شناختی کارڈ",
+        "description": "Affidavit for lost educational degrees, property deeds, or CNIC replacement.",
+        "description_ur": "تعلیمی اسناد، گاڑی کے کاغذات یا قومی شناختی کارڈ کی گمشدگی پر بیانِ حلفی۔",
+        "icon": "AlertCircle",
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "id": "sub-ten-evict",
+        "category_id": "cat-tenancy",
+        "name": "Tenancy Termination & Vacating Deed",
+        "name_ur": "تخلیہ مکان و خاتمہ کرایہ داری اقرار نامہ",
+        "description": "Settlement deed on lease expiry with utility clearance and deposit refund.",
+        "description_ur": "کرایہ داری کے خاتمے پر کلیئرنس اور سیکیورٹی واپسی کی تحریر۔",
+        "icon": "FileText",
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "id": "sub-con-serv",
+        "category_id": "cat-contracts",
+        "name": "Business Service Level Agreement",
+        "name_ur": "کاروباری سروسز و کنسلٹنسی معاہدہ",
+        "description": "Professional independent consultancy and outsourcing master agreement.",
+        "description_ur": "پیشہ ورانہ خدمات، سافٹ ویئر یا کنسلٹنسی کی فراہمی کا تجارتی معاہدہ۔",
+        "icon": "Briefcase",
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "id": "sub-not-evict",
+        "category_id": "cat-notices",
+        "name": "Eviction Notice under Rent Restriction Law",
+        "name_ur": "قانونی نوٹس برائے بے دخلی کرایہ دار",
+        "description": "Formal statutory eviction notice for non-payment of rent or expiry of lease.",
+        "description_ur": "کرایہ کی عدم ادائیگی یا مدت مکمل ہونے پر کرایہ دار کو مکان خالی کرنے کا نوٹس۔",
+        "icon": "Building",
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "id": "sub-aff-undertaking",
+        "category_id": "cat-affidavits",
+        "name": "Solemn Undertaking & Guarantee",
+        "name_ur": "حلفیہ اقرار نامہ و ضمانت نامہ",
+        "description": "Legal undertaking bond for employment, departmental or institutional sureties.",
+        "description_ur": "ملازمت، حکومتی یا مالی ضمانت کے لیے باقاعدہ انڈر ٹیکنگ بانڈ۔",
+        "icon": "Shield",
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "id": "sub-con-nda",
+        "category_id": "cat-contracts",
+        "name": "Non-Disclosure & Confidentiality Agreement (NDA)",
+        "name_ur": "معاہدہ رازداری کاروباری معلومات (NDA)",
+        "description": "Protecting proprietary commercial data, trade secrets, and trade partners.",
+        "description_ur": "کاروباری راز اور کسٹمر لسٹ کے تحفظ کے لیے یک طرفہ یا دو طرفہ این ڈی اے معاہدہ۔",
+        "icon": "Shield",
+        "sort_order": 4,
+        "is_active": true
+      }
+    ],
+    "documents": [],
+    "serial_trackers": [
+      {
+        "vendor_id": "usr-vendor-1",
+        "vendor_code": "V001",
+        "last_sequence": 18,
+        "updated_at": "2026-11-13T08:38:30.724Z"
+      },
+      {
+        "vendor_id": "usr-vendor-4",
+        "vendor_code": "V004",
+        "last_sequence": 25,
+        "updated_at": "2026-11-13T08:38:30.724Z"
+      }
+    ],
+    "admin_logs": [
+      {
+        "id": "log-1",
+        "admin_name": "System Initializer",
+        "action": "PORTAL_BOOTSTRAP",
+        "target_type": "SYSTEM",
+        "details": "Initialized Mujahid Ayub Enterprises portal with Stage 1 security protocols.",
+        "timestamp": "2026-11-13T08:38:30.724Z"
+      }
+    ],
+    "settings": {
+      "portal_name": "DEED WRITER",
+      "portal_name_ur": "وثیقہ نویس",
+      "contact_phone": "+92 (300) 1234567",
+      "contact_email": "info@mujahidayub.com",
+      "address": "Commercial Chambers Plaza, Suite 402, Main Boulevard, Lahore & Karachi, Pakistan",
+      "address_ur": "کمرشل چیمبرز پلازہ، سویٹ 402، مین بلیوارڈ، لاہور و کراچی، پاکستان",
+      "announcement_text": "Official DEED WRITER (وثیقہ نویس) Portal by Mujahid Ayub Enterprises is live. Legal drafting and vendor management active.",
+      "announcement_text_ur": "مجاہد ایوب انٹرپرائزز کا آفیشل وثیقہ نویس (DEED WRITER) پورٹل فعال ہے۔ تمام رجسٹرڈ وینڈرز لاگ ان کر سکتے ہیں۔",
+      "announcement_active": true,
+      "updated_at": "2026-11-13T08:38:30.722Z"
+    },
+    "templates": [
+      {
+        "id": "tpl-aff-general",
+        "category_id": "cat-affidavits",
+        "subcategory_id": "sub-aff-general",
+        "title": "General Oath Affidavit (Judicial & Official)",
+        "title_ur": "عمومی بیانِ حلفی (برائے سرکاری و عدالتی مقاصد)",
+        "description": "Standard judicial affidavit under the Oaths Act 1873 for official verification and submission.",
+        "description_ur": "اوتھ ایکٹ 1873 کے تحت عمومی عدالتی و سرکاری مقاصد کے لیے تصدیق شدہ بیانِ حلفی۔",
+        "language": "ur",
+        "version": 1,
+        "is_active": true,
+        "fixed_legal_text": "روبرو جناب اوتھ کمشنر / مجسٹریٹ صاحب، علاقہ مجسٹریٹ، پاکستان\n\nبیانِ حلفی\n(زیر دفعہ اوتھ ایکٹ 1873)\n\nمنکہ {{person_name}} ولد/زوجہ {{father_name}}، شناختی کارڈ نمبر {{cnic}}، مذہب {{religion}}، موبائل نمبر {{mobile}}، ساکن {{address}} کا/کی ہوں۔\n\nحلفاً و بصدقِ دل اقرار و بیان درج ذیل کرتا/کرتی ہوں:\n\n1۔ یہ کہ من محلف مندرجہ بالا پتہ کا مستقل و قانونی رہائشی ہے اور پاکستان کا بنیادی شہری ہے۔\n\n2۔ یہ کہ یہ بیان حلفی برائے {{purpose}} حلفاً مرتب کر کے تصدیق کے لیے پیش کیا جا رہا ہے۔\n\n3۔ یہ کہ من محلف حلفاً بیان کرتا ہے کہ {{declaration_statement}}۔\n\n4۔ یہ کہ اس حلف نامے میں درج تمام بیانات اور کوائف میرے ذاتی علم و فہم کے مطابق بالکل سچ اور درست ہیں اور اس میں کوئی امر واقعہ مخفی یا خلافِ واقع نہ رکھا گیا ہے۔\n\nاگر اس بیان حلفی کا کوئی حصہ یا مندرجات خلافِ واقعہ ثابت ہوں تو من محلف کے خلاف پاکستان پینل کوڈ کی متعلقہ دفعات کے تحت تادیبی و قانونی کارروائی عمل میں لائی جا سکتی ہے۔\n\nالمحلف: {{person_name}}\nولدیت/زوجیت: {{father_name}}\nشناختی کارڈ نمبر: {{cnic}}\nدستخط / نشان انگوٹھا: ________________________\nتاریخ اجرا: {{date}}\n\nتصدیق برائے اوتھ کمشنر:\nتصدیق کی جاتی ہے کہ آج بمقام چیمبر من محلف نے روبرو میرے حلفاً بیان کیا اور اپنے دستخط / نشان انگوٹھا ثبت کیے۔ فقرہ نمبر 1 تا 4 کی تصدیق کی جاتی ہے۔\nدستخط و مہر اوتھ کمشنر: ________________________",
+        "fields": [
+          {
+            "id": "f-name",
+            "label": "Deponent Full Name",
+            "label_ur": "نام محلف (مکمل نام)",
+            "field_type": "name",
+            "placeholder_key": "person_name",
+            "placeholder": "e.g. Muhammad Aslam",
+            "placeholder_ur": "مثلاً: محمد اسلم",
+            "required": true
+          },
+          {
+            "id": "f-father",
+            "label": "Father / Husband Name",
+            "label_ur": "ولدیت یا زوجیت",
+            "field_type": "father_name",
+            "placeholder_key": "father_name",
+            "placeholder": "e.g. Abdul Rasheed",
+            "placeholder_ur": "مثلاً: عبد الرشید",
+            "required": true
+          },
+          {
+            "id": "f-cnic",
+            "label": "CNIC Number",
+            "label_ur": "قومی شناختی کارڈ نمبر",
+            "field_type": "cnic",
+            "placeholder_key": "cnic",
+            "placeholder": "35202-1234567-1",
+            "placeholder_ur": "35202-1234567-1",
+            "required": true,
+            "help_text": "13-digit CNIC with hyphens",
+            "help_text_ur": "13 ہندسوں کا شناختی کارڈ بمعہ ڈیشز"
+          },
+          {
+            "id": "f-mobile",
+            "label": "Contact Mobile Number",
+            "label_ur": "رابطہ موبائل نمبر",
+            "field_type": "mobile",
+            "placeholder_key": "mobile",
+            "placeholder": "0300-1234567",
+            "placeholder_ur": "0300-1234567",
+            "required": true
+          },
+          {
+            "id": "f-religion",
+            "label": "Religion",
+            "label_ur": "مذہب",
+            "field_type": "dropdown",
+            "placeholder_key": "religion",
+            "required": true,
+            "options": [
+              "Islam",
+              "Christianity",
+              "Hinduism",
+              "Other"
+            ],
+            "options_ur": [
+              "اسلام",
+              "عیسائیت",
+              "ہندو مت",
+              "دیگر"
+            ],
+            "default_value": "اسلام"
+          },
+          {
+            "id": "f-address",
+            "label": "Permanent & Residential Address",
+            "label_ur": "مستقل و رہائشی پتہ",
+            "field_type": "address",
+            "placeholder_key": "address",
+            "placeholder": "House No, Street, Mohallah/Sector, City, District",
+            "placeholder_ur": "مکان نمبر، گلی نمبر، محلہ / سیکٹر، شہر، ضلع",
+            "required": true
+          },
+          {
+            "id": "f-purpose",
+            "label": "Purpose of Affidavit",
+            "label_ur": "مقصدِ بیان حلفی",
+            "field_type": "short_text",
+            "placeholder_key": "purpose",
+            "placeholder": "e.g. Job Verification, Name Correction, Address Confirmation",
+            "placeholder_ur": "مثلاً: تصدیقِ ملازمت، درستگی نام، پتہ کی تصدیق وغیرہ",
+            "required": true
+          },
+          {
+            "id": "f-declaration",
+            "label": "Statement of Affirmation",
+            "label_ur": "تفصیلی حلفیہ بیان",
+            "field_type": "long_text",
+            "placeholder_key": "declaration_statement",
+            "placeholder": "Write the complete factual statement being affirmed on oath...",
+            "placeholder_ur": "حلفیہ تصدیق کی مکمل تفصیل اور اہم نکات یہاں درج کریں...",
+            "required": true
+          },
+          {
+            "id": "f-date",
+            "label": "Execution Date",
+            "label_ur": "تاریخ تحریر و حلف",
+            "field_type": "date",
+            "placeholder_key": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "tpl-aff-bayana",
+        "category_id": "cat-affidavits",
+        "subcategory_id": "sub-aff-bayana",
+        "title": "Bayana & Earnest Money Property Affidavit",
+        "title_ur": "بیانِ حلفی برائے بیعانہ و منتقلی اراضی",
+        "description": "Affidavit by seller confirming earnest money receipt and undertaking transfer of immovable property.",
+        "description_ur": "جائیداد کی فروخت پر بیعانہ کی وصولی اور حق ملکیت کی تصدیق کا حلف نامہ۔",
+        "language": "ur",
+        "version": 1,
+        "is_active": true,
+        "fixed_legal_text": "روبرو جناب اوتھ کمشنر صاحب، عدالت ہائے دیوانی، پاکستان\n\nبیانِ حلفی برائے وصولی بیعانہ و منتقلی جائیداد\n\nمنکہ {{seller_name}} ولد {{seller_father}}، حامل شناختی کارڈ نمبر {{seller_cnic}}، ساکن {{seller_address}} کا ہوں۔\n\nحلفاً بیان کرتا ہوں کہ:\n\n1۔ یہ کہ من محلف جائیداد واقع {{property_details}} کا بلا شرکت غیرے تنہا مالک و قابض قانونی ہے۔\n\n2۔ یہ کہ من محلف نے مذکورہ بالا جائیداد کا سودا مسمی/مسماۃ {{buyer_name}} ولد/زوجہ {{buyer_father}}، شناختی کارڈ {{buyer_cnic}} کے ساتھ کل مبلغ {{total_amount}} روپے میں طے کر لیا ہے۔\n\n3۔ یہ کہ من محلف نے آج بحیثیت بیعانہ (Earnest Money) مبلغ {{bayana_amount}} روپے بذریعہ {{payment_mode}} خریدار سے روبرو گواہان وصول پا لیے ہیں۔\n\n4۔ یہ کہ بقیہ زرِ ثمن مبلغ {{remaining_amount}} روپے تاریخ {{final_date}} تک خریدار ادا کرنے کا پابند ہوگا، جس کے بعد من محلف باقاعدہ رجسٹری بیعنامہ/انتقال حقیت بحق خریدار کروانے کا ذمہ دار ہوگا۔\n\n5۔ یہ کہ مذکورہ جائیداد ہر قسم کے تنازعہ، عدالتی حکم امتناعی، قرض یا مالیاتی ادارے کے بار سے بالکل پاک و صاف ہے۔\n\nالمحلف (فروخت کنندہ): {{seller_name}}\nشناختی کارڈ: {{seller_cnic}}\nدستخط / انگوٹھا: ________________________\nتاریخ: {{date}}\n\nتصدیق اوتھ کمشنر:\nحلفاً تصدیق کی جاتی ہے کہ من محلف نے روبرو میرے یہ بیان پڑھ کر سنا اور تسلیم کیا۔\nدستخط و مہر: ________________________",
+        "fields": [
+          {
+            "id": "f-seller-name",
+            "label": "Seller Full Name",
+            "label_ur": "نام فروخت کنندہ (Seller)",
+            "field_type": "name",
+            "placeholder_key": "seller_name",
+            "placeholder": "Seller Name",
+            "placeholder_ur": "فروخت کنندہ کا نام",
+            "required": true
+          },
+          {
+            "id": "f-seller-father",
+            "label": "Seller Father Name",
+            "label_ur": "ولدیت فروخت کنندہ",
+            "field_type": "father_name",
+            "placeholder_key": "seller_father",
+            "placeholder": "Father Name",
+            "placeholder_ur": "والد کا نام",
+            "required": true
+          },
+          {
+            "id": "f-seller-cnic",
+            "label": "Seller CNIC",
+            "label_ur": "شناختی کارڈ فروخت کنندہ",
+            "field_type": "cnic",
+            "placeholder_key": "seller_cnic",
+            "placeholder": "35202-XXXXXXX-X",
+            "placeholder_ur": "35202-XXXXXXX-X",
+            "required": true
+          },
+          {
+            "id": "f-seller-address",
+            "label": "Seller Address",
+            "label_ur": "پتہ فروخت کنندہ",
+            "field_type": "address",
+            "placeholder_key": "seller_address",
+            "placeholder": "Complete Address",
+            "placeholder_ur": "مکمل رہائشی پتہ",
+            "required": true
+          },
+          {
+            "id": "f-buyer-name",
+            "label": "Buyer Full Name",
+            "label_ur": "نام خریدار (Buyer)",
+            "field_type": "name",
+            "placeholder_key": "buyer_name",
+            "placeholder": "Buyer Name",
+            "placeholder_ur": "خریدار کا نام",
+            "required": true
+          },
+          {
+            "id": "f-buyer-father",
+            "label": "Buyer Father / Husband",
+            "label_ur": "ولدیت / زوجیت خریدار",
+            "field_type": "father_name",
+            "placeholder_key": "buyer_father",
+            "placeholder": "Buyer Father",
+            "placeholder_ur": "والد یا شوہر کا نام",
+            "required": true
+          },
+          {
+            "id": "f-buyer-cnic",
+            "label": "Buyer CNIC",
+            "label_ur": "شناختی کارڈ خریدار",
+            "field_type": "cnic",
+            "placeholder_key": "buyer_cnic",
+            "placeholder": "35201-XXXXXXX-X",
+            "placeholder_ur": "35201-XXXXXXX-X",
+            "required": true
+          },
+          {
+            "id": "f-property-details",
+            "label": "Property Description / Measurement",
+            "label_ur": "تفصیل اراضی / مکان و رقبہ",
+            "field_type": "long_text",
+            "placeholder_key": "property_details",
+            "placeholder": "Plot No, Street, Scheme, Measuring Marlas/Sq Ft",
+            "placeholder_ur": "پلاٹ / مکان نمبر، گلی، اسکیم، رقبہ مرلہ جات / گز",
+            "required": true
+          },
+          {
+            "id": "f-total-amount",
+            "label": "Total Sale Amount (PKR)",
+            "label_ur": "کل قیمتِ فروخت (روپے)",
+            "field_type": "amount",
+            "placeholder_key": "total_amount",
+            "placeholder": "e.g. 5,000,000",
+            "placeholder_ur": "مثلاً: 50,00,000",
+            "required": true
+          },
+          {
+            "id": "f-bayana-amount",
+            "label": "Received Bayana (Earnest Money)",
+            "label_ur": "وصول شدہ رقم بیعانہ (روپے)",
+            "field_type": "amount",
+            "placeholder_key": "bayana_amount",
+            "placeholder": "e.g. 1,000,000",
+            "placeholder_ur": "مثلاً: 10,00,000",
+            "required": true
+          },
+          {
+            "id": "f-remaining-amount",
+            "label": "Remaining Balance Amount",
+            "label_ur": "بقیہ قابلِ ادائیگی رقم (روپے)",
+            "field_type": "amount",
+            "placeholder_key": "remaining_amount",
+            "placeholder": "e.g. 4,000,000",
+            "placeholder_ur": "مثلاً: 40,00,000",
+            "required": true
+          },
+          {
+            "id": "f-payment-mode",
+            "label": "Payment Mode",
+            "label_ur": "طریقہ ادائیگی بیعانہ",
+            "field_type": "radio",
+            "placeholder_key": "payment_mode",
+            "required": true,
+            "options": [
+              "Cash in Hand",
+              "Bank Pay Order / Cheque",
+              "Online Bank Transfer"
+            ],
+            "options_ur": [
+              "نقدی (Cash)",
+              "بینک پے آرڈر / چیک",
+              "آن لائن بینک ٹرانسفر"
+            ],
+            "default_value": "نقدی (Cash)"
+          },
+          {
+            "id": "f-final-date",
+            "label": "Target Completion Date",
+            "label_ur": "آخری تاریخ ادائیگی بقیہ رقم و انتقال",
+            "field_type": "date",
+            "placeholder_key": "final_date",
+            "required": true
+          },
+          {
+            "id": "f-exec-date",
+            "label": "Execution Date",
+            "label_ur": "تاریخ تحریر",
+            "field_type": "date",
+            "placeholder_key": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "tpl-aff-lost",
+        "category_id": "cat-affidavits",
+        "subcategory_id": "sub-aff-lost",
+        "title": "Lost Document / CNIC Affidavit",
+        "title_ur": "بیانِ حلفی گمشدگی دستاویزات / شناختی کارڈ",
+        "description": "Affidavit for reporting lost educational certificates, driving license, vehicle book, or CNIC duplicate.",
+        "description_ur": "تعلیمی اسناد، لائسنس یا شناختی کارڈ کی گمشدگی اور نقل کے حصول کے لیے حلف نامہ۔",
+        "language": "ur",
+        "version": 1,
+        "is_active": true,
+        "fixed_legal_text": "روبرو جناب اوتھ کمشنر صاحب، پاکستان\n\nبیانِ حلفی برائے گمشدگی دستاویزات\n\nمنکہ {{person_name}} ولد/زوجہ {{father_name}}، شناختی کارڈ نمبر {{cnic}}، موبائل {{mobile}}، ساکن {{address}} کا ہوں۔\n\nحلفاً درج ذیل بیان کرتا ہوں:\n\n1۔ یہ کہ من محلف کا {{lost_item_name}} مورخہ {{loss_date}} کو بمقام {{loss_location}} سے دورانِ سفر / اتفاقیہ گم ہو گیا ہے۔\n\n2۔ یہ کہ کافی تلاش اور چھان بین کے باوجود گمشدہ دستاویز تاحال دستیاب نہ ہو سکی ہے۔\n\n3۔ یہ کہ من محلف نے اس بابت متعلقہ پولیس اسٹیشن {{police_station}} میں روزنامچہ رپورٹ درج کروا دی ہے۔\n\n4۔ یہ کہ من محلف حلفاً تصدیق کرتا ہے کہ مذکورہ دستاویز کسی غیر قانونی سرگرمی، مالیاتی بوجھ یا بینک ضمانت کے لیے گروی نہیں رکھی گئی اور نہ ہی کسی مقدمے میں ضبط ہے۔\n\n5۔ یہ کہ یہ بیان حلفی متعلقہ محکمے سے نیا ڈپلیکیٹ جاری کروانے کے لیے حلفاً پیش کیا جاتا ہے۔\n\nالمحلف: {{person_name}}\nشناختی کارڈ: {{cnic}}\nدستخط / انگوٹھا: ________________________\nتاریخ: {{date}}\n\nتصدیق اوتھ کمشنر: ________________________",
+        "fields": [
+          {
+            "id": "f-name",
+            "label": "Applicant Full Name",
+            "label_ur": "نام درخواست گزار",
+            "field_type": "name",
+            "placeholder_key": "person_name",
+            "required": true
+          },
+          {
+            "id": "f-father",
+            "label": "Father / Husband Name",
+            "label_ur": "ولدیت یا زوجیت",
+            "field_type": "father_name",
+            "placeholder_key": "father_name",
+            "required": true
+          },
+          {
+            "id": "f-cnic",
+            "label": "CNIC Number",
+            "label_ur": "شناختی کارڈ نمبر",
+            "field_type": "cnic",
+            "placeholder_key": "cnic",
+            "required": true
+          },
+          {
+            "id": "f-mobile",
+            "label": "Mobile Number",
+            "label_ur": "موبائل نمبر",
+            "field_type": "mobile",
+            "placeholder_key": "mobile",
+            "required": true
+          },
+          {
+            "id": "f-address",
+            "label": "Residential Address",
+            "label_ur": "رہائشی پتہ",
+            "field_type": "address",
+            "placeholder_key": "address",
+            "required": true
+          },
+          {
+            "id": "f-lost-item",
+            "label": "Lost Document / Item Name",
+            "label_ur": "گمشدہ دستاویز کی تفصیل",
+            "field_type": "short_text",
+            "placeholder_key": "lost_item_name",
+            "placeholder": "e.g. Matric Certificate / CNIC / Driving License",
+            "placeholder_ur": "مثلاً: میٹرک سند، شناختی کارڈ، ڈرائیونگ لائسنس وغیرہ",
+            "required": true
+          },
+          {
+            "id": "f-loss-date",
+            "label": "Date of Loss",
+            "label_ur": "گمشدگی کی تاریخ",
+            "field_type": "date",
+            "placeholder_key": "loss_date",
+            "required": true
+          },
+          {
+            "id": "f-loss-location",
+            "label": "Location / Place of Loss",
+            "label_ur": "مقامِ گمشدگی",
+            "field_type": "short_text",
+            "placeholder_key": "loss_location",
+            "placeholder": "e.g. Market, Transit route",
+            "placeholder_ur": "مثلاً: مارکیٹ، دورانِ سفر",
+            "required": true
+          },
+          {
+            "id": "f-police-station",
+            "label": "Police Station (Thana)",
+            "label_ur": "متعلقہ تھانہ (Police Station)",
+            "field_type": "short_text",
+            "placeholder_key": "police_station",
+            "placeholder": "e.g. Thana Civil Lines",
+            "placeholder_ur": "مثلاً: تھانہ سول لائنز",
+            "required": true
+          },
+          {
+            "id": "f-date",
+            "label": "Date of Affidavit",
+            "label_ur": "تاریخ تحریر",
+            "field_type": "date",
+            "placeholder_key": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "tpl-ten-res",
+        "category_id": "cat-tenancy",
+        "subcategory_id": "sub-ten-res",
+        "title": "Residential Tenancy Agreement (Punjab / Sindh Law)",
+        "title_ur": "کرایہ نامہ رہائشی مکان / فلیٹ",
+        "description": "Residential lease deed under the Rented Premises Act with tenant/landlord rights, monthly rent, and security deposit clauses.",
+        "description_ur": "رینٹڈ پریمسز ایکٹ کے تحت رہائشی مکان کا قانونی معاہدہ کرایہ داری۔",
+        "language": "ur",
+        "version": 1,
+        "is_active": true,
+        "fixed_legal_text": "معاہدہ کرایہ داری برائے رہائشی مکان\n\nفریق اول (مالک مکان):\n{{landlord_name}} ولد {{landlord_father}}، شناختی کارڈ: {{landlord_cnic}}، ساکن {{landlord_address}}، رابطہ: {{landlord_phone}}۔\n\nفریق دوئم (کرایہ دار):\n{{tenant_name}} ولد {{tenant_father}}، شناختی کارڈ: {{tenant_cnic}}، ساکن {{tenant_address}}، رابطہ: {{tenant_phone}}۔\n\nچونکہ فریق اول مکان واقع {{rented_property_address}} کا مالک و مجاز ہے، اور فریق دوئم رہائشی مقاصد کے لیے اسے کرایہ پر حاصل کرنے کا خواہش مند ہے۔ فریقین کے مابین درج ذیل شرائط طے پائی ہیں:\n\n1۔ مدت معاہدہ: یہ معاہدہ کل مدت {{tenancy_duration_months}} ماہ کے لیے نافذ العمل ہوگا، جس کا آغاز تاریخ {{start_date}} سے ہوگا۔\n\n2۔ ماہانہ کرایہ: مکان کا ماہانہ کرایہ مبلغ {{monthly_rent}} روپے مقرر ہوا ہے، جو کرایہ دار ہر ماہ کی {{payment_day_of_month}} تاریخ تک فریق اول کو ادا کرنے کا پابند ہوگا۔\n\n3۔ زرضمانت (سیکیورٹی): فریق دوئم نے مبلغ {{security_deposit}} روپے بطور ناقابل واپسی / قابل واپسی سیکیورٹی ڈیپازٹ فریق اول کو ادا کر دیے ہیں، جو مکان خالی کرنے پر بلز کی کٹوتی کے بعد واپس کیے جائیں گے۔\n\n4۔ یوٹیلیٹی بلز: بجلی، سوئی گیس، پانی و واسا اور صفائی کے تمام بلز کرایہ دار ماہانہ بنیادوں پر خود ادا کرے گا اور رسیدات مالک کو دکھائے گا۔\n\n5۔ ممانعت سب لیٹنگ: کرایہ دار مکان کو کسی تیسرے شخص کو سب لیٹ (کرائے پر آگے دینا) نہیں کر سکے گا اور نہ ہی اسے کسی غیر قانونی یا تجارتی مقصد کے لیے استعمال کرے گا۔\n\n6۔ نوٹس قبل از انخلا: فریقین میں سے کوئی بھی مکان خالی کرنے یا کروانے کا خواہاں ہو تو وہ کم از کم {{notice_period_days}} دن کا پیشگی تحریری نوٹس دینے کا پابند ہوگا۔\n\nفریق اول (مالک مکان): {{landlord_name}}\nدستخط: ________________________\n\nفریق دوئم (کرایہ دار): {{tenant_name}}\nدستخط: ________________________\n\nگواہ نمبر 1: ________________________  شناختی کارڈ: ____________________\nگواہ نمبر 2: ________________________  شناختی کارڈ: ____________________\nتاریخ تحریر: {{date}}",
+        "fields": [
+          {
+            "id": "f-ll-name",
+            "label": "Landlord Full Name",
+            "label_ur": "نام مالک مکان (فریق اول)",
+            "field_type": "name",
+            "placeholder_key": "landlord_name",
+            "required": true
+          },
+          {
+            "id": "f-ll-father",
+            "label": "Landlord Father Name",
+            "label_ur": "ولدیت مالک مکان",
+            "field_type": "father_name",
+            "placeholder_key": "landlord_father",
+            "required": true
+          },
+          {
+            "id": "f-ll-cnic",
+            "label": "Landlord CNIC",
+            "label_ur": "شناختی کارڈ مالک مکان",
+            "field_type": "cnic",
+            "placeholder_key": "landlord_cnic",
+            "required": true
+          },
+          {
+            "id": "f-ll-phone",
+            "label": "Landlord Mobile",
+            "label_ur": "موبائل نمبر مالک مکان",
+            "field_type": "mobile",
+            "placeholder_key": "landlord_phone",
+            "required": true
+          },
+          {
+            "id": "f-ll-address",
+            "label": "Landlord Residential Address",
+            "label_ur": "رہائشی پتہ مالک مکان",
+            "field_type": "address",
+            "placeholder_key": "landlord_address",
+            "required": true
+          },
+          {
+            "id": "f-tn-name",
+            "label": "Tenant Full Name",
+            "label_ur": "نام کرایہ دار (فریق دوئم)",
+            "field_type": "name",
+            "placeholder_key": "tenant_name",
+            "required": true
+          },
+          {
+            "id": "f-tn-father",
+            "label": "Tenant Father Name",
+            "label_ur": "ولدیت کرایہ دار",
+            "field_type": "father_name",
+            "placeholder_key": "tenant_father",
+            "required": true
+          },
+          {
+            "id": "f-tn-cnic",
+            "label": "Tenant CNIC",
+            "label_ur": "شناختی کارڈ کرایہ دار",
+            "field_type": "cnic",
+            "placeholder_key": "tenant_cnic",
+            "required": true
+          },
+          {
+            "id": "f-tn-phone",
+            "label": "Tenant Mobile",
+            "label_ur": "موبائل نمبر کرایہ دار",
+            "field_type": "mobile",
+            "placeholder_key": "tenant_phone",
+            "required": true
+          },
+          {
+            "id": "f-tn-address",
+            "label": "Tenant Permanent Address",
+            "label_ur": "مستقل پتہ کرایہ دار",
+            "field_type": "address",
+            "placeholder_key": "tenant_address",
+            "required": true
+          },
+          {
+            "id": "f-rented-address",
+            "label": "Rented Property Address",
+            "label_ur": "کرائے پر دیے جانے والے مکان کا پتہ",
+            "field_type": "long_text",
+            "placeholder_key": "rented_property_address",
+            "placeholder": "House No, Street, Mohallah/Society, City",
+            "placeholder_ur": "مکان نمبر، گلی نمبر، فلیٹ نمبر، سوسائٹی/ٹاؤن، شہر",
+            "required": true
+          },
+          {
+            "id": "f-monthly-rent",
+            "label": "Monthly Rent (PKR)",
+            "label_ur": "ماہانہ کرایہ (روپے)",
+            "field_type": "amount",
+            "placeholder_key": "monthly_rent",
+            "placeholder": "e.g. 35,000",
+            "placeholder_ur": "مثلاً: 35,000",
+            "required": true
+          },
+          {
+            "id": "f-security-deposit",
+            "label": "Security Deposit (PKR)",
+            "label_ur": "سیکیورٹی ڈیپازٹ (روپے)",
+            "field_type": "amount",
+            "placeholder_key": "security_deposit",
+            "placeholder": "e.g. 70,000",
+            "placeholder_ur": "مثلاً: 70,000",
+            "required": true
+          },
+          {
+            "id": "f-duration",
+            "label": "Lease Duration (Months)",
+            "label_ur": "مدت معاہدہ (مہینے)",
+            "field_type": "dropdown",
+            "placeholder_key": "tenancy_duration_months",
+            "required": true,
+            "options": [
+              "11 Months",
+              "12 Months (1 Year)",
+              "24 Months (2 Years)",
+              "36 Months (3 Years)"
+            ],
+            "options_ur": [
+              "11 ماہ",
+              "12 ماہ (ایک سال)",
+              "24 ماہ (دو سال)",
+              "36 ماہ (تین سال)"
+            ],
+            "default_value": "11 ماہ"
+          },
+          {
+            "id": "f-payment-day",
+            "label": "Monthly Payment Due Day",
+            "label_ur": "ماہانہ تاریخ ادائیگی کرایہ",
+            "field_type": "short_text",
+            "placeholder_key": "payment_day_of_month",
+            "placeholder": "e.g. 5th or 10th of every calendar month",
+            "placeholder_ur": "مثلاً: 5 تاریخ یا 10 تاریخ",
+            "required": true
+          },
+          {
+            "id": "f-notice-days",
+            "label": "Notice Period for Vacation (Days)",
+            "label_ur": "پیشگی نوٹس کی مدت (دن)",
+            "field_type": "dropdown",
+            "placeholder_key": "notice_period_days",
+            "required": true,
+            "options": [
+              "30 Days",
+              "60 Days",
+              "90 Days"
+            ],
+            "options_ur": [
+              "30 دن",
+              "60 دن",
+              "90 دن"
+            ],
+            "default_value": "30 دن"
+          },
+          {
+            "id": "f-start-date",
+            "label": "Commencement Date",
+            "label_ur": "آغازِ کرایہ داری کی تاریخ",
+            "field_type": "date",
+            "placeholder_key": "start_date",
+            "required": true
+          },
+          {
+            "id": "f-date",
+            "label": "Execution Date",
+            "label_ur": "تاریخ تحریر معاہدہ",
+            "field_type": "date",
+            "placeholder_key": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "tpl-ten-com",
+        "category_id": "cat-tenancy",
+        "subcategory_id": "sub-ten-com",
+        "title": "Commercial Shop / Office Lease Agreement",
+        "title_ur": "معاہدہ کرایہ داری برائے کمرشل دکان / دفتر",
+        "description": "Commercial tenancy deed covering business usage, commercial tax liabilities, fit-outs, and rent escalation.",
+        "description_ur": "کاروباری دکان یا پلازہ آفس کا باضابطہ قانونی لیز ایگریمنٹ۔",
+        "language": "en",
+        "version": 1,
+        "is_active": true,
+        "fixed_legal_text": "COMMERCIAL TENANCY LEASE AGREEMENT\n\nThis Commercial Lease Agreement is executed on this {{date}} at {{city_name}}, Pakistan, by and between:\n\nLESSOR (LANDLORD):\nName: {{landlord_name}}, CNIC No: {{landlord_cnic}}, S/o {{landlord_father}}, Resident of {{landlord_address}}, Contact: {{landlord_phone}} (hereinafter referred to as the \"Lessor\").\n\nAND\n\nLESSEE (TENANT):\nName: {{tenant_name}}, CNIC No: {{tenant_cnic}}, S/o {{tenant_father}}, Representing Business Entity: {{business_entity_name}}, Resident of {{tenant_address}}, Contact: {{tenant_phone}} (hereinafter referred to as the \"Lessee\").\n\nWHEREAS the Lessor is the absolute lawful owner of Commercial Property situated at:\n{{demised_premises_address}} (hereinafter referred to as the \"Demised Premises\").\n\nNOW THEREFORE, IT IS MUTUALLY AGREED BETWEEN THE PARTIES AS FOLLOWS:\n\n1. TERM OF LEASE:\nThe Lessor hereby leases the Demised Premises to the Lessee for a term of {{lease_duration_years}} years, commencing from {{commencement_date}} and terminating on {{expiry_date}}.\n\n2. MONTHLY RENT & ANNUAL INCREMENT:\nThe Lessee covenants to pay a net monthly rental amount of PKR {{monthly_rent_pkr}}/- (Rupees {{monthly_rent_words}}) in advance on or before the {{due_day_of_month}} day of each calendar month. The rent shall be subject to an annual escalation of {{annual_increment_percentage}}% upon completion of each 12-month period.\n\n3. SECURITY DEPOSIT:\nThe Lessee has paid a refundable security deposit of PKR {{security_deposit_pkr}}/- (Rupees {{security_deposit_words}}) to the Lessor upon execution of this deed. The said security deposit shall be refunded upon peaceful hand-over of vacant possession, subject to clearance of commercial utility bills.\n\n4. COMMERCIAL USE & LICENSES:\nThe premises shall be used exclusively for the lawful business of {{permitted_business_nature}} and for no other unlawful, offensive, or hazardous trade. The Lessee shall obtain all necessary municipal and corporate trade licenses at its own expense.\n\n5. COMMERCIAL TAXES & UTILITIES:\nThe Lessee shall promptly pay all commercial electricity, telephone, internet, and municipal utility bills. Building property taxes shall be borne by the Lessor.\n\n6. TERMINATION & NOTICE:\nEither party may terminate this agreement prior to expiry by serving a {{notice_period_months}} months' prior written notice to the other party.\n\nIN WITNESS WHEREOF, the parties hereto have signed this Lease Deed on the date first mentioned above.\n\nLESSOR: ________________________ ({{landlord_name}})\nLESSEE: ________________________ ({{tenant_name}})\n\nWITNESS 1: ________________________ CNIC: ____________________\nWITNESS 2: ________________________ CNIC: ____________________",
+        "fields": [
+          {
+            "id": "f-city",
+            "label": "City of Execution",
+            "label_ur": "شہرِ معاہدہ",
+            "field_type": "short_text",
+            "placeholder_key": "city_name",
+            "placeholder": "Lahore, Karachi, Islamabad",
+            "placeholder_ur": "لاہور، کراچی، اسلام آباد",
+            "required": true
+          },
+          {
+            "id": "f-ll-name",
+            "label": "Lessor / Owner Name",
+            "label_ur": "مالک جائیداد کا نام",
+            "field_type": "name",
+            "placeholder_key": "landlord_name",
+            "required": true
+          },
+          {
+            "id": "f-ll-father",
+            "label": "Lessor Father Name",
+            "label_ur": "والد کا نام (مالک)",
+            "field_type": "father_name",
+            "placeholder_key": "landlord_father",
+            "required": true
+          },
+          {
+            "id": "f-ll-cnic",
+            "label": "Lessor CNIC",
+            "label_ur": "شناختی کارڈ (مالک)",
+            "field_type": "cnic",
+            "placeholder_key": "landlord_cnic",
+            "required": true
+          },
+          {
+            "id": "f-ll-address",
+            "label": "Lessor Address",
+            "label_ur": "پتہ مالک",
+            "field_type": "address",
+            "placeholder_key": "landlord_address",
+            "required": true
+          },
+          {
+            "id": "f-ll-phone",
+            "label": "Lessor Phone",
+            "label_ur": "فون نمبر مالک",
+            "field_type": "mobile",
+            "placeholder_key": "landlord_phone",
+            "required": true
+          },
+          {
+            "id": "f-tn-name",
+            "label": "Lessee / Tenant Name",
+            "label_ur": "کرایہ دار کا نام",
+            "field_type": "name",
+            "placeholder_key": "tenant_name",
+            "required": true
+          },
+          {
+            "id": "f-tn-father",
+            "label": "Lessee Father Name",
+            "label_ur": "والد کا نام (کرایہ دار)",
+            "field_type": "father_name",
+            "placeholder_key": "tenant_father",
+            "required": true
+          },
+          {
+            "id": "f-tn-cnic",
+            "label": "Lessee CNIC",
+            "label_ur": "شناختی کارڈ (کرایہ دار)",
+            "field_type": "cnic",
+            "placeholder_key": "tenant_cnic",
+            "required": true
+          },
+          {
+            "id": "f-tn-biz",
+            "label": "Lessee Business Name / Entity",
+            "label_ur": "کاروباری فرم یا کمپنی کا نام",
+            "field_type": "short_text",
+            "placeholder_key": "business_entity_name",
+            "placeholder": "e.g. Apex Legal Solutions Pvt Ltd",
+            "placeholder_ur": "مثلاً: ایپکس لیگل سلوشنز پرائیویٹ لمیٹڈ",
+            "required": true
+          },
+          {
+            "id": "f-tn-address",
+            "label": "Lessee Address",
+            "label_ur": "پتہ کرایہ دار",
+            "field_type": "address",
+            "placeholder_key": "tenant_address",
+            "required": true
+          },
+          {
+            "id": "f-tn-phone",
+            "label": "Lessee Phone",
+            "label_ur": "فون نمبر کرایہ دار",
+            "field_type": "mobile",
+            "placeholder_key": "tenant_phone",
+            "required": true
+          },
+          {
+            "id": "f-premises-addr",
+            "label": "Commercial Premises Address",
+            "label_ur": "کمرشل جائیداد / دکان کا مکمل پتہ",
+            "field_type": "long_text",
+            "placeholder_key": "demised_premises_address",
+            "required": true
+          },
+          {
+            "id": "f-lease-duration",
+            "label": "Lease Duration (Years)",
+            "label_ur": "لیز کی مدت (سال)",
+            "field_type": "dropdown",
+            "placeholder_key": "lease_duration_years",
+            "required": true,
+            "options": [
+              "1 Year",
+              "2 Years",
+              "3 Years",
+              "5 Years"
+            ],
+            "options_ur": [
+              "1 سال",
+              "2 سال",
+              "3 سال",
+              "5 سال"
+            ],
+            "default_value": "2 Years"
+          },
+          {
+            "id": "f-rent-pkr",
+            "label": "Monthly Rent (PKR figures)",
+            "label_ur": "ماہانہ کرایہ (ہندسوں میں)",
+            "field_type": "amount",
+            "placeholder_key": "monthly_rent_pkr",
+            "placeholder": "e.g. 75,000",
+            "placeholder_ur": "مثلاً: 75,000",
+            "required": true
+          },
+          {
+            "id": "f-rent-words",
+            "label": "Monthly Rent (in Words)",
+            "label_ur": "ماہانہ کرایہ (الفاظ میں)",
+            "field_type": "short_text",
+            "placeholder_key": "monthly_rent_words",
+            "placeholder": "e.g. Seventy Five Thousand",
+            "placeholder_ur": "مثلاً: پچھتر ہزار روپے",
+            "required": true
+          },
+          {
+            "id": "f-increment",
+            "label": "Annual Increment (%)",
+            "label_ur": "سالانہ کرایہ میں اضافہ کا تناسب (%)",
+            "field_type": "dropdown",
+            "placeholder_key": "annual_increment_percentage",
+            "required": true,
+            "options": [
+              "5%",
+              "10%",
+              "15%",
+              "20%"
+            ],
+            "options_ur": [
+              "5 فیصد",
+              "10 فیصد",
+              "15 فیصد",
+              "20 فیصد"
+            ],
+            "default_value": "10%"
+          },
+          {
+            "id": "f-sec-deposit",
+            "label": "Security Deposit (PKR figures)",
+            "label_ur": "سیکیورٹی ڈیپازٹ (ہندسوں میں)",
+            "field_type": "amount",
+            "placeholder_key": "security_deposit_pkr",
+            "required": true
+          },
+          {
+            "id": "f-sec-words",
+            "label": "Security Deposit (in Words)",
+            "label_ur": "سیکیورٹی ڈیپازٹ (الفاظ میں)",
+            "field_type": "short_text",
+            "placeholder_key": "security_deposit_words",
+            "required": true
+          },
+          {
+            "id": "f-biz-nature",
+            "label": "Nature of Business",
+            "label_ur": "کاروبار کی نوعیت",
+            "field_type": "short_text",
+            "placeholder_key": "permitted_business_nature",
+            "placeholder": "e.g. Corporate Law Office, Retail Outlet, IT Services",
+            "placeholder_ur": "مثلاً: کارپوریٹ لا آفس، ریٹیل دکان، آئی ٹی سروسز",
+            "required": true
+          },
+          {
+            "id": "f-comm-date",
+            "label": "Commencement Date",
+            "label_ur": "تاریخ آغاز",
+            "field_type": "date",
+            "placeholder_key": "commencement_date",
+            "required": true
+          },
+          {
+            "id": "f-exp-date",
+            "label": "Expiry Date",
+            "label_ur": "تاریخ اختتام",
+            "field_type": "date",
+            "placeholder_key": "expiry_date",
+            "required": true
+          },
+          {
+            "id": "f-due-day",
+            "label": "Monthly Due Day",
+            "label_ur": "ماہانہ آخری تاریخ ادائیگی",
+            "field_type": "short_text",
+            "placeholder_key": "due_day_of_month",
+            "default_value": "10th",
+            "required": true
+          },
+          {
+            "id": "f-notice-mo",
+            "label": "Notice Period (Months)",
+            "label_ur": "نوٹس کی مدت (مہینے)",
+            "field_type": "dropdown",
+            "placeholder_key": "notice_period_months",
+            "required": true,
+            "options": [
+              "1 Month",
+              "2 Months",
+              "3 Months"
+            ],
+            "options_ur": [
+              "1 ماہ",
+              "2 ماہ",
+              "3 ماہ"
+            ],
+            "default_value": "2 Months"
+          },
+          {
+            "id": "f-date",
+            "label": "Execution Date",
+            "label_ur": "تاریخ تحریر",
+            "field_type": "date",
+            "placeholder_key": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "tpl-con-sale",
+        "category_id": "cat-contracts",
+        "subcategory_id": "sub-con-sale",
+        "title": "Agreement to Sell Immovable Property (معاہدہ بیع)",
+        "title_ur": "اقرار نامہ بیعانہ و معاہدہ فروخت جائیداد",
+        "description": "Comprehensive property sale agreement under the Contract Act 1872 with complete schedule of property and default penalties.",
+        "description_ur": "کنٹریکٹ ایکٹ 1872 کے تحت جائیداد غیر منقولہ کا مکمل معاہدہ بیع۔",
+        "language": "ur",
+        "version": 1,
+        "is_active": true,
+        "fixed_legal_text": "اقرار نامہ بیعانہ و معاہدہ بیع\n(زیر دفعات کنٹریکٹ ایکٹ 1872)\n\nفریق اول (فروخت کنندہ):\n{{seller_name}} ولد {{seller_father}}، شناختی کارڈ: {{seller_cnic}}، ساکن {{seller_address}}۔\n\nفریق دوئم (خریدار):\n{{buyer_name}} ولد {{buyer_father}}، شناختی کارڈ: {{buyer_cnic}}، ساکن {{buyer_address}}۔\n\nچونکہ فریق اول جائیداد مندرجہ شیڈول ذیل واقع {{property_schedule}} کا قانونی مالک ہے اور اس پر کسی قسم کا بار یا تنازعہ نہیں ہے۔ فریق اول نے یہ جائیداد فریق دوئم کے ہاتھ فروخت کرنے کا قطعی فیصلہ کیا ہے۔ فریقین میں درج ذیل شرائط طے پائی ہیں:\n\n1۔ کل قیمت بیع: جائیداد کی کل قیمت مبلغ {{total_price_pkr}} روپے باہمی رضامندی سے طے پائی ہے۔\n\n2۔ بیعانہ کی ادائیگی: فریق دوئم نے مبلغ {{bayana_paid_pkr}} روپے نقد / پے آرڈر بطور بیعانہ فریق اول کو ادا کر دیے ہیں، جس کی وصولی فریق اول نے بہوش و حواس تسلیم کر لی ہے۔\n\n3۔ بقیہ ثمن و رجسٹری: بقیہ رقم مبلغ {{balance_amount_pkr}} روپے فریق دوئم تاریخ {{target_date}} تک ادا کرے گا اور فریق اول اسی روز رجسٹری بیعنامہ یا انتقال حقیت فریق دوئم کے نام کروا کر خالی قبضہ موقع پر دے گا۔\n\n4۔ شرط ہرجانہ و خلاف ورزی: اگر فریق اول مقررہ تاریخ پر رجسٹری کروانے سے انکار کرے تو وہ بیعانہ کی رقم دوگنا مبلغ {{penalty_amount_pkr}} روپے خریدار کو واپس کرنے کا پابند ہوگا، اور خریدار کو بذریعہ عدالت ڈگری تعمیل مختص (Specific Performance) حاصل کرنے کا قانونی حق حاصل ہوگا۔ اگر خریدار مقررہ تاریخ تک بقیہ رقم ادا نہ کرے تو اس کا بیعانہ ضبط تصور ہوگا۔\n\nفریق اول (فروخت کنندہ): {{seller_name}}  دستخط: ____________________\nفریق دوئم (خریدار): {{buyer_name}}  دستخط: ____________________\n\nگواہ اول: ____________________  شناختی کارڈ: ____________________\nگواہ دوئم: ____________________  شناختی کارڈ: ____________________\nتاریخ تحریر: {{date}}",
+        "fields": [
+          {
+            "id": "f-s-name",
+            "label": "Seller Full Name",
+            "label_ur": "نام فروخت کنندہ",
+            "field_type": "name",
+            "placeholder_key": "seller_name",
+            "required": true
+          },
+          {
+            "id": "f-s-father",
+            "label": "Seller Father Name",
+            "label_ur": "ولدیت فروخت کنندہ",
+            "field_type": "father_name",
+            "placeholder_key": "seller_father",
+            "required": true
+          },
+          {
+            "id": "f-s-cnic",
+            "label": "Seller CNIC",
+            "label_ur": "شناختی کارڈ فروخت کنندہ",
+            "field_type": "cnic",
+            "placeholder_key": "seller_cnic",
+            "required": true
+          },
+          {
+            "id": "f-s-address",
+            "label": "Seller Address",
+            "label_ur": "پتہ فروخت کنندہ",
+            "field_type": "address",
+            "placeholder_key": "seller_address",
+            "required": true
+          },
+          {
+            "id": "f-b-name",
+            "label": "Buyer Full Name",
+            "label_ur": "نام خریدار",
+            "field_type": "name",
+            "placeholder_key": "buyer_name",
+            "required": true
+          },
+          {
+            "id": "f-b-father",
+            "label": "Buyer Father Name",
+            "label_ur": "ولدیت خریدار",
+            "field_type": "father_name",
+            "placeholder_key": "buyer_father",
+            "required": true
+          },
+          {
+            "id": "f-b-cnic",
+            "label": "Buyer CNIC",
+            "label_ur": "شناختی کارڈ خریدار",
+            "field_type": "cnic",
+            "placeholder_key": "buyer_cnic",
+            "required": true
+          },
+          {
+            "id": "f-b-address",
+            "label": "Buyer Address",
+            "label_ur": "پتہ خریدار",
+            "field_type": "address",
+            "placeholder_key": "buyer_address",
+            "required": true
+          },
+          {
+            "id": "f-prop-sched",
+            "label": "Schedule of Property (Complete Details)",
+            "label_ur": "تفصیل و شیڈول جائیداد (پلاٹ، رقبہ، حدود اربعہ)",
+            "field_type": "long_text",
+            "placeholder_key": "property_schedule",
+            "placeholder": "Plot No, Block, Scheme, Dimensions, North, South, East, West boundaries",
+            "placeholder_ur": "پلاٹ / مکان نمبر، بلاک، حدود اربعہ: مشرق، مغرب، شمال، جنوب",
+            "required": true
+          },
+          {
+            "id": "f-tot-price",
+            "label": "Total Sale Price (PKR)",
+            "label_ur": "کل قیمت بیع (روپے)",
+            "field_type": "amount",
+            "placeholder_key": "total_price_pkr",
+            "required": true
+          },
+          {
+            "id": "f-bayana-pd",
+            "label": "Earnest Money Paid (PKR)",
+            "label_ur": "ادا شدہ بیعانہ (روپے)",
+            "field_type": "amount",
+            "placeholder_key": "bayana_paid_pkr",
+            "required": true
+          },
+          {
+            "id": "f-bal-amt",
+            "label": "Balance Amount (PKR)",
+            "label_ur": "بقیہ رقم (روپے)",
+            "field_type": "amount",
+            "placeholder_key": "balance_amount_pkr",
+            "required": true
+          },
+          {
+            "id": "f-pen-amt",
+            "label": "Penalty / Double Bayana (PKR)",
+            "label_ur": "ہرجانہ / دوگنا بیعانہ (روپے)",
+            "field_type": "amount",
+            "placeholder_key": "penalty_amount_pkr",
+            "required": true
+          },
+          {
+            "id": "f-target-date",
+            "label": "Final Target Date",
+            "label_ur": "آخری تاریخ ادائیگی و رجسٹری",
+            "field_type": "date",
+            "placeholder_key": "target_date",
+            "required": true
+          },
+          {
+            "id": "f-date",
+            "label": "Execution Date",
+            "label_ur": "تاریخ تحریر",
+            "field_type": "date",
+            "placeholder_key": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "tpl-con-serv",
+        "category_id": "cat-contracts",
+        "subcategory_id": "sub-con-serv",
+        "title": "Master Service Agreement & Consultancy",
+        "title_ur": "معاہدہ فراہمی خدمات و کنسلٹنسی",
+        "description": "Corporate independent contractor consultancy contract covering deliverables, payment milestones, and intellectual property.",
+        "description_ur": "پیشہ ورانہ کنسلٹنسی، آئی ٹی و بزنس سروسز کی فراہمی کا تجارتی معاہدہ۔",
+        "language": "en",
+        "version": 1,
+        "is_active": true,
+        "fixed_legal_text": "MASTER SERVICES & CONSULTANCY AGREEMENT\n\nThis Master Services Agreement is entered into on {{date}} at {{city}}, Pakistan, between:\n\nCLIENT:\nName: {{client_name}}, CNIC/Registration: {{client_reg_no}}, Address: {{client_address}}, represented by {{client_representative}}.\n\nAND\n\nSERVICE PROVIDER / CONSULTANT:\nName: {{provider_name}}, Business Registration / CNIC: {{provider_reg_no}}, Address: {{provider_address}}, represented by {{provider_representative}}.\n\nNOW, THEREFORE, the Parties agree as follows:\n\n1. SCOPE OF SERVICES:\nThe Service Provider agrees to perform professional services described as: {{scope_of_work_summary}}.\n\n2. FEES & PAYMENT SCHEDULE:\nIn consideration of the Services, Client shall pay a total contractual fee of PKR {{total_fee_pkr}}/- (Rupees {{total_fee_words}}). Payments shall be disbursed according to the following milestones: {{payment_milestones}}.\n\n3. TERM & TERMINATION:\nThis Agreement shall commence on {{start_date}} and shall remain in effect until {{completion_date}}. Either party may terminate with {{termination_notice_days}} days prior written notice.\n\n4. CONFIDENTIALITY & INTELLECTUAL PROPERTY:\nAll proprietary deliverables, source codes, documents, and business records created under this contract shall belong exclusively to the Client. The Service Provider shall not disclose confidential data to any third party.\n\nIN WITNESS WHEREOF, the Parties execute this Agreement through their authorized signatories.\n\nCLIENT: ________________________ ({{client_name}})\nSERVICE PROVIDER: ________________________ ({{provider_name}})\nDATE: {{date}}",
+        "fields": [
+          {
+            "id": "f-city",
+            "label": "City",
+            "label_ur": "شہر",
+            "field_type": "short_text",
+            "placeholder_key": "city",
+            "required": true
+          },
+          {
+            "id": "f-c-name",
+            "label": "Client Company / Name",
+            "label_ur": "کلائنٹ / کمپنی کا نام",
+            "field_type": "name",
+            "placeholder_key": "client_name",
+            "required": true
+          },
+          {
+            "id": "f-c-reg",
+            "label": "Client CNIC / NTN",
+            "label_ur": "کلائنٹ این ٹی این / شناختی کارڈ",
+            "field_type": "short_text",
+            "placeholder_key": "client_reg_no",
+            "required": true
+          },
+          {
+            "id": "f-c-rep",
+            "label": "Client Authorized Representative",
+            "label_ur": "کلائنٹ نمائندہ کا نام",
+            "field_type": "name",
+            "placeholder_key": "client_representative",
+            "required": true
+          },
+          {
+            "id": "f-c-addr",
+            "label": "Client Address",
+            "label_ur": "کلائنٹ کا پتہ",
+            "field_type": "address",
+            "placeholder_key": "client_address",
+            "required": true
+          },
+          {
+            "id": "f-p-name",
+            "label": "Service Provider Name",
+            "label_ur": "سروس پرووائیڈر / کنسلٹنٹ کا نام",
+            "field_type": "name",
+            "placeholder_key": "provider_name",
+            "required": true
+          },
+          {
+            "id": "f-p-reg",
+            "label": "Provider CNIC / NTN",
+            "label_ur": "پرووائیڈر این ٹی این / شناختی کارڈ",
+            "field_type": "short_text",
+            "placeholder_key": "provider_reg_no",
+            "required": true
+          },
+          {
+            "id": "f-p-rep",
+            "label": "Provider Authorized Representative",
+            "label_ur": "پرووائیڈر مجاز نمائندہ",
+            "field_type": "name",
+            "placeholder_key": "provider_representative",
+            "required": true
+          },
+          {
+            "id": "f-p-addr",
+            "label": "Provider Address",
+            "label_ur": "پرووائیڈر کا پتہ",
+            "field_type": "address",
+            "placeholder_key": "provider_address",
+            "required": true
+          },
+          {
+            "id": "f-sow",
+            "label": "Scope of Work Summary",
+            "label_ur": "سروسز کا خلاصہ و تفصیل",
+            "field_type": "long_text",
+            "placeholder_key": "scope_of_work_summary",
+            "required": true
+          },
+          {
+            "id": "f-fee-pkr",
+            "label": "Total Contract Fee (PKR)",
+            "label_ur": "کل فیس / معاوضہ (روپے)",
+            "field_type": "amount",
+            "placeholder_key": "total_fee_pkr",
+            "required": true
+          },
+          {
+            "id": "f-fee-words",
+            "label": "Fee in Words",
+            "label_ur": "فیس (الفاظ میں)",
+            "field_type": "short_text",
+            "placeholder_key": "total_fee_words",
+            "required": true
+          },
+          {
+            "id": "f-milestones",
+            "label": "Payment Milestones Breakdown",
+            "label_ur": "ادائیگی کی شرائط / مراحل",
+            "field_type": "long_text",
+            "placeholder_key": "payment_milestones",
+            "default_value": "50% upon signing, 50% upon final acceptance",
+            "required": true
+          },
+          {
+            "id": "f-start-date",
+            "label": "Start Date",
+            "label_ur": "تاریخ آغاز",
+            "field_type": "date",
+            "placeholder_key": "start_date",
+            "required": true
+          },
+          {
+            "id": "f-comp-date",
+            "label": "Completion Date",
+            "label_ur": "تاریخ تکمیل",
+            "field_type": "date",
+            "placeholder_key": "completion_date",
+            "required": true
+          },
+          {
+            "id": "f-notice-days",
+            "label": "Termination Notice (Days)",
+            "label_ur": "نوٹس برائے خاتمہ (دن)",
+            "field_type": "dropdown",
+            "placeholder_key": "termination_notice_days",
+            "required": true,
+            "options": [
+              "15 Days",
+              "30 Days",
+              "60 Days"
+            ],
+            "options_ur": [
+              "15 دن",
+              "30 دن",
+              "60 دن"
+            ],
+            "default_value": "30 Days"
+          },
+          {
+            "id": "f-date",
+            "label": "Execution Date",
+            "label_ur": "تاریخ معاہدہ",
+            "field_type": "date",
+            "placeholder_key": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "tpl-not-rec",
+        "category_id": "cat-notices",
+        "subcategory_id": "sub-not-rec",
+        "title": "Legal Demand Notice for Payment Recovery",
+        "title_ur": "قانونی نوٹس برائے وصولی واجبات و رقم",
+        "description": "Formal pre-litigation legal notice demanding settlement of outstanding debt within 14 days under the Contract Act.",
+        "description_ur": "واجب الادا رقم کی 14 روزہ باضابطہ وصولی کا قانونی نوٹس۔",
+        "language": "en",
+        "version": 1,
+        "is_active": true,
+        "fixed_legal_text": "LEGAL NOTICE OF DEMAND\n(UNDER SECTION 73 OF THE CONTRACT ACT, 1872)\n\nBY REGISTERED A.D. & TCS COURIER\n\nDATE: {{date}}\n\nTO:\n{{defaulter_name}} S/o {{defaulter_father}}\nResident / Office at: {{defaulter_address}}\nCNIC No: {{defaulter_cnic}}, Contact: {{defaulter_phone}}\n\nFROM:\nAdvocate {{advocate_name}}, High Court / District Courts Bar\nChamber at: {{advocate_chamber_address}}\nActing under instructions from and on behalf of my client:\n{{client_name}} S/o {{client_father}}, Resident of {{client_address}}.\n\nSUBJECT: LEGAL NOTICE FOR RECOVERY OF OUTSTANDING SUM OF PKR {{outstanding_amount_pkr}}/- (RUPEES {{outstanding_amount_words}}) ALONG WITH DAMAGES.\n\nSir/Madam,\n\nUnder instructions from my aforesaid client, I do hereby serve upon you this Legal Notice of Demand as follows:\n\n1. That my client and you entered into a lawful commercial engagement/transaction regarding {{transaction_nature}} on or about {{transaction_date}}.\n\n2. That against the said services/obligation, a liquidated outstanding sum of PKR {{outstanding_amount_pkr}}/- became legitimately due and payable by you to my client.\n\n3. That despite repeated verbal demands, emails, and reminders, you have failed, neglected, and refused to discharge your lawful liability, which constitutes a deliberate breach of contract.\n\n4. That your willful refusal has caused severe financial hardship, mental agony, and business disruption to my client.\n\nNOW THEREFORE, through this Legal Notice, you are hereby called upon to pay and liquidate the aforesaid outstanding amount of PKR {{outstanding_amount_pkr}}/- along with legal fees of PKR {{legal_costs_pkr}}/- to my client within {{remedy_period_days}} days of receipt of this notice, FAILING WHICH my client has instructed me to institute appropriate Civil Recovery Suit under Order XXXVII CPC and/or criminal prosecution under Pakistan Penal Code before the Court of competent jurisdiction entirely at your risk, cost, and legal consequences.\n\nA copy of this notice is retained in our chamber records for future judicial reliance.\n\nYours faithfully,\n\nADVOCATE {{advocate_name}}\nAdvocate High Court / District Bar\n{{advocate_chamber_address}}",
+        "fields": [
+          {
+            "id": "f-adv-name",
+            "label": "Advocate Name",
+            "label_ur": "نام وکیل (نوٹس دہندہ)",
+            "field_type": "name",
+            "placeholder_key": "advocate_name",
+            "required": true
+          },
+          {
+            "id": "f-adv-chamb",
+            "label": "Advocate Chamber Address",
+            "label_ur": "ایڈریس چیمبر وکیل",
+            "field_type": "address",
+            "placeholder_key": "advocate_chamber_address",
+            "required": true
+          },
+          {
+            "id": "f-cl-name",
+            "label": "Client Name",
+            "label_ur": "نام سائل / موکل",
+            "field_type": "name",
+            "placeholder_key": "client_name",
+            "required": true
+          },
+          {
+            "id": "f-cl-father",
+            "label": "Client Father Name",
+            "label_ur": "ولدیت موکل",
+            "field_type": "father_name",
+            "placeholder_key": "client_father",
+            "required": true
+          },
+          {
+            "id": "f-cl-address",
+            "label": "Client Address",
+            "label_ur": "پتہ موکل",
+            "field_type": "address",
+            "placeholder_key": "client_address",
+            "required": true
+          },
+          {
+            "id": "f-def-name",
+            "label": "Defaulter / Recipient Name",
+            "label_ur": "نام ڈیفالٹر (جسے نوٹس بھیجا جائے)",
+            "field_type": "name",
+            "placeholder_key": "defaulter_name",
+            "required": true
+          },
+          {
+            "id": "f-def-father",
+            "label": "Defaulter Father Name",
+            "label_ur": "ولدیت نوٹس الیہ",
+            "field_type": "father_name",
+            "placeholder_key": "defaulter_father",
+            "required": true
+          },
+          {
+            "id": "f-def-cnic",
+            "label": "Defaulter CNIC",
+            "label_ur": "شناختی کارڈ نوٹس الیہ",
+            "field_type": "cnic",
+            "placeholder_key": "defaulter_cnic",
+            "required": true
+          },
+          {
+            "id": "f-def-phone",
+            "label": "Defaulter Phone",
+            "label_ur": "فون نمبر نوٹس الیہ",
+            "field_type": "mobile",
+            "placeholder_key": "defaulter_phone",
+            "required": true
+          },
+          {
+            "id": "f-def-addr",
+            "label": "Defaulter Address",
+            "label_ur": "پتہ نوٹس الیہ",
+            "field_type": "address",
+            "placeholder_key": "defaulter_address",
+            "required": true
+          },
+          {
+            "id": "f-trans-nat",
+            "label": "Transaction / Contract Nature",
+            "label_ur": "لین دین / معاہدے کی نوعیت",
+            "field_type": "short_text",
+            "placeholder_key": "transaction_nature",
+            "placeholder": "e.g. Sale of Goods, Loan, Professional Services rendered",
+            "placeholder_ur": "مثلاً: ادھار رقم، سامان کی فراہمی، خدمات کا بل",
+            "required": true
+          },
+          {
+            "id": "f-trans-date",
+            "label": "Transaction Date",
+            "label_ur": "تاریخ لین دین",
+            "field_type": "date",
+            "placeholder_key": "transaction_date",
+            "required": true
+          },
+          {
+            "id": "f-amt-pkr",
+            "label": "Outstanding Amount (PKR)",
+            "label_ur": "واجب الادا رقم (ہندسوں میں)",
+            "field_type": "amount",
+            "placeholder_key": "outstanding_amount_pkr",
+            "required": true
+          },
+          {
+            "id": "f-amt-words",
+            "label": "Outstanding Amount in Words",
+            "label_ur": "واجب الادا رقم (الفاظ میں)",
+            "field_type": "short_text",
+            "placeholder_key": "outstanding_amount_words",
+            "required": true
+          },
+          {
+            "id": "f-legal-costs",
+            "label": "Notice Legal Cost (PKR)",
+            "label_ur": "قانونی اخراجات نوٹس (روپے)",
+            "field_type": "amount",
+            "placeholder_key": "legal_costs_pkr",
+            "default_value": "25,000",
+            "required": true
+          },
+          {
+            "id": "f-remedy-days",
+            "label": "Remedy / Payment Window (Days)",
+            "label_ur": "مہلت برائے ادائیگی (دن)",
+            "field_type": "dropdown",
+            "placeholder_key": "remedy_period_days",
+            "required": true,
+            "options": [
+              "7 Days",
+              "14 Days",
+              "30 Days"
+            ],
+            "options_ur": [
+              "7 دن",
+              "14 دن",
+              "30 دن"
+            ],
+            "default_value": "14 Days"
+          },
+          {
+            "id": "f-date",
+            "label": "Date of Notice",
+            "label_ur": "تاریخ نوٹس",
+            "field_type": "date",
+            "placeholder_key": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "tpl-not-evict",
+        "category_id": "cat-notices",
+        "subcategory_id": "sub-not-evict",
+        "title": "Statutory Eviction Notice under Rent Restriction Act",
+        "title_ur": "قانونی نوٹس برائے بے دخلی کرایہ دار",
+        "description": "Mandatory statutory eviction notice served upon tenant for lease expiry or default in rent payments.",
+        "description_ur": "رینٹڈ پریمسز ایکٹ کے تحت کرایہ دار کو مکان خالی کرنے کا باضابطہ نوٹس۔",
+        "language": "ur",
+        "version": 1,
+        "is_active": true,
+        "fixed_legal_text": "بذریعہ رجسٹری اے ڈی و کورئیر سروس\n\nقانونی نوٹس برائے بے دخلی کرایہ دار\n(زیر پنجاب / سندھ رینٹڈ پریمسز ایکٹ)\n\nبخدمت:\n{{tenant_name}} ولد {{tenant_father}}\nموجودہ رہائش: {{rented_property_address}}\nشناختی کارڈ نمبر: {{tenant_cnic}}\n\nمنجانب وکیل ایڈووکیٹ:\n{{advocate_name}}، ایڈووکیٹ ہائی کورٹ\nچیمبر ایڈریس: {{advocate_chamber_address}}\nبروئے ہدایت موکل: {{landlord_name}} ولد {{landlord_father}}، ساکن {{landlord_address}}۔\n\nجناب،\nمیرے موکل نے مجھے حسبِ ذیل قانونی نوٹس آپ کو ارسال کرنے کی ہدایت کی ہے:\n\n1۔ یہ کہ آپ میرے موکل کے مکان واقع {{rented_property_address}} میں بحیثیت کرایہ دار ماہانہ مبلغ {{monthly_rent_pkr}} روپے پر مقیم ہیں۔\n\n2۔ یہ کہ آپ اور میرے موکل کے درمیان کرایہ داری کی مقررہ مدت بتاریخ {{lease_end_date}} کو مکمل ہو چکی ہے، اور میرے موکل کو مذکورہ مکان کی ذاتی ضرورت ہے۔\n\n3۔ یہ کہ آپ نے گزشتہ {{unpaid_months_count}} ماہ کا کرایہ مبلغ {{total_unpaid_rent_pkr}} روپے بھی تاحال ادا نہیں کیا ہے اور کرایہ داری کے بنیادی شرائط کی مسلسل خلاف ورزی کے مرتکب ہوئے ہیں۔\n\nلہٰذا اس قانونی نوٹس کے ذریعے آپ کو مطلع کیا جاتا ہے کہ نوٹس ہذا کی وصولی کے {{vacation_notice_days}} دن کے اندر اندر مکان مذکورہ کا خالی و پرامن قبضہ میرے موکل کے حوالے کریں اور بقایا کرایہ جات ادا کریں۔ بصورت دیگر آپ کے خلاف رینٹ ٹربیونل کی عدالت میں بے دخلی کا مقدمہ دائر کر دیا جائے گا جس کے تمام تر عدالتی و مالی نتائج کے ذمہ دار آپ خود ہوں گے۔\n\nدستخط وکیل: ________________________\nایڈووکیٹ ہائی کورٹ\nتاریخ: {{date}}",
+        "fields": [
+          {
+            "id": "f-adv-name",
+            "label": "Advocate Name",
+            "label_ur": "نام وکیل",
+            "field_type": "name",
+            "placeholder_key": "advocate_name",
+            "required": true
+          },
+          {
+            "id": "f-adv-addr",
+            "label": "Advocate Chamber Address",
+            "label_ur": "چیمبر ایڈریس وکیل",
+            "field_type": "address",
+            "placeholder_key": "advocate_chamber_address",
+            "required": true
+          },
+          {
+            "id": "f-ll-name",
+            "label": "Landlord Name",
+            "label_ur": "نام مالک مکان",
+            "field_type": "name",
+            "placeholder_key": "landlord_name",
+            "required": true
+          },
+          {
+            "id": "f-ll-father",
+            "label": "Landlord Father Name",
+            "label_ur": "ولدیت مالک مکان",
+            "field_type": "father_name",
+            "placeholder_key": "landlord_father",
+            "required": true
+          },
+          {
+            "id": "f-ll-addr",
+            "label": "Landlord Address",
+            "label_ur": "پتہ مالک مکان",
+            "field_type": "address",
+            "placeholder_key": "landlord_address",
+            "required": true
+          },
+          {
+            "id": "f-tn-name",
+            "label": "Tenant Name",
+            "label_ur": "نام کرایہ دار",
+            "field_type": "name",
+            "placeholder_key": "tenant_name",
+            "required": true
+          },
+          {
+            "id": "f-tn-father",
+            "label": "Tenant Father Name",
+            "label_ur": "ولدیت کرایہ دار",
+            "field_type": "father_name",
+            "placeholder_key": "tenant_father",
+            "required": true
+          },
+          {
+            "id": "f-tn-cnic",
+            "label": "Tenant CNIC",
+            "label_ur": "شناختی کارڈ کرایہ دار",
+            "field_type": "cnic",
+            "placeholder_key": "tenant_cnic",
+            "required": true
+          },
+          {
+            "id": "f-prop-addr",
+            "label": "Rented Premises Address",
+            "label_ur": "مکان کا مکمل پتہ",
+            "field_type": "long_text",
+            "placeholder_key": "rented_property_address",
+            "required": true
+          },
+          {
+            "id": "f-rent-pkr",
+            "label": "Monthly Rent (PKR)",
+            "label_ur": "ماہانہ کرایہ (روپے)",
+            "field_type": "amount",
+            "placeholder_key": "monthly_rent_pkr",
+            "required": true
+          },
+          {
+            "id": "f-lease-end",
+            "label": "Lease Expiry Date",
+            "label_ur": "تاریخ اختتامِ مدت معاہدہ",
+            "field_type": "date",
+            "placeholder_key": "lease_end_date",
+            "required": true
+          },
+          {
+            "id": "f-unpaid-months",
+            "label": "Unpaid Months Count",
+            "label_ur": "نا ادا شدہ مہینوں کی تعداد",
+            "field_type": "short_text",
+            "placeholder_key": "unpaid_months_count",
+            "placeholder": "e.g. 2 Months",
+            "placeholder_ur": "مثلاً: 2 ماہ",
+            "required": true
+          },
+          {
+            "id": "f-tot-unpaid",
+            "label": "Total Unpaid Rent (PKR)",
+            "label_ur": "کل واجب الادا کرایہ (روپے)",
+            "field_type": "amount",
+            "placeholder_key": "total_unpaid_rent_pkr",
+            "required": true
+          },
+          {
+            "id": "f-vac-days",
+            "label": "Vacation Window (Days)",
+            "label_ur": "مکان خالی کرنے کی مہلت (دن)",
+            "field_type": "dropdown",
+            "placeholder_key": "vacation_notice_days",
+            "required": true,
+            "options": [
+              "15 Days",
+              "30 Days",
+              "60 Days"
+            ],
+            "options_ur": [
+              "15 دن",
+              "30 دن",
+              "60 دن"
+            ],
+            "default_value": "30 دن"
+          },
+          {
+            "id": "f-date",
+            "label": "Date of Notice",
+            "label_ur": "تاریخ نوٹس",
+            "field_type": "date",
+            "placeholder_key": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "tpl-poa-gen",
+        "category_id": "cat-poa",
+        "subcategory_id": "sub-poa-gen",
+        "title": "General Power of Attorney (مختار نامہ عام)",
+        "title_ur": "مختار نامہ عام برائے انتظام و انصرام جائیداد",
+        "description": "Comprehensive general power of attorney deed under Powers of Attorney Act 1882 granting property management and representation.",
+        "description_ur": "پاورز آف اٹارنی ایکٹ 1882 کے تحت جائیداد کے جملہ اختیارات کا باضابطہ مختار نامہ عام۔",
+        "language": "ur",
+        "version": 1,
+        "is_active": true,
+        "fixed_legal_text": "مختار نامہ عام\n(زیر دفعات پاورز آف اٹارنی ایکٹ 1882)\n\nمنکہ {{principal_name}} ولد/زوجہ {{principal_father}}، شناختی کارڈ نمبر {{principal_cnic}}، ساکن {{principal_address}}۔\n\nچونکہ من مقر جائیداد مندرجہ ذیل واقع {{property_description}} کا واحد مالک و قابض قانونی ہے۔ چونکہ من مقر بوجہ {{reason_for_poa}} بذاتِ خود مذکورہ جائیداد کے معاملات اور سرکاری دفاتر کی دیکھ بھال سے قاصر ہے۔\n\nلہٰذا من مقر نے بہوش و حواس بلا جبر و اکراہ مسمی/مسماۃ {{attorney_name}} ولد/زوجہ {{attorney_father}}، شناختی کارڈ نمبر {{attorney_cnic}}، ساکن {{attorney_address}} کو اپنا مختار نامہ عام مقرر کر کے جملہ اختیارات درج ذیل تفویض کیے ہیں:\n\n1۔ یہ کہ مختار موصوف جائیداد مذکورہ کا انتظام، انصرام، نگرانی، حفاظت اور کرایہ داری کے معاملات طے کرنے کا مجاز ہوگا۔\n\n2۔ یہ کہ مختار موصوف تمام سرکاری و نیم سرکاری محکموں بشمول ایکسائز، ریونیو، واپڈا، واسا، سوئی گیس اور عدالتی فورمز پر من مقر کی جانب سے درخواست گزاری، بیان حلفی اور جوابدہی کا مکمل مجاز ہوگا۔\n\n3۔ یہ کہ مختار موصوف من مقر کی جانب سے جائیداد کا بیعانہ، رجسٹری اور انتقال کروانے کا قطعی و حتمی مجاز ہوگا۔\n\nمختار موصوف کا ہر قول و فعل اور تحریر من مقر کو اس طرح قبول و منظور ہوگی جیسے من مقر نے بذاتِ خود کیا ہو۔\n\nالمقر (Principal): {{principal_name}}\nشناختی کارڈ: {{principal_cnic}}\nدستخط / نشان انگوٹھا: ________________________\n\nمختار عام (Attorney): {{attorney_name}}\nشناختی کارڈ: {{attorney_cnic}}\nدستخط / نشان انگوٹھا: ________________________\n\nگواہ اول: ________________________  شناختی کارڈ: ____________________\nگواہ دوئم: ________________________  شناختی کارڈ: ____________________\nتاریخ تحریر: {{date}}",
+        "fields": [
+          {
+            "id": "f-pr-name",
+            "label": "Principal Full Name",
+            "label_ur": "نام مالک (المقر)",
+            "field_type": "name",
+            "placeholder_key": "principal_name",
+            "required": true
+          },
+          {
+            "id": "f-pr-father",
+            "label": "Principal Father / Husband",
+            "label_ur": "ولدیت یا زوجیت مالک",
+            "field_type": "father_name",
+            "placeholder_key": "principal_father",
+            "required": true
+          },
+          {
+            "id": "f-pr-cnic",
+            "label": "Principal CNIC",
+            "label_ur": "شناختی کارڈ مالک",
+            "field_type": "cnic",
+            "placeholder_key": "principal_cnic",
+            "required": true
+          },
+          {
+            "id": "f-pr-address",
+            "label": "Principal Address",
+            "label_ur": "رہائشی پتہ مالک",
+            "field_type": "address",
+            "placeholder_key": "principal_address",
+            "required": true
+          },
+          {
+            "id": "f-att-name",
+            "label": "Attorney Full Name",
+            "label_ur": "نام مختار عام (Attorney)",
+            "field_type": "name",
+            "placeholder_key": "attorney_name",
+            "required": true
+          },
+          {
+            "id": "f-att-father",
+            "label": "Attorney Father / Husband",
+            "label_ur": "ولدیت یا زوجیت مختار",
+            "field_type": "father_name",
+            "placeholder_key": "attorney_father",
+            "required": true
+          },
+          {
+            "id": "f-att-cnic",
+            "label": "Attorney CNIC",
+            "label_ur": "شناختی کارڈ مختار",
+            "field_type": "cnic",
+            "placeholder_key": "attorney_cnic",
+            "required": true
+          },
+          {
+            "id": "f-att-address",
+            "label": "Attorney Address",
+            "label_ur": "پتہ مختار",
+            "field_type": "address",
+            "placeholder_key": "attorney_address",
+            "required": true
+          },
+          {
+            "id": "f-prop-desc",
+            "label": "Property Description / Registration Details",
+            "label_ur": "جائیداد کی مکمل تفصیل و نمبر رجسٹری/انتقال",
+            "field_type": "long_text",
+            "placeholder_key": "property_description",
+            "required": true
+          },
+          {
+            "id": "f-reason",
+            "label": "Reason for Granting Power of Attorney",
+            "label_ur": "مختار نامہ دینے کی وجہ",
+            "field_type": "dropdown",
+            "placeholder_key": "reason_for_poa",
+            "required": true,
+            "options": [
+              "Residing Abroad (Overseas Pakistani)",
+              "Old Age / Medical Condition",
+              "Business Busy Schedule"
+            ],
+            "options_ur": [
+              "بیرونِ ملک قیام (اوورسیز پاکستانی)",
+              "بوجہ ضعیف العمری و علالت",
+              "کاروباری مصروفیات"
+            ],
+            "default_value": "بیرونِ ملک قیام (اوورسیز پاکستانی)"
+          },
+          {
+            "id": "f-date",
+            "label": "Execution Date",
+            "label_ur": "تاریخ تحریر",
+            "field_type": "date",
+            "placeholder_key": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "id": "tpl-poa-sp",
+        "category_id": "cat-poa",
+        "subcategory_id": "sub-poa-sp",
+        "title": "Special Power of Attorney for Court Proceedings",
+        "title_ur": "مختار نامہ خاص برائے پیروی مقدمہ عدالت",
+        "description": "Specific special power of attorney authorizing representation, filing pleadings, and appearing before courts of law.",
+        "description_ur": "کسی مخصوص عدالتی مقدمے کی پیروی اور وکیل مقرر کرنے کا باضابطہ مختار نامہ خاص۔",
+        "language": "ur",
+        "version": 1,
+        "is_active": true,
+        "fixed_legal_text": "روبرو عدالت جناب {{court_name}}، پاکستان\n\nمختار نامہ خاص\n(برائے پیروی مقدمہ عدالت)\n\nعنوان مقدمہ: {{case_title}}\nمقدمہ نمبر / سال: {{case_number}}\n\nمنکہ {{litigant_name}} ولد {{litigant_father}}، شناختی کارڈ: {{litigant_cnic}}، ساکن {{litigant_address}} (مدعی / مدعا علیہ)۔\n\nچونکہ من مقر کا مذکورہ بالا مقدمہ زیرِ سماعت عدالت عالیہ / عدالت مجاز ہے۔ من مقر بوجہ {{special_reason}} بذاتِ خود ہر تاریخ پیشی پر حاضر ہونے سے قاصر ہے۔\n\nلہٰذا من مقر نے مسمی/مسماۃ {{special_attorney_name}} ولد {{special_attorney_father}}، شناختی کارڈ: {{special_attorney_cnic}}، ساکن {{special_attorney_address}} کو اپنا مختار نامہ خاص مقرر کیا ہے اور اسے اختیارات دیے جاتے ہیں کہ:\n\n1۔ مختار موصوف عدالت میں حاضر ہو کر من مقر کی جانب سے پیروی مقدمہ کرے اور پیشیاں بھگتائے۔\n2۔ من مقر کی جانب سے دعویٰ، جواب دعویٰ، متفرق درخواستیں اور اپیلیں دائر کرے اور ان پر دستخط ثبت کرے۔\n3۔ من مقر کی جانب سے وکلاء صاحبان کی خدمات حاصل کرے اور وکالت نامہ پر دستخط کرے۔\n4۔ عدالت سے مصدقہ نقول، آرڈرز اور ڈگری شیٹس وصول کرے۔\n\nمختار خاص کی ہر قانونی کارروائی من مقر کو صدقِ دل سے قبول و منظور ہوگی۔\n\nالمقر: {{litigant_name}}\nشناختی کارڈ: {{litigant_cnic}}\nدستخط / انگوٹھا: ________________________\n\nمختار خاص: {{special_attorney_name}}\nدستخط: ________________________\nتاریخ: {{date}}",
+        "fields": [
+          {
+            "id": "f-court",
+            "label": "Court Name & Designation",
+            "label_ur": "عدالت کا نام و عہدہ",
+            "field_type": "short_text",
+            "placeholder_key": "court_name",
+            "placeholder": "e.g. Senior Civil Judge, Lahore",
+            "placeholder_ur": "مثلاً: سینئر سول جج صاحب، لاہور",
+            "required": true
+          },
+          {
+            "id": "f-case-title",
+            "label": "Case Title (Party vs Party)",
+            "label_ur": "عنوان مقدمہ (بنام)",
+            "field_type": "short_text",
+            "placeholder_key": "case_title",
+            "placeholder": "e.g. Aslam vs Akram",
+            "placeholder_ur": "مثلاً: محمد اسلم بنام محمد اکرم",
+            "required": true
+          },
+          {
+            "id": "f-case-num",
+            "label": "Case Number & Year",
+            "label_ur": "نمبر مقدمہ و سال",
+            "field_type": "short_text",
+            "placeholder_key": "case_number",
+            "placeholder": "e.g. 142/Civil of 2026",
+            "placeholder_ur": "مثلاً: 142/دیوانی سال 2026",
+            "required": true
+          },
+          {
+            "id": "f-lit-name",
+            "label": "Litigant Full Name",
+            "label_ur": "نام سائل / فریق مقدمہ",
+            "field_type": "name",
+            "placeholder_key": "litigant_name",
+            "required": true
+          },
+          {
+            "id": "f-lit-father",
+            "label": "Litigant Father Name",
+            "label_ur": "ولدیت سائل",
+            "field_type": "father_name",
+            "placeholder_key": "litigant_father",
+            "required": true
+          },
+          {
+            "id": "f-lit-cnic",
+            "label": "Litigant CNIC",
+            "label_ur": "شناختی کارڈ سائل",
+            "field_type": "cnic",
+            "placeholder_key": "litigant_cnic",
+            "required": true
+          },
+          {
+            "id": "f-lit-address",
+            "label": "Litigant Address",
+            "label_ur": "پتہ سائل",
+            "field_type": "address",
+            "placeholder_key": "litigant_address",
+            "required": true
+          },
+          {
+            "id": "f-att-name",
+            "label": "Special Attorney Name",
+            "label_ur": "نام مختار خاص",
+            "field_type": "name",
+            "placeholder_key": "special_attorney_name",
+            "required": true
+          },
+          {
+            "id": "f-att-father",
+            "label": "Special Attorney Father Name",
+            "label_ur": "ولدیت مختار خاص",
+            "field_type": "father_name",
+            "placeholder_key": "special_attorney_father",
+            "required": true
+          },
+          {
+            "id": "f-att-cnic",
+            "label": "Special Attorney CNIC",
+            "label_ur": "شناختی کارڈ مختار خاص",
+            "field_type": "cnic",
+            "placeholder_key": "special_attorney_cnic",
+            "required": true
+          },
+          {
+            "id": "f-att-addr",
+            "label": "Special Attorney Address",
+            "label_ur": "پتہ مختار خاص",
+            "field_type": "address",
+            "placeholder_key": "special_attorney_address",
+            "required": true
+          },
+          {
+            "id": "f-reason",
+            "label": "Reason for Inability to Appear",
+            "label_ur": "عدالت حاضر نہ ہو سکنے کی وجہ",
+            "field_type": "short_text",
+            "placeholder_key": "special_reason",
+            "placeholder": "e.g. Living in other city / Ill health",
+            "placeholder_ur": "مثلاً: دوسرے شہر میں رہائش / علالت",
+            "required": true
+          },
+          {
+            "id": "f-date",
+            "label": "Date of Execution",
+            "label_ur": "تاریخ تحریر",
+            "field_type": "date",
+            "placeholder_key": "date",
+            "required": true
+          }
+        ]
+      }
+    ]
+  }
+}

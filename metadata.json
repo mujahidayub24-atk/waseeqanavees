@@ -1,0 +1,8 @@
+{
+  "name": "DEED WRITER | وثیقہ نویس – Legal Drafting & Documentation Portal",
+  "description": "Private DEED WRITER (وثیقہ نویس) Portal by Mujahid Ayub Enterprises — Unregistered Bilateral Agreements, Vehicle Sale Receipts, Loan Deeds, Mutual Settlements, 11-Month Leases, QR Verification, AI OCR & Risk Audit, and Resume Builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

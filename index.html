@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DEED WRITER | وثیقہ نویس – Legal Drafting Portal</title>
+    <meta
+      name="description"
+      content="Draft bilingual legal deeds, 11-month leases, affidavits, and QR-verified receipts in Urdu and English with DEED WRITER (وثیقہ نویس) Portal."
+    />
+    <meta property="og:site_name" content="DEED WRITER | وثیقہ نویس" />
+    <meta property="og:title" content="DEED WRITER | وثیقہ نویس – Legal Drafting Portal" />
+    <meta
+      property="og:description"
+      content="Draft bilingual legal deeds, 11-month leases, affidavits, and QR-verified receipts in Urdu and English with DEED WRITER (وثیقہ نویس) Portal."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DEED WRITER | وثیقہ نویس – Legal Drafting Portal" />
+    <meta
+      name="twitter:description"
+      content="Draft bilingual legal deeds, 11-month leases, affidavits, and QR-verified receipts in Urdu and English with DEED WRITER (وثیقہ نویس) Portal."
+    />
+    <meta name="twitter:image" content="/pwa-512x512.png" />
+    <meta name="theme-color" content="#043624" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="DeedWriter" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "DEED WRITER | وثیقہ نویس – Legal Drafting Portal",
+        "alternateName": "DeedWriter",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "inLanguage": ["ur", "en"],
+        "description": "Draft bilingual legal deeds, 11-month leases, affidavits, and QR-verified receipts in Urdu and English with DEED WRITER (وثیقہ نویس) Portal.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "PKR"
+        }
+      }
+    </script>
+    <script>
+      try {
+        if (localStorage.getItem('mae_theme_light_default_v3') !== '1') {
+          localStorage.setItem('mae_theme_light_default_v3', '1');
+          localStorage.setItem('mae_theme_mode', 'light');
+        }
+        var m = localStorage.getItem('mae_theme_mode');
+        if (m === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        }
+        var rawTypo = localStorage.getItem('mae_global_typography_v1');
+        var minPx = 16;
+        if (rawTypo) {
+          var parsedTypo = JSON.parse(rawTypo);
+          if (parsedTypo && typeof parsedTypo.minFontSizePx === 'number') {
+            minPx = Math.max(13, Math.min(24, Math.round(parsedTypo.minFontSizePx)));
+          }
+        }
+        var r = document.documentElement.style;
+        r.setProperty('--portal-min-font-size', minPx + 'px');
+        r.setProperty('--portal-font-small', minPx + 'px');
+        r.setProperty('--portal-font-body', minPx + 'px');
+        r.setProperty('--portal-font-card-title', (Math.round(minPx * 1.18 * 10) / 10) + 'px');
+        r.setProperty('--portal-font-sub-heading', (Math.round(minPx * 1.34 * 10) / 10) + 'px');
+        r.setProperty('--portal-font-section-heading', (Math.round(minPx * 1.56 * 10) / 10) + 'px');
+        r.setProperty('--portal-font-page-heading', (Math.round(minPx * 2.0 * 10) / 10) + 'px');
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+    <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/Jameel-Noori-Nastaleeq.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="min-h-screen antialiased font-sans bg-[#F9FAFB] text-slate-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

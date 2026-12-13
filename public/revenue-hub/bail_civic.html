@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ضمانت، عدالتی، TMA و شہری درخواست فائلیں - Mujahid Revenue Hub</title>
+    <link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --bg-main: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --border: #cbd5e1;
+            --p2-stamp-top: 4.5in;
+            --p2-stamp-right: 0.5in;
+            --p2-stamp-bottom: 1.5in;
+            --p2-stamp-left: 0.5in;
+            --p2-page-top-offset: 16mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif !important;
+        }
+
+        html, body {
+            min-height: 100vh;
+            background: var(--bg-main);
+            color: var(--text-main);
+            direction: rtl;
+        }
+
+        .en-font, .num-font {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif !important;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 7px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+        }
+
+        .header-brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .header-brand h1 { font-size: 17px; font-weight: 700; }
+        .header-sub { font-size: 11.5px; color: #bfdbfe; }
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding-top: 5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .header-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .header-setup-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 7px;
+            padding: 2px 7px;
+            flex-shrink: 0;
+        }
+        .header-setup-label { color: #fde68a; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+        .paper-select,
+        .margin-select {
+            width: auto !important;
+            min-width: 94px;
+            max-width: 118px;
+            height: 26px;
+            padding: 1px 6px !important;
+            border-radius: 5px;
+            border: 1px solid #475569;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 11.5px !important;
+            font-weight: 700;
+            cursor: pointer;
+            flex: 0 0 auto;
+        }
+
+        .btn {
+            padding: 5px 11px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .btn-print { background: #f59e0b; color: #0f172a; }
+        .btn-outline { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
+        .btn-danger-soft { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
+
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 6px;
+            padding: 7px 14px 4px 14px;
+            align-items: stretch;
+        }
+        .mode-tab {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            min-height: 32px;
+            padding: 4px 8px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #1e293b;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.35 !important;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .mode-tab.active {
+            background: #1e3a8a;
+            border-color: #1e3a8a;
+            color: #ffffff;
+            box-shadow: 0 3px 8px rgba(30, 58, 138, 0.25);
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 440px 1fr;
+            gap: 14px;
+            padding: 10px 14px 28px 14px;
+            align-items: start;
+        }
+        .workspace.form-hidden { grid-template-columns: 1fr; }
+        .workspace.form-hidden .form-card { display: none; }
+
+        .form-card {
+            position: sticky;
+            top: 56px;
+            max-height: calc(100vh - 68px);
+            overflow-y: auto;
+            background: var(--card-bg);
+            padding: 12px 13px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        .section-title {
+            font-size: 14.5px;
+            color: var(--primary);
+            margin: 10px 0 6px 0;
+            border-bottom: 2px solid #dbeafe;
+            padding-bottom: 3px;
+            font-weight: 700;
+        }
+        .section-title:first-child { margin-top: 0; }
+
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 9px; }
+        .form-group { margin-bottom: 5px; }
+        .full-width { grid-column: 1 / -1; }
+        label { display: block; font-weight: 700; font-size: 12px; color: #334155; margin-bottom: 2px; }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1.5px solid var(--border);
+            border-radius: 7px;
+            font-size: 13px;
+            outline: none;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        textarea { resize: vertical; min-height: 46px; }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); background: #ffffff; }
+
+        .settings-panel {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 8px 10px;
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .check-row label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+        .check-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
+        .stamp-margins-box { font-size: 11.5px; color: #334155; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
+        .stamp-margins-title { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 5px; font-size: 11.5px; color: #0f172a; }
+        .stamp-margins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 7px; }
+        .stamp-margin-tab { display: flex; align-items: center; justify-content: space-between; gap: 4px; background: #ffffff; border: 1.5px solid var(--border); border-radius: 7px; padding: 2px 6px; min-height: 29px; line-height: 1.3 !important; transition: border-color 0.15s ease; }
+        .stamp-margin-tab:focus-within { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.12); }
+        .stamp-margin-tab label { margin: 0; font-size: 11px; font-weight: 700; color: #334155; white-space: nowrap; line-height: 1.25 !important; }
+        .stamp-margin-input-wrap { display: flex; align-items: center; gap: 3px; direction: ltr; }
+        .stamp-margin-tab input[type="number"] {
+            width: 52px; padding: 2px 3px; border: 1px solid #cbd5e1; border-radius: 5px;
+            background: #f8fafc; color: #0f172a; font-size: 12px; font-weight: 700;
+            text-align: center; direction: ltr; font-family: 'Segoe UI', Tahoma, sans-serif !important;
+            font-variant-numeric: tabular-nums; outline: none;
+        }
+        .stamp-margin-tab input[type="number"]:focus { border-color: var(--primary); background: #ffffff; }
+        .stamp-margin-unit { font-size: 10.5px; font-weight: 700; color: #64748b; font-family: 'Segoe UI', Tahoma, sans-serif !important; }
+
+        .pages-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .doc-page {
+            background: #fffdf5;
+            width: 100%;
+            max-width: 210mm;
+            min-height: 268mm;
+            padding: 15mm 17mm 13mm 17mm;
+            border: 2px solid #000000;
+            outline: 2px dashed #f59e0b;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 18px;
+            line-height: 1.92;
+            text-align: justify;
+            cursor: text;
+        }
+        .doc-page.excluded { opacity: 0.45; filter: grayscale(0.4); }
+
+        .page-toolbar {
+            margin: -6mm -8mm 10px -8mm;
+            padding: 5px 10px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .doc-body { flex: 1; outline: none; }
+        .doc-center-title { text-align: center; font-weight: 700; font-size: 21px; margin-bottom: 8px; }
+        .doc-sub-title { text-align: center; font-weight: 700; font-size: 17px; margin-bottom: 8px; border-bottom: 1.5px solid #000; padding-bottom: 4px; }
+        .user-data { font-weight: 700; color: #000; }
+        .missing-text { color: #64748b; }
+
+        .legal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 15px;
+            line-height: 1.65;
+        }
+        .legal-table th, .legal-table td {
+            border: 1.3px solid #000000;
+            padding: 5px 7px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .legal-table th { background: #f1f5f9; font-weight: 700; }
+
+        #preview-page-2 {
+            padding: 12mm var(--p2-stamp-right, 0.5in) 12mm var(--p2-stamp-left, 0.5in);
+        }
+        #preview-page-2 .page-toolbar {
+            margin: -4mm 0 10px 0;
+        }
+        .affidavit-top-space { padding-top: 10px; }
+        .stamp-guide-zone {
+            border: 1.5px dashed #d97706;
+            background: repeating-linear-gradient(45deg, #fffbeb, #fffbeb 8px, #fef3c7 8px, #fef3c7 16px);
+            border-radius: 6px;
+            padding: 8px 12px;
+            text-align: center;
+            color: #92400e;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .stamp-sign-guide-zone {
+            border: 1.5px dashed #0284c7;
+            background: repeating-linear-gradient(45deg, #f0f9ff, #f0f9ff 8px, #e0f2fe 8px, #e0f2fe 16px);
+            border-radius: 6px;
+            padding: 7px 12px;
+            text-align: center;
+            color: #075985;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-top: 14px;
+            min-height: 22mm;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        table.print-frame-table { width: 100%; border-collapse: collapse; }
+        table.print-frame-table > tbody > tr > td { padding: 0; border: none; vertical-align: top; }
+        table.print-frame-table > tfoot { display: none; }
+        .thumb-box { display: inline-block; width: 110px; height: 46px; border: 1.5px dashed #334155; margin-top: 6px; }
+        .report-box { border: 1.4px solid #000000; padding: 9px 12px; margin-top: 10px; min-height: 98px; }
+
+        .company-footer {
+            margin-top: 14px;
+            padding-top: 6px;
+            border-top: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            color: #334155;
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            text-align: left;
+        }
+        .company-footer > div { direction: ltr; unicode-bidi: isolate; text-align: left; }
+        .company-footer strong, .company-footer .cf-brand, .company-footer .cf-address { unicode-bidi: isolate; }
+        .company-footer .cf-contact { direction: ltr; unicode-bidi: embed; font-weight: 700; font-family: 'Segoe UI', Tahoma, sans-serif !important; }
+        .cf-hidden { display: none !important; }
+
+        .toast-notice {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 9999;
+        }
+        .toast-notice.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 9998;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 420px;
+            width: 100%;
+            padding: 16px 18px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        @media (max-width: 1050px) {
+            .workspace { grid-template-columns: 1fr; }
+            .form-card { position: static; max-height: none; }
+        }
+
+        @media print {
+            html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .no-print, .stamp-sign-guide-zone { display: none !important; }
+            .workspace { display: block !important; padding: 0 !important; }
+            .pages-stack { display: block !important; }
+            .doc-page {
+                background: #ffffff !important;
+                border: none !important;
+                outline: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-height: auto !important;
+                padding: 0 10mm 10mm 10mm !important;
+                margin: 0 !important;
+                display: block !important;
+                page-break-after: always;
+                break-after: page;
+            }
+            #preview-page-2 {
+                padding: 0 var(--p2-stamp-right, 0.5in) 0 var(--p2-stamp-left, 0.5in) !important;
+            }
+            #preview-page-2 #stampZone2 {
+                display: block !important;
+                height: max(0px, calc(var(--p2-stamp-top, 4.5in) - var(--p2-page-top-offset, 16mm))) !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                background: transparent !important;
+                color: transparent !important;
+                font-size: 0 !important;
+                line-height: 0 !important;
+                overflow: hidden !important;
+            }
+            #preview-page-2 .affidavit-top-space { padding-top: 0 !important; }
+            table.print-frame-table { width: 100% !important; border-collapse: collapse !important; }
+            #preview-page-2 table.print-frame-table > tfoot { display: table-footer-group !important; }
+            #preview-page-2 .print-footer-spacer { height: var(--p2-stamp-bottom, 1.5in) !important; }
+            table.print-frame-table > tfoot td { padding: 0 !important; border: none !important; background: transparent !important; }
+            .doc-page.excluded { display: none !important; }
+            .doc-page.last-print { page-break-after: auto !important; break-after: auto !important; }
+            body.single-print-active .doc-page:not(.single-print-target) { display: none !important; }
+            body.single-print-active .doc-page.single-print-target { page-break-after: auto !important; break-after: auto !important; }
+        }
+    </style>
+    <style id="dynamic-print-style">@page { size: A4 portrait; margin: 16mm 8mm 8mm 8mm; }</style>
+  <style id="mae-jameel-local-font">@font-face{font-family:'Jameel Noori Nastaleeq';src:local('Jameel Noori Nastaleeq'),url('/fonts/Jameel-Noori-Nastaleeq.ttf') format('truetype');font-weight:400 700;font-style:normal;font-display:swap;}html,body{font-variant-numeric:lining-nums tabular-nums;}</style>
+</head>
+<body>
+
+<header class="app-header no-print">
+    <div class="header-brand">
+        <h1>⚖️ ضمانت، عدالتی، TMA و شہری درخواست فائلیں</h1>
+        <span class="header-sub">۳ صفحات فی فائل (درخواست / مچلکہ + بیان حلفی + چیک لسٹ / تصدیق / سپردداری)</span>
+    </div>
+    <div class="header-actions">
+        <div class="header-setup-group">
+            <label class="header-setup-label" for="paperSizeSelect">پیپر:</label>
+            <select id="paperSizeSelect" class="paper-select" onchange="changePaperSize()">
+                <option value="A4" selected>A4 سائز</option>
+                <option value="legal">Legal (اسٹامپ)</option>
+                <option value="folio">Folio (سرکاری)</option>
+            </select>
+            <label class="header-setup-label" for="headerMarginSelect">مارجن:</label>
+            <select id="headerMarginSelect" class="margin-select" onchange="applyHeaderMarginPreset()">
+                <option value="default" selected>معیاری (4.5" + 1.5" دستخط)</option>
+                <option value="compact">کم مارجن (3.5")</option>
+                <option value="estamp4">اسٹامپ 4.0"</option>
+                <option value="estamp5">اسٹامپ 5.0"</option>
+                <option value="plain">سادہ صفحہ (0.5")</option>
+                <option value="custom">کسٹم</option>
+            </select>
+        </div>
+        <div class="header-btn-row">
+            <button type="button" class="btn btn-outline" onclick="toggleForm()">📝 فارم چھپائیں/دکھائیں</button>
+            <button type="button" class="btn btn-print" onclick="printIncludedPages()">🖨️ تمام صفحات پرنٹ</button>
+            <button type="button" class="btn btn-danger-soft" onclick="openResetModal()">🔄 نیا کیس</button>
+        </div>
+    </div>
+</header>
+
+<div class="mode-tabs no-print" id="modeTabs">
+    <button type="button" class="mode-tab active" data-mode="bail" onclick="setMode('bail')">۱۔ ضمانت نامہ، مچلکہ و حلف نامہ ضامن</button>
+    <button type="button" class="mode-tab" data-mode="superdari" onclick="setMode('superdari')">۲۔ سپردداری گاڑی / موٹر سائیکل فائل</button>
+    <button type="button" class="mode-tab" data-mode="tma" onclick="setMode('tma')">۳۔ TMA نقشہ، PT-1 و بجلی/گیس میٹر NOC</button>
+    <button type="button" class="mode-tab" data-mode="civic" onclick="setMode('civic')">۴۔ گمشدگی رپٹ، پولیس کریکٹر و اسلحہ لائسنس</button>
+</div>
+
+<div class="workspace" id="mainWorkspace">
+    <aside class="form-card no-print">
+        <div class="section-title">۱۔ عدالت / محکمہ و سائل کے کوائف</div>
+        <div class="form-grid-2">
+            <div class="form-group full-width">
+                <label for="bc_authority">بعدالت / بخدمت جناب:</label>
+                <input type="text" id="bc_authority" value="جوڈیشل مجسٹریٹ درجہ اول / علاقہ مجسٹریٹ حضرو" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="bc_gender">صنف سائل / ضامن:</label>
+                <select id="bc_gender" onchange="onInputUpdate()">
+                    <option value="مسمی">مسمی (مرد)</option>
+                    <option value="مسماۃ">مسماۃ (عورت)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="bc_applicant">نام سائل / ضامن مع ولدیت:</label>
+                <input type="text" id="bc_applicant" placeholder="نام مع ولدیت" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="bc_cnic">شناختی کارڈ نمبر:</label>
+                <input type="text" id="bc_cnic" placeholder="37104-XXXXXXX-X" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="bc_phone">موبائل نمبر:</label>
+                <input type="text" id="bc_phone" placeholder="03XX-XXXXXXX" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group full-width">
+                <label for="bc_address">مکمل پتہ / سکنہ:</label>
+                <input type="text" id="bc_address" placeholder="محلہ / موضع ... تحصیل حضرو ضلع اٹک" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="bc_date">تاریخ درخواست:</label>
+                <input type="text" id="bc_date" class="date-auto" placeholder="DD-MM-YYYY" oninput="onInputUpdate()" onchange="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="bc_tehsil">تحصیل و ضلع:</label>
+                <input type="text" id="bc_tehsil" value="تحصیل حضرو ضلع اٹک" oninput="onInputUpdate()">
+            </div>
+        </div>
+
+        <div id="modeSpecificFields"></div>
+
+        <div class="section-title">۳۔ صفحات و پرنٹ سیٹنگز</div>
+        <div class="settings-panel">
+            <div class="check-row"><label><input type="checkbox" id="chkPage1" checked onchange="updateVisibility()"> صفحہ ۱: باقاعدہ درخواست / ضمانت نامہ و مچلکہ</label></div>
+            <div class="check-row"><label><input type="checkbox" id="chkPage2" checked onchange="updateVisibility()"> صفحہ ۲: بیان حلفی (بغیر فوٹر — برائے اسٹامپ)</label></div>
+            <div class="check-row"><label><input type="checkbox" id="chkPage3" checked onchange="updateVisibility()"> صفحہ ۳: چیک لسٹ کاغذات، تصدیق و مچلکہ / پرفارما</label></div>
+            <div class="check-row"><label><input type="checkbox" id="bc_showFooter" checked onchange="renderCompanyFooter(); saveState();"> کمپنی فوٹر دکھائیں (صفحہ ۱ و ۳)</label></div>
+            <div class="stamp-margins-box">
+                <div class="stamp-margins-title">
+                    <span>اسٹامپ پیپر مارجنز (صفحہ ۲ — انچ میں):</span>
+                    <span class="num-font" style="font-size:10.5px; color:#64748b;">Inches (in)</span>
+                </div>
+                <div class="stamp-margins-grid">
+                    <div class="stamp-margin-tab">
+                        <label for="bc_stampTop">اوپر:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="bc_stampTop" min="0" max="7" step="0.05" value="4.5" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="bc_stampBottom">نیچے:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="bc_stampBottom" min="0" max="5" step="0.05" value="1.5" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="bc_stampRight">دائیں:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="bc_stampRight" min="0" max="4" step="0.05" value="0.5" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="bc_stampLeft">بائیں:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="bc_stampLeft" min="0" max="4" step="0.05" value="0.5" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="preview-column">
+        <div class="pages-stack">
+            <section class="doc-page" id="preview-page-1">
+                <div>
+                    <div class="page-toolbar no-print">
+                        <strong id="p1-label">صفحہ ۱: درخواست / مچلکہ</strong>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11.5px;" onclick="copyPage('p1-body')">📋 کاپی</button>
+                            <button type="button" class="btn btn-print" style="padding:2px 8px; font-size:11.5px;" onclick="printSingle('preview-page-1')">🖨️ پرنٹ</button>
+                        </div>
+                    </div>
+                    <div class="doc-body" id="p1-body" contenteditable="true" oninput="onManualDocEdit()"></div>
+                </div>
+                <div class="company-footer-slot"></div>
+            </section>
+
+            <section class="doc-page" id="preview-page-2">
+                <div>
+                    <div class="page-toolbar no-print">
+                        <strong>صفحہ ۲: بیان حلفی (برائے اسٹامپ پیپر)</strong>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11.5px;" onclick="copyPage('p2-body')">📋 کاپی</button>
+                            <button type="button" class="btn btn-print" style="padding:2px 8px; font-size:11.5px;" onclick="printSingle('preview-page-2')">🖨️ پرنٹ</button>
+                        </div>
+                    </div>
+                    <div id="stampZone2" class="stamp-guide-zone">🏛️ ای-اسٹامپ پیپر کا بالائی سرکاری حصہ (<bdi id="bcTopGuideVal" class="en-font">4.5 in</bdi> — پرنٹ میں خودکار خالی رہے گا)</div>
+                    <table class="print-frame-table">
+                        <tbody>
+                            <tr><td><div class="doc-body affidavit-top-space" id="p2-body" contenteditable="true" oninput="onManualDocEdit()"></div></td></tr>
+                        </tbody>
+                        <tfoot><tr><td><div class="print-footer-spacer"></div></td></tr></tfoot>
+                    </table>
+                    <div class="stamp-sign-guide-zone no-print">✍️ فریقین و گواہان کے دستخط / انگوٹھے کے لیے نچلی محفوظ جگہ (<bdi id="bcBottomGuideVal" class="en-font">1.5 in</bdi> — ہر پرنٹ صفحے پر خودکار خالی رہے گی)</div>
+                </div>
+            </section>
+
+            <section class="doc-page" id="preview-page-3">
+                <div>
+                    <div class="page-toolbar no-print">
+                        <strong id="p3-label">صفحہ ۳: تصدیق و چیک لسٹ</strong>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11.5px;" onclick="copyPage('p3-body')">📋 کاپی</button>
+                            <button type="button" class="btn btn-print" style="padding:2px 8px; font-size:11.5px;" onclick="printSingle('preview-page-3')">🖨️ پرنٹ</button>
+                        </div>
+                    </div>
+                    <div class="doc-body" id="p3-body" contenteditable="true" oninput="onManualDocEdit()"></div>
+                </div>
+                <div class="company-footer-slot"></div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<div id="toastNotice" class="toast-notice no-print"></div>
+
+<div id="resetConfirmModal" class="modal-backdrop no-print" onclick="closeResetModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <h3 style="font-size:17px; color:#dc2626; margin-bottom:6px;">🔄 نیا کیس شروع کریں؟</h3>
+        <p style="font-size:13.5px; color:#475569; margin-bottom:14px;">موجودہ فارم کا ڈیٹا صاف کر کے تمام تاریخ کے خانوں میں آج کی تاریخ خودکار درج کر دی جائے گی۔</p>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-outline" onclick="closeResetModal()">منسوخ</button>
+            <button type="button" class="btn btn-danger-soft" onclick="confirmResetAll()">جی ہاں، صاف کریں</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const STORAGE_KEY_BC = 'saved_bail_civic_v1';
+    let currentMode = 'bail';
+    let isManualEdited = false;
+
+    let extraState = {
+        bl_accused: '',
+        bl_fir: '',
+        bl_firDate: '',
+        bl_offence: '',
+        bl_ps: 'تھانہ حضرو ضلع اٹک',
+        bl_amount: '50,000/- روپے (پچاس ہزار روپے)',
+        bl_security: 'فرد ملکیت اراضی / سرکاری ملازمت سرٹیفکیٹ',
+        bl_witness: '',
+
+        sp_regNo: '',
+        sp_make: 'ہونڈا CD-70 / کار ... ماڈل ...',
+        sp_engine: '',
+        sp_chassis: '',
+        sp_color: 'سرخ / سفید',
+        sp_fir: '',
+        sp_ps: 'تھانہ حضرو ضلع اٹک',
+        sp_bond: '1,00,000/- روپے',
+
+        tm_type: 'TMA نقشہ منظوری و تعمیر مکان',
+        tm_plot: '',
+        tm_area: '5 مرلہ',
+        tm_mouza: 'حضرو / حدود کمیٹی',
+        tm_east: '', tm_west: '', tm_north: '', tm_south: '',
+
+        cv_type: 'گمشدگی رپٹ (تھانہ)',
+        cv_item: 'اصل شناختی کارڈ / پاسپورٹ / اسناد / رجسٹریشن بک',
+        cv_placeDate: 'حضرو بازار / دوران سفر',
+        cv_ps: 'تھانہ حضرو ضلع اٹک',
+        cv_detail: 'مذکورہ دستاویز غیر ارادی طور پر گم ہو گئی ہے جو باوجود تلاش نہ مل سکی'
+    };
+
+    function readMarginIn(id, fallback, maxVal) {
+        const raw = document.getElementById(id)?.value;
+        const parsed = parseFloat(raw);
+        if (isNaN(parsed)) return fallback;
+        return Math.max(0, Math.min(maxVal, parsed));
+    }
+
+    const BC_MARGIN_PRESETS = {
+        default: { top: 4.5, bottom: 1.5, right: 0.5, left: 0.5, p2TopMm: '16mm', sideMm: '8mm', botMm: '8mm' },
+        compact: { top: 3.5, bottom: 1.25, right: 0.4, left: 0.4, p2TopMm: '16mm', sideMm: '6mm', botMm: '8mm' },
+        estamp4: { top: 4.0, bottom: 1.5, right: 0.5, left: 0.5, p2TopMm: '16mm', sideMm: '8mm', botMm: '8mm' },
+        estamp5: { top: 5.0, bottom: 1.5, right: 0.5, left: 0.5, p2TopMm: '16mm', sideMm: '8mm', botMm: '8mm' },
+        plain:   { top: 0.5, bottom: 0.5, right: 0.5, left: 0.5, p2TopMm: '16mm', sideMm: '8mm', botMm: '8mm' }
+    };
+
+    function changePaperSize(shouldSave = true) {
+        const rawSize = document.getElementById('paperSizeSelect')?.value || 'A4';
+        const sizeCss = rawSize === 'folio' ? '216mm 330mm' : rawSize;
+        const presetKey = document.getElementById('headerMarginSelect')?.value || 'default';
+        const p = BC_MARGIN_PRESETS[presetKey] || BC_MARGIN_PRESETS.default;
+        const singleTargetId = document.body?.dataset?.singlePageId || '';
+        const chk1 = document.getElementById('chkPage1')?.checked ?? true;
+        const isP2First = (singleTargetId === 'preview-page-2') || (!singleTargetId && !chk1);
+        document.documentElement.style.setProperty('--p2-page-top-offset', isP2First ? '8mm' : p.p2TopMm);
+        const firstRule = isP2First ? '\n@page :first { margin-top: 8mm; }' : '';
+        const styleEl = document.getElementById('dynamic-print-style');
+        if (styleEl) styleEl.textContent = `@page { size: ${sizeCss} portrait; margin: ${p.p2TopMm} ${p.sideMm} ${p.botMm} ${p.sideMm}; }${firstRule}`;
+        if (shouldSave) saveState();
+    }
+
+    function applyHeaderMarginPreset() {
+        const key = document.getElementById('headerMarginSelect')?.value;
+        const preset = BC_MARGIN_PRESETS[key];
+        if (!preset) {
+            changePaperSize(true);
+            return;
+        }
+        const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
+        setV('bc_stampTop', preset.top);
+        setV('bc_stampBottom', preset.bottom);
+        setV('bc_stampRight', preset.right);
+        setV('bc_stampLeft', preset.left);
+        updateStampMargins(false);
+        changePaperSize(true);
+    }
+
+    function syncHeaderMarginPreset(top, bottom, right, left) {
+        const sel = document.getElementById('headerMarginSelect');
+        if (!sel) return;
+        const matchKey = Object.keys(BC_MARGIN_PRESETS).find(k => {
+            const p = BC_MARGIN_PRESETS[k];
+            return Math.abs(p.top - top) < 0.01 &&
+                   Math.abs(p.bottom - bottom) < 0.01 &&
+                   Math.abs(p.right - right) < 0.01 &&
+                   Math.abs(p.left - left) < 0.01;
+        });
+        sel.value = matchKey || 'custom';
+    }
+
+    function updateStampMargins(shouldSave = true) {
+        const top = readMarginIn('bc_stampTop', 4.5, 7);
+        const bottom = readMarginIn('bc_stampBottom', 1.5, 5);
+        const right = readMarginIn('bc_stampRight', 0.5, 4);
+        const left = readMarginIn('bc_stampLeft', 0.5, 4);
+        document.documentElement.style.setProperty('--p2-stamp-top', top + 'in');
+        document.documentElement.style.setProperty('--p2-stamp-bottom', bottom + 'in');
+        document.documentElement.style.setProperty('--p2-stamp-right', right + 'in');
+        document.documentElement.style.setProperty('--p2-stamp-left', left + 'in');
+        const topBadge = document.getElementById('bcTopGuideVal');
+        if (topBadge) topBadge.textContent = top + ' in';
+        const botBadge = document.getElementById('bcBottomGuideVal');
+        if (botBadge) botBadge.textContent = bottom + ' in';
+        syncHeaderMarginPreset(top, bottom, right, left);
+        changePaperSize(false);
+        if (shouldSave) saveState();
+    }
+
+    function escHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function valSpan(val, fallback = '________________') {
+        const s = String(val || '').trim();
+        return s ? `<span class="user-data">${escHtml(s)}</span>` : `<span class="missing-text">${fallback}</span>`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+        const el = document.getElementById('toastNotice');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function toggleForm() {
+        document.getElementById('mainWorkspace')?.classList.toggle('form-hidden');
+    }
+
+    function setMode(mode) {
+        currentMode = mode;
+        document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+        const authEl = document.getElementById('bc_authority');
+        if (authEl) {
+            if (mode === 'bail' || mode === 'superdari') authEl.value = 'جوڈیشل مجسٹریٹ درجہ اول / علاقہ مجسٹریٹ حضرو';
+            else if (mode === 'tma') authEl.value = 'چیف آفیسر / ٹاؤن میونسپل آفیسر (TMO) میونسپل کمیٹی حضرو';
+            else authEl.value = 'ایس ایچ او (SHO) تھانہ حضرو / ڈی پی او اٹک';
+        }
+        isManualEdited = false;
+        renderModeFields();
+        renderDocs();
+        saveState();
+    }
+
+    function updateExtra(key, val) {
+        extraState[key] = val;
+        isManualEdited = false;
+        renderDocs();
+        saveState();
+    }
+
+    function renderModeFields() {
+        const box = document.getElementById('modeSpecificFields');
+        if (!box) return;
+        if (currentMode === 'bail') {
+            box.innerHTML = `
+                <div class="section-title">۲۔ مقدمہ و مچلکہ ضمانت کوائف</div>
+                <div class="form-grid-2">
+                    <div class="form-group full-width"><label>نام ملزم / سائل مع ولدیت:</label><input type="text" value="${escHtml(extraState.bl_accused)}" placeholder="نام ملزم ولد ..." oninput="updateExtra('bl_accused', this.value)"></div>
+                    <div class="form-group"><label>مقدمہ (FIR) نمبر:</label><input type="text" class="num-font" dir="ltr" value="${escHtml(extraState.bl_fir)}" placeholder="مثلاً 142/2026" oninput="updateExtra('bl_fir', this.value)"></div>
+                    <div class="form-group"><label>تاریخ FIR:</label><input type="text" class="date-auto" value="${escHtml(extraState.bl_firDate)}" placeholder="DD-MM-YYYY" oninput="updateExtra('bl_firDate', this.value)" onchange="updateExtra('bl_firDate', this.value)"></div>
+                    <div class="form-group"><label>بجرم (دفعات):</label><input type="text" class="num-font" dir="ltr" value="${escHtml(extraState.bl_offence)}" placeholder="مثلاً 379/420 ت پ" oninput="updateExtra('bl_offence', this.value)"></div>
+                    <div class="form-group"><label>تھانہ:</label><input type="text" value="${escHtml(extraState.bl_ps)}" oninput="updateExtra('bl_ps', this.value)"></div>
+                    <div class="form-group full-width"><label>رقمِ ضمانت (مچلکہ):</label><input type="text" value="${escHtml(extraState.bl_amount)}" oninput="updateExtra('bl_amount', this.value)"></div>
+                    <div class="form-group full-width"><label>تفصیل ضمانت (فرد ملکیت / ملازمت / سرٹیفکیٹ):</label><input type="text" value="${escHtml(extraState.bl_security)}" oninput="updateExtra('bl_security', this.value)"></div>
+                    <div class="form-group full-width"><label>نام و ولدیت شناخت کنندہ / گواہ:</label><input type="text" value="${escHtml(extraState.bl_witness)}" placeholder="نام گواہ / نمبردار" oninput="updateExtra('bl_witness', this.value)"></div>
+                </div>
+            `;
+        } else if (currentMode === 'superdari') {
+            box.innerHTML = `
+                <div class="section-title">۲۔ گاڑی و مقدمہ سپردداری کوائف</div>
+                <div class="form-grid-2">
+                    <div class="form-group"><label>رجسٹریشن نمبر:</label><input type="text" class="num-font" dir="ltr" value="${escHtml(extraState.sp_regNo)}" placeholder="ATK-2024 / RWP-..." oninput="updateExtra('sp_regNo', this.value)"></div>
+                    <div class="form-group"><label>قسم، ماڈل و میک:</label><input type="text" value="${escHtml(extraState.sp_make)}" oninput="updateExtra('sp_make', this.value)"></div>
+                    <div class="form-group"><label>انجن نمبر:</label><input type="text" class="num-font" dir="ltr" value="${escHtml(extraState.sp_engine)}" placeholder="Engine No" oninput="updateExtra('sp_engine', this.value)"></div>
+                    <div class="form-group"><label>چیسز نمبر:</label><input type="text" class="num-font" dir="ltr" value="${escHtml(extraState.sp_chassis)}" placeholder="Chassis No" oninput="updateExtra('sp_chassis', this.value)"></div>
+                    <div class="form-group"><label>رنگ:</label><input type="text" value="${escHtml(extraState.sp_color)}" oninput="updateExtra('sp_color', this.value)"></div>
+                    <div class="form-group"><label>مقدمہ (FIR) و دفعات:</label><input type="text" value="${escHtml(extraState.sp_fir)}" placeholder="FIR نمبر / رپٹ" oninput="updateExtra('sp_fir', this.value)"></div>
+                    <div class="form-group"><label>تھانہ:</label><input type="text" value="${escHtml(extraState.sp_ps)}" oninput="updateExtra('sp_ps', this.value)"></div>
+                    <div class="form-group"><label>رقم مچلکہ سپردداری:</label><input type="text" value="${escHtml(extraState.sp_bond)}" oninput="updateExtra('sp_bond', this.value)"></div>
+                </div>
+            `;
+        } else if (currentMode === 'tma') {
+            box.innerHTML = `
+                <div class="section-title">۲۔ TMA نقشہ، PT-1 و میٹر NOC کوائف</div>
+                <div class="form-grid-2">
+                    <div class="form-group full-width"><label>نوعیت درخواست:</label>
+                        <select onchange="updateExtra('tm_type', this.value)">
+                            <option value="TMA نقشہ منظوری و تعمیر مکان" ${extraState.tm_type.includes('نقشہ') ? 'selected' : ''}>TMA / MC نقشہ منظوری و تعمیر</option>
+                            <option value="ایکسائز PT-1 رجسٹر منتقلی ملکیت" ${extraState.tm_type.includes('PT-1') ? 'selected' : ''}>ایکسائز و ٹیکسیشن PT-1 منتقلی نام</option>
+                            <option value="IESCO / WAPDA نیا بجلی میٹر NOC" ${extraState.tm_type.includes('IESCO') ? 'selected' : ''}>IESCO / WAPDA نیا بجلی میٹر NOC</option>
+                            <option value="SNGPL نیا سوئی گیس میٹر NOC" ${extraState.tm_type.includes('SNGPL') ? 'selected' : ''}>SNGPL نیا سوئی گیس میٹر NOC</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>پلاٹ / گھر / خسرہ نمبر:</label><input type="text" value="${escHtml(extraState.tm_plot)}" placeholder="پلاٹ / خسرہ" oninput="updateExtra('tm_plot', this.value)"></div>
+                    <div class="form-group"><label>رقبہ پلاٹ / مکان:</label><input type="text" value="${escHtml(extraState.tm_area)}" oninput="updateExtra('tm_area', this.value)"></div>
+                    <div class="form-group full-width"><label>موضع / محلہ / یونین کونسل:</label><input type="text" value="${escHtml(extraState.tm_mouza)}" oninput="updateExtra('tm_mouza', this.value)"></div>
+                    <div class="form-group"><label>حد شرق:</label><input type="text" value="${escHtml(extraState.tm_east)}" placeholder="گلی / مکان ..." oninput="updateExtra('tm_east', this.value)"></div>
+                    <div class="form-group"><label>حد غرب:</label><input type="text" value="${escHtml(extraState.tm_west)}" placeholder="گلی / مکان ..." oninput="updateExtra('tm_west', this.value)"></div>
+                    <div class="form-group"><label>حد شمال:</label><input type="text" value="${escHtml(extraState.tm_north)}" placeholder="گلی / مکان ..." oninput="updateExtra('tm_north', this.value)"></div>
+                    <div class="form-group"><label>حد جنوب:</label><input type="text" value="${escHtml(extraState.tm_south)}" placeholder="گلی / مکان ..." oninput="updateExtra('tm_south', this.value)"></div>
+                </div>
+            `;
+        } else {
+            box.innerHTML = `
+                <div class="section-title">۲۔ تھانہ رپٹ، کریکٹر و اسلحہ لائسنس کوائف</div>
+                <div class="form-grid-2">
+                    <div class="form-group full-width"><label>نوعیت درخواست:</label>
+                        <select onchange="updateExtra('cv_type', this.value)">
+                            <option value="گمشدگی رپٹ (تھانہ)" ${extraState.cv_type.includes('گمشدگی') ? 'selected' : ''}>تھانہ رپٹ برائے گمشدگی دستاویزات / اشیاء</option>
+                            <option value="پولیس کریکٹر سرٹیفکیٹ" ${extraState.cv_type.includes('کریکٹر') ? 'selected' : ''}>پولیس کریکٹر سرٹیفکیٹ / ویریفیکیشن</option>
+                            <option value="اسلحہ لائسنس اجراء / تجدید" ${extraState.cv_type.includes('اسلحہ') ? 'selected' : ''}>اسلحہ لائسنس (اجراء / تجدید / گمشدگی)</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width"><label>متعلقہ دستاویز / مقصد / اسلحہ تفصیل:</label><input type="text" value="${escHtml(extraState.cv_item)}" oninput="updateExtra('cv_item', this.value)"></div>
+                    <div class="form-group"><label>مقام و تاریخِ واقعہ:</label><input type="text" value="${escHtml(extraState.cv_placeDate)}" oninput="updateExtra('cv_placeDate', this.value)"></div>
+                    <div class="form-group"><label>تھانہ / دفتر:</label><input type="text" value="${escHtml(extraState.cv_ps)}" oninput="updateExtra('cv_ps', this.value)"></div>
+                    <div class="form-group full-width"><label>تفصیلی بیان واقعہ:</label><textarea oninput="updateExtra('cv_detail', this.value)">${escHtml(extraState.cv_detail)}</textarea></div>
+                </div>
+            `;
+        }
+        if (window.mrhInitAllInputs) window.mrhInitAllInputs(box);
+    }
+
+    function renderDocs() {
+        if (isManualEdited) return;
+        const authority = document.getElementById('bc_authority').value;
+        const gender = document.getElementById('bc_gender').value;
+        const applicant = document.getElementById('bc_applicant').value;
+        const cnic = document.getElementById('bc_cnic').value;
+        const phone = document.getElementById('bc_phone').value;
+        const address = document.getElementById('bc_address').value;
+        const dateVal = document.getElementById('bc_date').value;
+        const tehsil = document.getElementById('bc_tehsil').value;
+
+        const refWord = gender === 'مسماۃ' ? 'سائلہ / ضامنہ' : 'سائل / ضامن';
+        const appWord = gender === 'مسماۃ' ? 'سائلہ' : 'سائل';
+        const verb = gender === 'مسماۃ' ? 'کرتی ہوں' : 'کرتا ہوں';
+
+        let bodyP1 = '';
+        let bodyP2 = '';
+        let bodyP3 = '';
+
+        if (currentMode === 'bail') {
+            document.getElementById('p1-label').textContent = 'صفحہ ۱: ضمانت نامہ و مچلکہ (Bail Bond)';
+            document.getElementById('p3-label').textContent = 'صفحہ ۳: چیک لسٹ کاغذات ضمانت و تصدیق';
+            bodyP1 = `
+                <div class="doc-center-title">بعدالت جناب ${valSpan(authority)}</div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #000; padding-bottom:4px; margin-bottom:8px; font-size:16.5px;">
+                    <div><strong>سرکار</strong> &nbsp;&nbsp; بنام &nbsp;&nbsp; <strong>${valSpan(extraState.bl_accused)}</strong> (ملزم)</div>
+                    <div>مقدمہ نمبر: <bdi class="num-font">${valSpan(extraState.bl_fir)}</bdi> بجرم: <bdi class="num-font">${valSpan(extraState.bl_offence)}</bdi> ${valSpan(extraState.bl_ps)}</div>
+                </div>
+                <div class="doc-sub-title">﴿ ضمانت نامہ و مچلکہ ضمانت ﴾</div>
+                <p>منکہ ${escHtml(gender)} ${valSpan(applicant)} سکنہ ${valSpan(address)} شناختی کارڈ نمبر <bdi class="num-font">${valSpan(cnic)}</bdi> تحریر ہذا اقرار و ضمانت ${verb} کہ ملزم مسمی ${valSpan(extraState.bl_accused)} مقدمہ مذکورہ بالا میں بعدالت جناب والا ضمانت پر رہا کیا گیا ہے۔</p>
+                <p style="margin-top:6px;">میں بطور ضامن ملزم مذکورہ کی تمام آئندہ تاریخ ہائے پیشی پر حاضری عدالت کی ذمہ داری لیتا ہوں اور اقرار ${verb} کہ جب بھی عدالت حکم صادر فرمائے گی ملزم کو بعدالت حاضر پیش کروں گا۔ اگر ملزم غیر حاضر ہو یا مفرور ہو جائے تو میں مبلغ <strong>${valSpan(extraState.bl_amount)}</strong> سرکاری خزانہ میں بطور تاوان / زرِ ضمانت داخل کرنے کا پابند ہوں گا جس کی بابت ${valSpan(extraState.bl_security)} بطور ضمانت منسلک ہے۔</p>
+                <div style="display:flex; justify-content:space-between; margin-top:24px; font-size:16px;">
+                    <div><strong>گواہ / شناخت کنندہ:</strong> ${valSpan(extraState.bl_witness)}</div>
+                    <div><strong>دستخط و انگوٹھا ضامن:</strong> ___________________</div>
+                </div>
+            `;
+            bodyP2 = `منکہ ${escHtml(gender)} ${valSpan(applicant)} سکنہ ${valSpan(address)} شناختی کارڈ نمبر <bdi class="num-font">${valSpan(cnic)}</bdi> تحریر ہذا بحلف بیان ${verb} کہ میں ملزم ${valSpan(extraState.bl_accused)} کا ذاتی واقف کار ہوں اور اس کی ضمانت مبلغ ${valSpan(extraState.bl_amount)} مقدمہ نمبر <bdi class="num-font">${valSpan(extraState.bl_fir)}</bdi> مورخہ <bdi class="num-font">${valSpan(extraState.bl_firDate)}</bdi> ${valSpan(extraState.bl_ps)} میں دے رہا ہوں۔ میری پیش کردہ ضمانت (${valSpan(extraState.bl_security)}) بالکل اصلی، غیر مکفول و پاک از بار ہے اور اس سے قبل میں نے کسی اور مقدمہ میں اس دستاویز پر ضمانت نہ دی ہے۔`;
+            bodyP3 = `
+                <div class="doc-center-title" style="font-size:19px;">چیک لسٹ کاغذاتِ ضمانت و تصدیقی رپورٹ</div>
+                <table class="legal-table">
+                    <tr><th>نام ملزم</th><td>${valSpan(extraState.bl_accused)}</td><th>مقدمہ / تھانہ</th><td>${valSpan(extraState.bl_fir)} — ${valSpan(extraState.bl_ps)}</td></tr>
+                    <tr><th>نام ضامن</th><td>${valSpan(applicant)}</td><th>CNIC ضامن</th><td class="num-font">${valSpan(cnic)}</td></tr>
+                    <tr><th>رقم مچلکہ</th><td>${valSpan(extraState.bl_amount)}</td><th>ضمانتی کاغذ</th><td>${valSpan(extraState.bl_security)}</td></tr>
+                </table>
+                <div class="report-box"><strong>مطلوبہ و منسلکہ کاغذات (ٹک لگائیں):</strong><br>☐ اصل شناختی کارڈ ضامن و گواہ &nbsp;&nbsp; ☐ نقل حکمِ ضمانت عدالت &nbsp;&nbsp; ☐ اصل فرد ملکیت / سرکاری سروس سرٹیفکیٹ &nbsp;&nbsp; ☐ بیان حلفی ضامن &nbsp;&nbsp; ☐ تصدیق نمبردار / کونسلر</div>
+                <div class="report-box"><strong>رپورٹ اہلمد عدالت و منظوری جج صاحب (روپکار رہائی):</strong><br><br><div style="display:flex; justify-content:space-between; margin-top:20px;"><span>رپورٹ اہلمد ____________</span><span>منظور شدہ — دستخط مجسٹریٹ / جج ____________</span></div></div>
+            `;
+        } else if (currentMode === 'superdari') {
+            document.getElementById('p1-label').textContent = 'صفحہ ۱: درخواست سپردداری گاڑی / موٹر سائیکل';
+            document.getElementById('p3-label').textContent = 'صفحہ ۳: مچلکہ سپردداری مع گواہان';
+            bodyP1 = `
+                <div class="doc-center-title">بعدالت جناب ${valSpan(authority)}</div>
+                <div class="doc-sub-title">عنوان: درخواست برائے سپردداری گاڑی / موٹر سائیکل نمبر <bdi class="num-font">${valSpan(extraState.sp_regNo)}</bdi></div>
+                <div>جناب عالی! ${appWord} حسب ذیل عرض پرداز ہے:</div>
+                <ol style="margin-right:24px; margin-top:6px;">
+                    <li>یہ کہ ${appWord} گاڑی/موٹر سائیکل قسم ${valSpan(extraState.sp_make)} رجسٹریشن نمبر <bdi class="num-font">${valSpan(extraState.sp_regNo)}</bdi>، انجن نمبر <bdi class="num-font">${valSpan(extraState.sp_engine)}</bdi>، چیسز نمبر <bdi class="num-font">${valSpan(extraState.sp_chassis)}</bdi>، رنگ ${valSpan(extraState.sp_color)} کا واحد قانونی مالک ہے (اصل کاغذات/سمارٹ کارڈ موجود ہیں)۔</li>
+                    <li>یہ کہ پولیس ${valSpan(extraState.sp_ps)} نے مذکورہ گاڑی مقدمہ / رپٹ نمبر ${valSpan(extraState.sp_fir)} میں قبضہ پولیس میں لے رکھی ہے جو تھانہ میں کھڑی دھوپ و بارش سے خراب ہو رہی ہے۔</li>
+                    <li>یہ کہ ${appWord} مچلکہ سپردداری مبلغ ${valSpan(extraState.sp_bond)} داخل کرنے اور ہر پیشی پر گاڑی عدالت میں پیش کرنے کا پابند ہے۔</li>
+                </ol>
+                <p style="margin-top:8px;"><strong>استدعا:</strong> لہٰذا استدعا ہے کہ گاڑی مذکورہ بالا کی ملکیت و انجن/چیسز نمبر کی رپورٹ پولیس طلب فرما کر گاڑی بسپردداری ${appWord} حوالہ کرنے کا حکم صادر فرمایا جائے۔</p>
+            `;
+            bodyP2 = `منکہ ${escHtml(gender)} ${valSpan(applicant)} سکنہ ${valSpan(address)} شناختی کارڈ نمبر <bdi class="num-font">${valSpan(cnic)}</bdi> بحلف بیان ${verb} کہ گاڑی/موٹر سائیکل نمبر <bdi class="num-font">${valSpan(extraState.sp_regNo)}</bdi> انجن نمبر <bdi class="num-font">${valSpan(extraState.sp_engine)}</bdi> چیسز نمبر <bdi class="num-font">${valSpan(extraState.sp_chassis)}</bdi> میری جائز و قانونی ملکیت ہے، مسروقہ یا ٹیمپر شدہ نہیں ہے اور تا فیصلہ مقدمہ میں اسے فروخت یا خرد برد نہ کروں گا۔`;
+            bodyP3 = `
+                <div class="doc-center-title" style="font-size:19px;">مچلکہ سپردداری گاڑی / مالِ مقدمہ</div>
+                <table class="legal-table">
+                    <tr><th>رجسٹریشن نمبر</th><td class="num-font">${valSpan(extraState.sp_regNo)}</td><th>میک و ماڈل</th><td>${valSpan(extraState.sp_make)}</td></tr>
+                    <tr><th>انجن نمبر</th><td class="num-font">${valSpan(extraState.sp_engine)}</td><th>چیسز نمبر</th><td class="num-font">${valSpan(extraState.sp_chassis)}</td></tr>
+                </table>
+                <p>منکہ ${escHtml(gender)} ${valSpan(applicant)} سکنہ ${valSpan(address)} اقرارِ صالح ${verb} کہ عدالت کے حکم سپردداری کے مطابق گاڑی متذکرہ بالا بطور امانت وصول پا کر اقرار ${verb} کہ تا حتمی فیصلہ مقدمہ اس میں کوئی تبدیلی یا فروخت نہ کروں گا اور بوقتِ طلبی بعدالت پیش کروں گا، بصورت دیگر مبلغ <strong>${valSpan(extraState.sp_bond)}</strong> سرکار میں ادا کرنے کا پابند ہوں گا۔</p>
+                <div class="report-box" style="margin-top:18px;"><strong>تصدیق و دستخط گواہان و سپرددار:</strong><br><br><br><div style="display:flex; justify-content:space-between;"><span>گواہ ۱ ____________</span><span>گواہ ۲ ____________</span><span>دستخط سپرددار ____________</span></div></div>
+            `;
+        } else if (currentMode === 'tma') {
+            document.getElementById('p1-label').textContent = `صفحہ ۱: درخواست ${extraState.tm_type}`;
+            document.getElementById('p3-label').textContent = 'صفحہ ۳: چیک لسٹ کاغذات و پرفارما تصدیق موقع';
+            bodyP1 = `
+                <div class="doc-center-title">بخدمت جناب ${valSpan(authority)}</div>
+                <div class="doc-sub-title">عنوان: درخواست برائے ${valSpan(extraState.tm_type)}</div>
+                <div>جناب عالی! گزارش ہے کہ:</div>
+                <ol style="margin-right:24px; margin-top:6px;">
+                    <li>یہ کہ ${appWord} پلاٹ / مکان نمبر ${valSpan(extraState.tm_plot)} رقبہ تعدادی ${valSpan(extraState.tm_area)} واقع ${valSpan(extraState.tm_mouza)} ${valSpan(tehsil)} کا باقاعدہ مالک و قابض ہے۔</li>
+                    <li>یہ کہ مذکورہ جائیداد کا حدود اربعہ حسب ذیل ہے اور اس کی بابت ${valSpan(extraState.tm_type)} مطلوب ہے، جس کی جملہ سرکاری فیس و واجبات ادا کرنے کے لیے تیار ہوں۔</li>
+                    <li>یہ کہ اس جائیداد پر کسی سرکاری راستہ، نالی یا پڑوسی کی اراضی پر کوئی تجاوز نہیں کیا گیا اور تمام بائی لاز کی پابندی کی جائے گی۔</li>
+                </ol>
+                <table class="legal-table">
+                    <thead><tr><th>شرق</th><th>غرب</th><th>شمال</th><th>جنوب</th></tr></thead>
+                    <tbody><tr><td>${valSpan(extraState.tm_east)}</td><td>${valSpan(extraState.tm_west)}</td><td>${valSpan(extraState.tm_north)}</td><td>${valSpan(extraState.tm_south)}</td></tr></tbody>
+                </table>
+                <p><strong>استدعا:</strong> لہٰذا استدعا ہے کہ موقع ملاحظہ و کاغذات کی پڑتال کے بعد ${valSpan(extraState.tm_type)} منظور و جاری فرمایا جائے۔</p>
+            `;
+            bodyP2 = `منکہ ${escHtml(gender)} ${valSpan(applicant)} سکنہ ${valSpan(address)} شناختی کارڈ نمبر <bdi class="num-font">${valSpan(cnic)}</bdi> بحلف بیان ${verb} کہ پلاٹ/مکان نمبر ${valSpan(extraState.tm_plot)} رقبہ ${valSpan(extraState.tm_area)} واقع ${valSpan(extraState.tm_mouza)} میری جائز ملکیت و قبضہ ہے، اس پر کسی عدالت کا کوئی حکمِ امتناعی (Stay Order) یا تنازعہ موجود نہیں ہے اور تمام منسلکہ دستاویزات اصلی ہیں۔`;
+            bodyP3 = `
+                <div class="doc-center-title" style="font-size:19px;">چیک لسٹ کاغذات و پرفارما تصدیق (TMA / Excise / IESCO / SNGPL)</div>
+                <p><strong>منسلکہ کاغذات:</strong> (۱) کاپی شناختی کارڈ مالک (۲) نقل فرد / رجسٹری / انتقال (۳) نقشہ تعمیر / سائیٹ پلان (۴) بیان حلفی عدم اعتراض۔</p>
+                <div class="report-box"><strong>تصدیق بلڈنگ انسپکٹر / سب انجینئر / میٹر انسپکٹر:</strong><br><br><br><div style="text-align:left;">دستخط متعلقہ انسپکٹر ____________</div></div>
+                <div class="report-box"><strong>آرڈر منظوری TMO / آفیسر انچارج:</strong><br><br><div style="text-align:left;">دستخط و مہر مجاز آفیسر ____________</div></div>
+            `;
+        } else {
+            document.getElementById('p1-label').textContent = `صفحہ ۱: درخواست ${extraState.cv_type}`;
+            document.getElementById('p3-label').textContent = 'صفحہ ۳: چیک لسٹ کاغذات و وصولی رسید';
+            bodyP1 = `
+                <div class="doc-center-title">بخدمت جناب ${valSpan(authority)}</div>
+                <div class="doc-sub-title">عنوان: درخواست برائے ${valSpan(extraState.cv_type)}</div>
+                <div>جناب عالی! گزارش ہے کہ:</div>
+                <ol style="margin-right:24px; margin-top:6px;">
+                    <li>یہ کہ ${appWord} ${valSpan(address)} کا مستقل رہائشی و پرامن شہری ہے اور اس کا شناختی کارڈ نمبر <bdi class="num-font">${valSpan(cnic)}</bdi> ہے۔</li>
+                    <li>یہ کہ متعلقہ معاملہ / دستاویز: ${valSpan(extraState.cv_item)} — بمقام ${valSpan(extraState.cv_placeDate)}۔</li>
+                    <li>یہ کہ ${valSpan(extraState.cv_detail)}۔</li>
+                </ol>
+                <p style="margin-top:8px;"><strong>استدعا:</strong> لہٰذا استدعا ہے کہ روزنامچہ ${valSpan(extraState.cv_ps)} / ریکارڈ میں اندراج فرما کر باقاعدہ ${valSpan(extraState.cv_type)} جاری فرمانے کا حکم صادر فرمایا جائے۔ عین نوازش ہوگی۔</p>
+            `;
+            bodyP2 = `منکہ ${escHtml(gender)} ${valSpan(applicant)} سکنہ ${valSpan(address)} شناختی کارڈ نمبر <bdi class="num-font">${valSpan(cnic)}</bdi> تحریر ہذا بحلف بیان ${verb} کہ درخواست ہذا میں بیان کردہ تمام کوائف بالکل درست و سچ ہیں، میرے خلاف کوئی مقدمہ / اشتہاری ریکارڈ نہیں ہے اور ${valSpan(extraState.cv_item)} سے متعلق میرا بیان سچائی پر مبنی ہے۔`;
+            bodyP3 = `
+                <div class="doc-center-title" style="font-size:19px;">چیک لسٹ کاغذات و تصدیق تھانہ / آفس</div>
+                <table class="legal-table">
+                    <tr><th>نام سائل</th><td>${valSpan(applicant)}</td><th>CNIC</th><td class="num-font">${valSpan(cnic)}</td></tr>
+                    <tr><th>درخواست</th><td>${valSpan(extraState.cv_type)}</td><th>تھانہ / آفس</th><td>${valSpan(extraState.cv_ps)}</td></tr>
+                </table>
+                <div class="report-box"><strong>تصدیق کونسلر / نمبردار / معزز علاقہ:</strong> سائل مذکورہ میرے حلقہ کا مستقل رہائشی و نیک چلن شہری ہے۔<br><br><div style="text-align:left;">دستخط و مہر نمبردار / چیئرمین ____________</div></div>
+                <div class="report-box"><strong>رپورٹ محرر / سیکیورٹی برانچ / DPO آفس:</strong><br><br><div style="display:flex; justify-content:space-between; margin-top:16px;"><span>رپورٹ محرر / ریکارڈ کیپر ____________</span><span>دستخط SHO / مجاز آفیسر ____________</span></div></div>
+            `;
+        }
+
+        const sigHtmlP1 = `
+            <div style="display:flex; justify-content:space-between; margin-top:24px; font-size:16px;">
+                <div>مورخہ: <bdi class="num-font">${valSpan(dateVal)}</bdi></div>
+                <div style="text-align:left;">
+                    <div><strong>العارض (${refWord}):</strong> ${valSpan(applicant)}</div>
+                    <div>سکنہ: ${valSpan(address)}</div>
+                    <div>شناختی کارڈ: <bdi class="num-font">${valSpan(cnic)}</bdi> ${phone ? '· فون: <bdi class="num-font">' + escHtml(phone) + '</bdi>' : ''}</div>
+                </div>
+            </div>
+        `;
+        const sigHtmlP2 = `
+            <div style="text-align:left; margin-top:34px;">
+                <div><strong>المحلف (${refWord}):</strong> _______________________</div>
+                <div>${valSpan(applicant)}</div>
+                <div class="thumb-box"></div>
+            </div>
+        `;
+
+        document.getElementById('p1-body').innerHTML = bodyP1 + sigHtmlP1;
+        document.getElementById('p2-body').innerHTML = `<div class="doc-center-title">﴿ بیان حلفی ﴾</div><p>${bodyP2}</p>` + sigHtmlP2;
+        document.getElementById('p3-body').innerHTML = bodyP3;
+    }
+
+    function onInputUpdate() {
+        isManualEdited = false;
+        renderDocs();
+        saveState();
+    }
+
+    function onManualDocEdit() {
+        isManualEdited = true;
+        saveState();
+    }
+
+    function updateVisibility() {
+        let lastPg = null;
+        for (let i = 1; i <= 3; i++) {
+            const chk = document.getElementById(`chkPage${i}`);
+            const pg = document.getElementById(`preview-page-${i}`);
+            if (chk && pg) {
+                pg.classList.toggle('excluded', !chk.checked);
+                pg.classList.remove('last-print');
+                if (chk.checked) lastPg = pg;
+            }
+        }
+        if (lastPg) lastPg.classList.add('last-print');
+        changePaperSize(false);
+        saveState();
+    }
+
+    function renderCompanyFooter() {
+        const show = document.getElementById('bc_showFooter')?.checked ?? true;
+        const brand = (localStorage.getItem('hub_company_name') || localStorage.getItem('hub_subtitle') || 'MUJAHID REVENUE HUB').trim();
+        const phone = (localStorage.getItem('hub_company_phone') || '').trim();
+        const storedAddr = localStorage.getItem('hub_company_address');
+        const addr = storedAddr !== null ? storedAddr.trim() : 'Tehsil Hazro, District Attock';
+        const html = `
+            <div class="company-footer ${show ? '' : 'cf-hidden'}">
+                <div><strong class="en-font">${escHtml(brand)}</strong> — <span class="en-font">${escHtml(addr)}</span></div>
+                <div class="cf-contact">Contact: ${phone ? escHtml(phone) : '__________________'}</div>
+            </div>
+        `;
+        document.querySelectorAll('.company-footer-slot').forEach(el => { el.innerHTML = html; });
+    }
+
+    function printIncludedPages() {
+        delete document.body.dataset.singlePageId;
+        document.body.classList.remove('single-print-active');
+        document.querySelectorAll('.doc-page').forEach(p => p.classList.remove('single-print-target'));
+        changePaperSize(false);
+        window.print();
+    }
+
+    function printSingle(pageId) {
+        const pg = document.getElementById(pageId);
+        if (!pg) return;
+        document.querySelectorAll('.doc-page').forEach(p => p.classList.remove('single-print-target'));
+        pg.classList.add('single-print-target');
+        document.body.dataset.singlePageId = pageId;
+        document.body.classList.add('single-print-active');
+        changePaperSize(false);
+        if (typeof window.mrhSyncScreenMargins === 'function') window.mrhSyncScreenMargins();
+        let __cleaned = false;
+        const __cleanup = () => {
+            if (__cleaned) return;
+            __cleaned = true;
+            delete document.body.dataset.singlePageId;
+            document.body.classList.remove('single-print-active');
+            pg.classList.remove('single-print-target');
+            changePaperSize(false);
+            window.removeEventListener('afterprint', __cleanup);
+        };
+        window.addEventListener('afterprint', __cleanup, { once: true });
+        setTimeout(() => {
+            window.print();
+            setTimeout(__cleanup, 4000);
+        }, 40);
+    }
+
+    function copyPage(bodyId) {
+        const el = document.getElementById(bodyId);
+        if (!el) return;
+        navigator.clipboard.writeText(el.innerText).then(() => showToast('✔ صفحہ کاپی ہو گیا!'));
+    }
+
+    function saveState() {
+        try {
+            const ids = ['bc_authority', 'bc_gender', 'bc_applicant', 'bc_cnic', 'bc_phone', 'bc_address', 'bc_date', 'bc_tehsil', 'bc_stampTop', 'bc_stampBottom', 'bc_stampRight', 'bc_stampLeft', 'paperSizeSelect', 'headerMarginSelect'];
+            const data = { marginVersion: 2, currentMode, extraState, showFooter: document.getElementById('bc_showFooter')?.checked ?? true, updatedAt: Date.now() };
+            ids.forEach(id => { data[id] = document.getElementById(id)?.value || ''; });
+            [1, 2, 3].forEach(i => { data[`chkPage${i}`] = document.getElementById(`chkPage${i}`)?.checked ?? true; });
+            localStorage.setItem(STORAGE_KEY_BC, JSON.stringify(data));
+        } catch (e) {}
+    }
+
+    function restoreState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY_BC);
+            if (!raw) return false;
+            const d = JSON.parse(raw);
+            if (d.currentMode) currentMode = d.currentMode;
+            if (d.extraState) extraState = Object.assign({}, extraState, d.extraState);
+            const ids = ['bc_authority', 'bc_gender', 'bc_applicant', 'bc_cnic', 'bc_phone', 'bc_address', 'bc_date', 'bc_tehsil', 'bc_stampTop', 'bc_stampBottom', 'bc_stampRight', 'bc_stampLeft', 'paperSizeSelect', 'headerMarginSelect'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && d[id] !== undefined) el.value = d[id];
+            });
+            if (d.marginVersion !== 2 && d.headerMarginSelect !== 'plain') {
+                const presetMap = { default: 4.5, compact: 3.5, estamp4: 4.0, estamp5: 5.0 };
+                if (d.bc_stampTop === undefined && d.headerMarginSelect && presetMap[d.headerMarginSelect] !== undefined) {
+                    document.getElementById('bc_stampTop').value = String(presetMap[d.headerMarginSelect]);
+                }
+                const botEl = document.getElementById('bc_stampBottom');
+                const oldBot = parseFloat(botEl?.value || '');
+                if (botEl && (isNaN(oldBot) || oldBot <= 0.6)) {
+                    botEl.value = '1.5';
+                }
+            }
+            [1, 2, 3].forEach(i => {
+                const el = document.getElementById(`chkPage${i}`);
+                if (el && typeof d[`chkPage${i}`] === 'boolean') el.checked = d[`chkPage${i}`];
+            });
+            updateStampMargins(false);
+            if (typeof d.showFooter === 'boolean') document.getElementById('bc_showFooter').checked = d.showFooter;
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function openResetModal() { document.getElementById('resetConfirmModal')?.classList.add('open'); }
+    function closeResetModal() { document.getElementById('resetConfirmModal')?.classList.remove('open'); }
+
+    function confirmResetAll() {
+        closeResetModal();
+        localStorage.removeItem(STORAGE_KEY_BC);
+        document.getElementById('bc_authority').value = 'جوڈیشل مجسٹریٹ درجہ اول / علاقہ مجسٹریٹ حضرو';
+        document.getElementById('bc_gender').value = 'مسمی';
+        ['bc_applicant', 'bc_cnic', 'bc_phone', 'bc_address'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+        document.getElementById('bc_tehsil').value = 'تحصیل حضرو ضلع اٹک';
+        if (document.getElementById('paperSizeSelect')) document.getElementById('paperSizeSelect').value = 'A4';
+        if (document.getElementById('headerMarginSelect')) document.getElementById('headerMarginSelect').value = 'default';
+        document.getElementById('bc_stampTop').value = '4.5';
+        document.getElementById('bc_stampBottom').value = '1.5';
+        document.getElementById('bc_stampRight').value = '0.5';
+        document.getElementById('bc_stampLeft').value = '0.5';
+        updateStampMargins(false);
+        extraState = {
+            bl_accused: '', bl_fir: '', bl_firDate: '', bl_offence: '', bl_ps: 'تھانہ حضرو ضلع اٹک', bl_amount: '50,000/- روپے (پچاس ہزار روپے)', bl_security: 'فرد ملکیت اراضی / سرکاری ملازمت سرٹیفکیٹ', bl_witness: '',
+            sp_regNo: '', sp_make: 'ہونڈا CD-70 / کار ... ماڈل ...', sp_engine: '', sp_chassis: '', sp_color: 'سرخ / سفید', sp_fir: '', sp_ps: 'تھانہ حضرو ضلع اٹک', sp_bond: '1,00,000/- روپے',
+            tm_type: 'TMA نقشہ منظوری و تعمیر مکان', tm_plot: '', tm_area: '5 مرلہ', tm_mouza: 'حضرو / حدود کمیٹی', tm_east: '', tm_west: '', tm_north: '', tm_south: '',
+            cv_type: 'گمشدگی رپٹ (تھانہ)', cv_item: 'اصل شناختی کارڈ / پاسپورٹ / اسناد / رجسٹریشن بک', cv_placeDate: 'حضرو بازار / دوران سفر', cv_ps: 'تھانہ حضرو ضلع اٹک', cv_detail: 'مذکورہ دستاویز غیر ارادی طور پر گم ہو گئی ہے جو باوجود تلاش نہ مل سکی'
+        };
+        isManualEdited = false;
+        renderModeFields();
+        if (window.mrhFillAllDatesWithToday) {
+            window.mrhFillAllDatesWithToday(document, { silent: true });
+            const firEl = document.querySelector('#modeSpecificFields input.date-auto');
+            if (firEl && firEl.value) extraState.bl_firDate = firEl.value;
+        }
+        renderDocs();
+        updateVisibility();
+        renderCompanyFooter();
+        showToast('🔄 نیا کیس آج کی تاریخ کے ساتھ تیار ہے!');
+    }
+
+    window.__mrhOnNewCase = function () {
+        confirmResetAll();
+    };
+
+    window.addEventListener('load', function () {
+        const restored = restoreState();
+        document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === currentMode));
+        renderModeFields();
+        if (!restored && window.mrhFillAllDatesWithToday) {
+            window.mrhFillAllDatesWithToday(document, { silent: true, onlyIfEmpty: true });
+            const firEl = document.querySelector('#modeSpecificFields input.date-auto');
+            if (firEl && firEl.value && !extraState.bl_firDate) extraState.bl_firDate = firEl.value;
+        }
+        renderDocs();
+        updateVisibility();
+        renderCompanyFooter();
+        window.addEventListener('storage', (e) => {
+            if (e.key && e.key.startsWith('hub_')) renderCompanyFooter();
+        });
+        window.addEventListener('message', (e) => {
+            if (!e.data) return;
+            if (e.data.action === 'SYNC_COMPANY_CONTACT') renderCompanyFooter();
+            if (e.data.action === 'PRINT') printIncludedPages();
+        });
+    });
+</script>
+<script src="assets/smart-urdu.js"></script>
+</body>
+</html>

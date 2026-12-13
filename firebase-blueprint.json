@@ -1,0 +1,280 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator allowlist record mapped by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "adminRole": { "type": "string", "enum": ["master_admin", "vendor_manager", "package_manager", "deed_manager", "finance_manager", "read_only_admin"], "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time", "maxLength": 64 }
+      },
+      "required": ["uid", "email", "adminRole", "createdAt"]
+    },
+    "PortalConfig": {
+      "title": "PortalConfig",
+      "description": "Public storefront and portal configuration shard (settings, packages, categories, banners, links).",
+      "type": "object",
+      "properties": {
+        "configKey": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "items": { "type": "array" },
+        "payload": { "type": "object" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time", "maxLength": 64 }
+      },
+      "required": ["configKey", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user and vendor account profile with PII restricted to owner and admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "legacyId": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "mobile": { "type": "string", "maxLength": 40 },
+        "businessName": { "type": "string", "maxLength": 200 },
+        "city": { "type": "string", "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 400 },
+        "role": { "type": "string", "enum": ["super_admin", "admin_user", "vendor", "normal"], "maxLength": 32 },
+        "status": { "type": "string", "enum": ["pending", "active", "suspended", "deactivated", "rejected"], "maxLength": 32 },
+        "vendorCode": { "type": "string", "maxLength": 40 },
+        "packageId": { "type": "string", "maxLength": 80 },
+        "packageName": { "type": "string", "maxLength": 120 },
+        "packageExpiryDate": { "type": "string", "maxLength": 40 },
+        "maxDocuments": { "type": "number" },
+        "usedDocuments": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time", "maxLength": 64 }
+      },
+      "required": ["uid", "email", "fullName", "role", "status", "createdAt"]
+    },
+    "SavedDeedDocument": {
+      "title": "SavedDeedDocument",
+      "description": "Vendor-generated legal deed document persisted across devices.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vendorId": { "type": "string", "maxLength": 128 },
+        "vendorCode": { "type": "string", "maxLength": 40 },
+        "serialNumber": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "templateId": { "type": "string", "maxLength": 128 },
+        "templateTitle": { "type": "string", "maxLength": 240 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "renderedText": { "type": "string", "maxLength": 200000 },
+        "formValues": { "type": "object" },
+        "status": { "type": "string", "enum": ["draft", "final", "archived"], "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time", "maxLength": 64 }
+      },
+      "required": ["id", "ownerUid", "serialNumber", "templateId", "renderedText", "status", "createdAt"]
+    },
+    "ClientProfile": {
+      "title": "ClientProfile",
+      "description": "Vendor-managed client registry record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vendorId": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "clientType": { "type": "string", "enum": ["individual", "business"], "maxLength": 24 },
+        "mobile": { "type": "string", "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 100 },
+        "payload": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time", "maxLength": 64 }
+      },
+      "required": ["id", "ownerUid", "fullName", "clientType", "createdAt"]
+    },
+    "RenewalRequestRecord": {
+      "title": "RenewalRequestRecord",
+      "description": "Vendor package renewal request with optional payment receipt metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vendorId": { "type": "string", "maxLength": 128 },
+        "vendorName": { "type": "string", "maxLength": 160 },
+        "packageId": { "type": "string", "maxLength": 80 },
+        "packageName": { "type": "string", "maxLength": 120 },
+        "durationDays": { "type": "number" },
+        "quotedAmountPkr": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "transactionReference": { "type": "string", "maxLength": 120 },
+        "receiptImageData": { "type": "string", "maxLength": 300000 },
+        "receiptFilename": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"], "maxLength": 24 },
+        "adminNotes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time", "maxLength": 64 }
+      },
+      "required": ["id", "ownerUid", "packageId", "durationDays", "status", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User or admin portal alert notification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "maxLength": 64 }
+      },
+      "required": ["id", "targetUid", "title", "message", "isRead", "createdAt"]
+    },
+    "VerifiedDeedPublicRecord": {
+      "title": "VerifiedDeedPublicRecord",
+      "description": "PII-free public verification record keyed by deed serial number for QR verification.",
+      "type": "object",
+      "properties": {
+        "serialNumber": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vendorCode": { "type": "string", "maxLength": 40 },
+        "vendorBusinessName": { "type": "string", "maxLength": 200 },
+        "templateTitle": { "type": "string", "maxLength": 240 },
+        "templateTitleUr": { "type": "string", "maxLength": 240 },
+        "categoryName": { "type": "string", "maxLength": 120 },
+        "issuedDate": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["valid", "revoked"], "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time", "maxLength": 64 }
+      },
+      "required": ["serialNumber", "ownerUid", "vendorCode", "vendorBusinessName", "templateTitle", "issuedDate", "status", "createdAt"]
+    },
+    "WorkspaceVault": {
+      "title": "WorkspaceVault",
+      "description": "Update-proof sharded cloud backup vault for Admin operations/catalog and Vendor chamber ledgers (Waseeqa register, staff, snippets, print settings).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "scope": { "type": "string", "enum": ["admin_vault", "vendor_vault"], "maxLength": 32 },
+        "shardKey": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schemaVersion": { "type": "number" },
+        "recordCount": { "type": "number" },
+        "payload": { "type": "object" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time", "maxLength": 64 }
+      },
+      "required": ["id", "ownerUid", "scope", "shardKey", "schemaVersion", "recordCount", "payload", "createdAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Visitor or user support contact inquiry archived in Admin inbox and cloud database.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 4000 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "recipientEmail": { "type": "string", "maxLength": 160 },
+        "emailSent": { "type": "boolean" },
+        "source": { "type": "string", "enum": ["quick_modal", "contact_section"], "maxLength": 32 },
+        "status": { "type": "string", "enum": ["new", "read"], "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time", "maxLength": 64 }
+      },
+      "required": ["id", "ownerUid", "name", "subject", "message", "recipientEmail", "emailSent", "source", "status", "createdAt", "updatedAt"]
+    },
+    "QrPrintShop": {
+      "title": "QrPrintShop",
+      "description": "Public QR print counter pricing and branding configuration (secrets omitted).",
+      "type": "object",
+      "properties": {
+        "shopCode": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "bwRatePkr": { "type": "number" },
+        "colorRatePkr": { "type": "number" },
+        "duplexDiscountPct": { "type": "number" },
+        "defaultRetentionMinutes": { "type": "number" },
+        "requirePickupPin": { "type": "boolean" },
+        "qrBranding": { "type": "object" },
+        "qrStylePresets": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time", "maxLength": 64 }
+      },
+      "required": ["shopCode", "ownerUid", "shopName", "bwRatePkr", "colorRatePkr", "duplexDiscountPct", "defaultRetentionMinutes", "requirePickupPin", "createdAt", "updatedAt"]
+    },
+    "OfficeRecord": {
+      "title": "OfficeRecord",
+      "description": "Vendor-isolated Office Management System record (letterheads, letters, invoices, receipts, stationery, expenses, direct income).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vendorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recordType": {
+          "type": "string",
+          "enum": ["letterhead", "letter", "invoice", "receipt", "stationery_item", "stationery_tx", "expense", "direct_income"],
+          "maxLength": 32
+        },
+        "recordDate": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "maxLength": 200 },
+        "payload": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time", "maxLength": 64 }
+      },
+      "required": ["id", "ownerUid", "vendorId", "recordType", "recordDate", "title", "payload", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role allowlist documents."
+    },
+    "/portal_config/{configId}": {
+      "schema": { "$ref": "#/entities/PortalConfig" },
+      "description": "Public storefront settings, categories, packages, banners, and links."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User and vendor profiles isolated by owner UID or admin."
+    },
+    "/documents/{docId}": {
+      "schema": { "$ref": "#/entities/SavedDeedDocument" },
+      "description": "Saved vendor legal deed documents."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/ClientProfile" },
+      "description": "Vendor client directory records."
+    },
+    "/renewal_requests/{reqId}": {
+      "schema": { "$ref": "#/entities/RenewalRequestRecord" },
+      "description": "Vendor subscription renewal requests and payment proof."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "In-app notifications targeted to specific user UIDs."
+    },
+    "/verified_deeds/{serialId}": {
+      "schema": { "$ref": "#/entities/VerifiedDeedPublicRecord" },
+      "description": "PII-free public serial number verification registry for QR codes."
+    },
+    "/workspace_vaults/{vaultId}": {
+      "schema": { "$ref": "#/entities/WorkspaceVault" },
+      "description": "Update-proof cloud backup shards isolated strictly to owner UID or verified admin."
+    },
+    "/contact_inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Visitor and user support inquiries isolated to submitter UID or verified admin."
+    },
+    "/qr_print_shops/{shopCode}": {
+      "schema": { "$ref": "#/entities/QrPrintShop" },
+      "description": "QR print shop pricing & branding configuration for cross-restart persistence (no API secrets)."
+    },
+    "/office_records/{recordId}": {
+      "schema": { "$ref": "#/entities/OfficeRecord" },
+      "description": "Vendor-isolated Office Management System documents (letterheads, letters, invoices, receipts, stationery, expenses, income)."
+    }
+  }
+}

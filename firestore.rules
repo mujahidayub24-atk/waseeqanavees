@@ -1,0 +1,584 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 1. Hardened Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        (request.auth.token.email is string && request.auth.token.email.lower() == 'mujahidayub24@gmail.com') ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts == request.time;
+    }
+
+    // 2. Entity Validation Helpers
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['uid', 'email', 'adminRole', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'adminRole', 'createdAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.adminRole in ['master_admin', 'vendor_manager', 'package_manager', 'deed_manager', 'finance_manager', 'read_only_admin']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPortalConfig(data) {
+      return data.keys().hasAll(['configKey', 'updatedAt'])
+        && data.keys().hasOnly(['configKey', 'items', 'payload', 'updatedBy', 'updatedAt'])
+        && isValidId(data.configKey)
+        && (!('items' in data) || (data.items is list && data.items.size() <= 250))
+        && (!('payload' in data) || data.payload is map)
+        && (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 128))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'email', 'fullName', 'role', 'status', 'createdAt'])
+        && data.keys().hasOnly([
+          'uid', 'legacyId', 'email', 'fullName', 'mobile', 'businessName',
+          'city', 'address', 'role', 'status', 'vendorCode', 'packageId',
+          'packageName', 'packageExpiryDate', 'maxDocuments', 'usedDocuments',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && (!('legacyId' in data) || (data.legacyId is string && data.legacyId.size() <= 128))
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 160
+        && (!('mobile' in data) || (data.mobile is string && data.mobile.size() <= 40))
+        && (!('businessName' in data) || (data.businessName is string && data.businessName.size() <= 200))
+        && (!('city' in data) || (data.city is string && data.city.size() <= 100))
+        && (!('address' in data) || (data.address is string && data.address.size() <= 400))
+        && data.role in ['super_admin', 'admin_user', 'vendor', 'normal']
+        && data.status in ['pending', 'active', 'suspended', 'deactivated', 'rejected']
+        && (!('vendorCode' in data) || (data.vendorCode is string && data.vendorCode.size() <= 40))
+        && (!('packageId' in data) || (data.packageId is string && data.packageId.size() <= 80))
+        && (!('packageName' in data) || (data.packageName is string && data.packageName.size() <= 120))
+        && (!('packageExpiryDate' in data) || (data.packageExpiryDate is string && data.packageExpiryDate.size() <= 40))
+        && (!('maxDocuments' in data) || (data.maxDocuments is int || data.maxDocuments is float))
+        && (!('usedDocuments' in data) || (data.usedDocuments is int || data.usedDocuments is float))
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidSavedDeedDocument(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'serialNumber', 'templateId', 'renderedText', 'status', 'createdAt'])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'vendorId', 'vendorCode', 'serialNumber',
+          'templateId', 'templateTitle', 'categoryId', 'renderedText',
+          'formValues', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && (!('vendorId' in data) || (data.vendorId is string && data.vendorId.size() <= 128))
+        && (!('vendorCode' in data) || (data.vendorCode is string && data.vendorCode.size() <= 40))
+        && data.serialNumber is string && data.serialNumber.size() >= 1 && data.serialNumber.size() <= 80
+        && data.templateId is string && data.templateId.size() >= 1 && data.templateId.size() <= 128
+        && (!('templateTitle' in data) || (data.templateTitle is string && data.templateTitle.size() <= 240))
+        && (!('categoryId' in data) || (data.categoryId is string && data.categoryId.size() <= 128))
+        && data.renderedText is string && data.renderedText.size() <= 200000
+        && (!('formValues' in data) || data.formValues is map)
+        && data.status in ['draft', 'final', 'archived']
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidClientProfile(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'fullName', 'clientType', 'createdAt'])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'vendorId', 'fullName', 'clientType',
+          'mobile', 'city', 'payload', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && (!('vendorId' in data) || (data.vendorId is string && data.vendorId.size() <= 128))
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 160
+        && data.clientType in ['individual', 'business']
+        && (!('mobile' in data) || (data.mobile is string && data.mobile.size() <= 40))
+        && (!('city' in data) || (data.city is string && data.city.size() <= 100))
+        && (!('payload' in data) || data.payload is map)
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidRenewalRequest(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'packageId', 'durationDays', 'status', 'createdAt'])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'vendorId', 'vendorName', 'packageId', 'packageName',
+          'durationDays', 'quotedAmountPkr', 'paymentMethod', 'transactionReference',
+          'receiptImageData', 'receiptFilename', 'status', 'adminNotes',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && (!('vendorId' in data) || (data.vendorId is string && data.vendorId.size() <= 128))
+        && (!('vendorName' in data) || (data.vendorName is string && data.vendorName.size() <= 160))
+        && data.packageId is string && data.packageId.size() >= 1 && data.packageId.size() <= 80
+        && (!('packageName' in data) || (data.packageName is string && data.packageName.size() <= 120))
+        && (data.durationDays is int || data.durationDays is float) && data.durationDays >= 1 && data.durationDays <= 3650
+        && (!('quotedAmountPkr' in data) || (data.quotedAmountPkr is int || data.quotedAmountPkr is float))
+        && (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod.size() <= 40))
+        && (!('transactionReference' in data) || (data.transactionReference is string && data.transactionReference.size() <= 120))
+        && (!('receiptImageData' in data) || (data.receiptImageData is string && data.receiptImageData.size() <= 300000))
+        && (!('receiptFilename' in data) || (data.receiptFilename is string && data.receiptFilename.size() <= 160))
+        && data.status in ['pending', 'approved', 'rejected']
+        && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 500))
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidNotificationItem(data) {
+      return data.keys().hasAll(['id', 'targetUid', 'title', 'message', 'isRead', 'createdAt'])
+        && data.keys().hasOnly(['id', 'targetUid', 'title', 'message', 'isRead', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.targetUid)
+        && data.title is string && data.title.size() <= 200
+        && data.message is string && data.message.size() <= 1000
+        && data.isRead is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidVerifiedDeed(data) {
+      return data.keys().hasAll([
+          'serialNumber', 'ownerUid', 'vendorCode', 'vendorBusinessName',
+          'templateTitle', 'issuedDate', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'serialNumber', 'ownerUid', 'vendorCode', 'vendorBusinessName',
+          'templateTitle', 'templateTitleUr', 'categoryName', 'issuedDate',
+          'status', 'createdAt'
+        ])
+        && isValidId(data.serialNumber)
+        && isValidId(data.ownerUid)
+        && data.vendorCode is string && data.vendorCode.size() <= 40
+        && data.vendorBusinessName is string && data.vendorBusinessName.size() <= 200
+        && data.templateTitle is string && data.templateTitle.size() <= 240
+        && (!('templateTitleUr' in data) || (data.templateTitleUr is string && data.templateTitleUr.size() <= 240))
+        && (!('categoryName' in data) || (data.categoryName is string && data.categoryName.size() <= 120))
+        && data.issuedDate is string && data.issuedDate.size() <= 64
+        && data.status in ['valid', 'revoked']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidWorkspaceVault(data) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'scope', 'shardKey', 'schemaVersion', 'recordCount', 'payload', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'scope', 'shardKey', 'schemaVersion', 'recordCount',
+          'payload', 'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && data.scope in ['admin_vault', 'vendor_vault']
+        && data.shardKey is string && data.shardKey.size() >= 1 && data.shardKey.size() <= 64 && data.shardKey.matches('^[a-zA-Z0-9_\\-]+$')
+        && (data.schemaVersion is int || data.schemaVersion is float) && data.schemaVersion >= 1
+        && (data.recordCount is int || data.recordCount is float) && data.recordCount >= 0
+        && data.payload is map
+        && (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 128))
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidContactInquiry(data) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'name', 'subject', 'message',
+          'recipientEmail', 'emailSent', 'source', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'name', 'subject', 'message', 'email', 'phone',
+          'recipientEmail', 'emailSent', 'source', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 200
+        && data.message is string && data.message.size() >= 5 && data.message.size() <= 4000
+        && (!('email' in data) || (data.email is string && data.email.size() <= 160))
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 40))
+        && data.recipientEmail is string && data.recipientEmail.size() >= 3 && data.recipientEmail.size() <= 160
+        && data.emailSent is bool
+        && data.source in ['quick_modal', 'contact_section']
+        && data.status in ['new', 'read']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQrPrintShop(data) {
+      return data.keys().hasAll([
+          'shopCode', 'ownerUid', 'shopName', 'bwRatePkr', 'colorRatePkr',
+          'duplexDiscountPct', 'defaultRetentionMinutes', 'requirePickupPin', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'shopCode', 'ownerUid', 'shopName', 'bwRatePkr', 'colorRatePkr',
+          'duplexDiscountPct', 'defaultRetentionMinutes', 'requirePickupPin',
+          'qrBranding', 'qrStylePresets', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.shopCode) && data.shopCode.size() <= 64
+        && isValidId(data.ownerUid)
+        && data.shopName is string && data.shopName.size() >= 1 && data.shopName.size() <= 120
+        && (data.bwRatePkr is int || data.bwRatePkr is float) && data.bwRatePkr >= 1 && data.bwRatePkr <= 1000
+        && (data.colorRatePkr is int || data.colorRatePkr is float) && data.colorRatePkr >= 1 && data.colorRatePkr <= 2000
+        && (data.duplexDiscountPct is int || data.duplexDiscountPct is float) && data.duplexDiscountPct >= 0 && data.duplexDiscountPct <= 50
+        && (data.defaultRetentionMinutes in [15, 30, 60])
+        && data.requirePickupPin is bool
+        && (!('qrBranding' in data) || data.qrBranding is map)
+        && (!('qrStylePresets' in data) || (data.qrStylePresets is list && data.qrStylePresets.size() <= 25))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOfficeRecord(data) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'vendorId', 'recordType', 'recordDate', 'title', 'payload', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'vendorId', 'recordType', 'recordDate', 'title', 'payload', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && isValidId(data.vendorId)
+        && data.recordType in ['letterhead', 'letter', 'invoice', 'receipt', 'stationery_item', 'stationery_tx', 'expense', 'direct_income']
+        && data.recordDate is string && data.recordDate.size() <= 40
+        && data.title is string && data.title.size() <= 200
+        && data.payload is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 3. Collection Rules
+
+    // Connection test document (read-only single doc)
+    match /test/{docId} {
+      allow get: if isValidId(docId);
+      allow list, write: if false;
+    }
+
+    // Admins allowlist
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(adminId) && isAdmin() && isValidAdminRecord(incoming()) && isValidTimestamp(incoming().createdAt);
+      allow update: if isValidId(adminId) && isAdmin() && isValidAdminRecord(incoming()) && incoming().uid == existing().uid && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(adminId) && isAdmin();
+    }
+
+    // Public Storefront Portal Configuration (settings, packages, categories, banners, links)
+    match /portal_config/{configId} {
+      allow get: if isValidId(configId);
+      allow list: if true;
+      allow create: if isValidId(configId) && isAdmin() && isValidPortalConfig(incoming()) && incoming().configKey == configId && isValidTimestamp(incoming().updatedAt);
+      allow update: if isValidId(configId) && isAdmin() && isValidPortalConfig(incoming()) && incoming().configKey == existing().configKey && isValidTimestamp(incoming().updatedAt);
+      allow delete: if isValidId(configId) && isAdmin();
+    }
+
+    // User & Vendor Profiles (PII protected: Owner or Admin only)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isValidId(userId)
+        && isVerifiedUser()
+        && isValidUserProfile(incoming())
+        && isValidTimestamp(incoming().createdAt)
+        && (
+          isAdmin() ||
+          (
+            incoming().uid == request.auth.uid
+            && userId == request.auth.uid
+            && incoming().role in ['vendor', 'normal']
+            && incoming().status == 'pending'
+          )
+        );
+      allow update: if isValidId(userId)
+        && isVerifiedUser()
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && isValidTimestamp(incoming().updatedAt)
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().status == existing().status
+            && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'mobile', 'businessName', 'city', 'address', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // Vendor Saved Legal Deed Documents
+    match /documents/{docId} {
+      allow get: if isValidId(docId) && isSignedIn() && (resource == null || isAdmin() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(docId)
+        && isVerifiedUser()
+        && isValidSavedDeedDocument(incoming())
+        && incoming().id == docId
+        && (incoming().ownerUid == request.auth.uid || isAdmin())
+        && isValidTimestamp(incoming().createdAt);
+      allow update: if isValidId(docId)
+        && isVerifiedUser()
+        && isValidSavedDeedDocument(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().serialNumber == existing().serialNumber
+        && incoming().createdAt == existing().createdAt
+        && isValidTimestamp(incoming().updatedAt)
+        && (
+          isAdmin() ||
+          (
+            existing().ownerUid == request.auth.uid
+            && existing().status != 'archived'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['renderedText', 'formValues', 'status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(docId) && isVerifiedUser() && (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+
+    // Vendor Client Directory
+    match /clients/{clientId} {
+      allow get: if isValidId(clientId) && isSignedIn() && (resource == null || isAdmin() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(clientId)
+        && isVerifiedUser()
+        && isValidClientProfile(incoming())
+        && incoming().id == clientId
+        && (incoming().ownerUid == request.auth.uid || isAdmin())
+        && isValidTimestamp(incoming().createdAt);
+      allow update: if isValidId(clientId)
+        && isVerifiedUser()
+        && isValidClientProfile(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && isValidTimestamp(incoming().updatedAt)
+        && (
+          isAdmin() ||
+          (
+            existing().ownerUid == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'clientType', 'mobile', 'city', 'payload', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(clientId) && isVerifiedUser() && (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+
+    // Vendor Package Renewal Requests & Payment Receipts
+    match /renewal_requests/{reqId} {
+      allow get: if isValidId(reqId) && isSignedIn() && (resource == null || isAdmin() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(reqId)
+        && isVerifiedUser()
+        && isValidRenewalRequest(incoming())
+        && incoming().id == reqId
+        && (incoming().ownerUid == request.auth.uid || isAdmin())
+        && (isAdmin() || incoming().status == 'pending')
+        && isValidTimestamp(incoming().createdAt);
+      allow update: if isValidId(reqId)
+        && isVerifiedUser()
+        && isValidRenewalRequest(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && isValidTimestamp(incoming().updatedAt)
+        && (
+          isAdmin() ||
+          (
+            existing().ownerUid == request.auth.uid
+            && existing().status == 'pending'
+            && incoming().status == 'pending'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['transactionReference', 'receiptImageData', 'receiptFilename', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(reqId) && isAdmin();
+    }
+
+    // Targeted Portal Notifications
+    match /notifications/{notifId} {
+      allow get: if isValidId(notifId) && isSignedIn() && (resource == null || isAdmin() || existing().targetUid == request.auth.uid);
+      allow list: if isSignedIn() && (resource.data.targetUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(notifId)
+        && isVerifiedUser()
+        && isValidNotificationItem(incoming())
+        && incoming().id == notifId
+        && (isAdmin() || incoming().targetUid == request.auth.uid)
+        && isValidTimestamp(incoming().createdAt);
+      allow update: if isValidId(notifId)
+        && isVerifiedUser()
+        && isValidNotificationItem(incoming())
+        && incoming().id == existing().id
+        && incoming().targetUid == existing().targetUid
+        && incoming().createdAt == existing().createdAt
+        && (
+          isAdmin() ||
+          (existing().targetUid == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['isRead']))
+        );
+      allow delete: if isValidId(notifId) && isAdmin();
+    }
+
+    // PII-Free Public Deed Serial Verification Registry (for QR Code Scanning)
+    // Allows public single-document get ONLY by exact serial number; list scraping is blocked.
+    match /verified_deeds/{serialId} {
+      allow get: if isValidId(serialId);
+      allow list: if isAdmin();
+      allow create: if isValidId(serialId)
+        && isVerifiedUser()
+        && isValidVerifiedDeed(incoming())
+        && incoming().serialNumber == serialId
+        && (incoming().ownerUid == request.auth.uid || isAdmin())
+        && isValidTimestamp(incoming().createdAt);
+      allow update: if isValidId(serialId)
+        && isAdmin()
+        && isValidVerifiedDeed(incoming())
+        && incoming().serialNumber == existing().serialNumber
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(serialId) && isAdmin();
+    }
+
+    // Update-Proof Workspace Backup Vaults (Admin System Shards & Vendor Personal Chamber Vaults)
+    match /workspace_vaults/{vaultId} {
+      allow get: if isValidId(vaultId) && isSignedIn() && (resource == null || isAdmin() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(vaultId)
+        && isVerifiedUser()
+        && isValidWorkspaceVault(incoming())
+        && incoming().id == vaultId
+        && (incoming().ownerUid == request.auth.uid || isAdmin())
+        && (isAdmin() || incoming().scope == 'vendor_vault')
+        && isValidTimestamp(incoming().createdAt)
+        && isValidTimestamp(incoming().updatedAt);
+      allow update: if isValidId(vaultId)
+        && isVerifiedUser()
+        && isValidWorkspaceVault(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().scope == existing().scope
+        && incoming().shardKey == existing().shardKey
+        && incoming().createdAt == existing().createdAt
+        && isValidTimestamp(incoming().updatedAt)
+        && (
+          isAdmin() ||
+          (
+            existing().ownerUid == request.auth.uid
+            && existing().scope == 'vendor_vault'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['payload', 'schemaVersion', 'recordCount', 'updatedBy', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(vaultId) && isVerifiedUser() && (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+
+    // Contact Inquiries & Quick Contact Inbox (Owner or Admin only)
+    match /contact_inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isSignedIn() && (resource == null || isAdmin() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(inquiryId)
+        && isVerifiedUser()
+        && isValidContactInquiry(incoming())
+        && incoming().id == inquiryId
+        && (incoming().ownerUid == request.auth.uid || isAdmin())
+        && (isAdmin() || incoming().status == 'new')
+        && isValidTimestamp(incoming().createdAt)
+        && isValidTimestamp(incoming().updatedAt);
+      allow update: if isValidId(inquiryId)
+        && isAdmin()
+        && isValidContactInquiry(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && isValidTimestamp(incoming().updatedAt);
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // QR Print Shop Pricing & Public Branding (Single-doc public get for customer upload; write locked to owner/admin; no secrets)
+    match /qr_print_shops/{shopCode} {
+      allow get: if isValidId(shopCode);
+      allow list: if isAdmin();
+      allow create: if isValidId(shopCode)
+        && isVerifiedUser()
+        && isValidQrPrintShop(incoming())
+        && incoming().shopCode == shopCode
+        && (incoming().ownerUid == request.auth.uid || isAdmin())
+        && isValidTimestamp(incoming().createdAt)
+        && isValidTimestamp(incoming().updatedAt);
+      allow update: if isValidId(shopCode)
+        && isVerifiedUser()
+        && isValidQrPrintShop(incoming())
+        && incoming().shopCode == existing().shopCode
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && isValidTimestamp(incoming().updatedAt)
+        && (
+          isAdmin() ||
+          (
+            existing().ownerUid == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'shopName', 'bwRatePkr', 'colorRatePkr', 'duplexDiscountPct',
+              'defaultRetentionMinutes', 'requirePickupPin', 'qrBranding',
+              'qrStylePresets', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(shopCode) && isAdmin();
+    }
+
+    // Vendor-Isolated Office Management System Records (Letterheads, Letters, Invoices, Receipts, Stationery, Expenses, Income)
+    match /office_records/{recordId} {
+      allow get: if isValidId(recordId) && isSignedIn() && (resource == null || isAdmin() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(recordId)
+        && isVerifiedUser()
+        && isValidOfficeRecord(incoming())
+        && incoming().id == recordId
+        && (incoming().ownerUid == request.auth.uid || isAdmin())
+        && isValidTimestamp(incoming().createdAt)
+        && isValidTimestamp(incoming().updatedAt);
+      allow update: if isValidId(recordId)
+        && isVerifiedUser()
+        && isValidOfficeRecord(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().vendorId == existing().vendorId
+        && incoming().recordType == existing().recordType
+        && incoming().createdAt == existing().createdAt
+        && isValidTimestamp(incoming().updatedAt)
+        && (
+          isAdmin() ||
+          (
+            existing().ownerUid == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['recordDate', 'title', 'payload', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(recordId) && isVerifiedUser() && (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+  }
+}

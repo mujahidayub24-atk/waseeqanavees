@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deed Hukam System - رجستری احکام</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for Urdu Nastaleeq -->
+    <link href="https://fonts.googleapis.com/css2?family=Jameel+Noori+Nastaleeq&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Jameel Noori Nastaleeq', sans-serif !important;
+        }
+        input.invalid-field, textarea.invalid-field, select.invalid-field {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+        input.invalid-field::placeholder, textarea.invalid-field::placeholder {
+            color: #f87171 !important;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+        table.print-frame-table { width: 100%; border-collapse: collapse; }
+        table.print-frame-table > tbody > tr > td { padding: 0; border: none; vertical-align: top; }
+        table.print-frame-table > tfoot { display: none; }
+        .print-footer-spacer { height: 11mm; }
+        .company-footer {
+            margin-top: 14px;
+            padding-top: 6px;
+            border-top: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10.5px;
+            color: #334155;
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            text-align: left;
+        }
+        .company-footer > div { direction: ltr; unicode-bidi: isolate; text-align: left; }
+        .company-footer strong, .company-footer .cf-brand, .company-footer .cf-address { unicode-bidi: isolate; }
+        .company-footer.cf-screen-hidden { display: none; }
+        .company-footer .cf-contact { direction: ltr; unicode-bidi: embed; font-weight: 700; }
+        .en-inline { font-family: 'Segoe UI', Tahoma, Arial, sans-serif !important; }
+        .toast-notice {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #fde68a;
+            border: 1px solid #f59e0b;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.22s ease;
+        }
+        .toast-notice.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        @page { size: A4 portrait; margin: 10mm; }
+        @media print {
+            aside, .no-print, .toast-notice, #confirmResetModal { display: none !important; }
+            body { background: #ffffff !important; height: auto !important; overflow: visible !important; display: block !important; }
+            main { display: block !important; padding: 0 !important; background: #ffffff !important; overflow: visible !important; }
+            main > div:first-child { display: none !important; }
+            main > div:nth-child(2) { width: 100% !important; border: none !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; }
+            main > div:nth-child(2) > div:first-child { display: none !important; }
+            main > div:nth-child(2) > div:nth-child(2) { padding: 0 !important; overflow: visible !important; background: #ffffff !important; }
+            .deed-table-scroll { overflow: visible !important; }
+            table.print-frame-table { width: 100% !important; border-collapse: collapse !important; }
+            table.print-frame-table > tfoot { display: table-footer-group !important; }
+            table.print-frame-table > tfoot td { padding: 0 !important; border: none !important; background: transparent !important; }
+            #preview { outline: none !important; background-color: #ffffff !important; border: 1.5px solid #000 !important; min-height: 0 !important; }
+            .company-footer, .company-footer.cf-screen-hidden {
+                display: flex !important;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                height: 8.5mm !important;
+                margin: 0 !important;
+                padding: 3px 2mm 0 2mm !important;
+                border-top: 1px solid #000000 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                z-index: 50 !important;
+                font-size: 10px !important;
+            }
+            .company-footer * { color: #000000 !important; }
+            .mobile-dashboard-grid { display: block !important; overflow: visible !important; }
+            .mobile-dashboard-grid > .mobile-dashboard-card { height: auto !important; max-height: none !important; overflow: visible !important; }
+        }
+        @media screen {
+            .mobile-dashboard-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 0.75rem;
+                align-items: stretch;
+                min-width: 0;
+            }
+            .mobile-dashboard-grid > .mobile-dashboard-card {
+                width: 100%;
+                min-width: 0;
+                min-height: 0;
+            }
+        }
+        @media screen and (min-width: 1024px) {
+            .mobile-dashboard-grid {
+                gap: 1.5rem;
+                grid-auto-rows: minmax(0, 1fr);
+                min-height: 0;
+            }
+        }
+        body.direct-single-form aside {
+            display: none !important;
+        }
+    </style>
+  <style id="mae-jameel-local-font">@font-face{font-family:'Jameel Noori Nastaleeq';src:local('Jameel Noori Nastaleeq'),url('/fonts/Jameel-Noori-Nastaleeq.ttf') format('truetype');font-weight:400 700;font-style:normal;font-display:swap;}html,body{font-variant-numeric:lining-nums tabular-nums;}</style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen lg:h-screen flex flex-col lg:flex-row lg:overflow-hidden overflow-x-hidden">
+
+    <!-- Modern Sidebar (Horizontal Grid on Mobile/Tablet, Vertical Sidebar on Desktop) -->
+    <aside class="w-full lg:w-72 shrink-0 bg-gradient-to-b from-emerald-950 via-emerald-900 to-green-950 text-amber-300 flex flex-col shadow-2xl border-b lg:border-b-0 lg:border-l border-emerald-800 z-10">
+        <div class="p-3 sm:p-4 lg:p-6 border-b border-emerald-800 flex items-center justify-between lg:justify-start gap-3 bg-[#022c22]/60">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-500 text-slate-950 p-2 lg:p-2.5 rounded-xl shadow-md text-base lg:text-xl">
+                    <i class="fa-solid fa-file-contract"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg lg:text-xl font-bold tracking-wide text-white">Deed Hukam</h1>
+                    <p class="text-[11px] lg:text-xs text-amber-300/90">رجستری احکام سسٹم</p>
+                </div>
+            </div>
+            <span class="lg:hidden text-[11px] bg-emerald-800 text-amber-300 border border-emerald-700 px-2.5 py-0.5 rounded-full">۶ اقسام</span>
+        </div>
+
+        <nav class="flex-1 p-2.5 sm:p-3 lg:p-3.5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5 overflow-y-auto">
+            <div onclick="showForm('form-1', this)" class="menu-item min-h-[36px] flex items-center gap-2 lg:gap-2.5 px-2.5 py-1.5 rounded-lg cursor-pointer transition font-medium text-xs leading-[1.35] bg-amber-500 text-slate-950 shadow-lg" data-target="form-1">
+                <i class="fa-solid fa-file-pen w-4 shrink-0"></i> <span class="truncate">1. بیع نامہ</span>
+            </div>
+            <div onclick="showForm('form-2', this)" class="menu-item min-h-[36px] flex items-center gap-2 lg:gap-2.5 px-2.5 py-1.5 rounded-lg cursor-pointer transition font-medium text-xs leading-[1.35] hover:bg-emerald-800/70 text-emerald-100 hover:text-amber-300" data-target="form-2">
+                <i class="fa-solid fa-file-signature w-4 shrink-0"></i> <span class="truncate">2. بیع نامہ مختیار نامہ</span>
+            </div>
+            <div onclick="showForm('form-3', this)" class="menu-item min-h-[36px] flex items-center gap-2 lg:gap-2.5 px-2.5 py-1.5 rounded-lg cursor-pointer transition font-medium text-xs leading-[1.35] hover:bg-emerald-800/70 text-emerald-100 hover:text-amber-300" data-target="form-3">
+                <i class="fa-solid fa-gift w-4 shrink-0"></i> <span class="truncate">3. ہبہ نامہ</span>
+            </div>
+            <div onclick="showForm('form-4', this)" class="menu-item min-h-[36px] flex items-center gap-2 lg:gap-2.5 px-2.5 py-1.5 rounded-lg cursor-pointer transition font-medium text-xs leading-[1.35] hover:bg-emerald-800/70 text-emerald-100 hover:text-amber-300" data-target="form-4">
+                <i class="fa-solid fa-handshake-angle w-4 shrink-0"></i> <span class="truncate">4. ہبہ مختیار نامہ</span>
+            </div>
+            <div onclick="showForm('form-5', this)" class="menu-item min-h-[36px] flex items-center gap-2 lg:gap-2.5 px-2.5 py-1.5 rounded-lg cursor-pointer transition font-medium text-xs leading-[1.35] hover:bg-emerald-800/70 text-emerald-100 hover:text-amber-300" data-target="form-5">
+                <i class="fa-solid fa-right-left w-4 shrink-0"></i> <span class="truncate">5. تبادلہ</span>
+            </div>
+            <div onclick="showForm('form-6', this)" class="menu-item min-h-[36px] flex items-center gap-2 lg:gap-2.5 px-2.5 py-1.5 rounded-lg cursor-pointer transition font-medium text-xs leading-[1.35] hover:bg-emerald-800/70 text-emerald-100 hover:text-amber-300" data-target="form-6">
+                <i class="fa-solid fa-user-shield w-4 shrink-0"></i> <span class="truncate">6. مختار نامہ عام</span>
+            </div>
+        </nav>
+
+        <div class="hidden lg:block p-4 border-t border-emerald-800 text-xs text-center text-emerald-200/70">
+            Design & Developed by Raja
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="mobile-dashboard-grid flex-1 min-h-0 p-2.5 sm:p-4 lg:p-6 lg:overflow-hidden bg-gray-100">
+        
+        <!-- Forms Container Card -->
+        <div class="mobile-dashboard-card w-full bg-white rounded-2xl shadow-xl border border-gray-200 flex flex-col overflow-hidden">
+            <div class="bg-emerald-900 text-white px-4 sm:px-6 py-3 sm:py-4 border-b flex flex-wrap justify-between items-center gap-2">
+                <h3 class="font-bold text-base sm:text-lg text-amber-300 flex items-center gap-2"><i class="fa-solid fa-pen-to-square"></i> ڈیٹا ان پٹ فارم</h3>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="resetToOriginalDeed(true)" class="text-xs bg-red-600 hover:bg-red-500 text-white font-bold px-3 py-1 rounded-lg shadow transition cursor-pointer flex items-center gap-1" title="فارم کے تمام خانے خالی کریں">
+                        <i class="fa-solid fa-rotate-left"></i> فارم خالی کریں
+                    </button>
+                    <span class="hidden sm:inline text-xs bg-emerald-800 px-3 py-1 rounded-full text-emerald-200">فیلڈز پُر کریں</span>
+                </div>
+            </div>
+            <div class="flex-1 p-3.5 sm:p-6 overflow-y-auto space-y-4">
+
+                <!-- Form 1 -->
+                <div id="form-1" class="box-form space-y-3" style="display: block;">
+                    <label class="block text-sm font-bold text-gray-700">بائع نام:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none font-inherit" id="baya" oninput="generate()">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600">کنال:</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="kanal" oninput="generate()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600">مرلہ (زیادہ سے زیادہ 19):</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="marla" oninput="validateMarla(); generate();">
+                            <p id="marla-err" class="text-xs text-red-500 mt-1 hidden">مرلہ 20 یا اس سے زیادہ نہیں ہو سکتا!</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600">فٹ (272.25 سے کم):</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="foot" oninput="validateFoot(); generate();">
+                            <p id="foot-err" class="text-xs text-red-500 mt-1 hidden">فٹ 272.25 یا اس سے زیادہ نہیں ہو سکتا!</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600">کھیوٹ:</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="khewat" oninput="generate()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600">فرد آئی ڈی:</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="FardId" oninput="generate()">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600">خسرہ (متعدد خسرہ جات درج کریں):</label>
+                        <textarea rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none font-inherit resize-none" id="Khasara" oninput="generate()" placeholder="خسرہ نمبر درج کریں..."></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600">مالیت:</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="amount" oninput="formatCurrency(this, 'amount', 'half'); generate();">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600">نصف:</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-200 bg-gray-100 rounded-lg outline-none" id="half" readonly>
+                        </div>
+                    </div>
+                    <label class="block text-sm font-bold text-gray-700">مشتری نام:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none" id="mushtari" oninput="generate()">
+                </div>
+
+                <!-- Form 2 -->
+                <div id="form-2" class="box-form space-y-3" style="display: none;">
+                    <label class="block text-sm font-bold text-gray-700">بائع نام:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="baya2" oninput="generate()">
+                    <label class="block text-sm font-bold text-gray-700">بذریعہ مختیار نامہ:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="mukhtar2" oninput="generate()">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600">کنال:</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="kanal2" oninput="generate()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600">مرلہ:</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="marla2" oninput="validateMarla2(); generate();">
+                            <p id="marla2-err" class="text-xs text-red-500 mt-1 hidden">مرلہ 20 یا اس سے زیادہ نہیں ہو سکتا!</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600">فٹ:</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="foot2" oninput="validateFoot2(); generate();">
+                            <p id="foot2-err" class="text-xs text-red-500 mt-1 hidden">فٹ 272.25 یا اس سے زیادہ نہیں ہو سکتا!</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600">کھیوٹ:</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="khewat2" oninput="generate()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600">فرد آئی ڈی:</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="FardId2" oninput="generate()">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600">خسرہ:</label>
+                        <textarea rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none font-inherit resize-none" id="Khasara2" oninput="generate()"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600">مالیت:</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="amount2" oninput="formatCurrency(this, 'amount2', 'half2'); generate();">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600">نصف:</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-200 bg-gray-100 rounded-lg outline-none" id="half2" readonly>
+                        </div>
+                    </div>
+                    <label class="block text-sm font-bold text-gray-700">مشتری نام:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="mushtari2" oninput="generate()">
+                </div>
+
+                <!-- Form 3 -->
+                <div id="form-3" class="box-form space-y-3" style="display: none;">
+                    <label class="block text-sm font-bold text-gray-700">واہب کا نام:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="wahib" oninput="generate()">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div><label class="block text-xs font-bold text-gray-600">دختر/ولد:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="relType" oninput="generate()"></div>
+                        <div><label class="block text-xs font-bold text-gray-600">والد کا نام:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="wahibWaled" oninput="generate()"></div>
+                    </div>
+                    <label class="block text-sm font-bold text-gray-700">رقبہ:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="raqba" oninput="generate()">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div><label class="block text-xs font-bold text-gray-600">کھیوٹ نمبرات:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="khewatHiba" oninput="generate()"></div>
+                        <div><label class="block text-xs font-bold text-gray-600">موضع:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="mauza" oninput="generate()"></div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600">خسرہ نمبرات:</label>
+                        <textarea rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none font-inherit resize-none" id="khasraHiba" oninput="generate()"></textarea>
+                    </div>
+                    <label class="block text-sm font-bold text-gray-700">موہوب الیہ:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="mohoob" oninput="generate()">
+                </div>
+
+                <!-- Form 4 -->
+                <div id="form-4" class="box-form space-y-3" style="display: none;">
+                    <label class="block text-sm font-bold text-gray-700">واہب کا نام:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="wahib4" oninput="generate()">
+                    <label class="block text-sm font-bold text-gray-700">بذریعہ مختیار نامہ:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="mukhtar4" oninput="generate()">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div><label class="block text-xs font-bold text-gray-600">دختر/ولد:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="relType4" oninput="generate()"></div>
+                        <div><label class="block text-xs font-bold text-gray-600">والد کا نام:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="wahibWaled4" oninput="generate()"></div>
+                    </div>
+                    <label class="block text-sm font-bold text-gray-700">رقبہ:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="raqba4" oninput="generate()">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div><label class="block text-xs font-bold text-gray-600">کھیوٹ نمبرات:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="khewatHiba4" oninput="generate()"></div>
+                        <div><label class="block text-xs font-bold text-gray-600">موضع:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="mauza4" oninput="generate()"></div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600">خسرہ نمبرات:</label>
+                        <textarea rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none font-inherit resize-none" id="khasraHiba4" oninput="generate()"></textarea>
+                    </div>
+                    <label class="block text-sm font-bold text-gray-700">موہوب الیہ:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="mohoob4" oninput="generate()">
+                </div>
+
+                <!-- Form 5 -->
+                <div id="form-5" class="box-form space-y-3" style="display: none;">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div><label class="block text-xs font-bold text-gray-600">فریق اول:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="fariq1" oninput="generate()"></div>
+                        <div><label class="block text-xs font-bold text-gray-600">فریق اول ولد:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="fariq1Waled" oninput="generate()"></div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div><label class="block text-xs font-bold text-gray-600">فریق دوئم:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="fariq2" oninput="generate()"></div>
+                        <div><label class="block text-xs font-bold text-gray-600">فریق دوئم ولد:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="fariq2Waled" oninput="generate()"></div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div><label class="block text-xs font-bold text-gray-600">رقبہ فریق اول:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="raqba1" oninput="generate()"></div>
+                        <div><label class="block text-xs font-bold text-gray-600">موضع فریق اول:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="mauza1" oninput="generate()"></div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div><label class="block text-xs font-bold text-gray-600">رقبہ فریق دوئم:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="raqba2" oninput="generate()"></div>
+                        <div><label class="block text-xs font-bold text-gray-600">موضع فریق دوئم:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="mauza2" oninput="generate()"></div>
+                    </div>
+                    <label class="block text-sm font-bold text-gray-700">تبادلہ پلاٹ (تفصیل اول):</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="tabadla1" oninput="generate()">
+                    <label class="block text-sm font-bold text-gray-700">تبادلہ پلاٹ (تفصیل دوئم):</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="tabadla2" oninput="generate()">
+                </div>
+
+                <!-- Form 6 -->
+                <div id="form-6" class="box-form space-y-3" style="display: none;">
+                    <h4 class="text-xs font-bold text-emerald-800 bg-emerald-50 p-2 rounded">مختار نامہ دہندہ کی تفصیل</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div><label class="block text-xs font-bold text-gray-600">نام:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="m1" oninput="generate()"></div>
+                        <div><label class="block text-xs font-bold text-gray-600">ولدیت:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="m2" oninput="generate()"></div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div><label class="block text-xs font-bold text-gray-600">قوم:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="m3" oninput="generate()"></div>
+                        <div><label class="block text-xs font-bold text-gray-600">سکنہ:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="m4" oninput="generate()"></div>
+                    </div>
+                    <h4 class="text-xs font-bold text-emerald-800 bg-emerald-50 p-2 rounded mt-3">مختار نامہ گرہندہ کی تفصیل</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div><label class="block text-xs font-bold text-gray-600">نام:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="m5" oninput="generate()"></div>
+                        <div><label class="block text-xs font-bold text-gray-600">ولدیت:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="m6" oninput="generate()"></div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div><label class="block text-xs font-bold text-gray-600">قوم:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="m7" oninput="generate()"></div>
+                        <div><label class="block text-xs font-bold text-gray-600">سکنہ:</label><input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg outline-none" id="m8" oninput="generate()"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Preview Card -->
+        <div class="mobile-dashboard-card w-full bg-white rounded-2xl shadow-xl border border-gray-200 flex flex-col overflow-hidden">
+            <div class="bg-emerald-900 text-white px-4 sm:px-6 py-3 sm:py-4 border-b border-emerald-800 flex flex-wrap justify-between items-center gap-2">
+                <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                    <h3 class="font-bold text-base sm:text-lg text-amber-300 flex items-center gap-2"><i class="fa-solid fa-eye"></i> لائیو پریویو</h3>
+                    <span id="edit-indicator" class="text-[11px] sm:text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded-full font-bold">
+                        ✏️ براہ راست ترمیم فعال
+                    </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <button type="button" onclick="focusPreviewToEdit()" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-2.5 py-1.5 rounded-lg text-xs shadow transition cursor-pointer flex items-center gap-1" title="متن پر جا کر فوری طور پر لکھیں">
+                        <i class="fa-solid fa-pen-to-square"></i> ایڈٹ کریں
+                    </button>
+                    <button type="button" onclick="saveEditedText()" id="save-deed-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-1.5 rounded-lg text-xs shadow transition cursor-pointer flex items-center gap-1" title="اس کسٹم متن کو براؤزر میں مستقل محفوظ کریں">
+                        <i class="fa-solid fa-floppy-disk"></i> محفوظ کریں
+                    </button>
+                    <button type="button" onclick="openDeedResetModal()" class="bg-emerald-950 hover:bg-emerald-800 text-emerald-100 hover:text-white border border-emerald-700 font-bold px-2.5 py-1.5 rounded-lg text-xs shadow transition cursor-pointer flex items-center gap-1" title="اصل خودکار متن پر واپس لائیں (محفوظ شدہ ڈیلیٹ کر کے)">
+                        <i class="fa-solid fa-rotate-left"></i> اصل ری سیٹ
+                    </button>
+                    <button onclick="copyToClipboard()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm shadow transition cursor-pointer flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> کاپی
+                    </button>
+                    <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm shadow transition cursor-pointer flex items-center gap-1.5 no-print">
+                        <i class="fa-solid fa-print"></i> پرنٹ
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 p-3 sm:p-6 overflow-y-auto bg-amber-50/50">
+                <div class="mb-2 text-xs text-amber-900 bg-amber-100/90 border border-amber-300 px-3 py-2 rounded-xl flex items-center justify-between shadow-sm no-print">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square text-amber-700"></i>
+                        <span><strong>سہولت برائے متن:</strong> آپ نیچے سفید باکس میں موجود کسی بھی جملے یا لفظ پر کلک کر کے اپنی مرضی سے لکھ سکتے ہیں۔</span>
+                    </span>
+                </div>
+                <div class="deed-table-scroll overflow-x-auto">
+                <table class="print-frame-table">
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div id="preview" contenteditable="true" spellcheck="false" style="outline: 2px dashed #f59e0b; background-color: #fffdf5;" class="whitespace-pre-wrap p-3.5 sm:p-6 border-2 border-dashed border-amber-400 rounded-xl text-base sm:text-lg leading-relaxed shadow-sm text-gray-900 min-h-full focus:outline-none focus:ring-2 focus:ring-amber-500/50"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td><div class="print-footer-spacer"></div></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                </div>
+                <div id="deed-company-footer" class="company-footer"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- JavaScript logic -->
+    <script>
+        function captureDeedFormData(formId) {
+            const formEl = document.getElementById(formId);
+            if (!formEl) return {};
+            const inputs = formEl.querySelectorAll('input, select, textarea');
+            const data = {};
+            inputs.forEach(input => {
+                if (input.id) {
+                    data[input.id] = input.value;
+                }
+            });
+            return data;
+        }
+
+        function verifyDeedFormData(formId, data) {
+            console.group(`[Deed Lifecycle: Pre-Save Verification - ${formId}]`);
+            console.log('Timestamp:', new Date().toISOString());
+            console.log('Inspecting captured deed inputs payload:', data);
+            let fieldCount = Object.keys(data).length;
+            let filledCount = 0;
+            for (const [key, val] of Object.entries(data)) {
+                if (val && String(val).trim() !== '') {
+                    filledCount++;
+                    console.log(`[Captured Field] "${key}": "${val}"`);
+                }
+            }
+            console.log(`Summary: ${filledCount}/${fieldCount} fields populated.`);
+            console.groupEnd();
+            return { fieldCount, filledCount };
+        }
+
+        function syncDeedAutofillSnapshot(formId) {
+            try {
+                const fId = formId || getActiveFormId();
+                const data = captureDeedFormData(fId);
+                const hasMeaningfulData = Object.values(data).some(v => v && String(v).trim() !== '');
+                if (!hasMeaningfulData) return false;
+
+                let existing = { activeFormId: fId, forms: {}, updatedAt: Date.now() };
+                try {
+                    const prev = localStorage.getItem('autofill_source_deed');
+                    if (prev) existing = JSON.parse(prev) || existing;
+                } catch {}
+
+                existing.activeFormId = fId;
+                existing.updatedAt = Date.now();
+                existing.forms = existing.forms || {};
+                existing.forms[fId] = data;
+
+                localStorage.setItem('autofill_source_deed', JSON.stringify(existing));
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function saveDeedFormData(formId) {
+            console.group(`[Deed Lifecycle: Save Inputs - ${formId}]`);
+            try {
+                const data = captureDeedFormData(formId);
+                verifyDeedFormData(formId, data);
+                syncDeedAutofillSnapshot(formId);
+                const storageKey = 'saved_deed_inputs_' + formId;
+                const serialized = JSON.stringify(data);
+                localStorage.setItem(storageKey, serialized);
+                
+                const readBack = localStorage.getItem(storageKey);
+                const byteSize = new Blob([serialized]).size;
+                console.log(`[Deed Lifecycle: LocalStorage Success] Saved to "${storageKey}" (${byteSize} bytes)`);
+                console.log('Read-back verification check:', readBack ? 'VERIFIED_SAVED' : 'STORAGE_FAILED');
+                console.groupEnd();
+                return true;
+            } catch (e) {
+                console.error('[Deed Lifecycle: LocalStorage Error] Failed saving deed inputs:', e);
+                console.groupEnd();
+                return false;
+            }
+        }
+
+        function restoreDeedFormData(formId) {
+            console.group(`[Deed Lifecycle: Restore Inputs - ${formId}]`);
+            try {
+                const raw = localStorage.getItem('saved_deed_inputs_' + formId);
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    console.log('Found saved input data for ' + formId + ':', data);
+                    let restoredCount = 0;
+                    for (const [id, val] of Object.entries(data)) {
+                        const el = document.getElementById(id);
+                        if (el && val !== undefined && val !== null) {
+                            el.value = val;
+                            restoredCount++;
+                            console.log(`[Restored Input] "${id}" => "${val}"`);
+                        }
+                    }
+                    console.log(`Successfully restored ${restoredCount} input fields for ${formId}`);
+                    console.groupEnd();
+                    return true;
+                } else {
+                    console.log('No saved input data for ' + formId + '. Using default form values.');
+                    console.groupEnd();
+                    return false;
+                }
+            } catch (e) {
+                console.error('[Deed Lifecycle: Restore Error]', e);
+                console.groupEnd();
+                return false;
+            }
+        }
+
+        function clearDeedFormInputs(targetFormId) {
+            const forms = targetFormId
+                ? [document.getElementById(targetFormId)].filter(Boolean)
+                : Array.from(document.querySelectorAll('.box-form'));
+
+            forms.forEach(form => {
+                const fId = form.id;
+                localStorage.removeItem('saved_deed_inputs_' + fId);
+                localStorage.removeItem('saved_deed_text_' + fId);
+                form.querySelectorAll('input, select, textarea').forEach(el => {
+                    if (el.tagName === 'SELECT') {
+                        el.selectedIndex = 0;
+                    } else {
+                        el.value = '';
+                    }
+                    el.classList.remove('border-red-500', 'bg-red-50');
+                });
+                form.querySelectorAll('[id$="-err"]').forEach(errEl => errEl.classList.add('hidden'));
+            });
+        }
+
+        function updateDeedFieldValidation(formId) {
+            const fId = formId || getActiveFormId();
+            const form = document.getElementById(fId);
+            if (!form) return;
+            form.querySelectorAll('input, select, textarea').forEach(el => {
+                if (!el.value || !el.value.trim()) {
+                    el.classList.add('invalid-field');
+                } else {
+                    el.classList.remove('invalid-field');
+                }
+            });
+        }
+
+        let deedFormHistory = [];
+        let currentDeedFormId = 'form-1';
+
+        function showForm(formId, element, skipHistory) {
+            console.log(`[Deed Lifecycle: Tab Switch] Switching to ${formId}`);
+            if (!skipHistory && currentDeedFormId && currentDeedFormId !== formId) {
+                deedFormHistory.push(currentDeedFormId);
+                if (deedFormHistory.length > 20) deedFormHistory.shift();
+            }
+            currentDeedFormId = formId;
+            document.querySelectorAll('.box-form').forEach(b => b.style.display = 'none');
+            const targetForm = document.getElementById(formId);
+            if (targetForm) targetForm.style.display = 'block';
+
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('bg-amber-500', 'text-slate-950', 'shadow-lg');
+                item.classList.add('hover:bg-emerald-800/70', 'text-emerald-100', 'hover:text-amber-300');
+            });
+            const menuEl = element || document.querySelector(`.menu-item[data-target="${formId}"]`);
+            if (menuEl) {
+                menuEl.classList.remove('hover:bg-emerald-800/70', 'text-emerald-100', 'hover:text-amber-300');
+                menuEl.classList.add('bg-amber-500', 'text-slate-950', 'shadow-lg');
+            }
+
+            clearDeedFormInputs(formId);
+            isUserEdited = false;
+            generate(true);
+            updateDeedFieldValidation(formId);
+        }
+
+        function selectDeedFormById(formId) {
+            const validFormIds = ['form-1', 'form-2', 'form-3', 'form-4', 'form-5', 'form-6'];
+            if (!validFormIds.includes(formId)) return;
+            const menuBtn = document.querySelector(`.menu-item[data-target="${formId}"]`);
+            showForm(formId, menuBtn, true);
+        }
+
+        window.stepBackInternalForm = function() {
+            if (deedFormHistory.length > 0) {
+                const prevFormId = deedFormHistory.pop();
+                const menuBtn = document.querySelector(`.menu-item[data-target="${prevFormId}"]`);
+                showForm(prevFormId, menuBtn, true);
+                return true;
+            }
+            return false;
+        };
+
+        // Marla Validation (< 20)
+        function validateMarla() {
+            let mField = document.getElementById('marla');
+            let err = document.getElementById('marla-err');
+            let valM = parseInt(mField.value);
+            if(valM >= 20) {
+                err.classList.remove('hidden');
+                mField.classList.add('border-red-500', 'bg-red-50');
+            } else {
+                err.classList.add('hidden');
+                mField.classList.remove('border-red-500', 'bg-red-50');
+            }
+        }
+
+        function validateMarla2() {
+            let mField = document.getElementById('marla2');
+            let err = document.getElementById('marla2-err');
+            let valM = parseInt(mField.value);
+            if(valM >= 20) {
+                err.classList.remove('hidden');
+                mField.classList.add('border-red-500', 'bg-red-50');
+            } else {
+                err.classList.add('hidden');
+                mField.classList.remove('border-red-500', 'bg-red-50');
+            }
+        }
+
+        // Foot Validation (< 272.25)
+        function validateFoot() {
+            let fField = document.getElementById('foot');
+            let err = document.getElementById('foot-err');
+            let valF = parseFloat(fField.value);
+            if(valF >= 272.25) {
+                err.classList.remove('hidden');
+                fField.classList.add('border-red-500', 'bg-red-50');
+            } else {
+                err.classList.add('hidden');
+                fField.classList.remove('border-red-500', 'bg-red-50');
+            }
+        }
+
+        function validateFoot2() {
+            let fField = document.getElementById('foot2');
+            let err = document.getElementById('foot2-err');
+            let valF = parseFloat(fField.value);
+            if(valF >= 272.25) {
+                err.classList.remove('hidden');
+                fField.classList.add('border-red-500', 'bg-red-50');
+            } else {
+                err.classList.add('hidden');
+                fField.classList.remove('border-red-500', 'bg-red-50');
+            }
+        }
+
+        // Currency Formatting with commas (e.g. 1,50,000)
+        function formatCurrency(input, amtId, hlfId) {
+            let rawVal = input.value.replace(/,/g, '').replace(/\D/g, '');
+            if(!rawVal) {
+                input.value = '';
+                document.getElementById(hlfId).value = '';
+                return;
+            }
+            
+            // Format input with commas
+            let formatted = Number(rawVal).toLocaleString('en-IN');
+            input.value = formatted;
+
+            // Calculate Half automatically
+            let halfVal = Math.floor(Number(rawVal) / 2);
+            document.getElementById(hlfId).value = halfVal.toLocaleString('en-IN');
+        }
+
+        let isUserEdited = false;
+        let autoSaveTimer = null;
+
+        function getActiveFormId() {
+            const active = document.querySelector('.box-form[style*="display: block"]');
+            return active ? active.id : 'form-1';
+        }
+
+        function focusPreviewToEdit() {
+            const previewEl = document.getElementById('preview');
+            if (previewEl) {
+                previewEl.focus();
+                const range = document.createRange();
+                const sel = window.getSelection();
+                range.selectNodeContents(previewEl);
+                range.collapse(false);
+                sel.removeAllRanges();
+                sel.addRange(range);
+            }
+        }
+
+        function saveEditedText(showNotice = true) {
+            const formId = getActiveFormId();
+            const previewEl = document.getElementById('preview');
+            if (previewEl) {
+                const text = previewEl.innerText;
+                localStorage.setItem('saved_deed_text_' + formId, text);
+                saveDeedFormData(formId);
+                isUserEdited = true;
+                const ind = document.getElementById('edit-indicator');
+                if (ind) {
+                    ind.innerText = '💾 کسٹم متن مستقل محفوظ ہے';
+                    ind.className = 'text-xs bg-emerald-500/30 text-emerald-300 border border-emerald-400 px-2.5 py-0.5 rounded-full font-bold';
+                }
+                const saveBtn = document.getElementById('save-deed-btn');
+                if (saveBtn) {
+                    const original = saveBtn.innerHTML;
+                    saveBtn.innerHTML = '<i class="fa-solid fa-check"></i> محفوظ ہو گیا!';
+                    saveBtn.classList.remove('bg-emerald-600');
+                    saveBtn.classList.add('bg-emerald-700');
+                    setTimeout(() => {
+                        saveBtn.innerHTML = original;
+                        saveBtn.classList.remove('bg-emerald-700');
+                        saveBtn.classList.add('bg-emerald-600');
+                    }, 2000);
+                }
+                if (showNotice) {
+                    showToast('💾 یہ کسٹم متن براؤزر میں مستقل محفوظ کر دیا گیا ہے!');
+                }
+            }
+        }
+
+        function autoSaveText() {
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(() => {
+                const formId = getActiveFormId();
+                const previewEl = document.getElementById('preview');
+                if (previewEl && isUserEdited) {
+                    localStorage.setItem('saved_deed_text_' + formId, previewEl.innerText);
+                    const ind = document.getElementById('edit-indicator');
+                    if (ind) {
+                        ind.innerText = '💾 کسٹم متن خودکار محفوظ';
+                        ind.className = 'text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full font-bold';
+                    }
+                }
+            }, 300);
+        }
+
+        function openDeedResetModal() {
+            document.getElementById('confirmResetModal')?.classList.remove('hidden');
+            document.getElementById('confirmResetModal')?.classList.add('flex');
+        }
+
+        function closeDeedResetModal() {
+            document.getElementById('confirmResetModal')?.classList.add('hidden');
+            document.getElementById('confirmResetModal')?.classList.remove('flex');
+        }
+
+        function resetToOriginalDeed(skipConfirm = false) {
+            if (!skipConfirm) {
+                openDeedResetModal();
+                return;
+            }
+            closeDeedResetModal();
+            const formId = getActiveFormId();
+            clearDeedFormInputs(formId);
+            localStorage.removeItem('autofill_source_deed');
+            isUserEdited = false;
+            generate(true);
+            updateDeedFieldValidation(formId);
+            const p = document.getElementById('preview');
+            if (p) {
+                p.style.outline = '2px dashed #f59e0b';
+                p.style.backgroundColor = '#fffdf5';
+            }
+            try {
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ action: 'DOC_RESET' }, '*');
+                }
+            } catch (e) {}
+            showToast('🔄 فارم اور متن اصل حالت میں بحال کر دیا گیا');
+        }
+
+        window.__mrhOnNewCase = function () {
+            resetToOriginalDeed(true);
+        };
+
+        function generate(force = false) {
+            const formId = getActiveFormId();
+            if (force) {
+                localStorage.removeItem('saved_deed_text_' + formId);
+                isUserEdited = false;
+                const ind = document.getElementById('edit-indicator');
+                if (ind) {
+                    ind.innerText = '✏️ اصل ڈیفالٹ بحال';
+                    ind.className = 'text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded-full font-bold';
+                }
+            }
+            const active = document.querySelector('.box-form[style*="display: block"]') || document.getElementById('form-1');
+            if(!active) return;
+            updateDeedFieldValidation(active.id);
+            let text = "";
+
+            if(active.id === 'form-1') {
+                const rawBaya = document.getElementById('baya').value || "____";
+                const isPluralBaya = rawBaya.includes(',') || rawBaya.includes('-');
+                const bayaLabel = isPluralBaya ? "بائعان" : "بائع";
+
+                const rawMushtari = document.getElementById('mushtari').value || "____";
+                const isPluralMushtari = rawMushtari.includes(',') || rawMushtari.includes('-');
+                const mushtariLabel = isPluralMushtari ? "مشتریان" : "مشتری";
+
+                const k = document.getElementById('kanal').value || "____";
+                const m = document.getElementById('marla').value || "____";
+                const f = document.getElementById('foot').value || "____";
+                const kh = document.getElementById('khewat').value || "____";
+                const khas = document.getElementById('Khasara').value || "____";
+                const fid = document.getElementById('FardId').value || "____";
+                const a = document.getElementById('amount').value || "____";
+                const h = document.getElementById('half').value || "____";
+
+                text = `بیع نامہ (بیرون حدود کمیٹی حضرو)\n\n${rawBaya} تحصیل حضرو ، ضلع اٹک (${bayaLabel})\nمن مقرہ کی جائیداد تعدادی ${k} کنال- ${m} مرلہ - ${f} مربع فٹ - بہ تفصیل کھیوٹ نمبرات ${kh} خسرہ نمبرات ${khas} جمعبندی 2019-2020 فرد جاری شدہ بذریعہ فرد آئی ڈی نمبر ${fid} مرتبہ و ستخط و مهر شدہ ملکیت و مقبوشہ ہے۔ جائیداد ہذا قبل ازیں رہن، بیع نہ ہے، اور کسی کے ساتھ معائیدہ رہن، بیع جائیداد ہذا نہ کیا ہوا ہے، جائیداد ہذا ہر قسم کے بار سے پاک و صاف ہے، جائیداد مذکورہ بالا نقص قانونی، نقص قبضہ، نقص ملکیت و نقص ہر قسم سے پاک و صاف ہے، اور نہ ہی کسی عدالت کی طرف سے منتقلی پر پابندی ہے۔\n\nسواب بقائمی ہوش و حواس خمسہ بلا جبر غیرے بہ رضامندی خود جائیداد ہذا کو مبلغ ${a} روپے نصف جن کے مبلغ ${h} روپے ہوتے ہیں ہمراہ ${rawMushtari} ${mushtariLabel} دستاویز بیع قطعی دائمی کا ہوں۔ قبضہ دے دیا ہے، سالم زر ثمن نقد وصول پا لیا ہے، ${mushtariLabel} بمثل میرے مالک و قابض ہو گیا ہے۔ بقیہ کچھ نہیں رہا، جو حقوق من مقر ${bayaLabel} کو حاصل تھے آج سے ${mushtariLabel} کو حاصل ہو گئے ہیں۔ من مقر ${bayaLabel} وارثان قریبی باز گشت کا جائیداد ہذا سے کوئی تعلق سروکار نہ رہا ہے، اگر چہ بیع ہذا میں کوئی نقصان بوجہ نقص قانونی، نقص واقعاتی، نقص ملکیت، نقص قبضہ ${mushtariLabel} کو پہنچے تو من مقر ${bayaLabel} کی ذات و خاص وجائیداد ہر قسم زر بیعہ و حرجہ و خرچہ سرکاری و غیر سرکاری کی تلافی کی ذمہ دار ہو گی۔ اگر برئوے دستاویز ہذا عدم حاضری من مقر ${bayaLabel} محکمہ مال، ودیگر محکمہ جات سرکاری، نیم سرکاری و غیر سرکاری جہاں پر ${mushtariLabel} کا نام کا بطور مالک درج کرنا مقصود ہو درج ہو جاوے تو من مقر ${bayaLabel} کو کوئی عذر اعتراض دخل نہ ہوگا۔\n\nنوٹ - مطابق دستاویز حدوداربعہ ${bayaLabel} نے ${mushtariLabel} کو بروے موقع دے دیا ہے جس کی تمام تر ذمہ داری ${bayaLabel} و ${mushtariLabel} کی ہے، دفتر سب رجسٹرار و عملہ رجسٹریشن برانچ حدوداربعہ ہذا کا ذمہ دار نہ ہے۔`;
+            } 
+            else if(active.id === 'form-2') {
+                const rawBaya = document.getElementById('baya2').value || "____";
+                const isPluralBaya = rawBaya.includes(',') || rawBaya.includes('-');
+                const bayaLabel = isPluralBaya ? "بائعان" : "بائع";
+
+                const muk = " بذریعہ مختیار نامہ " + (document.getElementById('mukhtar2').value || "____");
+
+                const rawMushtari = document.getElementById('mushtari2').value || "____";
+                const isPluralMushtari = rawMushtari.includes(',') || rawMushtari.includes('-');
+                const mushtariLabel = isPluralMushtari ? "مشتریان" : "مشتری";
+
+                const k = document.getElementById('kanal2').value || "____";
+                const m = document.getElementById('marla2').value || "____";
+                const f = document.getElementById('foot2').value || "____";
+                const kh = document.getElementById('khewat2').value || "____";
+                const khas = document.getElementById('Khasara2').value || "____";
+                const fid = document.getElementById('FardId2').value || "____";
+                const a = document.getElementById('amount2').value || "____";
+                const h = document.getElementById('half2').value || "____";
+
+                text = `بیع نامہ (بیرون حدود کمیٹی حضرو)\n\n${rawBaya}${muk} تحصیل حضرو ، ضلع اٹک (${bayaLabel})\nمن مقرہ کی جائیداد تعدادی ${k} کنال- ${m} مرلہ - ${f} مربع فٹ - بہ تفصیل کھیوٹ نمبرات ${kh} خسرہ نمبرات ${khas} جمعبندی 2019-2020 فرد جاری شدہ بذریعہ فرد آئی ڈی نمبر ${fid} مرتبہ و ستخط و مہر شدہ ملکیت و مقبوشہ ہے۔ جائیداد ہذا قبل ازیں رہن، بیع نہ ہے، اور کسی کے ساتھ معائیدہ رہن، بیع جائیداد ہذا نہ کیا ہوا ہے، جائیداد ہذا ہر قسم کے بار سے پاک و صاف ہے، جائیداد مذکورہ بالا نقص قانونی، نقص قبضہ، نقص ملکیت و نقص ہر قسم سے پاک و صاف ہے، اور نہ ہی کسی عدالت کی طرف سے منتقلی پر پابندی ہے۔\n\nسواب بقائمی ہوش و حواس خمسہ بلا جبر غیرے بہ رضامندی خود جائیداد ہذا کو مبلغ ${a} روپے نصف جن کے مبلغ ${h} روپے ہوتے ہیں ہمراہ ${rawMushtari} ${mushtariLabel} دستاویز بیع قطعی دائمی کا ہوں۔ قبضہ دے دیا ہے، سالم زر ثمن نقد وصول پا لیا ہے، ${mushtariLabel} بمثل میرے مالک و قابض ہو گیا ہے۔ بقیہ کچھ نہیں رہا، جو حقوق من مقر ${bayaLabel} کو حاصل تھے آج سے ${mushtariLabel} کو حاصل ہو گئے ہیں۔ من مقر ${bayaLabel} وارثان قریبی باز گشت کا جائیداد ہذا سے کوئی تعلق سروکار نہ رہا ہے، اگر چہ بیع ہذا میں کوئی نقصان بوجہ نقص قانونی، نقص واقعاتی، نقص ملکیت، نقص قبضہ ${mushtariLabel} کو پہنچے تو من مقر ${bayaLabel} کی ذات و خاص وجائیداد ہر قسم زر بیعہ و حرجہ و خرچہ سرکاری و غیر سرکاری کی تلافی کی ذمہ دار ہو گی۔ اگر برئوے دستاویز ہذا عدم حاضری من مقر ${bayaLabel} محکمہ مال، ودیگر محکمہ جات سرکاری، نیم سرکاری و غیر سرکاری جہاں پر ${mushtariLabel} کا نام کا بطور مالک درج کرنا مقصود ہو درج ہو جاوے تو من مقر ${bayaLabel} کو کوئی عذر اعتراض دخل نہ ہوگا۔\n\nنوٹ - مطابق دستاویز حدوداربعہ ${bayaLabel} نے ${mushtariLabel} کو بروے موقع دے دیا ہے جس کی تمام تر ذمہ داری ${bayaLabel} و ${mushtariLabel} کی ہے، دفتر سب رجسٹرار و عملہ رجسٹریشن برانچ حدوداربعہ ہذا کا ذمہ دار نہ ہے۔`;
+            }
+            else if(active.id === 'form-3') {
+                const w = document.getElementById('wahib').value || "____";
+                const rel = document.getElementById('relType').value || "____";
+                const ww = document.getElementById('wahibWaled').value || "____";
+                const r = document.getElementById('raqba').value || "____";
+                const k = document.getElementById('khewatHiba').value || "____";
+                const ks = document.getElementById('khasraHiba').value || "____";
+                const mo = document.getElementById('mauza').value || "____";
+                const m = document.getElementById('mohoob').value || "____";
+                text = `ہبہ نامہ جائز وارثان\n\nمنکہ ${w} ${rel} ${ww} سکنہ تحصیل حضرو ضلع اٹک کا ہوں ، یہ کہ من مقر واہب کا ملکیتی رقبہ تعدادی ${r} بہ تفصیل ذیل کھیوٹ نمبرات ${k} خسرہ نمبرات ${ks} موضع ${mo} فرد مرتبہ و دستخط شدہ پٹواری مالک و قابض ملکیت ہوں ، یہ کہ جائیداد ہذا بلا بار ہے، جائیداد ہذا قبل ازیں کسی فریق کو فروخت نہ کی ہے اور نہ ہی جائیداد ہذا کی بابت کوئی معاہدہ فروختگی و منتقلی قابل عمل ہے ،اور نہ ہی کسی عدالت کی طرف سے منتقلی پر پابندی ہے ، یہ کہ من مقر واہب موہوب الیہ ${m} مذکور کو اپنی زندگی میں ہی کوئی فائدہ خصوصی طور پر پہنچائے جو کہ موہوب الیہ کے حق خدمت طور پر ہوا اور موہوب الیہ بھی من مقر واہب سے خوش ہو جاوے،لہذا من مقر واہب اپنی جانب سے جائیداد مذکورہ بالا کو بعوض حق خدمت موہوب الیہ مذکور کے نام بذریعہ دستاویز ہذا ہبہ کرتا ہوں اور من مقر واہب اور من مقر واہب کے وارثان ، قریبی باز گشت کا جائیداد موہوب سے کوئی تعلق و سروکارنہ رہا ہے ، موہوب الیہ آج سے جائیداد مذکورہ بالا کے مالک بمشل میرے ہو گئے ہیں ، موہوب الیہ جس طر ح چاہےجائیداد ہذا کو استعمال کرے، تعمیرو ترقی کرے کسی بھی ، فریقین کو کسی بھی طریقہ سے منتقل کرے،اگرچہ جائیدادمذکورہ بالا کا اندراج عدم حاضری من مقر واہب بحق موہوب الیہ محکمہ مال، اراضی ریکارڈ سنٹر، ایکسائز اینڈ ٹیکسیشن ودیگر سرکاری و غیر سرکاری محکمہ جات میں بطور مالک درج کر نا مقصود ہو اندراج ہو جاے من مقر واہب و وارثان واہب کا کسی بھی وارث و قریبی باز گشت کا جائیداد موہوب سے کوئی تعلق و سروکار نہ ہے اور نہ ہی آئندہ ہوگا۔`;
+            }
+            else if(active.id === 'form-4') {
+                const w = document.getElementById('wahib4').value || "____";
+                const muk = " بذریعہ مختیار نامہ " + (document.getElementById('mukhtar4').value || "____");
+                const rel = document.getElementById('relType4').value || "____";
+                const ww = document.getElementById('wahibWaled4').value || "____";
+                const r = document.getElementById('raqba4').value || "____";
+                const k = document.getElementById('khewatHiba4').value || "____";
+                const ks = document.getElementById('khasraHiba4').value || "____";
+                const mo = document.getElementById('mauza4').value || "____";
+                const m = document.getElementById('mohoob4').value || "____";
+                text = `ہبہ نامہ (مختیار نامہ)\n\nمنکہ ${w}${muk} ${rel} ${ww} سکنہ تحصیل حضرو ضلع اٹک کا ہوں ، یہ کہ من مقر واہب کا ملکیتی رقبہ تعدادی ${r} بہ تفصیل ذیل کھیوٹ نمبرات ${k} خسرہ نمبرات ${ks} موضع ${mo} فرد مرتبہ و دستخط شدہ پٹواری مالک و قابض ملکیت ہوں ، یہ کہ جائیداد ہذا بلا بار ہے، جائیداد ہذا قبل ازیں کسی فریق کو فروخت نہ کی ہے اور نہ ہی جائیداد ہذا کی بابت کوئی معاہدہ فروختگی و منتقلی قابل عمل ہے ،اور نہ ہی کسی عدالت کی طرف سے منتقلی پر پابندی ہے ، یہ کہ من مقر واہب موہوب الیہ ${m} مذکور کو اپنی زندگی میں ہی کوئی فائدہ خصوصی طور پر پہنچائے جو کہ موہوب الیہ کے حق خدمت طور پر ہوا اور موہوب الیہ بھی من مقر واہب سے خوش ہو جاوے،لہذا من مقر واہب اپنی جانب سے جائیداد مذکورہ بالا کو بعوض حق خدمت موہوب الیہ مذکور کے نام بذریعہ دستاویز ہذا ہبہ کرتا ہوں اور من مقر واہب اور من مقر واہب کے وارثان ، قریبی باز گشت کا جائیداد موہوب سے کوئی تعلق و سروکارنہ رہا ہے ، موہوب الیہ آج سے جائیداد مذکورہ بالا کے مالک بمشل میرے ہو گئے ہیں ، موہوب الیہ جس طر ح چاہےجائیداد ہذا کو استعمال کرے، تعمیرو ترقی کرے کسی بھی ، فریقین کو کسی بھی طریقہ سے منتقل کرے،اگرچہ جائیدادمذکورہ بالا کا اندراج عدم حاضری من مقر واہب بحق موہوب الیہ محکمہ مال، اراضی ریکارڈ سنٹر، ایکسائز اینڈ ٹیکسیشن ودیگر سرکاری و غیر سرکاری محکمہ جات میں بطور مالک درج کر نا مقصود ہو اندراج ہو جاے من مقر واہب و وارثان واہب کا کسی بھی وارث و قریبی باز گشت کا جائیداد موہوب سے کوئی تعلق و سروکار نہ ہے اور نہ ہی آئندہ ہوگا۔`;
+            }
+            else if(active.id === 'form-5') {
+                const f1 = document.getElementById('fariq1').value || "____";
+                const f1w = document.getElementById('fariq1Waled').value || "____";
+                const f2 = document.getElementById('fariq2').value || "____";
+                const f2w = document.getElementById('fariq2Waled').value || "____";
+                const r1 = document.getElementById('raqba1').value || "____";
+                const m1 = document.getElementById('mauza1').value || "____";
+                const r2 = document.getElementById('raqba2').value || "____";
+                const m2 = document.getElementById('mauza2').value || "____";
+                const t1 = document.getElementById('tabadla1').value || "____";
+                const t2 = document.getElementById('tabadla2').value || "____";
+                text = `فریق اول ${f1} ولد ${f1w} سکنہ حضرو تحصیل حضرو ضلع اٹک تبادلہ دہندہ و گرہندہ ۔فریق دوئم ${f2} ولد ${f2w} سکنہ حضرو تحصیل حضرو ضلع اٹک یہ کہ فریق اول کا پلا ٹ تعدادی ${r1} بتفصیل ذیل گراف موضع ${m1} سال جمعبندی 20-2019مالک قابض خانہ ملکیت ہیں ۔فریق دوئم ${f2} ولد ${f2w} سکنہ حضرو تحصیل حضرو ضلع اٹک اور فریق دوئم کا پلا ٹ ${r2} بتفصیل ذیل گراف موضع ${m2} سال جمعبندی 20-2019مالک قابض خانہ ملکیت ہےہر دو فریقین کی جائیداد ہر قسم کے نقص قانونی ، نقص قبضہ ،نقص ملکیت سے پا ک و صاف ہے۔اور تبادلہ کر نے میں کوئی امر ما نع نہ ہے ۔اور نہ ہی کسی عدالت کی طرف سے منتقلی پر پابندی ہے ۔یہ کہ ہر دو فیریقین با ہمی طور پر تبادلہ پلا ٹ / پلاٹ اس طرح کیے دیتے ہیں ۔یہ کہ پلا ٹ تعدادی ${t1} موضع ${m1} بتفصیل ذیل گراف ملکیتی فریق اول فریق دوئم کو اور پلاٹ تعدادی ${t2} بتفصیل ذیل گراف مو ضع ${m2} ملکیتی فریق دوئم فریق اول کو منتقل ہو جائے ۔قبضہ مو قع بصورت جدید بروئے دستاویز تبادلہ ہذا فریق نے موقع پر تبدیل کر لیا ہے۔اب جو قر عہ جس فریق کو تبادلہ میں دیا گیا ہے ۔ وہی فریق اس کا مالک بمشل تبادلہ دہندہ مستقل قرار پا یا ہے ۔ اب آئندہ کسی بھی فریق یا اس کے وارثان کا جا ئے مبدلہ سے کوئی تعلق و سروکارنہ ہے ۔نہ آیندہ ہو گا ۔یہ کہ برؤے دستاویز تبادلہ نامہ ہذا ملکیت ریکارڈ محکمہ ما ل ، محکمہ اراضی ریکارڈ سنٹر میں عدم حاضر ی تبادلہ د ہندہ و گرہندہ بصورت جدید عمل درآمد ہو جا وے من مقران تبادلہ دہندہ گر هندہ کو کوئی اعتراض و دخل نہ ہوگا ۔اور اس ضمن میں تبادلہ دہندہ فریق یا تبادلہ دہندہ کے وارثان یا قر یبی باز گشت کا کوئی اعتراض و دخل حال و مستقبل میں نہ ہو گا ۔`;
+            }
+            else if(active.id === 'form-6') {
+                const v1 = document.getElementById('m1').value || "____";
+                const v2 = document.getElementById('m2').value || "____";
+                const v3 = document.getElementById('m3').value || "____";
+                const v4 = document.getElementById('m4').value || "____";
+                const v5 = document.getElementById('m5').value || "____";
+                const v6 = document.getElementById('m6').value || "____";
+                const v7 = document.getElementById('m7').value || "____";
+                const v8 = document.getElementById('m8').value || "____";
+                text = `مختیار نامہ عام\n\nمنکہ ${v1} ولد ${v2} قوم ${v3} سکنہ ${v4} (مختار نا مہ دہندہ )\n\nمن مقر کی جائیداد زرعی و سکنی ، کمرشل،مکان ، دکانات ،تحصیل حضرو ضلع اٹک میں میری ملکیت ومقبوضہ خانہ خاشت ، آبادی دیہہ موجود ہے۔ جس کا انتظام وانصرام بوجہ بیرون ملک ہو نے کے باعث اصا لتا کر نے سے قا صر ہیں اس لیے میں مقراپنی جا نب سے برادر حقیقی ${v5} ولد ${v6} قوم ${v7} سکنہ ${v8} (مختارنا مہ گر هندہ ) کو مختار عام مقر ر کر کے اختیار دیتے ہیں کہ مختارعام مذکو رجائیداد ہر قسم کو تحصیل حضرو کے کسی بھی موضع میں بیع کر ے ، رہن کر ے، ہبہ کر ے ،تبادلہ کر ے ، انتقال کر ے ، تقسیم کرے، زرثمن وزررہن وصول کرے،لیز کر ے ،دستاویزات ، بیع نا مہ ، رہن نا مہ ،ہبہ نا مہ ، تبادلہ نا مہ ، وقف نا مہ ، تقسیم نا مہ ، وارثت نا مہ ، لیز نا مہ ، تتمہ رجسٹری و دستبرداری وغیر ہ تحریر و تکمیل کرواکر رجسٹری کرواے قبضہ دیو ے ۔جہا ں جہا ں میرے دستخطوں کی ضرورت ہو مختار عام مذ کو راپنے دستخط کر ے الغر ض ہر وہ جملہ کاروائی جو اس ضمن میں قانو نا ً ضر وری ہو سر انجام دیو ے وکیل مقرر کر ئے وکا لت نا مہ دے ، اپیل داخل کر ے یا واپس لے ۔ دعو ی ٰ دائر کر ئے ، جو اب دے ،بیان حلفی دے ، ثا لث مقرر کرئے ،راضی نا مہ کر ئے ، اجراءڈگر ی کر ئے ، نشاند ہی کر ائے فرد حا صل کر ے ، محکمہ ما ل میں ضر وری کا م ہو کر ،وراثت درج کر ائے ، بیان تحر یر ی پر مقران کی جا نب سے تصدیق کر ائے اس کو داخل کر ے ، تقسیم کر ئے ، شفع دائر کر ئے یا واپس لے ۔ سٹے کر ئے ، حکم امتنا عی جا ری کر ئے ، کا غذات یا دیگر ثبو ت تحر یر ی وزبا نی طلب کر ئے دستا ویز عدالت پیش کر ئے یا واپس لے دست بر داری یا با ز دعوی دے خر چہ گواہا ن داخل کر ائے ، گواہان پیش کر ے ، روپیہ داخل یا واپس لے، درخواست ہر قسم دائر کر ئے ، ٹک وصول کر ئے ، ٹک پردے ، کرایہ وصول کر ئے ،کرایہ دار کو بید خل کر ئے ۔ ان پر مختار مذ کو راول تا آ خر سول کو رٹ ،تا سپر یم کو رٹ وہ تما م کاروائی کر ئے ۔ اور عمل میں لا ئے ۔لیز کر ئے نقشہ پا س کر ئے ،عمارت تعمیر کرائے ، خا م میٹر یل وسمینٹ وغیر ہ خر یدے کر ئے ، قبضہ حا صل کر ے ، روپیہ وصول کر ئے ، چیک وصول کر ئے ، چیک کیش کر ئے ، روپیہ داخل عدالت کر ئے یا واپس لے، بیا ن حلفی دے ، اسٹامپ خر یدے یا ریفنڈ کرائے ، FRCجاری کروائے ، سروس سنٹر میں جو امور قا بل طلب ہو ں وہ سرانجا م دے ، عدالت ہائے ازبتداتا انتہاءمیں پیش ہو کر ہمارے خلا ف جو بھی مقدما ت ہو ں ان کی پیر وی کر ئے، نیز عدالت ابتدائی سے لیکر عدالت عظمی تک مختیار نا مہ کا م کر ئے ، ان او سی حا صل کرے ، اس طر ح مختار عام مذکور کا جملہ ساختہ وپرداختہ مثل کر دہ مظہر ہو گا ، اور ہمیں بہر حا ل منظور و قبو ل ہو گا ۔ لہذا یہ مختار نا مہ عام سن ،سمجھ ، پڑ ھ کر درست تسلیم کیا اور روبر و گواہان ذیل تحر یر کر دیا ہے تاکہ سند ر ہے اور بو قت ضر ورت کا م آئے۔`;
+            }
+
+            document.getElementById('preview').innerText = text;
+            const ind = document.getElementById('edit-indicator');
+            if (ind && !isUserEdited) {
+                ind.innerText = '✏️ فارم کے مطابق تیار';
+                ind.className = 'text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded-full font-bold';
+            }
+            if (!force) {
+                syncDeedAutofillSnapshot(active.id);
+            }
+        }
+
+        function bindDeedLifecycleListeners() {
+            console.log('[Deed Lifecycle: Binding Listeners] Attaching robust listeners to all deed forms...');
+            document.querySelectorAll('.box-form').forEach(form => {
+                form.addEventListener('input', function(event) {
+                    const target = event.target;
+                    console.log(`[Deed Lifecycle: Input] Form "${form.id}" Field "${target.id || target.name}": "${target.value}"`);
+                    generate(false);
+                });
+
+                form.addEventListener('change', function(event) {
+                    const target = event.target;
+                    console.log(`[Deed Lifecycle: Change] Form "${form.id}" Field "${target.id || target.name}": "${target.value}"`);
+                    generate(false);
+                });
+            });
+            console.log('[Deed Lifecycle: Binding Listeners] All deed listeners attached successfully.');
+        }
+
+        let deedToastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toastNotice');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(deedToastTimer);
+            deedToastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+        }
+
+        function escapeDeedHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function renderDeedCompanyFooter() {
+            const slot = document.getElementById('deed-company-footer');
+            if (!slot) return;
+            const brand = (localStorage.getItem('hub_company_name') || localStorage.getItem('hub_subtitle') || 'MUJAHID REVENUE HUB').trim();
+            const phone = (localStorage.getItem('hub_company_phone') || '').trim();
+            const storedAddr = localStorage.getItem('hub_company_address');
+            const address = storedAddr !== null ? storedAddr.trim() : 'Tehsil Hazro, District Attock';
+            slot.innerHTML = `
+                <div>
+                    <span class="font-bold en-inline">${escapeDeedHtml(brand)}</span>
+                    <span> — </span>
+                    <span class="en-inline">${escapeDeedHtml(address)}</span>
+                </div>
+                <div class="cf-contact">Contact: ${phone ? escapeDeedHtml(phone) : '__________________'}</div>
+            `;
+        }
+
+        function copyToClipboard() {
+            const text = document.getElementById('preview').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('✔ دستاویز کا متن کلپ بورڈ پر کاپی ہو گیا!');
+            }).catch(() => {
+                showToast('کاپی کرنے میں دشواری آئی۔');
+            });
+        }
+
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const requestedForm = urlParams.get('form');
+            const validFormIds = ['form-1', 'form-2', 'form-3', 'form-4', 'form-5', 'form-6'];
+            const hasValidRequestedForm = validFormIds.includes(requestedForm);
+            const formId = hasValidRequestedForm ? requestedForm : getActiveFormId();
+            console.log(`[Deed Lifecycle: Init] Initializing Deed Hukam with blank form ${formId}`);
+            clearDeedFormInputs();
+            bindDeedLifecycleListeners();
+            if (hasValidRequestedForm) {
+                document.body.classList.add('direct-single-form');
+                selectDeedFormById(requestedForm);
+            } else {
+                if (!window.__mrhTemplateInjected && !isUserEdited) {
+                    generate(true);
+                }
+                updateDeedFieldValidation(formId);
+            }
+            renderDeedCompanyFooter();
+
+            const p = document.getElementById('preview');
+            if (p) {
+                p.contentEditable = "true";
+                p.spellcheck = false;
+                p.style.outline = "2px dashed #f59e0b";
+                p.style.backgroundColor = "#fffdf5";
+                const triggerSave = () => {
+                    isUserEdited = true;
+                    autoSaveText();
+                };
+                p.addEventListener('input', triggerSave);
+                p.addEventListener('keyup', triggerSave);
+                p.addEventListener('paste', triggerSave);
+                p.addEventListener('blur', function() {
+                    if (isUserEdited) {
+                        saveEditedText(false);
+                    }
+                });
+            }
+
+            window.addEventListener('storage', function(e) {
+                if (e.key && e.key.startsWith('hub_')) {
+                    renderDeedCompanyFooter();
+                }
+            });
+
+            window.addEventListener('message', function(event) {
+                if (event.data && event.data.action === 'SELECT_DEED_FORM' && event.data.formId) {
+                    selectDeedFormById(event.data.formId);
+                } else if (event.data && event.data.action === 'SAVE_TEXT') {
+                    console.log('[Deed Lifecycle: Message] Received SAVE_TEXT message from parent window.');
+                    saveEditedText(true);
+                } else if (event.data && event.data.action === 'SYNC_COMPANY_CONTACT') {
+                    renderDeedCompanyFooter();
+                } else if (event.data && event.data.action === 'LOAD_TEMPLATE' && event.data.content) {
+                    window.__mrhTemplateInjected = true;
+                    const p = document.getElementById('preview');
+                    if (p) {
+                        p.innerHTML = event.data.content;
+                        p.style.outline = '2px dashed #f59e0b';
+                        p.style.backgroundColor = '#fffdf5';
+                        isUserEdited = true;
+                        localStorage.setItem('saved_deed_html', event.data.content);
+                        if (typeof saveEditedText === 'function') saveEditedText(false);
+                    }
+                } else if (event.data && event.data.action === 'FILL_CLIENT_PROFILE' && event.data.client) {
+                    const c = event.data.client;
+                    const activeForm = typeof getActiveFormId === 'function' ? getActiveFormId() : 'form-1';
+                    const nameMap = { 'form-1': 'baya', 'form-2': 'baya2', 'form-3': 'wahib', 'form-4': 'wahib4', 'form-5': 'fariq1', 'form-6': 'm1' };
+                    const mozaMap = { 'form-3': 'mauza', 'form-4': 'mauza4', 'form-5': 'mauza1' };
+                    const nameEl = document.getElementById(nameMap[activeForm] || 'baya');
+                    if (nameEl && c.fullName) nameEl.value = c.fullName;
+                    if (mozaMap[activeForm] && c.moza) {
+                        const mozaEl = document.getElementById(mozaMap[activeForm]);
+                        if (mozaEl) mozaEl.value = c.moza;
+                    }
+                    if (activeForm === 'form-6' && c.address && document.getElementById('m4')) {
+                        document.getElementById('m4').value = c.address;
+                    }
+                    if (typeof generate === 'function') generate(false);
+                    if (typeof showToast === 'function') showToast('✔ کلائنٹ کا ڈیٹا ڈیڈ فارم میں شامل ہو گیا!');
+                }
+            });
+        }
+    </script>
+
+    <!-- Non-blocking Toast & Confirm Reset Modal -->
+    <div id="toastNotice" class="toast-notice no-print"></div>
+    <div id="confirmResetModal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4 no-print" onclick="closeDeedResetModal()">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-gray-200 space-y-3" onclick="event.stopPropagation()">
+            <h3 class="font-bold text-base text-red-700 flex items-center gap-2"><i class="fa-solid fa-rotate-left"></i> فارم اور متن ری سیٹ کریں؟</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">کیا آپ تمام درج شدہ ڈیٹا صاف کر کے فارم اور متن کو اصل حالت میں بحال کرنا چاہتے ہیں؟</p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeDeedResetModal()" class="px-4 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs cursor-pointer">منسوخ</button>
+                <button type="button" onclick="resetToOriginalDeed(true)" class="px-4 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs cursor-pointer">ہاں، صاف کریں</button>
+            </div>
+        </div>
+    </div>
+<script src="assets/smart-urdu.js"></script>
+</body>
+</html>

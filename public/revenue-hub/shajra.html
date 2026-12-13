@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شجرہ نسب جنریٹر (Interactive SVG Canvas) - Mujahid Revenue Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jameel+Noori+Nastaleeq&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Jameel Noori Nastaleeq', Arial, sans-serif;
+        }
+        body {
+            background: #f1f5f9;
+            color: #0f172a;
+            direction: rtl;
+        }
+        .en-font { font-family: 'Segoe UI', Tahoma, Arial, sans-serif !important; }
+
+        .topbar {
+            background: linear-gradient(135deg, #022c22 0%, #065f46 100%);
+            color: #fff;
+            padding: 10px 18px;
+            border-bottom: 3px solid #f59e0b;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+        .topbar h1 { font-size: 20px; color: #fcd34d; white-space: nowrap; }
+        .btn {
+            border: none;
+            border-radius: 7px;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            transition: opacity 0.15s ease, transform 0.12s ease;
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn:active { transform: scale(0.98); }
+        .btn-gold { background: #f59e0b; color: #0f172a; }
+        .btn-blue { background: #2563eb; color: #ffffff; }
+        .btn-emerald { background: #059669; color: #ffffff; }
+        .btn-slate { background: #1e293b; color: #fcd34d; border: 1px solid #334155; }
+        .btn-outline { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
+        .btn-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 390px 1fr;
+            gap: 16px;
+            padding: 14px 16px;
+            align-items: start;
+        }
+        @media (max-width: 1100px) {
+            .workspace { grid-template-columns: 1fr; }
+        }
+
+        .form-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+            max-height: calc(100vh - 86px);
+            overflow-y: auto;
+        }
+        .sec-title {
+            font-size: 16px;
+            font-weight: bold;
+            border-bottom: 2px solid #f59e0b;
+            padding-bottom: 4px;
+            margin: 10px 0 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sec-title:first-child { margin-top: 0; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .fg { margin-bottom: 8px; }
+        .fg label { display: block; font-size: 13px; font-weight: bold; color: #334155; margin-bottom: 2px; }
+        .fg input, .fg select {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 5px 8px;
+            font-size: 13.5px;
+            background: #f8fafc;
+            outline: none;
+        }
+        .fg input:focus, .fg select:focus { background: #fff; border-color: #f59e0b; }
+
+        .node-editor-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            padding: 8px;
+            margin-bottom: 8px;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .node-editor-card.is-selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+        .sub-children-box {
+            margin-top: 6px;
+            padding-right: 10px;
+            border-right: 1px solid #cbd5e1;
+        }
+
+        /* INTERACTIVE CANVAS STAGE + TOOLBAR */
+        .preview-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .canvas-toolbar {
+            width: 100%;
+            max-width: 11.69in;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 7px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+        .canvas-hint {
+            font-size: 12.5px;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .node-quickbar {
+            width: 100%;
+            max-width: 11.69in;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 9px;
+            padding: 6px 12px;
+            display: none;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13px;
+        }
+        .node-quickbar.visible { display: flex; }
+
+        .preview-wrap {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            overflow: auto;
+            padding-bottom: 16px;
+        }
+        .sheet-zoom-shell {
+            transform-origin: top center;
+            transition: transform 0.15s ease;
+        }
+        .paper-sheet {
+            width: 8.27in;
+            min-height: 11.69in;
+            background: #ffffff;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+            padding: 0.38in 0.42in;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+        .paper-sheet.landscape {
+            width: 11.69in;
+            min-height: 8.27in;
+            padding: 0.32in 0.38in;
+        }
+
+        .tree-header {
+            text-align: center;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+        }
+        .tree-header h2 { font-size: 25px; font-weight: bold; }
+        .tree-header p { font-size: 15px; color: #334155; margin-top: 2px; }
+
+        /* INTERACTIVE SVG INHERITANCE CANVAS */
+        .svg-canvas-frame {
+            position: relative;
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background-color: #ffffff;
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        #shajraSvgCanvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            touch-action: none;
+            cursor: grab;
+        }
+        #shajraSvgCanvas.is-panning {
+            cursor: grabbing;
+        }
+        #shajraSvgCanvas.pan-mode-active .shajra-node-group {
+            cursor: grab;
+        }
+        .btn-pan-active {
+            background: #0284c7 !important;
+            color: #ffffff !important;
+            border-color: #0369a1 !important;
+        }
+        .shajra-node-group {
+            cursor: grab;
+        }
+        .shajra-node-group:hover .node-hover-ring {
+            opacity: 0.85;
+        }
+        .shajra-node-group.dragging {
+            cursor: grabbing;
+        }
+        .shajra-node-group.is-selected .node-select-ring {
+            opacity: 1;
+        }
+        .node-hover-ring,
+        .node-select-ring {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.12s ease;
+        }
+        .widow-slot-ghost {
+            cursor: pointer;
+        }
+        .widow-slot-ghost:hover rect {
+            stroke: #0f766e;
+            fill: #f0fdfa;
+        }
+
+        .symbols-legend-bar {
+            margin-top: 10px;
+            padding: 6px 12px;
+            border: 1.5px solid #0f172a;
+            border-radius: 8px;
+            background: #f8fafc;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            font-size: 12.5px;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        .symbols-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: bold;
+        }
+        .shajra-red-name { color: #dc2626 !important; }
+        .deceased-legend-swatch {
+            display: inline-block;
+            width: 22px;
+            height: 14px;
+            border: 1.6px dashed #991b1b;
+            background: #fff5f5;
+        }
+
+        .sign-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 14px;
+            padding-top: 8px;
+            border-top: 1px dashed #64748b;
+            font-size: 15.5px;
+            font-weight: bold;
+        }
+        .company-footer {
+            margin-top: 8px;
+            padding-top: 5px;
+            border-top: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11.5px;
+            color: #334155;
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            text-align: left;
+        }
+        .company-footer > div { direction: ltr; unicode-bidi: isolate; text-align: left; }
+        .company-footer strong, .company-footer .cf-brand, .company-footer .cf-address { unicode-bidi: isolate; }
+        .cf-contact { direction: ltr; unicode-bidi: embed; font-weight: bold; font-family: 'Segoe UI', Arial, sans-serif !important; }
+
+        .toast-notice {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #fde68a;
+            border: 1px solid #f59e0b;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s;
+        }
+        .toast-notice.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .print-frame-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .print-frame-table > tbody > tr > td.print-frame-cell,
+        .print-frame-table > tfoot > tr > td.print-frame-cell {
+            border: none;
+            padding: 0;
+            background: transparent;
+            vertical-align: top;
+        }
+        .print-footer-spacer {
+            display: none;
+        }
+        @page { margin: 6mm 8mm 8mm 8mm; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+            .workspace { display: block !important; padding: 0 !important; }
+            .preview-column { display: block !important; }
+            .preview-wrap { display: block !important; overflow: visible !important; padding: 0 !important; }
+            .sheet-zoom-shell { transform: none !important; }
+            .paper-sheet { box-shadow: none !important; width: 100% !important; min-height: auto !important; padding: 2px 6px !important; display: block !important; }
+            .svg-canvas-frame { border: none !important; background-image: none !important; }
+            .node-hover-ring, .node-select-ring { display: none !important; }
+            .print-frame-table { width: 100% !important; border-collapse: collapse !important; }
+            .print-frame-table > tfoot { display: table-footer-group !important; }
+            .print-footer-spacer { display: block !important; height: 11mm !important; }
+            .sign-footer { break-inside: avoid; page-break-inside: avoid; }
+            .company-footer,
+            #companyFooter {
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                height: 8.5mm !important;
+                margin: 0 !important;
+                padding: 2px 1mm 0 1mm !important;
+                background: #ffffff !important;
+                border-top: 1px solid #000000 !important;
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                color: #000000 !important;
+                font-size: 10.5px !important;
+                z-index: 50 !important;
+            }
+        }
+    </style>
+  <style id="mae-jameel-local-font">@font-face{font-family:'Jameel Noori Nastaleeq';src:local('Jameel Noori Nastaleeq'),url('/fonts/Jameel-Noori-Nastaleeq.ttf') format('truetype');font-weight:400 700;font-style:normal;font-display:swap;}html,body{font-variant-numeric:lining-nums tabular-nums;}</style>
+</head>
+<body>
+    <header class="topbar no-print">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <i class="fa-solid fa-sitemap" style="font-size:21px; color:#f59e0b;"></i>
+            <h1>انٹرایکٹو شجرہ نسب کینوس (وراثت چارٹ)</h1>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:7px; align-items:center;">
+            <select id="orientSelect" onchange="changeOrientation()" style="background:#1e293b; color:#fff; border:1px solid #475569; border-radius:6px; padding:4px 8px; font-size:12px;">
+                <option value="portrait" selected>عمودی صفحہ (Portrait)</option>
+                <option value="landscape">افقی صفحہ (Landscape — زیادہ شاخوں کے لیے)</option>
+            </select>
+            <button type="button" id="smartAutofillBtn" class="btn btn-emerald" onclick="smartAutofillFromActiveCase()" title="فعال وراثت، حساب یا جانشینی کیس سے تمام نام اور زندہ / فوت شدہ کی حیثیت شجرہ میں خودکار بھریں">✨ سمارٹ آٹو فل (فعال کیس)</button>
+            <button type="button" class="btn btn-gold" onclick="window.print()">🖨️ پرنٹ شجرہ نسب</button>
+            <button type="button" class="btn btn-red" onclick="resetTree()">🔄 نمونہ بحال</button>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <!-- LEFT FORM -->
+        <aside class="form-card no-print">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#ecfdf5; border:1px solid #6ee7b7; border-radius:8px; padding:7px 10px; margin-bottom:10px;">
+                <span style="font-size:12px; font-weight:bold; color:#065f46;">فعال کیس (نام و زندہ/فوت شدہ) خودکار بھریں:</span>
+                <button type="button" class="btn btn-emerald" style="padding:4px 10px; font-size:12px;" onclick="smartAutofillFromActiveCase()">✨ سمارٹ آٹو فل</button>
+            </div>
+            <div class="sec-title"><span>۱۔ مورثِ اعلیٰ / متوفی و والدین</span></div>
+            <div class="grid-2">
+                <div class="fg"><label>نام متوفی / متوفیہ:</label><input type="text" id="tr_deceased" value="محمد اسلم (مرحوم)" oninput="renderTree()"></div>
+                <div class="fg"><label>تاریخِ وفات:</label><input type="text" id="tr_dod" placeholder="12-05-2024" oninput="renderTree()"></div>
+            </div>
+            <div class="grid-2">
+                <div class="fg"><label>نام والدِ متوفی:</label><input type="text" id="tr_father" value="اللہ بخش" placeholder="نام والد (خواہ فوت شدہ)" oninput="renderTree()"></div>
+                <div class="fg"><label>نام والدہِ متوفی:</label><input type="text" id="tr_mother" value="زینب بی بی" placeholder="نام والدہ (خواہ فوت شدہ)" oninput="renderTree()"></div>
+            </div>
+            <div class="grid-2">
+                <div class="fg"><label>موضع / تحصیل:</label><input type="text" id="tr_moza" value="موضع حضرو، ضلع اٹک" oninput="renderTree()"></div>
+                <div class="fg"><label>بیوہ / شوہر (پہلی بیوہ دائیں جانب):</label><input type="text" id="tr_spouse" value="عائشہ بی بی" placeholder="متعدد ہوں تو ، لگائیں" oninput="renderTree()"></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px 10px; font-size:12px; margin-bottom:8px; background:#f8fafc; padding:6px 8px; border-radius:7px; border:1px solid #cbd5e1;">
+                <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+                    <input type="checkbox" id="tr_showParents" checked onchange="renderTree()"> والد و والدہ دکھائیں
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+                    <input type="checkbox" id="tr_fatherAlive" onchange="syncFatherAliveToRed()"> والد حیات
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+                    <input type="checkbox" id="tr_motherAlive" onchange="renderTree()"> والدہ حیات
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+                    <input type="checkbox" id="tr_deceasedFemale" onchange="renderTree()"> متوفیہ (عورت 🍃)
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; color:#b91c1c; font-weight:bold;">
+                    <input type="checkbox" id="tr_deceasedRed" onchange="renderTree()"> سرخ نام (باپ/دادا زندہ)
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+                    <input type="checkbox" id="tr_deceasedIssueless" onchange="renderTree()"> لاولد (◈)
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+                    <input type="checkbox" id="tr_showLegend" checked onchange="renderTree()"> علامات لیجنڈ
+                </label>
+            </div>
+
+            <div class="sec-title">
+                <span>۲۔ اولاد و شاخیں (Branches)</span>
+                <button type="button" class="btn btn-blue" style="padding:3px 9px; font-size:12px;" onclick="addBranch()">+ نئی شاخ</button>
+            </div>
+            <div id="branchesEditor"></div>
+        </aside>
+
+        <!-- RIGHT INTERACTIVE CANVAS SHEET -->
+        <main class="preview-column">
+            <div class="canvas-toolbar no-print">
+                <div class="canvas-hint">
+                    <i class="fa-solid fa-up-down-left-right" style="color:#0284c7;"></i>
+                    <span>ارکان کو گھسیٹیں (Drag)، خالی جگہ سے کینوس کھسکائیں (Pan)، یا وہیل سے زوم کریں۔</span>
+                </div>
+                <div class="toolbar-group">
+                    <label style="display:inline-flex; align-items:center; gap:4px; font-size:12.5px; font-weight:bold; color:#334155; cursor:pointer;">
+                        <input type="checkbox" id="snapGridCheck" checked> گرڈ سنیپ
+                    </label>
+                    <button type="button" id="panModeBtn" class="btn btn-outline" style="padding:4px 9px; font-size:12px;" onclick="togglePanMode()" title="پین موڈ آن/آف کریں">✋ پین</button>
+                    <button type="button" class="btn btn-outline" style="padding:4px 9px; font-size:12px;" onclick="adjustZoom(-0.15)" title="زوم آؤٹ">−</button>
+                    <button type="button" class="btn btn-outline en-font" style="padding:4px 9px; font-size:12px;" id="zoomResetBtn" onclick="resetViewport()" title="100% اصل سائز">100%</button>
+                    <button type="button" class="btn btn-outline" style="padding:4px 9px; font-size:12px;" onclick="adjustZoom(0.15)" title="زوم ان">+</button>
+                    <button type="button" class="btn btn-blue" style="padding:4px 10px; font-size:12px;" onclick="zoomToFit(false)" title="پورا شجرہ کینوس میں فٹ کریں">⛶ فٹ کینوس</button>
+                    <button type="button" class="btn btn-slate" style="padding:4px 10px; font-size:12px;" onclick="resetPositions()">✨ خودکار ترتیب</button>
+                </div>
+            </div>
+
+            <div id="nodeQuickBar" class="node-quickbar no-print">
+                <div>
+                    <strong id="quickNodeTitle" style="color:#1e3a8a;">منتخب رکن</strong>
+                    <span id="quickNodeMeta" style="color:#475569; margin-right:8px;"></span>
+                </div>
+                <div id="quickNodeActions" class="toolbar-group"></div>
+            </div>
+
+            <div class="preview-wrap">
+                <div id="sheetZoomShell" class="sheet-zoom-shell">
+                    <div id="paperSheet" class="paper-sheet">
+                        <table class="print-frame-table">
+                            <tbody>
+                                <tr>
+                                    <td class="print-frame-cell">
+                                        <div>
+                                            <div class="tree-header">
+                                                <h2>﴿ شجرہ نسب / کُرسی نامہ برائے انتقالِ وراثت ﴾</h2>
+                                                <p id="treeSubtitle"></p>
+                                            </div>
+                                            <div class="svg-canvas-frame">
+                                                <svg id="shajraSvgCanvas" dir="ltr" viewBox="0 0 740 760" xmlns="http://www.w3.org/2000/svg">
+                                                    <g id="canvasViewportGroup">
+                                                        <g id="connectionsLayer"></g>
+                                                        <g id="ghostSlotsLayer"></g>
+                                                        <g id="nodesLayer"></g>
+                                                    </g>
+                                                </svg>
+                                            </div>
+                                            <div id="symbolsLegendSlot"></div>
+                                        </div>
+                                        <div>
+                                            <div class="sign-footer">
+                                                <div>بیان دہندہ / العارض: ___________________</div>
+                                                <div>تصدیق نمبردار / پٹواری: ___________________</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td class="print-frame-cell"><div class="print-footer-spacer"></div></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div id="companyFooter" class="company-footer"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toastNotice" class="toast-notice no-print"></div>
+
+    <script>
+        const STORAGE_KEY = 'saved_shajra_tree_v1';
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+
+        let branches = [
+            { name: 'احمد علی', relation: 'پسر', alive: true, symbol: 'auto', redName: false, issueless: false, children: [] },
+            { name: 'عمران خان', relation: 'پسر', alive: false, symbol: 'auto', redName: false, issueless: false, children: [
+                { name: 'بلال احمد', relation: 'پوتا', alive: true, redName: false, issueless: false },
+                { name: 'سارہ بی بی', relation: 'پوتی', alive: true, redName: false, issueless: false }
+            ]},
+            { name: 'فاطمہ بی بی', relation: 'دختر', alive: true, symbol: 'auto', redName: false, issueless: false, children: [] }
+        ];
+
+        let nodePositions = {};
+        let currentNodesMap = new Map();
+        let currentEdges = [];
+        let selectedNodeId = null;
+        let viewport = { zoom: 1, panX: 0, panY: 0 };
+        let panMode = false;
+        let prePrintViewport = null;
+        let toastTimer = null;
+
+        let dragState = {
+            active: false,
+            mode: null, // 'node' | 'pan'
+            nodeId: null,
+            startSvgX: 0,
+            startSvgY: 0,
+            origX: 0,
+            origY: 0,
+            moved: false
+        };
+
+        function esc(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function svgEl(tag, attrs = {}) {
+            const el = document.createElementNS(SVG_NS, tag);
+            for (const [k, v] of Object.entries(attrs)) {
+                if (v !== undefined && v !== null) el.setAttribute(k, String(v));
+            }
+            return el;
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toastNotice');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+        }
+
+        function getCanvasDimensions() {
+            const isLandscape = document.getElementById('orientSelect')?.value === 'landscape';
+            return {
+                canvasW: isLandscape ? 1060 : 740,
+                canvasH: isLandscape ? 540 : 760
+            };
+        }
+
+        function applyViewportTransform() {
+            const vg = document.getElementById('canvasViewportGroup');
+            if (vg) {
+                vg.setAttribute('transform', `translate(${viewport.panX}, ${viewport.panY}) scale(${viewport.zoom})`);
+            }
+            const btn = document.getElementById('zoomResetBtn');
+            if (btn) btn.textContent = `${Math.round(viewport.zoom * 100)}%`;
+        }
+
+        function togglePanMode(force) {
+            panMode = typeof force === 'boolean' ? force : !panMode;
+            const btn = document.getElementById('panModeBtn');
+            const svg = document.getElementById('shajraSvgCanvas');
+            if (btn) btn.classList.toggle('btn-pan-active', panMode);
+            if (svg) svg.classList.toggle('pan-mode-active', panMode);
+        }
+
+        function resetViewport() {
+            viewport = { zoom: 1, panX: 0, panY: 0 };
+            applyViewportTransform();
+        }
+
+        function setZoom(newZoom, anchorSvgPt = null) {
+            const { canvasW, canvasH } = getCanvasDimensions();
+            const clamped = Math.max(0.25, Math.min(2.8, Math.round(newZoom * 100) / 100));
+            const ax = anchorSvgPt ? anchorSvgPt.x : canvasW / 2;
+            const ay = anchorSvgPt ? anchorSvgPt.y : canvasH / 2;
+            const worldX = (ax - viewport.panX) / viewport.zoom;
+            const worldY = (ay - viewport.panY) / viewport.zoom;
+            viewport.zoom = clamped;
+            viewport.panX = ax - worldX * clamped;
+            viewport.panY = ay - worldY * clamped;
+            applyViewportTransform();
+        }
+
+        function adjustZoom(delta) {
+            setZoom(viewport.zoom + delta);
+        }
+
+        function getTreeBounds() {
+            const nodes = Array.from(currentNodesMap.values());
+            if (nodes.length === 0) {
+                const { canvasW, canvasH } = getCanvasDimensions();
+                return { minX: 0, minY: 0, maxX: canvasW, maxY: canvasH };
+            }
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            nodes.forEach(n => {
+                minX = Math.min(minX, n.x - n.w / 2 - 8);
+                maxX = Math.max(maxX, n.x + n.w / 2 + 8);
+                minY = Math.min(minY, n.y - n.h / 2 - 8);
+                maxY = Math.max(maxY, n.y + n.h / 2 + 8);
+            });
+            return { minX, minY, maxX, maxY };
+        }
+
+        function zoomToFit(silent = false) {
+            const { canvasW, canvasH } = getCanvasDimensions();
+            const b = getTreeBounds();
+            const pad = 26;
+            const contentW = Math.max(120, (b.maxX - b.minX) + pad * 2);
+            const contentH = Math.max(120, (b.maxY - b.minY) + pad * 2);
+            const fitZoom = Math.max(0.25, Math.min(1.5, Math.min(canvasW / contentW, canvasH / contentH)));
+            const centerX = (b.minX + b.maxX) / 2;
+            const centerY = (b.minY + b.maxY) / 2;
+            viewport.zoom = Math.round(fitZoom * 100) / 100;
+            viewport.panX = canvasW / 2 - centerX * viewport.zoom;
+            viewport.panY = canvasH / 2 - centerY * viewport.zoom;
+            applyViewportTransform();
+            if (!silent) showToast('⛶ پورا شجرہ نسب کینوس میں فٹ ہو گیا!');
+        }
+
+        function changeOrientation() {
+            const val = document.getElementById('orientSelect').value;
+            document.getElementById('paperSheet').classList.toggle('landscape', val === 'landscape');
+            resetViewport();
+            renderTree();
+        }
+
+        function resetPositions() {
+            nodePositions = {};
+            selectedNodeId = null;
+            resetViewport();
+            renderTree();
+            const b = getTreeBounds();
+            const { canvasW, canvasH } = getCanvasDimensions();
+            if (b.minX < 4 || b.maxX > canvasW - 4 || b.minY < 4 || b.maxY > canvasH - 4) {
+                zoomToFit(true);
+            }
+            showToast('✨ تمام اراکین خودکار متوازن ترتیب پر آ گئے!');
+        }
+
+        function renderCompanyFooter() {
+            const slot = document.getElementById('companyFooter');
+            if (!slot) return;
+            const brand = (localStorage.getItem('hub_company_name') || localStorage.getItem('hub_subtitle') || 'MUJAHID REVENUE HUB').trim();
+            const phone = (localStorage.getItem('hub_company_phone') || '').trim();
+            const addr = (localStorage.getItem('hub_company_address') ?? 'Tehsil Hazro, District Attock').trim();
+            slot.innerHTML = `
+                <div><strong class="en-font">${esc(brand)}</strong> — <span class="en-font">${esc(addr)}</span></div>
+                <div class="cf-contact">Contact: ${phone ? esc(phone) : '__________________'}</div>
+            `;
+        }
+
+        function getShajraSymbolSvg(kind, mini = false) {
+            const scale = mini ? 0.65 : 1;
+            if (kind === 'woman') {
+                return `<svg viewBox="0 0 50 28" width="${Math.round(42 * scale)}" height="${Math.round(23 * scale)}" aria-label="عورت"><path d="M2,13.5 L10,12.5 C16,2.5 32,2.5 47,14 C32,25.5 16,24.5 10,15.5 L2,14.5 Z" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-linejoin="round"/></svg>`;
+            }
+            if (kind === 'daughter') {
+                return `<svg viewBox="0 0 36 30" width="${Math.round(28 * scale)}" height="${Math.round(23 * scale)}" aria-label="دختر"><polygon points="18,3 33,27 3,27" fill="#ffffff" stroke="#000000" stroke-width="2.2" stroke-linejoin="miter"/></svg>`;
+            }
+            if (kind === 'khunsa') {
+                return `<svg viewBox="0 0 32 40" width="${Math.round(24 * scale)}" height="${Math.round(30 * scale)}" aria-label="خنثیٰ مشکل"><polygon points="16,2 28,17 4,17" fill="#ffffff" stroke="#000000" stroke-width="2.1"/><rect x="4" y="17" width="24" height="20" fill="#ffffff" stroke="#000000" stroke-width="2.1"/></svg>`;
+            }
+            if (kind === 'issueless') {
+                return `<svg viewBox="0 0 46 36" width="${Math.round(32 * scale)}" height="${Math.round(24 * scale)}" aria-label="لاولد"><g stroke="#000000" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="3" x2="7" y2="14"/><line x1="20" y1="6" x2="10" y2="16"/><line x1="22" y1="9" x2="13" y2="18"/><line x1="28" y1="3" x2="39" y2="14"/><line x1="26" y1="6" x2="36" y2="16"/><line x1="24" y1="9" x2="33" y2="18"/><line x1="7" y1="22" x2="18" y2="33"/><line x1="10" y1="20" x2="20" y2="30"/><line x1="13" y1="18" x2="22" y2="27"/><line x1="39" y1="22" x2="28" y2="33"/><line x1="36" y1="20" x2="26" y2="30"/><line x1="33" y1="18" x2="24" y2="27"/></g></svg>`;
+            }
+            return `<svg viewBox="0 0 36 28" width="${Math.round(28 * scale)}" height="${Math.round(22 * scale)}" aria-label="بیٹا"><rect x="3" y="3" width="30" height="22" fill="#ffffff" stroke="#000000" stroke-width="2.2"/></svg>`;
+        }
+
+        function syncFatherAliveToRed() {
+            const fatherAlive = !!document.getElementById('tr_fatherAlive')?.checked;
+            const redEl = document.getElementById('tr_deceasedRed');
+            if (redEl) redEl.checked = fatherAlive;
+            renderTree();
+        }
+
+        function inferSymbolKind(relation, overrideSym) {
+            if (overrideSym && overrideSym !== 'auto') return overrideSym;
+            const r = String(relation || '').trim();
+            if (r.includes('خنثی')) return 'khunsa';
+            if (r.includes('دختر') || r.includes('بیٹی') || r.includes('پوتی') || r.includes('نواسی')) return 'daughter';
+            if (['بیوہ', 'زوجہ', 'عورت', 'والدہ', 'دادی', 'نانی', 'ہمشیرہ', 'پھوپھو', 'خالہ', 'بہن', 'بہو'].some(k => r.includes(k))) return 'woman';
+            return 'son';
+        }
+
+        function wrapUrduLabel(text, maxChars) {
+            const clean = String(text || '').trim();
+            if (!clean) return [''];
+            if (clean.length <= maxChars) return [clean];
+            const words = clean.split(/\s+/);
+            const lines = [];
+            let current = '';
+            for (const word of words) {
+                if (!current) {
+                    current = word;
+                } else if ((current + ' ' + word).length <= maxChars) {
+                    current += ' ' + word;
+                } else {
+                    lines.push(current);
+                    current = word;
+                }
+            }
+            if (current) lines.push(current);
+            if (lines.length > 2) {
+                return [lines[0], lines.slice(1).join(' ')];
+            }
+            return lines;
+        }
+
+        function computeNodeGeometry(node) {
+            const shapeKind = node.isIssueless ? 'issueless' : node.kind;
+            const scale = node.isSub ? 0.84 : 1;
+            const lines = wrapUrduLabel(node.name, node.isSub ? 13 : 16);
+            const maxChars = Math.max(...lines.map(l => l.length), (node.rel || '').length * 0.72, 6);
+            const estTextW = Math.min(maxChars * (node.isSub ? 7.2 : 8.4), 148);
+            const extraLines = Math.max(0, lines.length - 1);
+
+            let w, h;
+            if (shapeKind === 'woman') {
+                w = Math.max(158, estTextW + 78) * scale;
+                h = (78 + extraLines * 17) * scale;
+            } else if (shapeKind === 'daughter') {
+                w = Math.max(166, estTextW + 96) * scale;
+                h = (96 + extraLines * 18) * scale;
+            } else if (shapeKind === 'khunsa') {
+                w = Math.max(132, estTextW + 46) * scale;
+                h = (92 + extraLines * 18) * scale;
+            } else if (shapeKind === 'issueless') {
+                w = Math.max(164, estTextW + 84) * scale;
+                h = (88 + extraLines * 17) * scale;
+            } else {
+                w = Math.max(126, estTextW + 38) * scale;
+                h = (64 + extraLines * 17) * scale;
+            }
+            return { shapeKind, lines, w: Math.round(w), h: Math.round(h), scale };
+        }
+
+        function buildTreeGraph() {
+            const isLandscape = document.getElementById('orientSelect')?.value === 'landscape';
+            const canvasW = isLandscape ? 1060 : 740;
+            const canvasH = isLandscape ? 540 : 760;
+
+            const deceased = (document.getElementById('tr_deceased').value || '').trim() || 'نام متوفی';
+            const father = (document.getElementById('tr_father').value || '').trim();
+            const mother = (document.getElementById('tr_mother').value || '').trim();
+            const spouseRaw = (document.getElementById('tr_spouse').value || '').trim();
+            const showParents = document.getElementById('tr_showParents')?.checked ?? true;
+            const fatherAlive = !!document.getElementById('tr_fatherAlive')?.checked;
+            const motherAlive = !!document.getElementById('tr_motherAlive')?.checked;
+            const deceasedFemale = !!document.getElementById('tr_deceasedFemale')?.checked;
+            const deceasedRed = !!document.getElementById('tr_deceasedRed')?.checked;
+            const deceasedIssueless = !!document.getElementById('tr_deceasedIssueless')?.checked;
+
+            const nodes = [];
+            const edges = [];
+            const cxCenter = canvasW / 2;
+            const yParents = isLandscape ? 62 : 76;
+            const yRoot = isLandscape ? 186 : 220;
+            const yChildren = isLandscape ? 328 : 395;
+            const ySub = isLandscape ? 462 : 565;
+
+            const hasParentsTier = showParents || father || mother;
+            if (hasParentsTier) {
+                nodes.push({
+                    id: 'father',
+                    group: 'parent',
+                    kind: 'son',
+                    name: father || (fatherAlive ? 'والد' : 'والد متوفی'),
+                    rel: 'والد',
+                    statusLabel: fatherAlive ? 'زندہ' : 'پہلے فوت شدہ',
+                    isDeceased: !fatherAlive,
+                    isRed: false,
+                    isIssueless: false,
+                    autoX: cxCenter,
+                    autoY: yParents
+                });
+                nodes.push({
+                    id: 'mother',
+                    group: 'parent',
+                    kind: 'woman',
+                    name: mother || (motherAlive ? 'والدہ' : 'والدہ متوفی'),
+                    rel: 'والدہ',
+                    statusLabel: motherAlive ? 'زندہ' : 'پہلے فوت شدہ',
+                    isDeceased: !motherAlive,
+                    isRed: false,
+                    isIssueless: false,
+                    // Dedicated RIGHT side of father
+                    autoX: cxCenter + (isLandscape ? 210 : 185),
+                    autoY: yParents
+                });
+                edges.push({ type: 'spouse', from: 'father', to: 'mother' });
+                edges.push({ type: 'lineage', parentId: 'father', childIds: ['root'] });
+            }
+
+            // Primary Deceased Root (Center)
+            nodes.push({
+                id: 'root',
+                group: 'root',
+                kind: deceasedFemale ? 'woman' : 'son',
+                name: deceased,
+                rel: 'مورثِ اعلیٰ',
+                statusLabel: `${deceasedFemale ? 'متوفیہ' : 'متوفی'}${deceasedIssueless ? ' • لاولد' : ''}`,
+                isDeceased: true,
+                isRoot: true,
+                isRed: deceasedRed || fatherAlive,
+                isIssueless: deceasedIssueless,
+                autoX: cxCenter,
+                autoY: yRoot
+            });
+
+            // Spouses: 1st Widow on dedicated RIGHT side (+offset); Husband (شوہر) / 2nd+ Widows on LEFT side (-offset)
+            const spouseList = spouseRaw ? spouseRaw.split(/[,،]+/).map(s => s.trim()).filter(Boolean) : [];
+            const spouseOffsetX = isLandscape ? 225 : 196;
+            let rightWidowPlaced = false;
+            let leftSpouseIndex = 0;
+            spouseList.forEach((spRaw, sIdx) => {
+                const isHusband = spRaw.includes('شوہر');
+                const spDead = /فوت|مرحوم/.test(spRaw);
+                const cleanSpName = spRaw.replace(/\s*\((?:بیوہ|شوہر|زوجہ|پہلے\s*فوت\s*شدہ|فوت\s*شدہ|مرحومہ|مرحوم)(?:\s*-\s*(?:پہلے\s*فوت\s*شدہ|فوت\s*شدہ|مرحومہ|مرحوم))?\)\s*/g, '').trim() || spRaw;
+                const spId = `spouse_${sIdx}`;
+                let autoX;
+                if (!isHusband && !deceasedFemale && !rightWidowPlaced) {
+                    autoX = cxCenter + spouseOffsetX; // Dedicated RIGHT side for 1st Widow
+                    rightWidowPlaced = true;
+                } else {
+                    leftSpouseIndex += 1;
+                    autoX = cxCenter - spouseOffsetX * leftSpouseIndex; // LEFT side for Husband (شوہر) or extra widows
+                }
+                nodes.push({
+                    id: spId,
+                    group: 'spouse',
+                    spouseIndex: sIdx,
+                    kind: isHusband ? 'son' : 'woman',
+                    name: cleanSpName,
+                    rel: isHusband ? 'شوہر' : (spouseList.length > 1 && rightWidowPlaced && autoX > cxCenter ? 'بیوہ (اول)' : 'بیوہ'),
+                    statusLabel: spDead ? 'پہلے فوت شدہ' : 'زندہ',
+                    isDeceased: spDead,
+                    isRed: false,
+                    isIssueless: false,
+                    autoX,
+                    autoY: yRoot
+                });
+                edges.push({ type: 'spouse', from: 'root', to: spId });
+            });
+
+            // Children Branches (arranged Right-to-Left for Urdu pedigree reading order)
+            const namedBranches = branches.filter(b => (b.name || '').trim() !== '');
+            const hasBranches = !(deceasedIssueless && namedBranches.length === 0) && !(branches.length === 1 && !branches[0].name.trim() && spouseList.length > 0);
+            const activeBranches = hasBranches ? branches : [];
+
+            if (activeBranches.length > 0) {
+                const count = activeBranches.length;
+                const marginX = isLandscape ? 92 : 76;
+                const subStep = 172;
+                const spouseGapFemale = 168; // Predeceased daughter + husband (son box) on LEFT
+                const spouseGapMale = 176;   // Predeceased son + wife (woman leaf) on RIGHT
+                const slotMeta = activeBranches.map(b => {
+                    const isDead = !b.alive;
+                    const symKind = inferSymbolKind(b.relation, b.symbol);
+                    const isBranchFemale = symKind === 'daughter' || symKind === 'woman';
+                    const spName = isDead ? String(b.spouseName || '').trim() : '';
+                    const hasBranchSpouse = Boolean(spName);
+                    const subCnt = (isDead && Array.isArray(b.children)) ? b.children.length : 0;
+                    const halfSubW = subCnt > 1 ? (((subCnt - 1) * subStep) / 2 + 86) : 92;
+                    const leftSpan = Math.max(92, halfSubW, hasBranchSpouse && isBranchFemale ? (spouseGapFemale + 84) : 92);
+                    const rightSpan = Math.max(92, halfSubW, hasBranchSpouse && !isBranchFemale ? (spouseGapMale + 96) : 92);
+                    return {
+                        leftSpan,
+                        rightSpan,
+                        slotW: leftSpan + rightSpan,
+                        isBranchFemale,
+                        hasBranchSpouse,
+                        spName
+                    };
+                });
+                const totalWeightW = slotMeta.reduce((a, m) => a + m.slotW, 0);
+                const targetSpan = Math.max(canvasW - marginX * 2, totalWeightW - 140);
+                const scaleFactor = totalWeightW > 0 ? Math.max(1, targetSpan / totalWeightW) : 1;
+                const totalScaledW = totalWeightW * scaleFactor;
+                let cursorRight = cxCenter + totalScaledW / 2;
+                const branchIds = [];
+                const placedSubBounds = [];
+
+                activeBranches.forEach((b, bIdx) => {
+                    const bId = `branch_${bIdx}`;
+                    branchIds.push(bId);
+                    const meta = slotMeta[bIdx];
+                    const scaledRightSpan = meta.rightSpan * scaleFactor;
+                    const scaledSlotW = meta.slotW * scaleFactor;
+                    // Index 0 starts on RIGHT, flowing leftward
+                    const autoX = count === 1 ? cxCenter : (cursorRight - scaledRightSpan);
+                    cursorRight -= scaledSlotW;
+                    const symKind = inferSymbolKind(b.relation, b.symbol);
+                    const cleanRel = (b.relation || 'وارث').replace(/\s*\(فوت شدہ\)\s*/g, '').trim() || 'وارث';
+                    const isDead = !b.alive;
+
+                    nodes.push({
+                        id: bId,
+                        group: 'branch',
+                        branchIdx: bIdx,
+                        kind: symKind,
+                        name: (b.name || '').trim() || 'نام درج کریں',
+                        rel: cleanRel,
+                        statusLabel: `${isDead ? 'پہلے فوت شدہ' : 'زندہ'}${b.issueless ? ' • لاولد' : ''}`,
+                        isDeceased: isDead,
+                        isRed: !!b.redName,
+                        isIssueless: !!b.issueless,
+                        autoX,
+                        autoY: yChildren
+                    });
+
+                    // Spouse of predeceased child (included in Shajra Nasab ONLY — ZERO inheritance share)
+                    if (meta.hasBranchSpouse) {
+                        const spNodeId = `branch_spouse_${bIdx}`;
+                        const spStatus = b.spouseStatus || 'alive';
+                        const spDead = spStatus === 'deceased';
+                        const spIssueless = spStatus === 'issueless';
+                        const spAutoX = meta.isBranchFemale
+                            ? (autoX - spouseGapFemale)
+                            : (autoX + spouseGapMale);
+                        nodes.push({
+                            id: spNodeId,
+                            group: 'branchSpouse',
+                            branchIdx: bIdx,
+                            kind: meta.isBranchFemale ? 'son' : 'woman',
+                            name: meta.spName,
+                            rel: meta.isBranchFemale ? 'خاوند (بلا حصہ)' : 'بیوی (بلا حصہ)',
+                            statusLabel: `${spDead ? 'پہلے فوت شدہ' : 'زندہ'}${spIssueless ? ' • لاولد' : ''}`,
+                            isDeceased: spDead,
+                            isRed: false,
+                            isIssueless: spIssueless,
+                            autoX: spAutoX,
+                            autoY: yChildren
+                        });
+                        edges.push({ type: 'spouse', from: bId, to: spNodeId });
+                    }
+
+                    // Grandchildren beneath deceased branch (Right-to-Left order, non-overlapping & flowing rightward when parent is on the left)
+                    if (isDead && Array.isArray(b.children) && b.children.length > 0) {
+                        const subIds = [];
+                        const subCount = b.children.length;
+                        const subTotalW = (subCount - 1) * subStep;
+                        let centerSubX = autoX;
+                        const halfSubCard = 84;
+                        const minAllowedLeft = marginX + halfSubCard;
+                        const rightNeighborMinLeft = placedSubBounds.length > 0
+                            ? Math.min(...placedSubBounds.map(sb => sb.minLeft))
+                            : Infinity;
+                        const maxAllowedRight = rightNeighborMinLeft < Infinity
+                            ? (rightNeighborMinLeft - 28 - halfSubCard)
+                            : (canvasW - marginX - halfSubCard);
+                        const isLeftSideBranch = subCount >= 2 && autoX < cxCenter - 40;
+                        const desiredMinCenter = isLeftSideBranch
+                            ? Math.max(minAllowedLeft + subTotalW / 2, autoX - 18 + subTotalW / 2)
+                            : (minAllowedLeft + subTotalW / 2);
+                        if (centerSubX < desiredMinCenter) {
+                            const shiftR = desiredMinCenter - centerSubX;
+                            const maxShiftR = Math.max(0, maxAllowedRight - (centerSubX + subTotalW / 2));
+                            centerSubX += Math.min(shiftR, maxShiftR);
+                        }
+                        if (centerSubX + subTotalW / 2 > maxAllowedRight && centerSubX - subTotalW / 2 > minAllowedLeft) {
+                            const shiftL = (centerSubX + subTotalW / 2) - maxAllowedRight;
+                            const maxShiftL = Math.max(0, (centerSubX - subTotalW / 2) - minAllowedLeft);
+                            centerSubX -= Math.min(shiftL, maxShiftL);
+                        }
+                        placedSubBounds.push({
+                            minLeft: centerSubX - subTotalW / 2 - halfSubCard,
+                            maxRight: centerSubX + subTotalW / 2 + halfSubCard
+                        });
+
+                        b.children.forEach((c, cIdx) => {
+                            const sId = `sub_${bIdx}_${cIdx}`;
+                            subIds.push(sId);
+                            const subX = subCount === 1
+                                ? centerSubX
+                                : centerSubX + ((subCount - 1) / 2 - cIdx) * subStep;
+                            const subSymKind = inferSymbolKind(c.relation, c.symbol);
+                            const cleanSubRel = (c.relation || 'اولاد').replace(/\s*\(فوت شدہ\)\s*/g, '').trim() || 'اولاد';
+                            const subDead = !!c.deceased || c.alive === false;
+                            nodes.push({
+                                id: sId,
+                                group: 'sub',
+                                branchIdx: bIdx,
+                                subIdx: cIdx,
+                                isSub: true,
+                                kind: subSymKind,
+                                name: (c.name || '').trim() || 'وارث',
+                                rel: cleanSubRel,
+                                statusLabel: `${subDead ? 'پہلے فوت شدہ' : 'زندہ'}${c.issueless ? ' • لاولد' : ''}`,
+                                isDeceased: subDead,
+                                isRed: !!c.redName,
+                                isIssueless: !!c.issueless,
+                                autoX: subX,
+                                autoY: ySub
+                            });
+                        });
+                        edges.push({ type: 'lineage', parentId: bId, childIds: subIds });
+                    }
+                });
+
+                edges.push({ type: 'lineage', parentId: 'root', childIds: branchIds });
+            }
+
+            // Compute geometry + merge saved custom drag coordinates (unbounded panning/world space)
+            const map = new Map();
+            nodes.forEach(n => {
+                const geom = computeNodeGeometry(n);
+                const saved = nodePositions[n.id];
+                const rawX = saved ? saved.x : n.autoX;
+                const rawY = saved ? saved.y : n.autoY;
+                const x = Math.max(-2000, Math.min(3200, rawX));
+                const y = Math.max(-800, Math.min(2400, rawY));
+                const enriched = { ...n, ...geom, x, y };
+                map.set(enriched.id, enriched);
+            });
+
+            return { canvasW, canvasH, nodes: Array.from(map.values()), map, edges, hasSpouse: spouseList.length > 0 };
+        }
+
+        function drawShapeIntoGroup(g, node) {
+            const { shapeKind, w, h, lines, rel, statusLabel, isDeceased, isRoot, isRed, scale } = node;
+            const hw = w / 2;
+            const hh = h / 2;
+            const fill = isRoot ? '#fffbeb' : (isDeceased ? '#fff5f5' : '#ffffff');
+            const strokeColor = '#0f172a';
+            const strokeW = isRoot ? 2.6 : 2.1;
+
+            // Hover & Selection Feedback Rings (non-print)
+            g.appendChild(svgEl('rect', {
+                class: 'node-hover-ring',
+                x: -hw - 6, y: -hh - 6, width: w + 12, height: h + 12, rx: 8,
+                fill: 'none', stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4,3'
+            }));
+            g.appendChild(svgEl('rect', {
+                class: 'node-select-ring',
+                x: -hw - 8, y: -hh - 8, width: w + 16, height: h + 16, rx: 9,
+                fill: 'none', stroke: '#2563eb', 'stroke-width': 2.2, 'stroke-dasharray': '5,3'
+            }));
+
+            // Main Land Revenue Shape + Custom Deceased Visual Indicator (outer dashed memorial contour)
+            if (shapeKind === 'woman') {
+                // Horizontal leaf with left stem; x spans [-hw, hw], y spans [-hh, hh]
+                const pathD = `M ${-hw},${-1} L ${-hw + w * 0.105},${-2} C ${-hw + w * 0.235},${-hh + 2} ${hw - w * 0.31},${-hh + 2} ${hw},${1} C ${hw - w * 0.31},${hh - 2} ${-hw + w * 0.235},${hh - 2} ${-hw + w * 0.105},${3} L ${-hw},${2} Z`;
+                if (isDeceased) {
+                    const outerLeafD = `M ${-hw - 4},${-1} L ${-hw + w * 0.095},${-3} C ${-hw + w * 0.235},${-hh - 3} ${hw - w * 0.30},${-hh - 3} ${hw + 5},${1} C ${hw - w * 0.30},${hh + 3} ${-hw + w * 0.235},${hh + 3} ${-hw + w * 0.095},${4} L ${-hw - 4},${2} Z`;
+                    g.appendChild(svgEl('path', {
+                        d: outerLeafD, fill: 'none', stroke: '#991b1b', 'stroke-width': 1.4, 'stroke-dasharray': '5,3'
+                    }));
+                }
+                g.appendChild(svgEl('path', {
+                    d: pathD, fill, stroke: strokeColor, 'stroke-width': strokeW, 'stroke-linejoin': 'round'
+                }));
+            } else if (shapeKind === 'daughter') {
+                const pts = `0,${-hh} ${hw},${hh} ${-hw},${hh}`;
+                if (isDeceased) {
+                    const outerPts = `0,${-hh - 5} ${hw + 5},${hh + 4} ${-hw - 5},${hh + 4}`;
+                    g.appendChild(svgEl('polygon', {
+                        points: outerPts, fill: 'none', stroke: '#991b1b', 'stroke-width': 1.4, 'stroke-dasharray': '5,3'
+                    }));
+                }
+                g.appendChild(svgEl('polygon', {
+                    points: pts, fill, stroke: strokeColor, 'stroke-width': strokeW, 'stroke-linejoin': 'miter'
+                }));
+            } else if (shapeKind === 'khunsa') {
+                const roofY = -hh + h * 0.34;
+                if (isDeceased) {
+                    const outerPts = `0,${-hh - 5} ${hw + 4},${roofY} ${hw + 4},${hh + 4} ${-hw - 4},${hh + 4} ${-hw - 4},${roofY}`;
+                    g.appendChild(svgEl('polygon', {
+                        points: outerPts, fill: 'none', stroke: '#991b1b', 'stroke-width': 1.4, 'stroke-dasharray': '5,3'
+                    }));
+                }
+                g.appendChild(svgEl('polygon', {
+                    points: `0,${-hh} ${hw},${roofY} ${-hw},${roofY}`,
+                    fill, stroke: strokeColor, 'stroke-width': strokeW
+                }));
+                g.appendChild(svgEl('rect', {
+                    x: -hw, y: roofY, width: w, height: h - h * 0.34,
+                    fill, stroke: strokeColor, 'stroke-width': strokeW
+                }));
+            } else if (shapeKind === 'issueless') {
+                // Inner protective diamond + 4 groups of 3 parallel diagonal strokes
+                if (isDeceased) {
+                    const outerDiam = `0,${-hh - 4} ${hw + 5},0 0,${hh + 4} ${-hw - 5},0`;
+                    g.appendChild(svgEl('polygon', {
+                        points: outerDiam, fill: 'none', stroke: '#991b1b', 'stroke-width': 1.3, 'stroke-dasharray': '5,3'
+                    }));
+                }
+                g.appendChild(svgEl('polygon', {
+                    points: `0,${-hh * 0.72} ${hw * 0.76},0 0,${hh * 0.72} ${-hw * 0.76},0`,
+                    fill
+                }));
+                const strokesGroup = svgEl('g', { stroke: strokeColor, 'stroke-width': 1.9, 'stroke-linecap': 'round' });
+                const sx = w / 160;
+                const sy = h / 88;
+                const rawLines = [
+                    [70,4, 10,34], [73,8, 17,37], [76,12, 24,40],
+                    [90,4, 150,34], [87,8, 143,37], [84,12, 136,40],
+                    [10,54, 70,84], [17,51, 73,80], [24,48, 76,76],
+                    [150,54, 90,84], [143,51, 87,80], [136,48, 84,76]
+                ];
+                rawLines.forEach(([x1, y1, x2, y2]) => {
+                    strokesGroup.appendChild(svgEl('line', {
+                        x1: (x1 - 80) * sx, y1: (y1 - 44) * sy,
+                        x2: (x2 - 80) * sx, y2: (y2 - 44) * sy
+                    }));
+                });
+                g.appendChild(strokesGroup);
+            } else {
+                // Son / Male Square
+                if (isDeceased) {
+                    g.appendChild(svgEl('rect', {
+                        x: -hw - 4, y: -hh - 4, width: w + 8, height: h + 8,
+                        fill: 'none', stroke: isRoot ? '#78350f' : '#991b1b',
+                        'stroke-width': 1.4, 'stroke-dasharray': '5,3'
+                    }));
+                }
+                g.appendChild(svgEl('rect', {
+                    x: -hw, y: -hh, width: w, height: h,
+                    fill, stroke: strokeColor, 'stroke-width': strokeW
+                }));
+            }
+
+            // Text block positioned inside safe readable interior per shape
+            let textAnchorY = 0;
+            if (shapeKind === 'daughter') textAnchorY = hh * 0.32;
+            else if (shapeKind === 'khunsa') textAnchorY = hh * 0.30;
+
+            const nameSize = (node.isSub ? 13 : 15) * (lines.length > 1 ? 0.94 : 1);
+            const relSize = node.isSub ? 10.5 : 11.8;
+            const statusSize = node.isSub ? 10.5 : 11.8;
+            const hasStatus = !!(statusLabel && statusLabel.trim());
+            const totalBlockH = (lines.length * (nameSize + 3)) + (rel ? (relSize + 3) : 0) + (hasStatus ? (statusSize + 2) : 0);
+            let curY = textAnchorY - totalBlockH / 2 + nameSize * 0.8;
+
+            // Name lines
+            lines.forEach(lineText => {
+                const t = svgEl('text', {
+                    x: shapeKind === 'woman' ? 4 : 0,
+                    y: curY,
+                    'text-anchor': 'middle',
+                    direction: 'rtl',
+                    'unicode-bidi': 'plaintext',
+                    fill: isRed ? '#dc2626' : '#000000',
+                    'font-size': nameSize,
+                    'font-weight': 'bold'
+                });
+                t.textContent = lineText;
+                g.appendChild(t);
+                curY += nameSize + 3;
+            });
+
+            // Relation text
+            if (rel) {
+                const tr = svgEl('text', {
+                    x: shapeKind === 'woman' ? 4 : 0,
+                    y: curY,
+                    'text-anchor': 'middle',
+                    direction: 'rtl',
+                    'unicode-bidi': 'plaintext',
+                    fill: '#334155',
+                    'font-size': relSize,
+                    'font-weight': 'bold'
+                });
+                tr.textContent = rel;
+                g.appendChild(tr);
+                curY += relSize + 2;
+            }
+
+            // Explicit زندہ / فوت شدہ status indicator text in RED (#dc2626)
+            if (hasStatus) {
+                const ts = svgEl('text', {
+                    x: shapeKind === 'woman' ? 4 : 0,
+                    y: curY,
+                    'text-anchor': 'middle',
+                    direction: 'rtl',
+                    'unicode-bidi': 'plaintext',
+                    fill: '#dc2626',
+                    'font-size': statusSize,
+                    'font-weight': 'bold'
+                });
+                ts.textContent = statusLabel;
+                g.appendChild(ts);
+            }
+        }
+
+        function getNodeVerticalAnchorY(node, side) {
+            const hh = node.h / 2;
+            let inset = 0;
+            if (node.shapeKind === 'woman') inset = Math.round(node.h * 0.14);
+            else if (node.shapeKind === 'issueless') inset = Math.round(node.h * 0.15);
+            return side === 'top' ? (node.y - hh + inset) : (node.y + hh - inset);
+        }
+
+        function updateConnections() {
+            const connLayer = document.getElementById('connectionsLayer');
+            const ghostLayer = document.getElementById('ghostSlotsLayer');
+            if (!connLayer) return;
+            connLayer.innerHTML = '';
+
+            currentEdges.forEach(edge => {
+                if (edge.type === 'spouse') {
+                    const a = currentNodesMap.get(edge.from);
+                    const b = currentNodesMap.get(edge.to);
+                    if (!a || !b) return;
+                    const bIsRight = b.x >= a.x;
+                    const ax = bIsRight ? a.x + a.w / 2 : a.x - a.w / 2;
+                    const bx = bIsRight ? b.x - b.w / 2 : b.x + b.w / 2;
+                    const ay = a.y;
+                    const by = b.y;
+                    const midX = (ax + bx) / 2;
+                    const d = Math.abs(ay - by) < 2
+                        ? `M ${ax},${ay} L ${bx},${by}`
+                        : `M ${ax},${ay} L ${midX},${ay} L ${midX},${by} L ${bx},${by}`;
+
+                    connLayer.appendChild(svgEl('path', {
+                        d, fill: 'none', stroke: '#0f172a', 'stroke-width': 2, 'stroke-dasharray': '6,4'
+                    }));
+                } else if (edge.type === 'lineage') {
+                    const parent = currentNodesMap.get(edge.parentId);
+                    if (!parent) return;
+                    const kids = edge.childIds.map(id => currentNodesMap.get(id)).filter(Boolean);
+                    if (kids.length === 0) return;
+
+                    const px = parent.x;
+                    const pBot = getNodeVerticalAnchorY(parent, 'bottom');
+
+                    if (kids.length === 1) {
+                        const c = kids[0];
+                        const cTop = getNodeVerticalAnchorY(c, 'top');
+                        if (cTop >= pBot + 8) {
+                            const midY = (pBot + cTop) / 2;
+                            connLayer.appendChild(svgEl('path', {
+                                d: `M ${px},${pBot} L ${px},${midY} L ${c.x},${midY} L ${c.x},${cTop}`,
+                                fill: 'none', stroke: '#0f172a', 'stroke-width': 2
+                            }));
+                        } else {
+                            // Dragged beside/above parent: smooth fallback elbow
+                            connLayer.appendChild(svgEl('path', {
+                                d: `M ${px},${pBot} C ${px},${pBot + 36} ${c.x},${cTop - 36} ${c.x},${cTop}`,
+                                fill: 'none', stroke: '#0f172a', 'stroke-width': 2
+                            }));
+                        }
+                    } else {
+                        const allBelow = kids.every(c => getNodeVerticalAnchorY(c, 'top') >= pBot + 14);
+                        if (allBelow) {
+                            const minChildTop = Math.min(...kids.map(c => getNodeVerticalAnchorY(c, 'top')));
+                            const busY = pBot + (minChildTop - pBot) * 0.5;
+                            const xs = kids.map(c => c.x);
+                            const minX = Math.min(...xs, px);
+                            const maxX = Math.max(...xs, px);
+
+                            // Vertical trunk from parent down to bus
+                            connLayer.appendChild(svgEl('line', {
+                                x1: px, y1: pBot, x2: px, y2: busY,
+                                stroke: '#0f172a', 'stroke-width': 2
+                            }));
+                            // Horizontal bus
+                            connLayer.appendChild(svgEl('line', {
+                                x1: minX, y1: busY, x2: maxX, y2: busY,
+                                stroke: '#0f172a', 'stroke-width': 2
+                            }));
+                            connLayer.appendChild(svgEl('circle', {
+                                cx: px, cy: busY, r: 3.2, fill: '#0f172a'
+                            }));
+
+                            kids.forEach(c => {
+                                const cTop = getNodeVerticalAnchorY(c, 'top');
+                                connLayer.appendChild(svgEl('line', {
+                                    x1: c.x, y1: busY, x2: c.x, y2: cTop,
+                                    stroke: '#0f172a', 'stroke-width': 2
+                                }));
+                            });
+                        } else {
+                            // Dynamic curves when user drags children vertically past parent
+                            kids.forEach(c => {
+                                const cTop = getNodeVerticalAnchorY(c, 'top');
+                                connLayer.appendChild(svgEl('path', {
+                                    d: `M ${px},${pBot} C ${px},${pBot + 40} ${c.x},${cTop - 40} ${c.x},${cTop}`,
+                                    fill: 'none', stroke: '#0f172a', 'stroke-width': 2
+                                }));
+                            });
+                        }
+                    }
+                }
+            });
+
+            // Dedicated Right-Side Widow / Left-Side Husband placeholder on screen when no spouse entered yet
+            if (ghostLayer) {
+                ghostLayer.innerHTML = '';
+                const root = currentNodesMap.get('root');
+                const hasSpouse = Array.from(currentNodesMap.values()).some(n => n.group === 'spouse');
+                const isDeceasedFemale = !!document.getElementById('tr_deceasedFemale')?.checked;
+                if (root && !hasSpouse) {
+                    const isLandscape = document.getElementById('orientSelect')?.value === 'landscape';
+                    const gx = isDeceasedFemale
+                        ? Math.max(82, root.x - root.w / 2 - 95)
+                        : Math.min((isLandscape ? 1060 : 740) - 82, root.x + root.w / 2 + 95);
+                    const gy = root.y;
+                    const ghostG = svgEl('g', {
+                        class: 'widow-slot-ghost no-print',
+                        transform: `translate(${gx}, ${gy})`
+                    });
+                    ghostG.appendChild(svgEl('line', {
+                        x1: isDeceasedFemale ? (root.x - root.w / 2 - gx) : -(gx - (root.x + root.w / 2)),
+                        y1: 0,
+                        x2: isDeceasedFemale ? 66 : -66,
+                        y2: 0,
+                        stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4,4'
+                    }));
+                    ghostG.appendChild(svgEl('rect', {
+                        x: -66, y: -24, width: 132, height: 48, rx: 8,
+                        fill: '#f8fafc', stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4,3'
+                    }));
+                    const gt = svgEl('text', {
+                        x: 0, y: 4, 'text-anchor': 'middle', direction: 'rtl', 'unicode-bidi': 'plaintext',
+                        fill: '#64748b', 'font-size': 12, 'font-weight': 'bold'
+                    });
+                    gt.textContent = isDeceasedFemale ? '+ شوہر (بائیں جانب)' : '+ بیوہ (دائیں جانب)';
+                    ghostG.appendChild(gt);
+                    ghostG.addEventListener('click', () => {
+                        const spInput = document.getElementById('tr_spouse');
+                        if (spInput) {
+                            spInput.value = isDeceasedFemale ? 'نام شوہر (شوہر)' : 'نام بیوہ';
+                            spInput.focus();
+                            spInput.select();
+                            renderTree();
+                        }
+                    });
+                    ghostLayer.appendChild(ghostG);
+                }
+            }
+        }
+
+        function updateQuickBar() {
+            const bar = document.getElementById('nodeQuickBar');
+            const titleEl = document.getElementById('quickNodeTitle');
+            const metaEl = document.getElementById('quickNodeMeta');
+            const actsEl = document.getElementById('quickNodeActions');
+            if (!bar || !selectedNodeId || !currentNodesMap.has(selectedNodeId)) {
+                if (bar) bar.classList.remove('visible');
+                return;
+            }
+            const node = currentNodesMap.get(selectedNodeId);
+            bar.classList.add('visible');
+            titleEl.textContent = node.name;
+            metaEl.textContent = `${node.rel}${node.statusLabel ? ' · ' + node.statusLabel : ''}`;
+            actsEl.innerHTML = '';
+
+            if (node.id === 'father') {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-outline';
+                btn.style.cssText = 'padding:3px 9px; font-size:12px;';
+                btn.textContent = node.isDeceased ? 'حیات کریں' : 'پہلے فوت شدہ کریں';
+                btn.onclick = () => {
+                    const cb = document.getElementById('tr_fatherAlive');
+                    cb.checked = !cb.checked;
+                    syncFatherAliveToRed();
+                };
+                actsEl.appendChild(btn);
+            } else if (node.id === 'mother') {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-outline';
+                btn.style.cssText = 'padding:3px 9px; font-size:12px;';
+                btn.textContent = node.isDeceased ? 'حیات کریں' : 'پہلے فوت شدہ کریں';
+                btn.onclick = () => {
+                    const cb = document.getElementById('tr_motherAlive');
+                    cb.checked = !cb.checked;
+                    renderTree();
+                };
+                actsEl.appendChild(btn);
+            } else if (node.id === 'root') {
+                const redBtn = document.createElement('button');
+                redBtn.className = 'btn btn-outline';
+                redBtn.style.cssText = 'padding:3px 9px; font-size:12px; color:#b91c1c;';
+                redBtn.textContent = 'سرخ نام تبدیل';
+                redBtn.onclick = () => {
+                    const cb = document.getElementById('tr_deceasedRed');
+                    cb.checked = !cb.checked;
+                    renderTree();
+                };
+                const issBtn = document.createElement('button');
+                issBtn.className = 'btn btn-outline';
+                issBtn.style.cssText = 'padding:3px 9px; font-size:12px;';
+                issBtn.textContent = node.isIssueless ? 'صاحبِ اولاد' : 'لاولد ◈';
+                issBtn.onclick = () => {
+                    const cb = document.getElementById('tr_deceasedIssueless');
+                    cb.checked = !cb.checked;
+                    renderTree();
+                };
+                actsEl.appendChild(redBtn);
+                actsEl.appendChild(issBtn);
+            } else if (node.group === 'branch') {
+                const idx = node.branchIdx;
+                const deadBtn = document.createElement('button');
+                deadBtn.className = 'btn btn-outline';
+                deadBtn.style.cssText = 'padding:3px 9px; font-size:12px;';
+                deadBtn.textContent = node.isDeceased ? 'حیات کریں' : 'پہلے فوت شدہ کریں';
+                deadBtn.onclick = () => {
+                    branches[idx].alive = !branches[idx].alive;
+                    renderBranchesEditor();
+                    renderTree();
+                };
+                const redBtn = document.createElement('button');
+                redBtn.className = 'btn btn-outline';
+                redBtn.style.cssText = 'padding:3px 9px; font-size:12px; color:#b91c1c;';
+                redBtn.textContent = branches[idx].redName ? 'سیاہ نام' : 'سرخ نام';
+                redBtn.onclick = () => {
+                    branches[idx].redName = !branches[idx].redName;
+                    renderBranchesEditor();
+                    renderTree();
+                };
+                const issBtn = document.createElement('button');
+                issBtn.className = 'btn btn-outline';
+                issBtn.style.cssText = 'padding:3px 9px; font-size:12px;';
+                issBtn.textContent = branches[idx].issueless ? 'صاحبِ اولاد' : 'لاولد ◈';
+                issBtn.onclick = () => {
+                    branches[idx].issueless = !branches[idx].issueless;
+                    renderBranchesEditor();
+                    renderTree();
+                };
+                actsEl.appendChild(deadBtn);
+                actsEl.appendChild(redBtn);
+                actsEl.appendChild(issBtn);
+                if (!branches[idx].alive) {
+                    const addCBtn = document.createElement('button');
+                    addCBtn.className = 'btn btn-blue';
+                    addCBtn.style.cssText = 'padding:3px 9px; font-size:12px;';
+                    addCBtn.textContent = '+ اولاد شامل';
+                    addCBtn.onclick = () => addSub(idx);
+                    actsEl.appendChild(addCBtn);
+                }
+            } else if (node.group === 'branchSpouse') {
+                const idx = node.branchIdx;
+                const deadBtn = document.createElement('button');
+                deadBtn.className = 'btn btn-outline';
+                deadBtn.style.cssText = 'padding:3px 9px; font-size:12px;';
+                deadBtn.textContent = node.isDeceased ? 'حیات کریں' : 'پہلے فوت شدہ کریں';
+                deadBtn.onclick = () => {
+                    if (!branches[idx]) return;
+                    branches[idx].spouseStatus = node.isDeceased ? 'alive' : 'deceased';
+                    renderBranchesEditor();
+                    renderTree();
+                };
+                actsEl.appendChild(deadBtn);
+            } else if (node.group === 'sub') {
+                const { branchIdx, subIdx } = node;
+                const deadBtn = document.createElement('button');
+                deadBtn.className = 'btn btn-outline';
+                deadBtn.style.cssText = 'padding:3px 9px; font-size:12px;';
+                deadBtn.textContent = node.isDeceased ? 'حیات کریں' : 'پہلے فوت شدہ کریں';
+                deadBtn.onclick = () => {
+                    const sub = branches[branchIdx]?.children?.[subIdx];
+                    if (sub) {
+                        sub.deceased = !(!!sub.deceased || sub.alive === false);
+                        sub.alive = !sub.deceased;
+                        renderBranchesEditor();
+                        renderTree();
+                    }
+                };
+                actsEl.appendChild(deadBtn);
+            }
+
+            if (nodePositions[node.id]) {
+                const snapBtn = document.createElement('button');
+                snapBtn.className = 'btn btn-slate';
+                snapBtn.style.cssText = 'padding:3px 9px; font-size:12px;';
+                snapBtn.textContent = 'مقام بحال';
+                snapBtn.onclick = () => {
+                    delete nodePositions[node.id];
+                    renderTree();
+                };
+                actsEl.appendChild(snapBtn);
+            }
+        }
+
+        function clientToElementPoint(targetEl, clientX, clientY) {
+            const svg = document.getElementById('shajraSvgCanvas');
+            if (!svg || !targetEl) return { x: 0, y: 0 };
+            const pt = svg.createSVGPoint();
+            pt.x = clientX;
+            pt.y = clientY;
+            const ctm = targetEl.getScreenCTM();
+            if (!ctm) return { x: 0, y: 0 };
+            return pt.matrixTransform(ctm.inverse());
+        }
+
+        function bindCanvasDragEvents() {
+            const svg = document.getElementById('shajraSvgCanvas');
+            const vpGroup = document.getElementById('canvasViewportGroup');
+            if (!svg || !vpGroup) return;
+
+            svg.addEventListener('pointerdown', (e) => {
+                const nodeG = e.target.closest('.shajra-node-group');
+                const ghostG = e.target.closest('.widow-slot-ghost');
+                if (ghostG && !panMode && e.button === 0) return;
+
+                // Pan when Pan Mode active, middle-mouse pressed, Spacebar held, or clicking empty background
+                if (panMode || e.button === 1 || !nodeG) {
+                    if (!nodeG && e.button === 0 && !panMode) {
+                        selectedNodeId = null;
+                        document.querySelectorAll('.shajra-node-group.is-selected').forEach(el => el.classList.remove('is-selected'));
+                        updateQuickBar();
+                        renderBranchesEditor();
+                    }
+                    const svgPt = clientToElementPoint(svg, e.clientX, e.clientY);
+                    dragState = {
+                        active: true,
+                        mode: 'pan',
+                        nodeId: null,
+                        startSvgX: svgPt.x,
+                        startSvgY: svgPt.y,
+                        origX: viewport.panX,
+                        origY: viewport.panY,
+                        moved: false
+                    };
+                    svg.classList.add('is-panning');
+                    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+                    return;
+                }
+
+                const nodeId = nodeG.getAttribute('data-node-id');
+                const node = currentNodesMap.get(nodeId);
+                if (!node) return;
+
+                const pt = clientToElementPoint(vpGroup, e.clientX, e.clientY);
+                dragState = {
+                    active: true,
+                    mode: 'node',
+                    nodeId,
+                    startSvgX: pt.x,
+                    startSvgY: pt.y,
+                    origX: node.x,
+                    origY: node.y,
+                    moved: false
+                };
+                selectedNodeId = nodeId;
+                document.querySelectorAll('.shajra-node-group.is-selected').forEach(el => el.classList.remove('is-selected'));
+                nodeG.classList.add('is-selected', 'dragging');
+                try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+                updateQuickBar();
+            });
+
+            svg.addEventListener('pointermove', (e) => {
+                if (!dragState.active) return;
+
+                if (dragState.mode === 'pan') {
+                    const svgPt = clientToElementPoint(svg, e.clientX, e.clientY);
+                    const dx = svgPt.x - dragState.startSvgX;
+                    const dy = svgPt.y - dragState.startSvgY;
+                    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) dragState.moved = true;
+                    viewport.panX = dragState.origX + dx;
+                    viewport.panY = dragState.origY + dy;
+                    applyViewportTransform();
+                    return;
+                }
+
+                if (!dragState.nodeId) return;
+                const node = currentNodesMap.get(dragState.nodeId);
+                if (!node) return;
+
+                const pt = clientToElementPoint(vpGroup, e.clientX, e.clientY);
+                const dx = pt.x - dragState.startSvgX;
+                const dy = pt.y - dragState.startSvgY;
+                if (Math.abs(dx) > 2 || Math.abs(dy) > 2) dragState.moved = true;
+
+                const useSnap = !!document.getElementById('snapGridCheck')?.checked;
+                let nx = dragState.origX + dx;
+                let ny = dragState.origY + dy;
+                if (useSnap) {
+                    nx = Math.round(nx / 10) * 10;
+                    ny = Math.round(ny / 10) * 10;
+                }
+                nx = Math.max(-2000, Math.min(3200, nx));
+                ny = Math.max(-800, Math.min(2400, ny));
+
+                node.x = nx;
+                node.y = ny;
+                nodePositions[node.id] = { x: nx, y: ny };
+
+                const nodeG = document.querySelector(`.shajra-node-group[data-node-id="${node.id}"]`);
+                if (nodeG) nodeG.setAttribute('transform', `translate(${nx}, ${ny})`);
+                updateConnections();
+            });
+
+            const finishDrag = (e) => {
+                if (!dragState.active) return;
+                svg.classList.remove('is-panning');
+                if (dragState.mode === 'node' && dragState.nodeId) {
+                    const nodeG = document.querySelector(`.shajra-node-group[data-node-id="${dragState.nodeId}"]`);
+                    if (nodeG) nodeG.classList.remove('dragging');
+                    if (dragState.moved) {
+                        saveState();
+                    } else {
+                        renderBranchesEditor();
+                    }
+                    updateQuickBar();
+                }
+                try { svg.releasePointerCapture(e.pointerId); } catch (err) {}
+                dragState.active = false;
+                dragState.mode = null;
+            };
+
+            svg.addEventListener('pointerup', finishDrag);
+            svg.addEventListener('pointercancel', finishDrag);
+
+            // Mouse wheel zoom centered on pointer
+            svg.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const svgPt = clientToElementPoint(svg, e.clientX, e.clientY);
+                const factor = e.deltaY < 0 ? 1.12 : 0.89;
+                setZoom(viewport.zoom * factor, svgPt);
+            }, { passive: false });
+
+            // Arrow key micro-nudging for selected node
+            document.addEventListener('keydown', (e) => {
+                if (!selectedNodeId || ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+                const node = currentNodesMap.get(selectedNodeId);
+                if (!node) return;
+                const step = e.shiftKey ? 20 : 5;
+                let moved = false;
+                if (e.key === 'ArrowLeft') { node.x -= step; moved = true; }
+                else if (e.key === 'ArrowRight') { node.x += step; moved = true; }
+                else if (e.key === 'ArrowUp') { node.y -= step; moved = true; }
+                else if (e.key === 'ArrowDown') { node.y += step; moved = true; }
+                if (!moved) return;
+                e.preventDefault();
+                node.x = Math.max(-2000, Math.min(3200, node.x));
+                node.y = Math.max(-800, Math.min(2400, node.y));
+                nodePositions[node.id] = { x: node.x, y: node.y };
+                const nodeG = document.querySelector(`.shajra-node-group[data-node-id="${node.id}"]`);
+                if (nodeG) nodeG.setAttribute('transform', `translate(${node.x}, ${node.y})`);
+                updateConnections();
+                saveState();
+            });
+
+            // Auto zoom-to-fit for printing if tree extends outside 100% bounds or viewport is zoomed/panned
+            window.addEventListener('beforeprint', () => {
+                prePrintViewport = { ...viewport };
+                const { canvasW, canvasH } = getCanvasDimensions();
+                const b = getTreeBounds();
+                const outOfBounds = b.minX < 0 || b.maxX > canvasW || b.minY < 0 || b.maxY > canvasH;
+                if (outOfBounds || viewport.zoom !== 1 || viewport.panX !== 0 || viewport.panY !== 0) {
+                    zoomToFit(true);
+                }
+            });
+            window.addEventListener('afterprint', () => {
+                if (prePrintViewport) {
+                    viewport = prePrintViewport;
+                    prePrintViewport = null;
+                    applyViewportTransform();
+                }
+            });
+        }
+
+        function renderBranchesEditor() {
+            const wrap = document.getElementById('branchesEditor');
+            if (!wrap) return;
+            wrap.innerHTML = '';
+            branches.forEach((b, idx) => {
+                const div = document.createElement('div');
+                const isSelectedBranch = selectedNodeId === `branch_${idx}`;
+                div.className = `node-editor-card${isSelectedBranch ? ' is-selected' : ''}`;
+                const symOverride = b.symbol || 'auto';
+                const subsHtml = (b.children || []).map((c, cIdx) => `
+                    <div style="display:flex; gap:4px; margin-top:4px; align-items:center; flex-wrap:wrap;">
+                        <input type="text" value="${esc(c.name)}" placeholder="نام پوتا/پوتی/نواسا" oninput="updateSub(${idx}, ${cIdx}, 'name', this.value)" style="flex:1; min-width:85px; padding:3px 6px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px;">
+                        <input type="text" value="${esc(c.relation)}" placeholder="رشتہ" oninput="updateSub(${idx}, ${cIdx}, 'relation', this.value)" style="width:62px; padding:3px 6px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px;">
+                        <label style="font-size:11px; display:inline-flex; align-items:center; gap:2px; cursor:pointer;">
+                            <input type="checkbox" ${c.deceased || c.alive === false ? 'checked' : ''} onchange="updateSub(${idx}, ${cIdx}, 'deceased', this.checked)"> فوت
+                        </label>
+                        <label style="font-size:11px; display:inline-flex; align-items:center; gap:2px; cursor:pointer;">
+                            <input type="checkbox" ${c.redName ? 'checked' : ''} onchange="updateSub(${idx}, ${cIdx}, 'redName', this.checked)"> سرخ
+                        </label>
+                        <label style="font-size:11px; display:inline-flex; align-items:center; gap:2px; cursor:pointer;">
+                            <input type="checkbox" ${c.issueless ? 'checked' : ''} onchange="updateSub(${idx}, ${cIdx}, 'issueless', this.checked)"> لاولد
+                        </label>
+                        <button type="button" onclick="removeSub(${idx}, ${cIdx})" style="background:#fee2e2; color:#b91c1c; border:none; border-radius:5px; padding:3px 7px; cursor:pointer; font-weight:bold;">✕</button>
+                    </div>
+                `).join('');
+
+                const symKind = inferSymbolKind(b.relation, b.symbol);
+                const isDaughterSide = symKind === 'daughter' || symKind === 'woman';
+                const spLabel = isDaughterSide
+                    ? 'فوت شدہ بیٹی کا خاوند (شجرہ میں شامل — کوئی حصہ نہیں):'
+                    : 'فوت شدہ بیٹے کی بیوی (شجرہ میں شامل — کوئی حصہ نہیں):';
+                const spPlaceholder = isDaughterSide ? 'نام خاوند (داماد)' : 'نام بیوی (بہو)';
+                const spStatus = b.spouseStatus || 'alive';
+                const preSpouseHtml = !b.alive ? `
+                    <div style="margin-bottom:6px; padding-bottom:6px; border-bottom:1px dashed #fcd34d;">
+                        <div style="font-size:11px; font-weight:bold; color:#7c2d12; margin-bottom:3px;">${spLabel}</div>
+                        <div style="display:flex; gap:4px; align-items:center;">
+                            <input type="text" value="${esc(b.spouseName || '')}" placeholder="${spPlaceholder}" oninput="updateBranch(${idx}, 'spouseName', this.value)" style="flex:1; min-width:85px; padding:3px 6px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px;">
+                            <select onchange="updateBranch(${idx}, 'spouseStatus', this.value)" style="padding:3px 5px; border:1px solid #cbd5e1; border-radius:6px; font-size:11.5px; background:#fff;">
+                                <option value="alive" ${spStatus === 'alive' ? 'selected' : ''}>زندہ</option>
+                                <option value="deceased" ${spStatus === 'deceased' ? 'selected' : ''}>پہلے فوت شدہ</option>
+                                <option value="issueless" ${spStatus === 'issueless' ? 'selected' : ''}>لاولد ◈</option>
+                            </select>
+                        </div>
+                    </div>
+                ` : '';
+
+                div.innerHTML = `
+                    <div style="display:flex; gap:5px; align-items:center; margin-bottom:5px;">
+                        <input type="text" value="${esc(b.name)}" placeholder="نام وارث" oninput="updateBranch(${idx}, 'name', this.value)" style="flex:1; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px; font-weight:bold;">
+                        <input type="text" value="${esc(b.relation)}" placeholder="رشتہ (پسر/دختر)" oninput="updateBranch(${idx}, 'relation', this.value)" style="width:88px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px;">
+                        <button type="button" onclick="removeBranch(${idx})" style="background:#fee2e2; color:#b91c1c; border:none; border-radius:6px; padding:4px 8px; cursor:pointer; font-weight:bold;">✕</button>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:11.5px; margin-bottom:4px;">
+                        <select onchange="updateBranch(${idx}, 'symbol', this.value)" style="padding:2px 5px; border:1px solid #cbd5e1; border-radius:5px; font-size:11.5px; background:#fff;">
+                            <option value="auto" ${symOverride === 'auto' ? 'selected' : ''}>علامت: خودکار</option>
+                            <option value="son" ${symOverride === 'son' ? 'selected' : ''}>بیٹا (□)</option>
+                            <option value="daughter" ${symOverride === 'daughter' ? 'selected' : ''}>دختر (△)</option>
+                            <option value="woman" ${symOverride === 'woman' ? 'selected' : ''}>عورت (🍃)</option>
+                            <option value="khunsa" ${symOverride === 'khunsa' ? 'selected' : ''}>خنثیٰ مشکل (⌂)</option>
+                        </select>
+                        <label style="display:inline-flex; align-items:center; gap:3px; cursor:pointer; color:#b91c1c; font-weight:bold;">
+                            <input type="checkbox" ${b.redName ? 'checked' : ''} onchange="updateBranch(${idx}, 'redName', this.checked)"> سرخ نام
+                        </label>
+                        <label style="display:inline-flex; align-items:center; gap:3px; cursor:pointer;">
+                            <input type="checkbox" ${b.issueless ? 'checked' : ''} onchange="updateBranch(${idx}, 'issueless', this.checked)"> لاولد ◈
+                        </label>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+                        <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; color:#991b1b;">
+                            <input type="checkbox" ${!b.alive ? 'checked' : ''} onchange="updateBranch(${idx}, 'alive', !this.checked)"> پہلے فوت شدہ (اولاد دکھائیں)
+                        </label>
+                        ${!b.alive ? `<button type="button" onclick="addSub(${idx})" style="background:#0f172a; color:#fcd34d; border:none; border-radius:5px; padding:2px 8px; font-size:11.5px; cursor:pointer;">+ اولاد شامل</button>` : ''}
+                    </div>
+                    ${!b.alive ? `<div class="sub-children-box">${preSpouseHtml}${subsHtml}</div>` : ''}
+                `;
+                wrap.appendChild(div);
+            });
+        }
+
+        function updateBranch(idx, key, val) {
+            branches[idx][key] = val;
+            if (key === 'alive' || (key === 'symbol' && !branches[idx].alive)) renderBranchesEditor();
+            renderTree();
+        }
+        function addBranch() {
+            branches.push({ name: '', relation: 'پسر', alive: true, symbol: 'auto', redName: false, issueless: false, spouseName: '', spouseStatus: 'alive', children: [] });
+            renderBranchesEditor();
+            renderTree();
+        }
+        function removeBranch(idx) {
+            if (branches.length === 1) { branches[0].name = ''; branches[0].children = []; }
+            else branches.splice(idx, 1);
+            delete nodePositions[`branch_${idx}`];
+            renderBranchesEditor();
+            renderTree();
+        }
+        function addSub(idx) {
+            branches[idx].children = branches[idx].children || [];
+            branches[idx].children.push({ name: '', relation: 'پوتا', deceased: false, redName: false, issueless: false });
+            renderBranchesEditor();
+            renderTree();
+        }
+        function updateSub(bIdx, cIdx, key, val) {
+            branches[bIdx].children[cIdx][key] = val;
+            if (key === 'deceased') branches[bIdx].children[cIdx].alive = !val;
+            renderTree();
+        }
+        function removeSub(bIdx, cIdx) {
+            branches[bIdx].children.splice(cIdx, 1);
+            renderBranchesEditor();
+            renderTree();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    deceased: document.getElementById('tr_deceased').value,
+                    father: document.getElementById('tr_father').value,
+                    mother: document.getElementById('tr_mother').value,
+                    moza: document.getElementById('tr_moza').value,
+                    dod: document.getElementById('tr_dod').value,
+                    spouse: document.getElementById('tr_spouse').value,
+                    showParents: document.getElementById('tr_showParents')?.checked ?? true,
+                    fatherAlive: !!document.getElementById('tr_fatherAlive')?.checked,
+                    motherAlive: !!document.getElementById('tr_motherAlive')?.checked,
+                    deceasedFemale: !!document.getElementById('tr_deceasedFemale')?.checked,
+                    deceasedRed: !!document.getElementById('tr_deceasedRed')?.checked,
+                    deceasedIssueless: !!document.getElementById('tr_deceasedIssueless')?.checked,
+                    showLegend: document.getElementById('tr_showLegend')?.checked ?? true,
+                    positions: nodePositions,
+                    branches
+                }));
+            } catch (e) {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const d = JSON.parse(raw);
+                if (d.deceased !== undefined) document.getElementById('tr_deceased').value = d.deceased;
+                if (d.father !== undefined) document.getElementById('tr_father').value = d.father;
+                if (d.mother !== undefined) document.getElementById('tr_mother').value = d.mother;
+                else if (d.parents) document.getElementById('tr_mother').value = d.parents;
+                if (d.moza !== undefined) document.getElementById('tr_moza').value = d.moza;
+                if (d.dod !== undefined) document.getElementById('tr_dod').value = d.dod;
+                if (d.spouse !== undefined) document.getElementById('tr_spouse').value = d.spouse;
+                if (typeof d.showParents === 'boolean') document.getElementById('tr_showParents').checked = d.showParents;
+                if (typeof d.fatherAlive === 'boolean') document.getElementById('tr_fatherAlive').checked = d.fatherAlive;
+                if (typeof d.motherAlive === 'boolean') document.getElementById('tr_motherAlive').checked = d.motherAlive;
+                if (typeof d.deceasedFemale === 'boolean') document.getElementById('tr_deceasedFemale').checked = d.deceasedFemale;
+                if (typeof d.deceasedRed === 'boolean') document.getElementById('tr_deceasedRed').checked = d.deceasedRed;
+                if (typeof d.deceasedIssueless === 'boolean') document.getElementById('tr_deceasedIssueless').checked = d.deceasedIssueless;
+                if (typeof d.showLegend === 'boolean') document.getElementById('tr_showLegend').checked = d.showLegend;
+                if (d.positions && typeof d.positions === 'object') nodePositions = d.positions;
+                if (Array.isArray(d.branches) && d.branches.length > 0) branches = d.branches;
+            } catch (e) {}
+        }
+
+        function renderTree() {
+            saveState();
+            const moza = (document.getElementById('tr_moza').value || '').trim();
+            const dod = (document.getElementById('tr_dod').value || '').trim();
+            const showLegend = document.getElementById('tr_showLegend')?.checked ?? true;
+
+            const subParts = [];
+            if (moza) subParts.push(`موضع / مقام: ${moza}`);
+            if (dod) subParts.push(`تاریخِ وفات: ${dod}`);
+            document.getElementById('treeSubtitle').textContent = subParts.join('   ·   ') || 'مکمل خاندانی شجرہ نسب برائے تصدیق ورثاء';
+
+            const graph = buildTreeGraph();
+            currentNodesMap = graph.map;
+            currentEdges = graph.edges;
+
+            const svg = document.getElementById('shajraSvgCanvas');
+            const nodesLayer = document.getElementById('nodesLayer');
+            if (svg && nodesLayer) {
+                svg.setAttribute('viewBox', `0 0 ${graph.canvasW} ${graph.canvasH}`);
+                nodesLayer.innerHTML = '';
+
+                graph.nodes.forEach(node => {
+                    const g = svgEl('g', {
+                        class: `shajra-node-group${selectedNodeId === node.id ? ' is-selected' : ''}`,
+                        'data-node-id': node.id,
+                        transform: `translate(${node.x}, ${node.y})`
+                    });
+                    drawShapeIntoGroup(g, node);
+                    nodesLayer.appendChild(g);
+                });
+
+                updateConnections();
+            }
+
+            updateQuickBar();
+
+            const legendSlot = document.getElementById('symbolsLegendSlot');
+            if (legendSlot) {
+                legendSlot.innerHTML = showLegend ? `
+                    <div class="symbols-legend-bar">
+                        <span style="font-weight:bold;">علامات (Symbols):</span>
+                        <span class="symbols-legend-item">${getShajraSymbolSvg('woman', true)} عورت / بیوہ</span>
+                        <span class="symbols-legend-item">${getShajraSymbolSvg('son', true)} بیٹا / مرد</span>
+                        <span class="symbols-legend-item">${getShajraSymbolSvg('daughter', true)} دختر</span>
+                        <span class="symbols-legend-item">${getShajraSymbolSvg('khunsa', true)} خنثیٰ مشکل</span>
+                        <span class="symbols-legend-item">${getShajraSymbolSvg('issueless', true)} لاولد</span>
+                        <span class="symbols-legend-item"><span class="deceased-legend-swatch"></span> پہلے فوت شدہ</span>
+                        <span class="symbols-legend-item"><span class="shajra-red-name">زندہ / پہلے فوت شدہ</span> = حیثیتِ وارث</span>
+                        <span class="symbols-legend-item"><span class="shajra-red-name">سرخ نام</span> = جس کا باپ دادا زندہ ہے</span>
+                    </div>
+                ` : '';
+            }
+            applyViewportTransform();
+        }
+
+        function parseActiveCaseJson(key) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function normalizeDmyDateStr(val) {
+            const s = String(val || '').trim();
+            if (!s) return '';
+            const mIso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+            if (mIso) {
+                return `${mIso[3].padStart(2, '0')}-${mIso[2].padStart(2, '0')}-${mIso[1]}`;
+            }
+            return s;
+        }
+
+        function resolveHeirStatus(item) {
+            const flag = String(item?.shajraFlag || '').trim();
+            const rawRel = String(item?.relation || '').trim();
+            const rawName = String(item?.name || '').trim();
+            const combined = `${rawName} ${rawRel}`;
+            const explicitDead =
+                flag === 'deceased' ||
+                flag === 'deceased_issueless' ||
+                item?.deceased === true ||
+                item?.alive === false ||
+                item?.status === 'deceased' ||
+                item?.status === 'فوت شدہ' ||
+                /(فوت\s*شدہ|مرحوم|مرحومہ|متوفی|متوفیہ)/.test(combined);
+            const cleanName = rawName.replace(/\s*\((?:فوت\s*شدہ|زندہ|مرحومہ|مرحوم)\)\s*/g, '').trim();
+            const cleanRel = rawRel.replace(/\s*\((?:فوت\s*شدہ|زندہ|مرحومہ|مرحوم)\)\s*/g, '').trim() || 'پسر';
+            return {
+                name: cleanName,
+                relation: cleanRel,
+                isDead: explicitDead,
+                isRed: flag === 'red' || !!item?.redName,
+                isIssueless: flag === 'issueless' || flag === 'deceased_issueless' || !!item?.issueless
+            };
+        }
+
+        function collectActiveInheritanceCase() {
+            const candidates = [];
+
+            const unified = parseActiveCaseJson('saved_wirasat_unified_form_data');
+            if (unified && (String(unified.deceasedName || '').trim() || (Array.isArray(unified.heirsData) && unified.heirsData.some(h => String(h?.name || '').trim())))) {
+                candidates.push({ sourceLabel: 'وراثت فائل', priority: 4, updatedAt: Number(unified.updatedAt || 0), data: unified, kind: 'wirasat' });
+            }
+
+            const appSnap = parseActiveCaseJson('autofill_source_wirasat_app');
+            if (appSnap && (String(appSnap.deceasedName || appSnap.deceasedFullName || '').trim() || (Array.isArray(appSnap.heirsData) && appSnap.heirsData.some(h => String(h?.name || '').trim())))) {
+                candidates.push({ sourceLabel: 'وراثت درخواست / فعال کیس', priority: 3, updatedAt: Number(appSnap.updatedAt || 0), data: appSnap, kind: 'wirasat' });
+            }
+
+            const affSnap = parseActiveCaseJson('autofill_source_wirasat_affidavit');
+            if (affSnap && (String(affSnap.deceasedFullName || affSnap.deceasedName || '').trim() || (Array.isArray(affSnap.heirsData) && affSnap.heirsData.some(h => String(h?.name || '').trim())))) {
+                candidates.push({ sourceLabel: 'وراثت بیانِ حلفی', priority: 2, updatedAt: Number(affSnap.updatedAt || 0), data: affSnap, kind: 'wirasat' });
+            }
+
+            const calc = parseActiveCaseJson('saved_wirasat_calc_v1');
+            if (calc && (String(calc.deceased || '').trim() || (Array.isArray(calc.heirs) && calc.heirs.some(h => String(h?.name || '').trim())))) {
+                candidates.push({
+                    sourceLabel: 'وراثت حصہ کیلکولیٹر',
+                    priority: 2,
+                    updatedAt: Number(calc.updatedAt || 0),
+                    kind: 'calc',
+                    data: {
+                        deceasedName: calc.deceased || '',
+                        deceasedFatherName: calc.deceasedFather || '',
+                        deathDate: calc.deathDate || '',
+                        moza: calc.moza || '',
+                        isFemale: calc.gender === 'female',
+                        heirsData: Array.isArray(calc.heirs) ? calc.heirs.map(h => ({
+                            name: h.name || '',
+                            relation: h.relation || 'پسر',
+                            shajraFlag: h.shajraFlag || 'normal',
+                            alive: h.alive !== false && !h.deceased,
+                            deceased: !!h.deceased
+                        })) : []
+                    }
+                });
+            }
+
+            const succ = parseActiveCaseJson('saved_succession_file_v1');
+            if (succ && (String(succ.deceasedName || '').trim() || (Array.isArray(succ.heirsList) && succ.heirsList.some(h => String(h?.name || '').trim())))) {
+                candidates.push({
+                    sourceLabel: 'جانشینی سرٹیفکیٹ کیس',
+                    priority: 1,
+                    updatedAt: Number(succ.updatedAt || 0),
+                    kind: 'succession',
+                    data: {
+                        deceasedName: succ.deceasedName || '',
+                        deceasedFatherName: succ.deceasedFather || '',
+                        deathDate: succ.deathDate || '',
+                        moza: succ.lastAddr || succ.city || '',
+                        heirsData: Array.isArray(succ.heirsList) ? succ.heirsList.map(h => ({
+                            name: h.name || '',
+                            relation: h.relation || 'پسر',
+                            shajraFlag: h.shajraFlag || 'normal',
+                            alive: h.alive !== false && !h.deceased,
+                            deceased: !!h.deceased
+                        })) : []
+                    }
+                });
+            }
+
+            if (candidates.length === 0) return null;
+            candidates.sort((a, b) => (b.updatedAt - a.updatedAt) || (b.priority - a.priority));
+            return candidates[0];
+        }
+
+        function smartAutofillFromActiveCase() {
+            try {
+                const picked = collectActiveInheritanceCase();
+                if (!picked) {
+                    showToast('فعال وراثت، کیلکولیٹر یا جانشینی کیس میں کوئی ڈیٹا محفوظ نہیں ملا');
+                    return false;
+                }
+                const src = picked.data;
+                nodePositions = {};
+                selectedNodeId = null;
+
+                const dName = String(src.deceasedName || src.deceasedFullName || '').trim();
+                const dMoza = String(src.moza || '').trim();
+                const dDod = normalizeDmyDateStr(src.deathDate);
+                if (dName) document.getElementById('tr_deceased').value = dName;
+                if (dMoza) document.getElementById('tr_moza').value = dMoza;
+                if (dDod) {
+                    const dodEl = document.getElementById('tr_dod');
+                    dodEl.value = dDod;
+                    if (typeof dodEl._mrhSyncCal === 'function') dodEl._mrhSyncCal();
+                }
+
+                if (typeof src.isFemale === 'boolean') {
+                    document.getElementById('tr_deceasedFemale').checked = src.isFemale;
+                } else if (src.deceasedRelation) {
+                    const isF = ['والدہ', 'زوجہ', 'دختر', 'ہمشیرہ', 'دادی', 'نانی', 'پھوپھو', 'خالہ'].includes(src.deceasedRelation);
+                    document.getElementById('tr_deceasedFemale').checked = isF;
+                }
+
+                const rawList = Array.isArray(src.heirsData) ? src.heirsData : [];
+                const namedList = rawList.filter(h => String(h?.name || '').trim() !== '');
+                const effectiveList = namedList.length > 0 ? namedList : rawList;
+
+                const fatherHeir = effectiveList.find(h => String(h?.relation || '').trim() === 'والد');
+                const motherHeir = effectiveList.find(h => String(h?.relation || '').trim() === 'والدہ');
+                const fatherSt = fatherHeir ? resolveHeirStatus(fatherHeir) : null;
+                const motherSt = motherHeir ? resolveHeirStatus(motherHeir) : null;
+
+                const fatherNameVal = String(src.aliveFatherName || fatherSt?.name || src.deceasedFatherName || '').trim();
+                const motherNameVal = String(src.aliveMotherName || motherSt?.name || '').trim();
+                if (fatherNameVal) document.getElementById('tr_father').value = fatherNameVal;
+                if (motherNameVal) document.getElementById('tr_mother').value = motherNameVal;
+
+                const ps = String(src.parentsStatus || '');
+                let fatherAlive = false;
+                let motherAlive = false;
+                if (ps === 'father_alive' || ps === 'mother_deceased' || ps === 'both_alive' || ps === 'alive') {
+                    fatherAlive = true;
+                } else if (fatherSt) {
+                    fatherAlive = !fatherSt.isDead;
+                }
+                if (ps === 'mother_alive' || ps === 'father_deceased' || ps === 'both_alive' || ps === 'alive') {
+                    motherAlive = true;
+                } else if (motherSt) {
+                    motherAlive = !motherSt.isDead;
+                }
+
+                document.getElementById('tr_fatherAlive').checked = fatherAlive;
+                document.getElementById('tr_motherAlive').checked = motherAlive;
+                document.getElementById('tr_deceasedRed').checked = fatherAlive;
+                document.getElementById('tr_showParents').checked =
+                    ps !== 'none' || !!(fatherNameVal || motherNameVal || fatherHeir || motherHeir);
+
+                if (typeof src.chkShajraDeceasedIssueless === 'boolean') {
+                    document.getElementById('tr_deceasedIssueless').checked = src.chkShajraDeceasedIssueless;
+                }
+
+                const spouses = effectiveList.filter(h => /(بیوہ|شوہر|زوجہ)/.test(String(h?.relation || '')));
+                const others = effectiveList.filter(h => {
+                    const rel = String(h?.relation || '').trim();
+                    return !/(بیوہ|شوہر|زوجہ)/.test(rel) && rel !== 'والد' && rel !== 'والدہ';
+                });
+
+                document.getElementById('tr_spouse').value = spouses.length
+                    ? spouses.map(sp => {
+                        const st = resolveHeirStatus(sp);
+                        return st.isDead ? `${st.name} (${st.relation} - پہلے فوت شدہ)` : `${st.name} (${st.relation})`;
+                    }).join('، ')
+                    : '';
+
+                let aliveCount = (fatherAlive ? 1 : 0) + (motherAlive ? 1 : 0);
+                let deadCount = 1 + (!fatherAlive && document.getElementById('tr_showParents').checked ? 1 : 0) + (!motherAlive && document.getElementById('tr_showParents').checked ? 1 : 0);
+
+                spouses.forEach(sp => {
+                    if (resolveHeirStatus(sp).isDead) deadCount++;
+                    else aliveCount++;
+                });
+
+                if (others.length > 0) {
+                    branches = others.map(o => {
+                        const st = resolveHeirStatus(o);
+                        if (st.isDead) deadCount++;
+                        else aliveCount++;
+
+                        const spName = String(o.spouseName || '').trim();
+                        const spStatus = o.spouseStatus || 'alive';
+                        if (st.isDead && spName) {
+                            if (spStatus === 'deceased') deadCount++;
+                            else aliveCount++;
+                        }
+
+                        const subChildren = Array.isArray(o.children) ? o.children.map(c => {
+                            const cst = resolveHeirStatus(c);
+                            if (cst.isDead) deadCount++;
+                            else aliveCount++;
+                            return {
+                                name: cst.name,
+                                relation: cst.relation || 'اولاد',
+                                deceased: cst.isDead,
+                                alive: !cst.isDead,
+                                redName: cst.isRed,
+                                issueless: cst.isIssueless
+                            };
+                        }) : [];
+
+                        return {
+                            name: st.name,
+                            relation: st.relation || 'پسر',
+                            alive: !st.isDead,
+                            symbol: 'auto',
+                            redName: st.isRed,
+                            issueless: st.isIssueless,
+                            spouseName: spName,
+                            spouseStatus: spStatus,
+                            children: subChildren
+                        };
+                    });
+                } else {
+                    branches = [{ name: '', relation: 'پسر', alive: true, symbol: 'auto', redName: false, issueless: false, spouseName: '', spouseStatus: 'alive', children: [] }];
+                }
+
+                renderBranchesEditor();
+                renderTree();
+                const b = getTreeBounds();
+                const { canvasW, canvasH } = getCanvasDimensions();
+                if (b.minX < 4 || b.maxX > canvasW - 4 || b.minY < 4 || b.maxY > canvasH - 4) {
+                    zoomToFit(true);
+                } else {
+                    resetViewport();
+                }
+                const totalHeirNodes = (others.length || 0) + spouses.length + (document.getElementById('tr_showParents').checked ? 2 : 0) + 1;
+                showToast(`✨ سمارٹ آٹو فل (${picked.sourceLabel}): ${totalHeirNodes} ارکان (${aliveCount} زندہ، ${deadCount} پہلے فوت شدہ) شجرہ میں درج ہو گئے!`);
+                return true;
+            } catch (e) {
+                showToast('سمارٹ آٹو فل میں دشواری آئی');
+                return false;
+            }
+        }
+
+        function importFromWirasat() {
+            return smartAutofillFromActiveCase();
+        }
+
+        function resetTree() {
+            localStorage.removeItem(STORAGE_KEY);
+            nodePositions = {};
+            selectedNodeId = null;
+            togglePanMode(false);
+            resetViewport();
+            document.getElementById('tr_deceased').value = 'محمد اسلم (مرحوم)';
+            document.getElementById('tr_father').value = 'اللہ بخش';
+            document.getElementById('tr_mother').value = 'زینب بی بی';
+            document.getElementById('tr_moza').value = 'موضع حضرو، ضلع اٹک';
+            const dodEl = document.getElementById('tr_dod');
+            dodEl.value = '';
+            if (typeof dodEl._mrhSyncCal === 'function') dodEl._mrhSyncCal();
+            document.getElementById('tr_spouse').value = 'عائشہ بی بی';
+            document.getElementById('tr_showParents').checked = true;
+            document.getElementById('tr_fatherAlive').checked = false;
+            document.getElementById('tr_motherAlive').checked = false;
+            document.getElementById('tr_deceasedFemale').checked = false;
+            document.getElementById('tr_deceasedRed').checked = false;
+            document.getElementById('tr_deceasedIssueless').checked = false;
+            document.getElementById('tr_showLegend').checked = true;
+            branches = [
+                { name: 'احمد علی', relation: 'پسر', alive: true, symbol: 'auto', redName: false, issueless: false, children: [] },
+                { name: 'عمران خان', relation: 'پسر', alive: false, symbol: 'auto', redName: false, issueless: false, children: [
+                    { name: 'بلال احمد', relation: 'پوتا', alive: true, redName: false, issueless: false },
+                    { name: 'سارہ بی بی', relation: 'پوتی', alive: true, redName: false, issueless: false }
+                ]},
+                { name: 'فاطمہ بی بی', relation: 'دختر', alive: true, symbol: 'auto', redName: false, issueless: false, children: [] }
+            ];
+            if (window.mrhFillAllDatesWithToday) {
+                window.mrhFillAllDatesWithToday(document, { silent: true });
+            }
+            renderBranchesEditor();
+            renderTree();
+            showToast('🔄 نمونہ شجرہ نسب بحال ہو گیا');
+        }
+
+        window.__mrhOnNewCase = function () {
+            resetTree();
+        };
+
+        window.onload = function () {
+            const hasSavedState = !!localStorage.getItem(STORAGE_KEY);
+            loadState();
+            const isAutoImporting = localStorage.getItem('shajra_auto_import') === '1';
+            if (isAutoImporting) {
+                localStorage.removeItem('shajra_auto_import');
+                importFromWirasat();
+            }
+            if (!hasSavedState && !isAutoImporting && window.mrhFillAllDatesWithToday) {
+                window.mrhFillAllDatesWithToday(document, { onlyIfEmpty: true, silent: true });
+            }
+            bindCanvasDragEvents();
+            renderBranchesEditor();
+            renderTree();
+            renderCompanyFooter();
+            window.addEventListener('storage', e => { if (e.key && e.key.startsWith('hub_')) renderCompanyFooter(); });
+            window.addEventListener('message', e => {
+                if (!e.data) return;
+                if (e.data.action === 'SYNC_COMPANY_CONTACT') renderCompanyFooter();
+                if (e.data.action === 'SAVE_TEXT') {
+                    saveState();
+                    showToast('💾 شجرہ نسب محفوظ ہو گیا!');
+                }
+                if (e.data.action === 'PRINT') window.print();
+                if (e.data.action === 'FILL_CLIENT_PROFILE' && e.data.client) {
+                    const c = e.data.client;
+                    if (c.fullName && document.getElementById('tr_deceased')) document.getElementById('tr_deceased').value = c.fullName;
+                    if (c.moza && document.getElementById('tr_moza')) document.getElementById('tr_moza').value = c.moza;
+                    renderTree();
+                    saveState();
+                    showToast('✔ کلائنٹ کا ڈیٹا شجرہ نسب میں شامل ہو گیا!');
+                }
+            });
+        };
+    </script>
+<script src="assets/smart-urdu.js"></script>
+</body>
+</html>

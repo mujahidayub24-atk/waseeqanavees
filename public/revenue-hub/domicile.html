@@ -1,0 +1,3446 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ڈومیسائل فائل جنریٹر - مکمل ۷ صفحات (Domicile File)</title>
+    <link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --amber: #f59e0b;
+            --bg-main: #f1f5f9;
+            --border-color: #cbd5e1;
+            --danger: #ef4444;
+            --p3-stamp-top: 5.0in;
+            --p3-stamp-bottom: 0.25in;
+            --p3-stamp-right: 0.4in;
+            --p3-stamp-left: 0.4in;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100vh;
+            overflow: hidden;
+            background-color: var(--bg-main);
+            color: #0f172a;
+            font-family: 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif;
+            direction: rtl;
+        }
+
+        .en-font, .en-font * {
+            font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+        }
+
+        .ur-font, .ur-font * {
+            font-family: 'Jameel Noori Nastaleeq', serif !important;
+        }
+
+        .app-shell {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding: 8px 10px;
+            gap: 8px;
+        }
+
+        /* Header Bar */
+        .app-header {
+            background: linear-gradient(135deg, #022c22 0%, #065f46 100%);
+            color: #ffffff;
+            padding: 7px 14px;
+            border-radius: 10px;
+            border-bottom: 2px solid #f59e0b;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            flex-shrink: 0;
+            gap: 6px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .app-header h1 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fbbf24;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+            padding-top: 5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .header-btn-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .header-setup-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background: rgba(2, 44, 34, 0.55);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            border-radius: 7px;
+            padding: 2px 7px;
+            flex-shrink: 0;
+        }
+
+        .header-setup-label {
+            color: #fde68a;
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .paper-select,
+        .margin-select {
+            width: auto !important;
+            min-width: 94px;
+            max-width: 118px;
+            height: 26px;
+            padding: 1px 6px !important;
+            border-radius: 5px;
+            border: 1px solid #475569;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 11.5px !important;
+            font-weight: 700;
+            cursor: pointer;
+            flex: 0 0 auto;
+        }
+
+        .h-btn {
+            border: none;
+            border-radius: 7px;
+            padding: 5px 11px;
+            font-size: 12.5px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+            font-family: 'Jameel Noori Nastaleeq', 'Segoe UI', sans-serif;
+        }
+        .h-btn-print { background: #10b981; color: #ffffff; }
+        .h-btn-print:hover { background: #059669; }
+        .h-btn-save { background: #2563eb; color: #ffffff; }
+        .h-btn-save:hover { background: #1d4ed8; }
+        .h-btn-history { background: #0f766e; color: #ffffff; }
+        .h-btn-history:hover { background: #115e59; }
+        .h-btn-reset { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+        .h-btn-reset:hover { background: #fee2e2; }
+        .count-pill {
+            background: #ffffff;
+            color: #0f766e;
+            border-radius: 999px;
+            padding: 0 6px;
+            font-size: 10.5px;
+            font-weight: 800;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Main 2-column Workspace */
+        .workspace {
+            display: grid;
+            grid-template-columns: 410px 1fr;
+            gap: 10px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        @media (max-width: 1080px) {
+            html, body {
+                height: auto;
+                overflow: auto;
+            }
+            .app-shell {
+                height: auto;
+            }
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Left Unified Form Panel */
+        .form-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 10px 12px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .form-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 6px;
+        }
+
+        .form-card-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 10px;
+            background: #f8fafc;
+        }
+
+        .section-heading {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f766e;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 3px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 8px;
+        }
+
+        .col-span-2 {
+            grid-column: span 2;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 2px;
+        }
+
+        .req-star {
+            color: #ef4444;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 12.5px;
+            background: #ffffff;
+            color: #0f172a;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus, .form-select:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+        }
+
+        /* Pink invalid/blank state for required fields */
+        input.invalid-field, select.invalid-field, textarea.invalid-field {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+        input.invalid-field::placeholder, textarea.invalid-field::placeholder {
+            color: #f87171 !important;
+        }
+
+        .ltr-input {
+            direction: ltr;
+            text-align: left;
+            font-family: Arial, 'Segoe UI', sans-serif !important;
+            font-weight: 600;
+        }
+
+        .dom-date-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .dom-date-group .form-input {
+            padding-right: 32px !important;
+        }
+
+        .dom-cal-btn {
+            position: absolute;
+            right: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f766e;
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            cursor: pointer;
+            font-size: 12px;
+            overflow: hidden;
+            z-index: 3;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .dom-cal-btn:hover {
+            background: #0f766e;
+            color: #ffffff;
+            border-color: #0f766e;
+        }
+
+        .dom-cal-btn input[type="date"] {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            margin: 0;
+            padding: 0;
+            border: none;
+        }
+
+        /* Page Selector Chips */
+        .page-toggles-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+        }
+
+        .page-toggle-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 3px 7px;
+            min-height: 30px;
+            font-size: 11.5px;
+            font-weight: 700;
+            line-height: 1.3 !important;
+            cursor: pointer;
+            color: #1e293b;
+        }
+        .page-toggle-item input {
+            accent-color: #0f766e;
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+        .stamp-margins-box {
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px dashed #cbd5e1;
+            font-size: 11.5px;
+            color: #334155;
+        }
+        .stamp-margins-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            margin-bottom: 5px;
+            font-size: 11.5px;
+            color: #0f172a;
+        }
+        .stamp-margins-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 7px;
+        }
+        .stamp-margin-tab {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 2px 6px;
+            min-height: 29px;
+            line-height: 1.3 !important;
+            transition: border-color 0.15s ease;
+        }
+        .stamp-margin-tab:focus-within {
+            border-color: #0f766e;
+            box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
+        }
+        .stamp-margin-tab label {
+            margin: 0;
+            font-size: 11px;
+            font-weight: 700;
+            color: #334155;
+            white-space: nowrap;
+            line-height: 1.25 !important;
+        }
+        .stamp-margin-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            direction: ltr;
+        }
+        .stamp-margin-tab input[type="number"] {
+            width: 52px;
+            padding: 2px 3px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            background: #f8fafc;
+            color: #0f172a;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            direction: ltr;
+            font-family: Arial, 'Segoe UI', sans-serif !important;
+            font-variant-numeric: tabular-nums;
+            outline: none;
+        }
+        .stamp-margin-tab input[type="number"]:focus {
+            border-color: #0f766e;
+            background: #ffffff;
+        }
+        .stamp-margin-unit {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #64748b;
+            font-family: Arial, 'Segoe UI', sans-serif !important;
+        }
+
+        /* Right Preview Area */
+        .preview-panel {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background: #e2e8f0;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            overflow: hidden;
+        }
+
+        .preview-toolbar {
+            background: #ffffff;
+            border-bottom: 1px solid #cbd5e1;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .jump-pills {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+            align-items: stretch;
+            gap: 4px;
+            flex: 1;
+        }
+
+        .jump-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            border-radius: 6px;
+            padding: 2px 7px;
+            min-height: 28px;
+            font-size: 11.5px;
+            font-weight: 700;
+            line-height: 1.3 !important;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .jump-pill:hover, .jump-pill.active-pill {
+            background: #f59e0b;
+            border-color: #d97706;
+            color: #0f172a;
+        }
+
+        .edit-hint-bar {
+            background: #fef3c7;
+            border-bottom: 1px solid #f59e0b;
+            color: #92400e;
+            padding: 4px 10px;
+            font-size: 11.5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .preview-scroll {
+            flex: 1;
+            overflow: auto;
+            padding: 14px;
+            display: block;
+            text-align: center;
+        }
+
+        #preview {
+            display: block;
+            width: 210mm;
+            margin: 0 auto;
+            padding: 10px;
+            border-radius: 8px;
+            outline: 2px dashed #f59e0b;
+            background-color: #fffdf5;
+            cursor: text;
+            zoom: 0.78;
+            box-sizing: content-box;
+        }
+
+        /* Individual A4 Legal Page */
+        .domicile-page {
+            width: 210mm;
+            height: 296mm;
+            min-height: 296mm;
+            max-height: 296mm;
+            background: #ffffff;
+            color: #000000;
+            padding: 8mm;
+            margin: 0 auto 18px auto;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+            position: relative;
+            display: block;
+            box-sizing: border-box;
+            overflow: hidden;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .domicile-page:last-child {
+            margin-bottom: 0;
+        }
+
+        .domicile-page.page-excluded {
+            opacity: 0.35;
+            filter: grayscale(0.75);
+        }
+
+        .page-quick-actions {
+            position: absolute;
+            top: 3px;
+            left: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 6;
+            direction: rtl;
+        }
+        .page-badge-tag {
+            background: #0f172a;
+            color: #fbbf24;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 1px 9px;
+            border-radius: 5px;
+            border: 1px solid #f59e0b;
+        }
+        .single-print-btn {
+            background: #0f766e;
+            color: #ffffff;
+            border: 1px solid #0d9488;
+            border-radius: 5px;
+            padding: 1px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'Jameel Noori Nastaleeq', 'Segoe UI', sans-serif;
+        }
+        .single-print-btn:hover {
+            background: #115e59;
+        }
+
+        /* Double Border Frame matching PDF */
+        .legal-outer-frame {
+            width: 100%;
+            height: 280mm;
+            min-height: 280mm;
+            max-height: 280mm;
+            border: 2.2px solid #000000;
+            padding: 3px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .legal-inner-frame {
+            width: 100%;
+            height: 100%;
+            flex: 1;
+            border: 1px solid #000000;
+            padding: 7mm 10mm 11mm 10mm;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* English Legal Pages Typography (Pages 1, 2, 3, 6) */
+        .ltr-page {
+            direction: ltr;
+            text-align: left;
+            font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+            color: #000000;
+        }
+        .ltr-page * {
+            font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+        }
+        /* Keep Urdu exceptions inside LTR page if needed */
+        .ltr-page .urdu-embed, .ltr-page .urdu-embed * {
+            font-family: 'Jameel Noori Nastaleeq', serif !important;
+            direction: rtl;
+        }
+
+        /* Urdu Legal Pages Typography (Pages 4, 5, 7) */
+        .rtl-page {
+            direction: rtl;
+            text-align: right;
+            font-family: 'Jameel Noori Nastaleeq', serif !important;
+            color: #000000;
+        }
+        .rtl-page .en-inline {
+            font-family: Arial, 'Helvetica Neue', sans-serif !important;
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        .u-val {
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            padding: 0 5px;
+        }
+
+        .blank-line {
+            display: inline-block;
+            border-bottom: 1.4px solid #000000;
+            min-width: 90px;
+            height: 15px;
+            vertical-align: baseline;
+            margin: 0 3px;
+        }
+
+        .missing-val {
+            color: #b91c1c;
+            background: #fef2f2;
+            padding: 0 4px;
+            border-bottom: 1.5px solid #ef4444;
+            font-weight: 700;
+        }
+
+        /* Page 1 Specific Styles (Full-height balanced layout, no empty bottom gap) */
+        #domicile-page-1 .legal-inner-frame,
+        #domicile-page-1b .legal-inner-frame,
+        #domicile-page-2 .legal-inner-frame {
+            padding: 6mm 9.5mm 4mm 9.5mm;
+        }
+        .p1-flow, .p2-flow {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-bottom: 4px;
+        }
+        .p1-header-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 4px;
+        }
+        .p1-titles {
+            flex: 1;
+            text-align: center;
+            padding-left: 88px;
+        }
+        .p1-body {
+            font-size: 14px;
+            line-height: 1.76;
+            text-align: justify;
+        }
+        .p1-particulars-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2px;
+            font-size: 14px;
+        }
+        .p1-particulars-table td {
+            padding: 6px 2px;
+            vertical-align: bottom;
+        }
+
+        /* Page 2 Specific Styles (Full-height balanced layout + visible Footer on screen & print) */
+        .p2-body {
+            font-size: 13.3px;
+            line-height: 1.58;
+            text-align: justify;
+        }
+        .p2-part-row {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            font-size: 13.2px;
+            line-height: 1.56;
+            margin-bottom: 3.5px;
+        }
+        .p2-photo-box {
+            width: 32mm;
+            height: 37mm;
+            border: 1.4px solid #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12.5px;
+            color: #1e293b;
+            flex-shrink: 0;
+        }
+
+        /* Page 3 Specific Styles */
+        #domicile-page-3 .legal-inner-frame {
+            padding: 0 var(--p3-stamp-right, 0.4in) var(--p3-stamp-bottom, 0.25in) var(--p3-stamp-left, 0.4in);
+        }
+        .p3-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding-top: var(--p3-stamp-top, 5.0in);
+        }
+        .p3-list {
+            margin: 14px 0 16px 44px;
+            font-size: 14.2px;
+            line-height: 1.76;
+        }
+        .p3-list li {
+            margin-bottom: 4.5px;
+            padding-left: 8px;
+        }
+
+        /* Page 4 Specific Styles */
+        .p4-body {
+            font-size: 18px;
+            line-height: 1.96;
+        }
+
+        /* Page 5 Specific Styles */
+        .p5-body {
+            font-size: 18.8px;
+            line-height: 2.02;
+        }
+        .p5-flow {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-bottom: 6px;
+        }
+        .p5-section {
+            display: flex;
+            flex-direction: column;
+        }
+        .p5-tehsildar {
+            font-size: 19.5px;
+            font-weight: 700;
+            line-height: 1.5;
+            padding-left: 15px;
+        }
+
+        /* Page 6 Vote List */
+        .p6-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+        .p6-label {
+            min-width: 175px;
+            font-weight: 400;
+        }
+
+        /* Page 7 House Map */
+        .p7-body {
+            font-size: 18px;
+            line-height: 1.92;
+        }
+        .map-diagram-wrap {
+            margin: 12px auto 10px auto;
+            width: 154mm;
+            direction: ltr;
+        }
+
+        /* Company Contact Footer (Pages 1, 2, 4, 5, 6, 7 — Excluded from Page 3 Affidavit) */
+        .company-footer {
+            margin-top: auto;
+            padding-top: 4px;
+            border-top: 1px solid #475569;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            color: #1e293b;
+            flex-shrink: 0;
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            text-align: left;
+        }
+        .company-footer > div { direction: ltr; unicode-bidi: isolate; text-align: left; }
+        .company-footer strong, .company-footer .cf-brand, .company-footer .cf-address { unicode-bidi: isolate; }
+        .company-footer-ltr {
+            direction: ltr;
+            font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+            font-size: 9.5px;
+            line-height: 1.3;
+        }
+        .company-footer-rtl {
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            text-align: left;
+            font-family: 'Jameel Noori Nastaleeq', serif !important;
+            font-size: 12px;
+            line-height: 1.35;
+        }
+        .company-footer .cf-brand {
+            font-weight: 800;
+            color: #000000;
+        }
+        .company-footer .cf-sep {
+            margin: 0 5px;
+            color: #64748b;
+        }
+        .company-footer .cf-contact {
+            font-weight: 700;
+            white-space: nowrap;
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+            font-size: 9.5px;
+        }
+        .company-footer.cf-screen-hidden {
+            display: none;
+        }
+
+        /* Print Configuration: Full Multi-Page 7-Sheet Print */
+
+        @media print {
+            .no-print, .page-badge-tag, .page-quick-actions {
+                display: none !important;
+            }
+            html, body {
+                width: 210mm !important;
+                height: auto !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                zoom: 100% !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .app-shell, .workspace, .preview-panel, .preview-scroll {
+                display: block !important;
+                width: 100% !important;
+                height: auto !important;
+                overflow: visible !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: #ffffff !important;
+                border: none !important;
+                text-align: left !important;
+            }
+            #preview {
+                display: block !important;
+                width: 210mm !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                outline: none !important;
+                background: #ffffff !important;
+                zoom: 1 !important;
+            }
+            .domicile-page {
+                width: 210mm !important;
+                height: auto !important;
+                min-height: auto !important;
+                max-height: auto !important;
+                padding: 8mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                overflow: hidden !important;
+            }
+            .domicile-page.page-excluded {
+                display: none !important;
+            }
+            .domicile-page.last-printable-page {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+            body.printing-single-page .domicile-page {
+                display: none !important;
+            }
+            body.printing-single-page .domicile-page.single-print-target {
+                display: block !important;
+                opacity: 1 !important;
+                filter: none !important;
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+            .missing-val {
+                background: transparent !important;
+                color: #000000 !important;
+                border-bottom: 1.4px solid #000000 !important;
+            }
+            /* Always pin & show Company Contact (number & address) at bottom of printed pages (except Affidavit) */
+            .domicile-page:not(#domicile-page-3) .legal-inner-frame {
+                position: relative !important;
+                padding-bottom: 11mm !important;
+            }
+            #domicile-page-3 .legal-inner-frame {
+                padding: 0 var(--p3-stamp-right, 0.4in) var(--p3-stamp-bottom, 0.25in) var(--p3-stamp-left, 0.4in) !important;
+            }
+            #domicile-page-3 .p3-wrap {
+                padding-top: var(--p3-stamp-top, 5.0in) !important;
+            }
+            #domicile-page-4 .legal-inner-frame {
+                padding-bottom: 11.5mm !important;
+            }
+            .company-footer,
+            .company-footer.cf-screen-hidden {
+                display: flex !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                position: absolute !important;
+                bottom: 3mm !important;
+                left: 9mm !important;
+                right: 9mm !important;
+                width: auto !important;
+                margin: 0 !important;
+                padding: 3px 0 0 0 !important;
+                border-top: 1px solid #000000 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                z-index: 25 !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .company-footer * {
+                visibility: visible !important;
+                opacity: 1 !important;
+                color: #000000 !important;
+            }
+            .company-footer .cf-brand,
+            .company-footer .cf-address,
+            .company-footer .cf-contact {
+                display: inline-block !important;
+                visibility: visible !important;
+            }
+        }
+
+        /* Modals & Toast */
+        .ui-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.62);
+            z-index: 900;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .ui-modal-backdrop.open {
+            display: flex;
+        }
+        .ui-modal-card {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+            width: 100%;
+            max-width: 640px;
+            max-height: 86vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .ui-modal-header {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #f59e0b;
+        }
+        .ui-modal-body {
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ui-modal-footer {
+            padding: 10px 14px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        .ui-toast {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            background: #0f172a;
+            color: #ffffff;
+            border-right: 4px solid #10b981;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+        .ui-toast.show {
+            display: flex;
+        }
+        .record-row {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 8px 10px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .record-row:hover {
+            border-color: #0f766e;
+            background: #f0fdfa;
+        }
+    </style>
+    <style id="dynamic-print-style">@page { size: A4 portrait; margin: 0; }</style>
+  <style id="mae-jameel-local-font">@font-face{font-family:'Jameel Noori Nastaleeq';src:local('Jameel Noori Nastaleeq'),url('/fonts/Jameel-Noori-Nastaleeq.ttf') format('truetype');font-weight:400 700;font-style:normal;font-display:swap;}html,body{font-variant-numeric:lining-nums tabular-nums;}</style>
+</head>
+<body>
+<div class="app-shell">
+    <!-- Top Header -->
+    <div class="app-header no-print">
+        <div class="header-brand">
+            <h1>
+                <i class="fa-solid fa-passport text-amber-400"></i>
+                <span>ڈومیسائل فائل جنریٹر — ایک فارم سے مکمل ۷ صفحات تیار کریں</span>
+            </h1>
+        </div>
+        <div class="header-actions">
+            <div class="header-setup-group">
+                <label class="header-setup-label" for="paperSizeSelect">پیپر:</label>
+                <select id="paperSizeSelect" class="paper-select" onchange="changeDomicilePaperSize()">
+                    <option value="A4" selected>A4 سائز</option>
+                    <option value="legal">Legal (اسٹامپ)</option>
+                </select>
+                <label class="header-setup-label" for="headerMarginSelect">مارجن:</label>
+                <select id="headerMarginSelect" class="margin-select" onchange="applyHeaderMarginPreset()">
+                    <option value="default" selected>معیاری (5.0")</option>
+                    <option value="compact">کم مارجن (3.5")</option>
+                    <option value="estamp4">اسٹامپ 4.0"</option>
+                    <option value="estamp45">اسٹامپ 4.5"</option>
+                    <option value="plain">سادہ صفحہ (0.5")</option>
+                    <option value="custom">کسٹم</option>
+                </select>
+            </div>
+            <div class="header-btn-row">
+                <button type="button" class="h-btn h-btn-history" onclick="openCustomerHistoryModal()" title="محفوظ کسٹمر ریکارڈ دیکھیں یا سرچ کریں">
+                    <i class="fa-solid fa-clock-rotate-left"></i> کسٹمر ریکارڈ <span id="historyCountBadge" class="count-pill">0</span>
+                </button>
+                <button type="button" class="h-btn h-btn-save" id="save-domicile-btn" onclick="saveCustomerAndEdits()">
+                    <i class="fa-solid fa-floppy-disk"></i> محفوظ کریں
+                </button>
+                <button type="button" class="h-btn h-btn-reset" onclick="resetDomicileForm(false)">
+                    <i class="fa-solid fa-eraser"></i> نیا / ری سیٹ
+                </button>
+                <button type="button" class="h-btn h-btn-print" onclick="printDomicileFile()">
+                    <i class="fa-solid fa-print"></i> مکمل فائل پرنٹ کریں
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Split Workspace -->
+    <div class="workspace">
+        <!-- LEFT PANEL: SINGLE UNIFIED FORM -->
+        <form id="domicileUnifiedForm" class="form-card no-print" autocomplete="off" onsubmit="event.preventDefault(); printDomicileFile();">
+            <div class="form-card-header">
+                <div class="form-card-title">
+                    <i class="fa-solid fa-pen-to-square text-amber-600"></i>
+                    <span>سائل کے کوائف (ایک بار پُر کریں)</span>
+                </div>
+                <span style="font-size: 11px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 2px 7px; border-radius: 6px; font-weight: bold;">
+                    گلابی خانے لازمی ہیں
+                </span>
+            </div>
+
+            <!-- Section 1: Applicant Identity -->
+            <div class="section-box">
+                <div class="section-heading">
+                    <i class="fa-solid fa-user-check"></i> ۱۔ سائل اور شناخت کی تفصیل
+                </div>
+                <div class="grid-2">
+                    <div class="col-span-2">
+                        <label class="field-label">نام درخواست دہندہ (Full Name): <span class="req-star">*</span></label>
+                        <input type="text" id="fullName" class="form-input ltr-input invalid-field" placeholder="e.g. SOHANA BIBI">
+                    </div>
+
+                    <div>
+                        <label class="field-label">رشتہ (Relation):</label>
+                        <select id="relation" class="form-select ltr-input">
+                            <option value="S/O">S/O (ولد)</option>
+                            <option value="D/O" selected>D/O (دختر)</option>
+                            <option value="W/O">W/O (زوجہ)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="field-label">تاریخِ پیدائش (DOB → عمر):</label>
+                        <div class="dom-date-group">
+                            <input type="text" id="dobInput" data-mrh-cal-wired="1" class="form-input ltr-input" placeholder="DD-MM-YYYY" maxlength="10" inputmode="numeric" oninput="formatDomicileDateInput(this, 'dobPicker', true)" onchange="formatDomicileDateInput(this, 'dobPicker', true)">
+                            <span class="dom-cal-btn no-print" title="کیلنڈر سے تاریخِ پیدائش منتخب کریں یا خود DD-MM-YYYY لکھیں" onclick="openDomicileCalendar('dobPicker')">
+                                <i class="fa-regular fa-calendar-days"></i>
+                                <input type="date" id="dobPicker" class="mrh-cal-native no-print" tabindex="-1" aria-label="تاریخ پیدائش کیلنڈر" oninput="pickDomicileDate(this, 'dobInput', true)" onchange="pickDomicileDate(this, 'dobInput', true)">
+                            </span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="field-label">عمر (Age Years):</label>
+                        <input type="text" id="age" class="form-input ltr-input" placeholder="e.g. 22">
+                    </div>
+
+                    <div>
+                        <label class="field-label">شناختی کارڈ / ب فارم نمبر (CNIC): <span class="req-star">*</span></label>
+                        <input type="text" id="cnic" class="form-input ltr-input invalid-field" maxlength="15" placeholder="37101-6385035-6" oninput="formatCnic(this)">
+                    </div>
+
+                    <div class="col-span-2">
+                        <label class="field-label">والد / شوہر کا نام (Father / Husband Name): <span class="req-star">*</span></label>
+                        <input type="text" id="fatherName" class="form-input ltr-input invalid-field" placeholder="e.g. MUHAMMAD FAZAL ELLAHI">
+                    </div>
+
+                    <div>
+                        <label class="field-label">دادا کا نام (Grandfather's Name — نقشہ و کم عمر حلف نامہ):</label>
+                        <input type="text" id="grandfatherName" class="form-input ltr-input" placeholder="e.g. GHULAM MUHAMMAD">
+                    </div>
+
+                    <div>
+                        <label class="field-label">والد کا شناختی کارڈ نمبر (Father CNIC):</label>
+                        <input type="text" id="fatherCnic" class="form-input ltr-input" maxlength="15" placeholder="37101-XXXXXXX-X" oninput="formatCnic(this)">
+                    </div>
+
+                    <div class="col-span-2" style="background:#f0fdfa; border:1px solid #99f6e4; border-radius:7px; padding:6px 8px;">
+                        <label class="field-label" style="color:#0f766e; display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                            <span><i class="fa-solid fa-scale-balanced"></i> حلف نامہ کی ترتیب (Affidavit Setting — عمر 18 سال سے کم):</span>
+                            <span id="minorAffidavitBadge" style="font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:999px; background:#e2e8f0; color:#334155;">خودکار چیک</span>
+                        </label>
+                        <select id="affidavitMode" class="form-select" style="font-size:12px; font-weight:700;" onchange="onAffidavitModeChange()">
+                            <option value="auto" selected>خودکار: عمر 18 سال سے کم ہو تو حلف نامہ والد کی طرف سے</option>
+                            <option value="father">ہمیشہ والد کی طرف سے حلف نامہ (کم عمر / Minor)</option>
+                            <option value="self">ہمیشہ سائل کی طرف سے حلف نامہ (Self)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="field-label">تاریخ اجرا CNIC (Issue Date):</label>
+                        <div class="dom-date-group">
+                            <input type="text" id="cnicIssueDate" data-mrh-cal-wired="1" class="form-input ltr-input" placeholder="DD-MM-YYYY" maxlength="10" inputmode="numeric" oninput="formatDomicileDateInput(this, 'cnicIssueDatePicker', false)" onchange="formatDomicileDateInput(this, 'cnicIssueDatePicker', false)">
+                            <span class="dom-cal-btn no-print" title="کیلنڈر سے تاریخ اجراء منتخب کریں یا خود DD-MM-YYYY لکھیں" onclick="openDomicileCalendar('cnicIssueDatePicker')">
+                                <i class="fa-regular fa-calendar-days"></i>
+                                <input type="date" id="cnicIssueDatePicker" class="mrh-cal-native no-print" tabindex="-1" aria-label="تاریخ اجراء شناختی کارڈ کیلنڈر" oninput="pickDomicileDate(this, 'cnicIssueDate', false)" onchange="pickDomicileDate(this, 'cnicIssueDate', false)">
+                            </span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="field-label">موبائل نمبر (Contact No - صفحہ ۴ و ۷):</label>
+                        <input type="text" id="contactNo" class="form-input ltr-input" placeholder="03XX-XXXXXXX" maxlength="16" inputmode="tel" oninput="formatDomicilePhone(this)" onchange="formatDomicilePhone(this)">
+                    </div>
+
+                    <div class="col-span-2" style="margin-top:2px; padding-top:6px; border-top:1px dashed #cbd5e1;">
+                        <label class="field-label">سائل کی تصویر (صفحہ ۲ Form P-1 کے لیے اختیاری):</label>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <input type="file" id="photoUploadInput" accept="image/*" class="form-input" style="padding:3px 6px; font-size:11px; flex:1;" onchange="handlePhotoUpload(event)">
+                            <img id="formPhotoThumb" src="" alt="" style="display:none; width:30px; height:36px; object-fit:cover; border:1px solid #94a3b8; border-radius:4px;">
+                            <button type="button" id="removePhotoBtn" onclick="removeUploadedPhoto()" style="display:none; background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; border-radius:6px; padding:4px 8px; font-size:11px; font-weight:700; cursor:pointer;">ہٹائیں</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Address & Tehsil / District -->
+            <div class="section-box">
+                <div class="section-heading">
+                    <i class="fa-solid fa-location-dot"></i> ۲۔ پتہ اور ڈومیسائل تفصیلات
+                </div>
+                <div class="grid-2">
+                    <div class="col-span-2">
+                        <label class="field-label">فوری موضع پری سیٹ (Quick Mauza Auto-Fill — تحصیل حضرو):</label>
+                        <select id="mauzaPreset" class="form-select" onchange="applyMauzaPreset(this.value)">
+                            <option value="">-- موضع منتخب کریں (خودکار پتہ کے لیے) --</option>
+                            <option value="حضرو|HAZRO|KHAS">حضرو خاص (Hazro Khas)</option>
+                            <option value="حمید|HAMEED|KHAS">حمید (Hameed)</option>
+                            <option value="شمس آباد|SHAMSABAD|SHAMSABAD">شمس آباد (Shamsabad)</option>
+                            <option value="ملا منصور|MULLAH MANSOOR|KHAS">ملا منصور (Mullah Mansoor)</option>
+                            <option value="گونڈل|GONDAL|GONDAL">گونڈل (Gondal)</option>
+                            <option value="ملک مالا|MALIK MALA|MALIK MALA">ملک مالا (Malik Mala)</option>
+                            <option value="برہان|BURHAN|BURHAN">برہان (Burhan)</option>
+                            <option value="شینکہ|SHINKA|SHINKA">شینکہ (Shinka)</option>
+                            <option value="حاجی شاہ|HAJI SHAH|KHAS">حاجی شاہ (Haji Shah)</option>
+                            <option value="ملاں|MULLAN|KHAS">ملاں (Mullan)</option>
+                            <option value="کامرہ کلاں|KAMRA KALAN|KAMRA">کامرہ کلاں (Kamra Kalan)</option>
+                            <option value="فورملی|FORMULI|FORMULI">فورملی (Formuli)</option>
+                            <option value="ہارون|HAROON|HAROON">ہارون (Haroon)</option>
+                            <option value="لکڑی|LAKRI|KHAS">لکڑی (Lakri)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-span-2">
+                        <label class="field-label">مکمل پتہ (Address): <span class="req-star">*</span></label>
+                        <input type="text" id="address" class="form-input ltr-input invalid-field" placeholder="e.g. MOH MAGHRABI, VILL HAMEED P/O KHAS TEHSIL HAZRO DISTRICT ATTOCK">
+                    </div>
+
+                    <div>
+                        <label class="field-label">موضع / گاؤں (اردو رپورٹ صفحہ ۵ و ۷):</label>
+                        <input type="text" id="mauzaUrdu" class="form-input" placeholder="مثلاً: حمید / حضرو">
+                    </div>
+
+                    <div>
+                        <label class="field-label">مدت رہائش / آمد (Arrival):</label>
+                        <input type="text" id="arrivalDuration" class="form-input ltr-input" placeholder="SINCE BIRTH" value="SINCE BIRTH">
+                    </div>
+
+                    <div>
+                        <label class="field-label">تحصیل (Tehsil - English):</label>
+                        <input type="text" id="tehsilEn" class="form-input ltr-input" value="HAZRO">
+                    </div>
+
+                    <div>
+                        <label class="field-label">ضلع (District - English):</label>
+                        <input type="text" id="districtEn" class="form-input ltr-input" value="ATTOCK">
+                    </div>
+
+                    <div>
+                        <label class="field-label">تحصیل (اردو صفحات):</label>
+                        <input type="text" id="tehsilUr" class="form-input" value="حضرو">
+                    </div>
+
+                    <div>
+                        <label class="field-label">ضلع (اردو صفحات):</label>
+                        <input type="text" id="districtUr" class="form-input" value="اٹک">
+                    </div>
+
+                    <div>
+                        <label class="field-label">صوبہ (Province):</label>
+                        <input type="text" id="provinceEn" class="form-input ltr-input" value="PUNJAB">
+                    </div>
+
+                    <div>
+                        <label class="field-label">سابقہ رہائش (Formerly Resident):</label>
+                        <input type="text" id="formerResident" class="form-input ltr-input" value="XXX">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Personal & Family Particulars -->
+            <div class="section-box">
+                <div class="section-heading">
+                    <i class="fa-solid fa-id-card-clip"></i> ۳۔ ذاتی، ازدواجی اور پیشہ ورانہ کوائف
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label">ازدواجی حیثیت (Marital Status):</label>
+                        <select id="maritalStatus" class="form-select ltr-input" onchange="toggleSpouseField()">
+                            <option value="UNMARRIED" selected>UNMARRIED (غیر شادی شدہ)</option>
+                            <option value="MARRIED">MARRIED (شادی شدہ)</option>
+                            <option value="WIDOW">WIDOW (بیوہ)</option>
+                            <option value="WIDOWER">WIDOWER (رنڈوا)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="field-label">پیشہ (Trade & Occupation):</label>
+                        <input type="text" id="occupation" class="form-input ltr-input" placeholder="e.g. Student" value="Student">
+                    </div>
+
+                    <div id="spouseFieldWrap" class="col-span-2" style="display: none;">
+                        <label class="field-label">شریک حیات کا نام (Name of Wife / Husband):</label>
+                        <input type="text" id="spouseName" class="form-input ltr-input" placeholder="Spouse Name">
+                    </div>
+
+                    <div>
+                        <label class="field-label">شناختی علامت (Mark of ID):</label>
+                        <input type="text" id="idMark" class="form-input ltr-input" value="Nil">
+                    </div>
+
+                    <div>
+                        <label class="field-label">بچے و عمر (Children & Ages):</label>
+                        <input type="text" id="childrenInfo" class="form-input ltr-input" placeholder="e.g. XXX or Ali (5 yrs)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Vote List & Challan Details -->
+            <div class="section-box">
+                <div class="section-heading" style="justify-content: space-between;">
+                    <span><i class="fa-solid fa-check-to-slot"></i> ۴۔ ووٹر لسٹ، تاریخ اور بنک چالان</span>
+                    <button type="button" onclick="applyTodayDateToFile()" style="background:#0f766e; color:#ffffff; border:none; border-radius:5px; padding:2px 8px; font-size:11px; font-weight:700; cursor:pointer;">
+                        <i class="fa-regular fa-calendar-check"></i> آج کی تاریخ لگائیں
+                    </button>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label">سیریل نمبر (Serial No):</label>
+                        <input type="text" id="voteSerial" class="form-input ltr-input" placeholder="e.g. 179">
+                    </div>
+                    <div>
+                        <label class="field-label">فیملی نمبر (Family No):</label>
+                        <input type="text" id="voteFamily" class="form-input ltr-input" placeholder="e.g. 88">
+                    </div>
+                    <div>
+                        <label class="field-label">بلاک کوڈ (Block Code):</label>
+                        <input type="text" id="voteBlock" class="form-input ltr-input" placeholder="e.g. 109020309">
+                    </div>
+                    <div>
+                        <label class="field-label">بنک چالان تاریخ (Challan Date):</label>
+                        <div class="dom-date-group">
+                            <input type="text" id="challanDate" data-mrh-cal-wired="1" class="form-input ltr-input" placeholder="DD-MM-YYYY" maxlength="10" inputmode="numeric" oninput="formatDomicileDateInput(this, 'challanDatePicker', false)" onchange="formatDomicileDateInput(this, 'challanDatePicker', false)">
+                            <span class="dom-cal-btn no-print" title="کیلنڈر سے چالان تاریخ منتخب کریں" onclick="openDomicileCalendar('challanDatePicker')">
+                                <i class="fa-regular fa-calendar-days"></i>
+                                <input type="date" id="challanDatePicker" class="mrh-cal-native no-print" tabindex="-1" aria-label="چالان تاریخ کیلنڈر" oninput="pickDomicileDate(this, 'challanDate', false)" onchange="pickDomicileDate(this, 'challanDate', false)">
+                            </span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="field-label">فائل / پرنٹ تاریخ (صفحہ ۱، ۲، ۴):</label>
+                        <div class="dom-date-group">
+                            <input type="text" id="fileDate" data-mrh-cal-wired="1" class="form-input ltr-input" placeholder="DD-MM-YYYY" maxlength="10" inputmode="numeric" oninput="formatDomicileDateInput(this, 'fileDatePicker', false)" onchange="formatDomicileDateInput(this, 'fileDatePicker', false)">
+                            <span class="dom-cal-btn no-print" title="کیلنڈر سے فائل تاریخ منتخب کریں" onclick="openDomicileCalendar('fileDatePicker')">
+                                <i class="fa-regular fa-calendar-days"></i>
+                                <input type="date" id="fileDatePicker" class="mrh-cal-native no-print" tabindex="-1" aria-label="فائل تاریخ کیلنڈر" oninput="pickDomicileDate(this, 'fileDate', false)" onchange="pickDomicileDate(this, 'fileDate', false)">
+                            </span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="field-label">بنک برانچ (صفحہ ۴ چالان):</label>
+                        <input type="text" id="bankBranch" class="form-input" value="نیشنل بنک حضرو">
+                    </div>
+                    <div class="col-span-2">
+                        <label class="field-label">پولنگ اسٹیشن (خالی چھوڑیں تو پتہ آ جائے گا):</label>
+                        <input type="text" id="pollingStation" class="form-input ltr-input" placeholder="Defaults to Applicant Address">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Company Contact Footer (All Pages Except Affidavit) -->
+            <div class="section-box" style="border-color: #cbd5e1; background: #f8fafc;">
+                <div class="section-heading" style="justify-content: space-between;">
+                    <span><i class="fa-solid fa-building"></i> ۵۔ کمپنی رابطہ / فوٹر (بغیر حلف نامہ)</span>
+                    <label style="display:flex; align-items:center; gap:4px; font-size:11px; color:#0f172a; cursor:pointer; font-weight:700;">
+                        <input type="checkbox" id="showCompanyFooter" checked style="accent-color:#0f766e; width:13px; height:13px;" onchange="saveCompanyContactToStorage()"> اسکرین پر دکھائیں
+                    </label>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label">کمپنی / آفس کا نام:</label>
+                        <input type="text" id="companyName" class="form-input ltr-input" placeholder="e.g. MUJAHID REVENUE HUB" oninput="saveCompanyContactToStorage()">
+                    </div>
+                    <div>
+                        <label class="field-label">موبائل / واٹس ایپ نمبر:</label>
+                        <input type="text" id="companyPhone" class="form-input ltr-input" placeholder="03XX-XXXXXXX" maxlength="16" inputmode="tel" oninput="formatDomicilePhone(this); saveCompanyContactToStorage();" onchange="formatDomicilePhone(this); saveCompanyContactToStorage();">
+                    </div>
+                    <div class="col-span-2">
+                        <label class="field-label">آفس پتہ / سروس لائن:</label>
+                        <input type="text" id="companyAddress" class="form-input ltr-input" placeholder="e.g. Tehsil Hazro, District Attock" oninput="saveCompanyContactToStorage()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6: Pages Selection, Page 3 Margin & Checklist Receipt -->
+            <div class="section-box">
+                <div class="section-heading">
+                    <i class="fa-solid fa-layer-group"></i> ۶۔ پرنٹ صفحات، اسٹامپ مارجن اور چیک لسٹ
+                </div>
+                <div class="page-toggles-grid">
+                    <label class="page-toggle-item" style="grid-column: span 2;"><input type="checkbox" class="page-chk" data-page="4" checked> ۱۔ کلرک و آفیسر رپورٹ (پہلا صفحہ)</label>
+                    <label class="page-toggle-item"><input type="checkbox" class="page-chk" data-page="1" checked> ۲A۔ فارم P (کاپی ۱)</label>
+                    <label class="page-toggle-item"><input type="checkbox" class="page-chk" data-page="1b" checked> ۲B۔ فارم P (کاپی ۲ / ڈبل)</label>
+                    <label class="page-toggle-item"><input type="checkbox" class="page-chk" data-page="2" checked> ۳۔ فارم P-1 (سرٹیفکیٹ)</label>
+                    <label class="page-toggle-item"><input type="checkbox" class="page-chk" data-page="3" checked> ۴۔ انگلش حلف نامہ</label>
+                    <label class="page-toggle-item"><input type="checkbox" class="page-chk" data-page="5" checked> ۵۔ بیان سائل و تحصیلدار</label>
+                    <label class="page-toggle-item"><input type="checkbox" class="page-chk" data-page="6" checked> ۶۔ سیلف ووٹر لسٹ</label>
+                    <label class="page-toggle-item"><input type="checkbox" class="page-chk" data-page="7" checked> ۷۔ نقشہ تصدیق برائے ڈومیسائل</label>
+                    <label class="page-toggle-item" style="background:#fffbeb; border-color:#fcd34d; color:#92400e;" title="ٹک کریں تو نقشہ مکان والد کے نام پر اور خالی ہو تو سائل کے نام پر پرنٹ ہوگا"><input type="checkbox" id="mapInFatherName" onchange="isUserEdited = false; renderAllDomicilePages();"> نقشہ والد کے نام پر (Add/Remove)</label>
+                    <label class="page-toggle-item" style="grid-column: span 2; background:#f0fdfa; border-color:#99f6e4;"><input type="checkbox" class="page-chk" data-page="8" id="chkPage8" onchange="toggleChecklistPanel()"> ۸۔ فائل کور چیک لسٹ و کسٹمر رسید (اختیاری)</label>
+                </div>
+
+                <!-- Page 3 Stamp Paper 4-Side Margins (Inches) -->
+                <div class="stamp-margins-box">
+                    <div class="stamp-margins-title">
+                        <span>اسٹامپ پیپر مارجنز — صفحہ ۳ (انچ میں):</span>
+                        <span class="ltr-input" style="font-size:10.5px; color:#64748b;">Inches (in)</span>
+                    </div>
+                    <div class="stamp-margins-grid">
+                        <div class="stamp-margin-tab">
+                            <label for="page3MarginRange">اوپر:</label>
+                            <div class="stamp-margin-input-wrap">
+                                <input type="number" id="page3MarginRange" min="0" max="7" step="0.05" value="5.0" oninput="applyPage3Margins()">
+                                <span class="stamp-margin-unit">in</span>
+                            </div>
+                        </div>
+                        <div class="stamp-margin-tab">
+                            <label for="page3MarginBottom">نیچے:</label>
+                            <div class="stamp-margin-input-wrap">
+                                <input type="number" id="page3MarginBottom" min="0" max="5" step="0.05" value="0.25" oninput="applyPage3Margins()">
+                                <span class="stamp-margin-unit">in</span>
+                            </div>
+                        </div>
+                        <div class="stamp-margin-tab">
+                            <label for="page3MarginRight">دائیں:</label>
+                            <div class="stamp-margin-input-wrap">
+                                <input type="number" id="page3MarginRight" min="0" max="4" step="0.05" value="0.4" oninput="applyPage3Margins()">
+                                <span class="stamp-margin-unit">in</span>
+                            </div>
+                        </div>
+                        <div class="stamp-margin-tab">
+                            <label for="page3MarginLeft">بائیں:</label>
+                            <div class="stamp-margin-input-wrap">
+                                <input type="number" id="page3MarginLeft" min="0" max="4" step="0.05" value="0.4" oninput="applyPage3Margins()">
+                                <span class="stamp-margin-unit">in</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Optional Checklist / Token Panel when Page 8 enabled -->
+                <div id="checklistOptionsPanel" style="display:none; margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1;">
+                    <div class="grid-2" style="margin-bottom:6px;">
+                        <div>
+                            <label class="field-label">فائل / ٹوکن نمبر:</label>
+                            <input type="text" id="fileTokenNo" class="form-input ltr-input" placeholder="e.g. DM-2026-01">
+                        </div>
+                        <div>
+                            <label class="field-label">فیس / سروس چارجز (Rs):</label>
+                            <input type="text" id="serviceFee" class="form-input ltr-input" placeholder="e.g. 500">
+                        </div>
+                    </div>
+                    <div class="page-toggles-grid">
+                        <label class="page-toggle-item"><input type="checkbox" id="docCnic" checked> CNIC / ب فارم کاپی</label>
+                        <label class="page-toggle-item"><input type="checkbox" id="docBirth" checked> پیدائش / اسکول سرٹیفکیٹ</label>
+                        <label class="page-toggle-item"><input type="checkbox" id="docChallan" checked> بنک چالان (اصل)</label>
+                        <label class="page-toggle-item"><input type="checkbox" id="docVoter" checked> نقل ووٹر لسٹ</label>
+                        <label class="page-toggle-item"><input type="checkbox" id="docProperty" checked> فرد / پراپرٹی / نقشہ</label>
+                        <label class="page-toggle-item"><input type="checkbox" id="docAffidavit" checked> بیان حلفی (اسٹامپ)</label>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- RIGHT PANEL: 7-PAGE A4 PREVIEW -->
+        <div class="preview-panel">
+            <div class="preview-toolbar no-print">
+                <div class="jump-pills">
+                    <button type="button" class="jump-pill active-pill" onclick="jumpToPage(4, this)">۱۔ آفس رپورٹ</button>
+                    <button type="button" class="jump-pill" onclick="jumpToPage('1', this)">۲A۔ Form P (۱)</button>
+                    <button type="button" class="jump-pill" onclick="jumpToPage('1b', this)">۲B۔ Form P (۲)</button>
+                    <button type="button" class="jump-pill" onclick="jumpToPage(2, this)">۳۔ Form P-1</button>
+                    <button type="button" class="jump-pill" onclick="jumpToPage(3, this)">۴۔ Affidavit</button>
+                    <button type="button" class="jump-pill" onclick="jumpToPage(5, this)">۵۔ بیان / تحصیلدار</button>
+                    <button type="button" class="jump-pill" onclick="jumpToPage(6, this)">۶۔ Vote List</button>
+                    <button type="button" class="jump-pill" onclick="jumpToPage(7, this)">۷۔ نقشہ مکان</button>
+                    <button type="button" class="jump-pill" onclick="jumpToPage(8, this)">۸۔ چیک لسٹ</button>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <div style="display:flex; align-items:center; gap:3px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:2px 4px;">
+                        <span style="font-size:10.5px; font-weight:700; color:#475569;">زوم:</span>
+                        <button type="button" class="jump-pill zoom-pill" onclick="setPreviewZoom(0.68, this)" style="min-height:24px; padding:1px 6px; font-size:10.5px;">68%</button>
+                        <button type="button" class="jump-pill zoom-pill active-pill" onclick="setPreviewZoom(0.78, this)" style="min-height:24px; padding:1px 6px; font-size:10.5px;">78%</button>
+                        <button type="button" class="jump-pill zoom-pill" onclick="setPreviewZoom(1, this)" style="min-height:24px; padding:1px 6px; font-size:10.5px;">100%</button>
+                    </div>
+                    <span id="edit-indicator" style="font-size: 11px; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 2px 8px; border-radius: 999px; font-weight: bold;">
+                        ✏️ فارم P ڈبل سمیت مکمل صفحات تیار
+                    </span>
+                </div>
+            </div>
+
+            <div class="edit-hint-bar no-print">
+                <span>💡 <strong>براہِ راست تبدیلی:</strong> آپ نیچے کسی بھی صفحے پر کلک کر کے متن ایڈٹ کر سکتے ہیں، یا ہر صفحے کے اوپر موجود بٹن سے <strong>صرف وہی ایک صفحہ</strong> پرنٹ کر سکتے ہیں۔</span>
+                <button type="button" onclick="resetDomicileForm(false)" style="background: transparent; border: none; color: #78350f; font-weight: bold; text-decoration: underline; cursor: pointer; font-size: 11.5px;">اصل ری سیٹ</button>
+            </div>
+
+            <div class="preview-scroll" id="previewScroll">
+                <div id="preview" data-editable="true" contenteditable="true" spellcheck="false">
+                    <!-- Rendered dynamically by renderAllDomicilePages() -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Saved Customers History Modal -->
+<div id="recordsModal" class="ui-modal-backdrop no-print" onclick="if(event.target===this) closeCustomerHistoryModal()">
+    <div class="ui-modal-card">
+        <div class="ui-modal-header">
+            <div style="font-size:14.5px; font-weight:800; display:flex; align-items:center; gap:7px; color:#fbbf24;">
+                <i class="fa-solid fa-folder-open"></i> محفوظ ڈومیسائل کسٹمر ریکارڈ
+            </div>
+            <button type="button" onclick="closeCustomerHistoryModal()" style="background:transparent; border:none; color:#cbd5e1; font-size:16px; cursor:pointer;">✕</button>
+        </div>
+        <div class="ui-modal-body">
+            <div style="display:flex; gap:8px; align-items:center;">
+                <input type="text" id="recordSearchInput" class="form-input" placeholder="نام، ولدیت، CNIC یا موضع سے سرچ کریں..." oninput="renderCustomerHistoryList()" style="flex:1;">
+                <button type="button" onclick="saveCustomerRecord(true); renderCustomerHistoryList();" style="background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 11px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;">
+                    <i class="fa-solid fa-plus"></i> موجودہ محفوظ کریں
+                </button>
+            </div>
+            <div id="recordsListContainer" style="display:flex; flex-direction:column; gap:7px; min-height:140px;"></div>
+        </div>
+        <div class="ui-modal-footer">
+            <button type="button" onclick="closeCustomerHistoryModal()" style="background:#e2e8f0; color:#0f172a; border:none; border-radius:6px; padding:5px 14px; font-size:12.5px; font-weight:700; cursor:pointer;">بند کریں</button>
+        </div>
+    </div>
+</div>
+
+<!-- Pre-Print Missing Fields Warning Modal -->
+<div id="prePrintModal" class="ui-modal-backdrop no-print" onclick="if(event.target===this) closePrePrintModal()">
+    <div class="ui-modal-card" style="max-width:460px;">
+        <div class="ui-modal-header">
+            <div style="font-size:14.5px; font-weight:800; display:flex; align-items:center; gap:7px; color:#fbbf24;">
+                <i class="fa-solid fa-triangle-exclamation"></i> پرنٹ سے پہلے کوائف کی جانچ
+            </div>
+            <button type="button" onclick="closePrePrintModal()" style="background:transparent; border:none; color:#cbd5e1; font-size:16px; cursor:pointer;">✕</button>
+        </div>
+        <div class="ui-modal-body">
+            <div style="font-size:13px; color:#334155; font-weight:700;">
+                درج ذیل لازمی یا اہم خانے ابھی نامکمل ہیں (کاغذ ضائع ہونے سے بچانے کے لیے چیک کر لیں):
+            </div>
+            <ul id="prePrintMissingList" style="margin:0; padding-right:18px; color:#b91c1c; font-size:13px; font-weight:700; line-height:1.8;"></ul>
+        </div>
+        <div class="ui-modal-footer">
+            <button type="button" onclick="focusFirstMissingField()" style="background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 14px; font-size:12.5px; font-weight:700; cursor:pointer;">
+                <i class="fa-solid fa-pen"></i> پہلے مکمل کریں
+            </button>
+            <button type="button" onclick="confirmPrintAnyway()" style="background:#f59e0b; color:#0f172a; border:none; border-radius:6px; padding:6px 14px; font-size:12.5px; font-weight:800; cursor:pointer;">
+                <i class="fa-solid fa-print"></i> پھر بھی پرنٹ کریں
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm Reset Modal (Replaces window.confirm) -->
+<div id="confirmResetModal" class="ui-modal-backdrop no-print" onclick="if(event.target===this) closeConfirmResetModal()">
+    <div class="ui-modal-card" style="max-width:410px;">
+        <div class="ui-modal-header">
+            <div style="font-size:14px; font-weight:800; color:#fbbf24;">
+                <i class="fa-solid fa-eraser"></i> نیا فارم / ری سیٹ کی تصدیق
+            </div>
+            <button type="button" onclick="closeConfirmResetModal()" style="background:transparent; border:none; color:#cbd5e1; font-size:16px; cursor:pointer;">✕</button>
+        </div>
+        <div class="ui-modal-body">
+            <div style="font-size:13.5px; color:#0f172a; font-weight:700;">
+                کیا آپ موجودہ سائل کا تمام ڈیٹا خالی کر کے نیا فارم شروع کرنا چاہتے ہیں؟ (محفوظ کسٹمر ریکارڈ محفوظ رہیں گے)
+            </div>
+        </div>
+        <div class="ui-modal-footer">
+            <button type="button" onclick="closeConfirmResetModal()" style="background:#e2e8f0; color:#0f172a; border:none; border-radius:6px; padding:5px 12px; font-size:12.5px; font-weight:700; cursor:pointer;">نہیں، رہنے دیں</button>
+            <button type="button" onclick="closeConfirmResetModal(); resetDomicileForm(true);" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:5px 14px; font-size:12.5px; font-weight:700; cursor:pointer;">جی ہاں، خالی کریں</button>
+        </div>
+    </div>
+</div>
+
+<div id="toastNotice" class="ui-toast no-print"></div>
+
+<script>
+    // Authentic Official Government of Punjab Logo extracted directly from the original PDF
+    const PUNJAB_GOVT_LOGO_HTML = `
+        <img src="/revenue-hub/assets/punjab-govt-logo.png" alt="Government of Punjab" style="width:94px; height:auto; display:block; flex-shrink:0;" />
+    `;
+
+    function setPreviewZoom(scale, btn) {
+        const preview = document.getElementById('preview');
+        if (preview) {
+            preview.style.zoom = String(scale);
+        }
+        document.querySelectorAll('.zoom-pill').forEach(p => p.classList.remove('active-pill'));
+        if (btn) btn.classList.add('active-pill');
+    }
+
+    function formatCnic(input) {
+        let v = input.value.replace(/\D/g, '');
+        if (v.length > 5 && v.length <= 12) {
+            v = v.slice(0, 5) + '-' + v.slice(5);
+        } else if (v.length > 12) {
+            v = v.slice(0, 5) + '-' + v.slice(5, 12) + '-' + v.slice(12, 13);
+        }
+        input.value = v;
+    }
+
+    function formatDomicilePhoneValue(raw) {
+        const rawStr = String(raw || '').trim();
+        if (!rawStr) return '';
+        const hadTrailingSep = /\d[-/\s]$/.test(rawStr);
+        let d = rawStr.replace(/\D/g, '');
+        if (d.startsWith('0092') && d.length >= 5) {
+            d = '0' + d.slice(4);
+        } else if (d.startsWith('92') && d.length >= 3) {
+            d = '0' + d.slice(2);
+        } else if (d.startsWith('3') && d.length >= 10) {
+            d = '0' + d;
+        }
+        d = d.slice(0, 11);
+        if (d.length > 3 && d[0] === '0' && d[1] !== '3') {
+            return d.slice(0, 3) + '-' + d.slice(3);
+        }
+        if (d.length > 4) {
+            return d.slice(0, 4) + '-' + d.slice(4);
+        }
+        if (d.length === 4 && hadTrailingSep) {
+            return d + '-';
+        }
+        if (d.length === 3 && d[0] === '0' && d[1] !== '3' && hadTrailingSep) {
+            return d + '-';
+        }
+        return d;
+    }
+
+    function formatDomicilePhone(input) {
+        if (!input) return;
+        const formatted = formatDomicilePhoneValue(input.value);
+        if (formatted !== input.value) {
+            input.value = formatted;
+        }
+    }
+
+    function formatDomicileDateValue(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '';
+        const iso = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+        if (iso) {
+            return iso[3].padStart(2, '0') + '-' + iso[2].padStart(2, '0') + '-' + iso[1];
+        }
+        if (/[-/]/.test(s)) {
+            const m1 = s.match(/^(\d{1,2})[-/]$/);
+            if (m1) return m1[1].padStart(2, '0') + '-';
+            const m2 = s.match(/^(\d{1,2})[-/](\d{1,2})[-/]$/);
+            if (m2) return m2[1].padStart(2, '0') + '-' + m2[2].padStart(2, '0') + '-';
+            const m3 = s.match(/^(\d{1,2})[-/](\d{1,2})(?:[-/](\d{0,4}))?$/);
+            if (m3) {
+                const dd = m3[1].padStart(2, '0');
+                const mmRaw = m3[2] || '';
+                const yyRaw = m3[3];
+                if (yyRaw !== undefined) {
+                    return dd + '-' + mmRaw.padStart(2, '0') + '-' + yyRaw.slice(0, 4);
+                }
+                return dd + '-' + mmRaw;
+            }
+        }
+        const d = s.replace(/\D/g, '').slice(0, 8);
+        if (d.length > 4) return d.slice(0, 2) + '-' + d.slice(2, 4) + '-' + d.slice(4);
+        if (d.length > 2) return d.slice(0, 2) + '-' + d.slice(2);
+        return d;
+    }
+
+    function dmyStrToIsoStr(val) {
+        const mDmy = String(val || '').trim().match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+        if (!mDmy) return '';
+        const d = parseInt(mDmy[1], 10);
+        const m = parseInt(mDmy[2], 10);
+        const y = parseInt(mDmy[3], 10);
+        if (m < 1 || m > 12 || d < 1 || d > 31 || y < 1900) return '';
+        return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function isoStrToDmyStr(iso) {
+        const mIso = String(iso || '').trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        if (!mIso) return '';
+        return `${mIso[3].padStart(2, '0')}-${mIso[2].padStart(2, '0')}-${mIso[1]}`;
+    }
+
+    function syncDomicilePicker(textId, pickerId) {
+        const textEl = document.getElementById(textId);
+        const pickerEl = document.getElementById(pickerId);
+        if (!textEl || !pickerEl) return;
+        pickerEl.value = dmyStrToIsoStr(textEl.value);
+    }
+
+    function openDomicileCalendar(pickerId) {
+        const picker = document.getElementById(pickerId);
+        if (!picker) return;
+        if (typeof picker.showPicker === 'function') {
+            try { picker.showPicker(); } catch (e) {}
+        }
+    }
+
+    function formatDomicileDateInput(input, pickerId, isDob) {
+        if (!input) return;
+        const formatted = formatDomicileDateValue(input.value);
+        if (formatted !== input.value) {
+            input.value = formatted;
+        }
+        if (pickerId) {
+            const picker = document.getElementById(pickerId);
+            if (picker) picker.value = dmyStrToIsoStr(input.value);
+        }
+        if (isDob) {
+            calculateAgeFromDob();
+        }
+    }
+
+    function pickDomicileDate(picker, textId, isDob) {
+        if (!picker || !picker.value) return;
+        const textEl = document.getElementById(textId);
+        if (!textEl) return;
+        textEl.value = isoStrToDmyStr(picker.value);
+        if (isDob) {
+            calculateAgeFromDob();
+        }
+        isUserEdited = false;
+        renderAllDomicilePages();
+    }
+
+    function toggleSpouseField() {
+        const status = document.getElementById('maritalStatus').value;
+        const wrap = document.getElementById('spouseFieldWrap');
+        if (wrap) {
+            wrap.style.display = status === 'UNMARRIED' ? 'none' : 'block';
+        }
+    }
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function valOrSpan(raw, placeholder = '________________', minWidth = 110) {
+        const trimmed = (raw || '').trim();
+        if (!trimmed) {
+            return `<span class="missing-val" style="display:inline-block; min-width:${minWidth}px; text-align:center;">${placeholder}</span>`;
+        }
+        return `<span class="u-val">${escapeHtml(trimmed)}</span>`;
+    }
+
+    const REQUIRED_FIELDS = ['fullName', 'fatherName', 'cnic', 'address'];
+
+    function updateValidationHighlights() {
+        REQUIRED_FIELDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (!el.value || !el.value.trim()) {
+                el.classList.add('invalid-field');
+            } else {
+                el.classList.remove('invalid-field');
+            }
+        });
+    }
+
+    let uploadedPhotoDataUrl = '';
+    const CUSTOMER_RECORDS_KEY = 'domicile_customer_records_v1';
+    const P3_MARGIN_KEY = 'domicile_p3_margin_in';
+
+    function showToast(msg, isWarn = false) {
+        const toast = document.getElementById('toastNotice');
+        if (!toast) return;
+        toast.style.borderRightColor = isWarn ? '#f59e0b' : '#10b981';
+        toast.innerHTML = `<i class="fa-solid ${isWarn ? 'fa-circle-exclamation' : 'fa-circle-check'}" style="color:${isWarn ? '#fbbf24' : '#34d399'};"></i> <span>${escapeHtml(msg)}</span>`;
+        toast.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function formatTodayDdMmYyyy() {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const yyyy = now.getFullYear();
+        return `${dd}-${mm}-${yyyy}`;
+    }
+
+    function applyTodayDateToFile() {
+        const today = formatTodayDdMmYyyy();
+        const fileDateEl = document.getElementById('fileDate');
+        const challanEl = document.getElementById('challanDate');
+        if (fileDateEl) {
+            fileDateEl.value = today;
+            if (typeof fileDateEl._mrhSyncCal === 'function') fileDateEl._mrhSyncCal();
+        }
+        if (challanEl && !challanEl.value.trim()) {
+            challanEl.value = today;
+            if (typeof challanEl._mrhSyncCal === 'function') challanEl._mrhSyncCal();
+        }
+        isUserEdited = false;
+        renderAllDomicilePages();
+        showToast('تمام صفحات پر آج کی تاریخ (' + today + ') لگا دی گئی!');
+    }
+
+    function calculateAgeFromDob() {
+        const dobEl = document.getElementById('dobInput');
+        const ageEl = document.getElementById('age');
+        if (!dobEl || !dobEl.value || !ageEl) return;
+        const val = dobEl.value.trim();
+        let y, m, d;
+        const mDmy = val.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+        const mIso = val.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        if (mDmy) {
+            d = parseInt(mDmy[1], 10);
+            m = parseInt(mDmy[2], 10);
+            y = parseInt(mDmy[3], 10);
+        } else if (mIso) {
+            y = parseInt(mIso[1], 10);
+            m = parseInt(mIso[2], 10);
+            d = parseInt(mIso[3], 10);
+        } else {
+            return;
+        }
+        if (m < 1 || m > 12 || d < 1 || d > 31 || y < 1900) return;
+        const today = new Date();
+        let years = today.getFullYear() - y;
+        const dm = (today.getMonth() + 1) - m;
+        if (dm < 0 || (dm === 0 && today.getDate() < d)) {
+            years--;
+        }
+        if (years >= 0 && years <= 120) {
+            ageEl.value = String(years);
+            isUserEdited = false;
+            renderAllDomicilePages();
+        }
+    }
+
+    function handlePhotoUpload(evt) {
+        const file = evt && evt.target && evt.target.files ? evt.target.files[0] : null;
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            uploadedPhotoDataUrl = String(e.target.result || '');
+            syncPhotoThumbUi();
+            isUserEdited = false;
+            renderAllDomicilePages();
+            showToast('سائل کی تصویر صفحہ 2 پر شامل کر دی گئی!');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function removeUploadedPhoto() {
+        uploadedPhotoDataUrl = '';
+        const input = document.getElementById('photoUploadInput');
+        if (input) input.value = '';
+        syncPhotoThumbUi();
+        isUserEdited = false;
+        renderAllDomicilePages();
+    }
+
+    function syncPhotoThumbUi() {
+        const thumb = document.getElementById('formPhotoThumb');
+        const rmBtn = document.getElementById('removePhotoBtn');
+        if (thumb && rmBtn) {
+            if (uploadedPhotoDataUrl) {
+                thumb.src = uploadedPhotoDataUrl;
+                thumb.style.display = 'block';
+                rmBtn.style.display = 'inline-block';
+            } else {
+                thumb.src = '';
+                thumb.style.display = 'none';
+                rmBtn.style.display = 'none';
+            }
+        }
+    }
+
+    function applyMauzaPreset(val) {
+        if (!val) return;
+        const parts = val.split('|');
+        const ur = parts[0] || '';
+        const en = parts[1] || '';
+        const po = parts[2] || 'KHAS';
+        const tehsilEn = (document.getElementById('tehsilEn').value || 'HAZRO').trim().toUpperCase();
+        const districtEn = (document.getElementById('districtEn').value || 'ATTOCK').trim().toUpperCase();
+
+        const mauzaEl = document.getElementById('mauzaUrdu');
+        const addrEl = document.getElementById('address');
+        if (mauzaEl && ur) mauzaEl.value = ur;
+        if (addrEl && en) {
+            addrEl.value = `VILLAGE ${en}, P/O ${po} TEHSIL ${tehsilEn} DISTRICT ${districtEn}`;
+        }
+        isUserEdited = false;
+        renderAllDomicilePages();
+    }
+
+    const P3_MARGINS_KEY = 'domicile_p3_margins_v1';
+    const DOMICILE_PAPER_KEY = 'domicile_paper_size_v1';
+    const DOMICILE_MARGIN_PRESETS = {
+        default:  { top: 5.0, bottom: 0.25, right: 0.4, left: 0.4 },
+        compact:  { top: 3.5, bottom: 0.25, right: 0.35, left: 0.35 },
+        estamp4:  { top: 4.0, bottom: 0.3, right: 0.4, left: 0.4 },
+        estamp45: { top: 4.5, bottom: 0.3, right: 0.4, left: 0.4 },
+        plain:    { top: 0.5, bottom: 0.3, right: 0.4, left: 0.4 }
+    };
+
+    function changeDomicilePaperSize(skipSave = false) {
+        const size = document.getElementById('paperSizeSelect')?.value || 'A4';
+        const styleEl = document.getElementById('dynamic-print-style');
+        if (styleEl) styleEl.textContent = `@page { size: ${size} portrait; margin: 0; }`;
+        if (!skipSave) {
+            try { localStorage.setItem(DOMICILE_PAPER_KEY, size); } catch (e) {}
+        }
+    }
+
+    function applyHeaderMarginPreset() {
+        const key = document.getElementById('headerMarginSelect')?.value;
+        const preset = DOMICILE_MARGIN_PRESETS[key];
+        if (!preset) return;
+        const setEl = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
+        setEl('page3MarginRange', preset.top);
+        setEl('page3MarginBottom', preset.bottom);
+        setEl('page3MarginRight', preset.right);
+        setEl('page3MarginLeft', preset.left);
+        applyPage3Margins(false);
+    }
+
+    function syncHeaderMarginPreset(top, bottom, right, left) {
+        const sel = document.getElementById('headerMarginSelect');
+        if (!sel) return;
+        const matchKey = Object.keys(DOMICILE_MARGIN_PRESETS).find(k => {
+            const p = DOMICILE_MARGIN_PRESETS[k];
+            return Math.abs(p.top - top) < 0.01 &&
+                   Math.abs(p.bottom - bottom) < 0.01 &&
+                   Math.abs(p.right - right) < 0.01 &&
+                   Math.abs(p.left - left) < 0.01;
+        });
+        sel.value = matchKey || 'custom';
+    }
+
+    function clampDomicileMarginIn(val, fallback, maxVal) {
+        const num = parseFloat(val);
+        if (isNaN(num)) return fallback;
+        return Math.max(0, Math.min(maxVal, num));
+    }
+
+    function applyPage3Margins(skipSave = false) {
+        const topEl = document.getElementById('page3MarginRange');
+        const bottomEl = document.getElementById('page3MarginBottom');
+        const rightEl = document.getElementById('page3MarginRight');
+        const leftEl = document.getElementById('page3MarginLeft');
+
+        const topVal = clampDomicileMarginIn(topEl?.value, 5.0, 7);
+        const bottomVal = clampDomicileMarginIn(bottomEl?.value, 0.25, 5);
+        const rightVal = clampDomicileMarginIn(rightEl?.value, 0.4, 4);
+        const leftVal = clampDomicileMarginIn(leftEl?.value, 0.4, 4);
+
+        const root = document.documentElement.style;
+        root.setProperty('--p3-stamp-top', `${topVal}in`);
+        root.setProperty('--p3-stamp-bottom', `${bottomVal}in`);
+        root.setProperty('--p3-stamp-right', `${rightVal}in`);
+        root.setProperty('--p3-stamp-left', `${leftVal}in`);
+        syncHeaderMarginPreset(topVal, bottomVal, rightVal, leftVal);
+
+        if (!skipSave) {
+            try {
+                localStorage.setItem(P3_MARGIN_KEY, String(topVal));
+                localStorage.setItem(P3_MARGINS_KEY, JSON.stringify({
+                    top: String(topVal),
+                    bottom: String(bottomVal),
+                    right: String(rightVal),
+                    left: String(leftVal)
+                }));
+            } catch (e) {}
+        }
+    }
+
+    function updatePage3Margin(val) {
+        const topEl = document.getElementById('page3MarginRange');
+        if (topEl && val !== undefined) topEl.value = val;
+        applyPage3Margins();
+    }
+
+    function loadPage3MarginFromStorage() {
+        try {
+            const savedPaper = localStorage.getItem(DOMICILE_PAPER_KEY);
+            if (savedPaper && document.getElementById('paperSizeSelect')) {
+                document.getElementById('paperSizeSelect').value = savedPaper;
+            }
+            changeDomicilePaperSize(true);
+
+            let top = '5.0', bottom = '0.25', right = '0.4', left = '0.4';
+            const rawAll = localStorage.getItem(P3_MARGINS_KEY);
+            if (rawAll) {
+                const parsed = JSON.parse(rawAll);
+                if (parsed.top !== undefined) top = String(parsed.top);
+                if (parsed.bottom !== undefined) bottom = String(parsed.bottom);
+                if (parsed.right !== undefined) right = String(parsed.right);
+                if (parsed.left !== undefined) left = String(parsed.left);
+            } else {
+                const savedTop = localStorage.getItem(P3_MARGIN_KEY);
+                if (savedTop && !isNaN(parseFloat(savedTop))) {
+                    top = String(clampDomicileMarginIn(savedTop, 5.0, 7));
+                }
+            }
+            const setEl = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+            setEl('page3MarginRange', top);
+            setEl('page3MarginBottom', bottom);
+            setEl('page3MarginRight', right);
+            setEl('page3MarginLeft', left);
+            applyPage3Margins(true);
+            return top;
+        } catch (e) {
+            return '5.0';
+        }
+    }
+
+    function toggleChecklistPanel() {
+        const chk = document.getElementById('chkPage8');
+        const panel = document.getElementById('checklistOptionsPanel');
+        if (panel && chk) {
+            panel.style.display = chk.checked ? 'block' : 'none';
+        }
+    }
+
+    function getFormData() {
+        const fullName = (document.getElementById('fullName').value || '').trim();
+        const relation = document.getElementById('relation').value || 'D/O';
+        const age = (document.getElementById('age').value || '').trim();
+        const fatherName = (document.getElementById('fatherName').value || '').trim();
+        const grandfatherName = (document.getElementById('grandfatherName')?.value || '').trim();
+        const fatherCnic = (document.getElementById('fatherCnic')?.value || '').trim();
+        const affidavitMode = document.getElementById('affidavitMode')?.value || 'auto';
+        const mapInFatherName = document.getElementById('mapInFatherName')?.checked ?? false;
+        const cnic = (document.getElementById('cnic').value || '').trim();
+        const cnicIssueDate = (document.getElementById('cnicIssueDate').value || '').trim();
+        const contactNo = (document.getElementById('contactNo').value || '').trim();
+        const address = (document.getElementById('address').value || '').trim();
+        const mauzaUrdu = (document.getElementById('mauzaUrdu').value || '').trim();
+        const arrivalDuration = (document.getElementById('arrivalDuration').value || '').trim() || 'SINCE BIRTH';
+        const tehsilEn = (document.getElementById('tehsilEn').value || '').trim() || 'HAZRO';
+        const districtEn = (document.getElementById('districtEn').value || '').trim() || 'ATTOCK';
+        const tehsilUr = (document.getElementById('tehsilUr').value || '').trim() || 'حضرو';
+        const districtUr = (document.getElementById('districtUr').value || '').trim() || 'اٹک';
+        const provinceEn = (document.getElementById('provinceEn').value || '').trim() || 'PUNJAB';
+        const formerResident = (document.getElementById('formerResident').value || '').trim() || 'XXX';
+        const maritalStatus = document.getElementById('maritalStatus').value || 'UNMARRIED';
+        const occupation = (document.getElementById('occupation').value || '').trim() || 'Student';
+        const spouseName = (document.getElementById('spouseName').value || '').trim();
+        const idMark = (document.getElementById('idMark').value || '').trim() || 'Nil';
+        const childrenInfo = (document.getElementById('childrenInfo').value || '').trim();
+        const voteSerial = (document.getElementById('voteSerial').value || '').trim();
+        const voteFamily = (document.getElementById('voteFamily').value || '').trim();
+        const voteBlock = (document.getElementById('voteBlock').value || '').trim();
+        const challanDate = (document.getElementById('challanDate').value || '').trim();
+        const fileDate = (document.getElementById('fileDate')?.value || '').trim();
+        const pollingStation = (document.getElementById('pollingStation').value || '').trim() || address;
+        const bankBranch = (document.getElementById('bankBranch').value || '').trim() || 'نیشنل بنک حضرو';
+        const fileTokenNo = (document.getElementById('fileTokenNo')?.value || '').trim();
+        const serviceFee = (document.getElementById('serviceFee')?.value || '').trim();
+        const dobValue = (document.getElementById('dobInput')?.value || '').trim();
+
+        const isFemale = relation === 'D/O' || relation === 'W/O';
+        const urduRel = relation === 'S/O' ? 'ولد' : (relation === 'W/O' ? 'زوجہ' : 'دختر');
+        const tehsilTitleCase = tehsilEn.charAt(0).toUpperCase() + tehsilEn.slice(1).toLowerCase();
+
+        const parsedAge = parseFloat(age);
+        const hasValidAge = age !== '' && !isNaN(parsedAge) && parsedAge >= 0;
+        const isUnder18 = hasValidAge && parsedAge < 18;
+        const isMinorAffidavit = affidavitMode === 'father' || (affidavitMode !== 'self' && isUnder18);
+
+        return {
+            fullName, fullNameUpper: fullName.toUpperCase(),
+            relation, urduRel, isFemale,
+            dobValue, age, parsedAge, isUnder18, isMinorAffidavit, affidavitMode, mapInFatherName,
+            fatherName, fatherNameUpper: fatherName.toUpperCase(),
+            grandfatherName, grandfatherNameUpper: grandfatherName.toUpperCase(),
+            fatherCnic,
+            cnic, cnicIssueDate, contactNo,
+            address, addressUpper: address.toUpperCase(),
+            mauzaUrdu, arrivalDuration,
+            tehsilEn: tehsilEn.toUpperCase(), tehsilTitleCase,
+            districtEn: districtEn.toUpperCase(),
+            tehsilUr, districtUr,
+            provinceEn: provinceEn.toUpperCase(),
+            formerResident, maritalStatus, occupation,
+            spouseName, idMark, childrenInfo,
+            voteSerial, voteFamily, voteBlock, challanDate, fileDate,
+            pollingStation, bankBranch, fileTokenNo, serviceFee,
+            docs: {
+                cnic: document.getElementById('docCnic')?.checked ?? true,
+                birth: document.getElementById('docBirth')?.checked ?? true,
+                challan: document.getElementById('docChallan')?.checked ?? true,
+                voter: document.getElementById('docVoter')?.checked ?? true,
+                property: document.getElementById('docProperty')?.checked ?? true,
+                affidavit: document.getElementById('docAffidavit')?.checked ?? true
+            }
+        };
+    }
+
+    function updateMinorAffidavitBadge(d) {
+        const badge = document.getElementById('minorAffidavitBadge');
+        const gfEl = document.getElementById('grandfatherName');
+        if (badge) {
+            if (d.isMinorAffidavit) {
+                badge.textContent = d.isUnder18 ? `والد کی طرف سے (عمر ${d.age} سال)` : 'والد کی طرف سے (منتخب)';
+                badge.style.background = '#fef3c7';
+                badge.style.color = '#92400e';
+                badge.style.border = '1px solid #f59e0b';
+            } else {
+                badge.textContent = 'سائل کی طرف سے (Self)';
+                badge.style.background = '#e2e8f0';
+                badge.style.color = '#334155';
+                badge.style.border = 'none';
+            }
+        }
+        if (gfEl) {
+            if (d.isMinorAffidavit && !d.grandfatherName) {
+                gfEl.classList.add('invalid-field');
+            } else {
+                gfEl.classList.remove('invalid-field');
+            }
+        }
+    }
+
+    function onAffidavitModeChange() {
+        isUserEdited = false;
+        renderAllDomicilePages();
+    }
+
+    function loadCompanyContactFromStorage() {
+        try {
+            const nameEl = document.getElementById('companyName');
+            const phoneEl = document.getElementById('companyPhone');
+            const addrEl = document.getElementById('companyAddress');
+            const showEl = document.getElementById('showCompanyFooter');
+
+            const savedName = localStorage.getItem('hub_company_name') ?? localStorage.getItem('hub_subtitle') ?? 'MUJAHID REVENUE HUB';
+            const savedPhone = localStorage.getItem('hub_company_phone') ?? '';
+            const savedAddrRaw = localStorage.getItem('hub_company_address');
+            const savedAddr = savedAddrRaw !== null ? savedAddrRaw : 'Tehsil Hazro, District Attock';
+            const savedShow = localStorage.getItem('domicile_show_company_footer');
+
+            if (nameEl) nameEl.value = savedName;
+            if (phoneEl) phoneEl.value = savedPhone;
+            if (addrEl) addrEl.value = savedAddr;
+            if (showEl) showEl.checked = savedShow !== 'false';
+        } catch (e) {}
+    }
+
+    function saveCompanyContactToStorage() {
+        try {
+            const nameEl = document.getElementById('companyName');
+            const phoneEl = document.getElementById('companyPhone');
+            const addrEl = document.getElementById('companyAddress');
+            const showEl = document.getElementById('showCompanyFooter');
+
+            if (nameEl) localStorage.setItem('hub_company_name', nameEl.value.trim());
+            if (phoneEl) localStorage.setItem('hub_company_phone', phoneEl.value.trim());
+            if (addrEl) localStorage.setItem('hub_company_address', addrEl.value.trim());
+            if (showEl) localStorage.setItem('domicile_show_company_footer', String(showEl.checked));
+        } catch (e) {}
+    }
+
+    function getCompanyFooterData() {
+        const nameEl = document.getElementById('companyName');
+        const phoneEl = document.getElementById('companyPhone');
+        const addrEl = document.getElementById('companyAddress');
+        const showEl = document.getElementById('showCompanyFooter');
+
+        const enabled = showEl ? showEl.checked : true;
+        const storedAddr = localStorage.getItem('hub_company_address');
+        const companyName = nameEl
+            ? nameEl.value.trim()
+            : (localStorage.getItem('hub_company_name') || localStorage.getItem('hub_subtitle') || 'MUJAHID REVENUE HUB');
+        const companyPhone = phoneEl
+            ? phoneEl.value.trim()
+            : (localStorage.getItem('hub_company_phone') || '');
+        const companyAddress = addrEl
+            ? addrEl.value.trim()
+            : (storedAddr !== null ? storedAddr : 'Tehsil Hazro, District Attock');
+
+        return { enabled, companyName, companyPhone, companyAddress };
+    }
+
+    function buildCompanyFooterHtml(lang = 'en', extraStyle = '') {
+        const cf = getCompanyFooterData();
+        const hiddenClass = cf.enabled ? '' : ' cf-screen-hidden';
+        const brandDisplay = escapeHtml(cf.companyName || 'MUJAHID REVENUE HUB');
+        const addressDisplay = escapeHtml(cf.companyAddress || 'Tehsil Hazro, District Attock');
+        const phoneDisplay = cf.companyPhone ? escapeHtml(cf.companyPhone) : '__________________';
+
+        if (lang === 'ur') {
+            return `
+                <div class="company-footer company-footer-ltr${hiddenClass}" style="${extraStyle}">
+                    <div>
+                        <span class="cf-brand en-inline" style="font-size:9.8px;">${brandDisplay}</span>
+                        <span class="cf-sep">—</span>
+                        <span class="cf-address en-inline" style="font-size:9.2px; font-weight:400;">${addressDisplay}</span>
+                    </div>
+                    <div class="cf-contact">Contact: ${phoneDisplay}</div>
+                </div>
+            `;
+        }
+
+        return `
+            <div class="company-footer company-footer-ltr${hiddenClass}" style="${extraStyle}">
+                <div>
+                    <span class="cf-brand">${brandDisplay}</span>
+                    <span class="cf-sep">|</span>
+                    <span class="cf-address">${addressDisplay}</span>
+                </div>
+                <div class="cf-contact">Contact: ${phoneDisplay}</div>
+            </div>
+        `;
+    }
+
+    function renderAllDomicilePages() {
+        updateValidationHighlights();
+        const d = getFormData();
+        updateMinorAffidavitBadge(d);
+        const footerEnHtml = buildCompanyFooterHtml('en');
+        const footerUrHtml = buildCompanyFooterHtml('ur');
+        const footerUrCompactHtml = buildCompanyFooterHtml('ur', 'margin-top: 2px;');
+
+        const nameEnBlock = valOrSpan(d.fullNameUpper, 'APPLICANT NAME', 150);
+        const nameEnTitle = valOrSpan(d.fullName, 'Applicant Name', 140);
+        const fatherEnBlock = valOrSpan(d.fatherNameUpper, 'FATHER NAME', 180);
+        const grandfatherEnBlock = valOrSpan(d.grandfatherNameUpper, 'GRANDFATHER NAME', 160);
+        const addrEnBlock = valOrSpan(d.addressUpper, 'COMPLETE ADDRESS TEHSIL & DISTRICT', 260);
+        const cnicBlock = valOrSpan(d.cnic, '37101-XXXXXXX-X', 120);
+        const fatherCnicBlock = valOrSpan(d.fatherCnic, '37101-XXXXXXX-X', 120);
+        const ageBlock = d.age ? `<span class="u-val">${escapeHtml(d.age)}</span>` : '<span class="blank-line" style="min-width:45px;"></span>';
+
+        const urNameHtml = d.fullName
+            ? `<span class="en-inline u-val">${escapeHtml(d.fullName)}</span>`
+            : `<span class="missing-val" style="min-width:130px; display:inline-block; text-align:center;">نام درخواست دہندہ</span>`;
+
+        const urFatherHtml = d.fatherName
+            ? `<span class="en-inline u-val">${escapeHtml(d.fatherNameUpper)}</span>`
+            : `<span class="missing-val" style="min-width:140px; display:inline-block; text-align:center;">ولدیت / شوہر</span>`;
+
+        const urFatherOwnerHtml = d.fatherName
+            ? `<span class="en-inline u-val">${escapeHtml(d.fatherNameUpper)}</span>`
+            : `<span class="missing-val" style="min-width:140px; display:inline-block; text-align:center;">نام والد / مالک مکان</span>`;
+
+        const urGrandfatherHtml = d.grandfatherName
+            ? `<span class="en-inline u-val">${escapeHtml(d.grandfatherNameUpper)}</span>`
+            : `<span class="blank-line" style="min-width:105px;"></span>`;
+
+        const urFatherCnicHtml = d.fatherCnic
+            ? `<span class="en-inline u-val">${escapeHtml(d.fatherCnic)}</span>`
+            : `<span class="blank-line" style="min-width:110px;"></span>`;
+
+        const urAddressHtml = d.address
+            ? `<span class="en-inline u-val">${escapeHtml(d.addressUpper)}</span>`
+            : `<span class="missing-val" style="min-width:220px; display:inline-block; text-align:center;">مکمل پتہ</span>`;
+
+        const urCnicHtml = d.cnic
+            ? `<span class="en-inline u-val">${escapeHtml(d.cnic)}</span>`
+            : `<span class="missing-val en-inline" style="min-width:125px; display:inline-block; text-align:center;">37101-XXXXXXX-X</span>`;
+
+        const p3MarginVal = document.getElementById('page3MarginRange')?.value || loadPage3MarginFromStorage();
+        const pageQuickHeader = (pageKey, title, btnText) => `
+            <div class="page-quick-actions no-print" contenteditable="false">
+                <span class="page-badge-tag">${title}</span>
+                <button type="button" class="single-print-btn" onclick="printSingleDomicilePage('${pageKey}')" title="صرف یہی ایک صفحہ پرنٹ کریں">
+                    <i class="fa-solid fa-print"></i> ${btnText || ('صرف صفحہ ' + pageKey)}
+                </button>
+            </div>`;
+
+        // PAGE 2 (COPY 1 & COPY 2): DOUBLE FORM P (Full-page flex flow so no empty space remains at bottom)
+        const buildFormPPageHtml = (pageKey, badgeTitle, btnText) => `
+        <div class="domicile-page ltr-page" id="domicile-page-${pageKey}" data-page-num="${pageKey}">
+            ${pageQuickHeader(pageKey, badgeTitle, btnText)}
+            <div class="legal-outer-frame">
+                <div class="legal-inner-frame">
+                    <div class="p1-flow">
+                        <div>
+                            <div class="p1-header-grid">
+                                <div class="p1-titles">
+                                    <div style="font-size:13px; font-weight:700;">3 APPENDIX-VIIIP</div>
+                                    <div style="font-size:24px; font-weight:800; line-height:1.12; margin:2px 0;">(FORM P)</div>
+                                    <div style="font-size:13.8px; font-weight:700;">VIDE RULES 23, PAKISTAN CITIZENSHIP RULES-1952</div>
+                                    <div style="font-size:13.8px; font-weight:700; margin-top:2px;">APPLICATION FOR CERTIFICATE OF DOMICILE PAKISTAN</div>
+                                </div>
+                                <img src="/revenue-hub/assets/punjab-govt-logo.png" alt="Government of Punjab" style="width:88px; height:auto; display:block; flex-shrink:0;" />
+                            </div>
+
+                            <div style="font-size:14px; margin-top:4px;">
+                                <div>To,</div>
+                                <div style="font-weight:700; padding-left:48px; margin-top:3px;">The District coordination officer</div>
+                            </div>
+                        </div>
+
+                        <div class="p1-body">
+                            <div style="text-indent: 85px;">
+                                I ${nameEnBlock} ${escapeHtml(d.relation)} ${fatherEnBlock} . Age ${ageBlock} YEARS
+                                resident of ${addrEnBlock} hereby state that I Was formerly the resident of
+                                <span class="u-val">${escapeHtml(d.formerResident)}</span> I have arrived in Tehsil
+                                <span class="u-val">${escapeHtml(d.tehsilEn)}</span> District <span class="u-val">${escapeHtml(d.districtEn)}</span>
+                                Rev/ Adm <span class="u-val">${escapeHtml(d.provinceEn)}</span> In Pakistan <span class="u-val">XXX</span> day of
+                                <span class="u-val">XXX</span> 20 <span class="u-val">XXX</span> I have been continuously residing in Pakistan for a Period of
+                                <span class="u-val">XXXX</span> Years <span class="u-val">${escapeHtml(d.arrivalDuration)}</span> months immediately preceding this
+                                Declaration and I hereby express my intention to abandon my domicile of origin in
+                                <span class="u-val">XXXX</span> And with a view to acquire the domicile of Pakistan I declare
+                                My intention to take up my fixed habitation in Pakistan during the remainder of my life
+                            </div>
+                        </div>
+
+                        <div class="p1-body">
+                            <div>
+                                I further affirm that I Had not migrated to India &amp; returned to Pakistan between the 1<sup>st</sup> March 1947 to the date of this application except on visa No.<span class="blank-line" style="min-width:125px;"></span> Dated<span class="blank-line" style="min-width:105px;"></span>
+                            </div>
+                            <div style="margin-top:6px;">
+                                Issued by the Pakistan Passport office at<span class="blank-line" style="min-width:240px;"></span>
+                            </div>
+                            <div style="margin-top:8px;">Other particulars are given below:-</div>
+                        </div>
+
+                        <table class="p1-particulars-table">
+                            <tr>
+                                <td style="width:48%;">Single/ UNMARRIED / Widow/ Widower</td>
+                                <td><span class="u-val" style="min-width:160px; display:inline-block;">${escapeHtml(d.maritalStatus)}</span></td>
+                            </tr>
+                            <tr>
+                                <td>Name of Wife or husband</td>
+                                <td>${d.spouseName ? `<span class="u-val">${escapeHtml(d.spouseName)}</span>` : '<span class="blank-line" style="min-width:240px;"></span>'}</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align:top; padding-top:6px;">Name of Children &amp; Their age</td>
+                                <td>
+                                    <div style="border-bottom:1.4px solid #000; height:20px; width:240px; font-weight:700;">${d.childrenInfo ? escapeHtml(d.childrenInfo) : ''}</div>
+                                    <div style="border-bottom:1.4px solid #000; height:20px; width:240px;"></div>
+                                    <div style="border-bottom:1.4px solid #000; height:20px; width:240px;"></div>
+                                    <div style="border-bottom:1.4px solid #000; height:21px; width:240px; font-weight:700; padding-left:28px;">${d.childrenInfo ? '' : 'XXX'}</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top:8px;">Trade &amp; Occupation</td>
+                                <td style="padding-top:8px;">
+                                    <span style="display:inline-block; border-bottom:1.4px solid #000; min-width:270px; font-weight:700; padding-left:60px;">${escapeHtml(d.occupation)}</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Marks of Identification</td>
+                                <td>
+                                    <span style="display:inline-block; border-bottom:1.4px solid #000; min-width:270px; font-weight:700; padding-left:60px;">${escapeHtml(d.idMark)}</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div class="p1-body">
+                            <div>
+                                I do solemnly affirm that the above statement is true to the best of my knowledge and belief.
+                            </div>
+                            <div style="text-align:right; margin-top:22px; font-size:14px;">
+                                Signature<span class="blank-line" style="min-width:155px;"></span>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; justify-content:space-between; font-size:14px; line-height:2.18;">
+                            <div style="width:46%;">
+                                <div>Attestation<span class="blank-line" style="min-width:145px;"></span></div>
+                                <div><span class="u-val">${escapeHtml(d.districtEn)}</span></div>
+                                <div>Designation<span class="blank-line" style="min-width:140px;"></span></div>
+                                <div>Place and Date<span class="blank-line" style="min-width:120px;"></span></div>
+                            </div>
+                            <div style="width:49%;">
+                                <div>Place &nbsp;&nbsp; <span class="u-val" style="min-width:135px; display:inline-block;">${escapeHtml(d.tehsilEn)},</span></div>
+                                <div>Date${d.fileDate ? ` &nbsp; <span class="u-val" style="min-width:120px; display:inline-block; text-align:center;">${escapeHtml(d.fileDate)}</span>` : '<span class="blank-line" style="min-width:150px;"></span>'}</div>
+                                <div style="white-space:nowrap;">N.I.C No &nbsp; ${cnicBlock}</div>
+                            </div>
+                        </div>
+                    </div>
+                    ${footerEnHtml}
+                </div>
+            </div>
+        </div>`;
+
+        const page1Html = buildFormPPageHtml('1', 'صفحہ ۲-A — FORM P (کاپی ۱)', 'صرف Form P (۱)');
+        const page1bHtml = buildFormPPageHtml('1b', 'صفحہ ۲-B — FORM P (کاپی ۲)', 'صرف Form P (۲)');
+
+        // PAGE 3: FORM P-1 (Full-page flex flow so no empty space remains at bottom while keeping footer intact)
+        const page2Html = `
+        <div class="domicile-page ltr-page" id="domicile-page-2" data-page-num="2">
+            ${pageQuickHeader(2, 'صفحہ ۳ — FORM P-1', 'صرف Form P-1')}
+            <div class="legal-outer-frame">
+                <div class="legal-inner-frame">
+                    <div class="p2-flow">
+                        <div>
+                            <div class="p1-header-grid" style="margin-bottom:2px;">
+                                <div class="p1-titles" style="padding-left:82px;">
+                                    <div style="font-size:13.2px; font-weight:700;">APPENDIX PXIV</div>
+                                    <div style="font-size:24px; font-weight:800; line-height:1.12; margin-top:1px;">FORM P-1</div>
+                                </div>
+                                <img src="/revenue-hub/assets/punjab-govt-logo.png" alt="Government of Punjab" style="width:82px; height:auto; display:block; flex-shrink:0;" />
+                            </div>
+
+                            <div style="display:flex; justify-content:space-between; font-size:13.2px; margin-bottom:5px;">
+                                <div>No.<span class="blank-line" style="min-width:95px;"></span></div>
+                                <div>Date${d.fileDate ? ` &nbsp; <span class="u-val" style="min-width:95px; display:inline-block; text-align:center;">${escapeHtml(d.fileDate)}</span>` : '<span class="blank-line" style="min-width:110px;"></span>'}</div>
+                            </div>
+
+                            <div style="text-align:center; font-size:13.6px; line-height:1.42;">
+                                <div>THE PAKISTAN CITIZENSHIP ACT, 1952 (ii OF 1952) AND</div>
+                                <div>RULES MADE THERE UNDER (VIDE RULES 23)</div>
+                                <div style="font-weight:800; text-decoration:underline; margin-top:5px; font-size:14.6px;">CERTIFICATE OF DOMICILE</div>
+                            </div>
+                        </div>
+
+                        <div class="p2-body">
+                            <div style="text-indent: 35px;">
+                                Where's &nbsp; ${nameEnTitle} &nbsp; ${escapeHtml(d.relation)} &nbsp; ${fatherEnBlock} &nbsp; has
+                            </div>
+                            <div style="text-align:center; font-weight:700; text-decoration:underline; font-size:12.2px; margin:2px 0 4px 0;">
+                                (IN BLOCK LETTERS)
+                            </div>
+                            <div>
+                                Applied for a certificate of domicile under the Pakistan Citizenship Act 1952 (ii of 1952) alleging with respect to ${d.isFemale ? 'herself' : 'himself'} the particulars set out below, and had satisfied the undersigned that the condition laid down in section 17 of the said Act, for the grant of the certificate of domicile are fulfilled in the said &nbsp; ${nameEnTitle}'s &nbsp; case.
+                            </div>
+                            <div style="margin-top:7px;">
+                                Now, therefore, in pursuance of the powers conferred by the said Act and the rules made thereunder the undersigned hereby grants of the said &nbsp; ${nameEnTitle} &nbsp; ${escapeHtml(d.relation)} &nbsp; ${fatherEnBlock} &nbsp; this certificate of domicile.
+                            </div>
+                            <div style="margin-top:7px;">
+                                In witness whereof I have subscribed my name this day of<span class="blank-line" style="min-width:165px;"></span>
+                            </div>
+                            <div style="text-align:right; font-weight:700; font-size:13.4px; margin-top:8px;">
+                                Assistant Commissioner ${escapeHtml(d.tehsilTitleCase)}<span class="blank-line" style="min-width:110px;"></span>
+                            </div>
+                        </div>
+
+                        <div style="text-align:center; font-weight:800; font-size:14px;">
+                            PARTICULARS RELATING TO THE APPLICANT
+                        </div>
+
+                        <div>
+                            <div class="p2-part-row">
+                                <span>Full Name:</span>
+                                <span style="min-width:210px; border-bottom:1.3px solid #000; font-weight:700; padding:0 12px;">${d.fullName ? escapeHtml(d.fullName) : '&nbsp;'}</span>
+                            </div>
+                            <div class="p2-part-row">
+                                <span>CNIC / "B" Form #</span>
+                                <span style="min-width:165px; border-bottom:1.3px solid #000; font-weight:700; padding:0 8px;">${d.cnic ? escapeHtml(d.cnic) : '&nbsp;'}</span>
+                                <span>Issue Date</span>
+                                <span style="min-width:110px; border-bottom:1.3px solid #000; font-weight:700; padding:0 6px;">${d.cnicIssueDate ? escapeHtml(d.cnicIssueDate) : '&nbsp;'}</span>
+                            </div>
+                            <div class="p2-part-row">
+                                <span>Father's Name:</span>
+                                <span style="min-width:270px; border-bottom:1.3px solid #000; font-weight:700; padding:0 12px;">${d.fatherNameUpper ? escapeHtml(d.fatherNameUpper) : '&nbsp;'}</span>
+                            </div>
+                            <div class="p2-part-row">
+                                <span style="white-space:nowrap;">Address in Pakistan:</span>
+                                <span style="flex:1; border-bottom:1.3px solid #000; font-weight:700; padding:0 6px;">${d.addressUpper ? escapeHtml(d.addressUpper) : '&nbsp;'}</span>
+                            </div>
+                            <div class="p2-part-row">
+                                <span>Address in the Country outside Pakistan</span>
+                                <span style="min-width:110px; border-bottom:1.3px solid #000; font-weight:700; padding:0 8px;">NIL</span>
+                            </div>
+                            <div class="p2-part-row" style="padding-left:38px;">
+                                <span>Place</span>
+                                <span style="min-width:110px; border-bottom:1.3px solid #000;">&nbsp;</span>
+                                <span>Tehsil</span>
+                                <span style="min-width:100px; border-bottom:1.3px solid #000; font-weight:700; text-align:center;">${escapeHtml(d.tehsilEn)}</span>
+                                <span>District</span>
+                                <span style="min-width:110px; border-bottom:1.3px solid #000; font-weight:700; text-align:center;">${escapeHtml(d.districtEn)}</span>
+                            </div>
+                            <div class="p2-part-row">
+                                <span>Place of Domicile</span>
+                                <span style="font-weight:700; padding-left:55px;">DISTRICT ${escapeHtml(d.districtEn)}</span>
+                            </div>
+                            <div class="p2-part-row" style="padding-left:70px;">
+                                <span>Prov / Admn/ West Pakistan</span>
+                                <span style="font-weight:700; padding-left:55px;">${escapeHtml(d.provinceEn)}</span>
+                            </div>
+                            <div class="p2-part-row">
+                                <span>Date of Arrival in the place of Domicile</span>
+                                <span style="flex:1; border-bottom:1.3px solid #000; font-weight:700; padding-left:60px;">${escapeHtml(d.arrivalDuration)}</span>
+                            </div>
+                            <div class="p2-part-row">
+                                <span>Single/ UNMARRIED/ Widow / Widower</span>
+                                <span style="flex:1; border-bottom:1.3px solid #000; font-weight:700; padding-left:35px;">${escapeHtml(d.maritalStatus)}</span>
+                            </div>
+                            <div class="p2-part-row">
+                                <span>Name of Wife or husband</span>
+                                <span style="flex:1; border-bottom:1.3px solid #000; font-weight:700; padding-left:15px;">${d.spouseName ? escapeHtml(d.spouseName) : '&nbsp;'}</span>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+                            <div style="flex:1; font-size:13.2px; line-height:1.65;">
+                                <div>Name of Children and their ages:</div>
+                                <div style="border-bottom:1.3px solid #000; width:255px; height:19px; font-weight:700;">${d.childrenInfo ? escapeHtml(d.childrenInfo) : ''}</div>
+                                <div style="border-bottom:1.3px solid #000; width:165px; height:19px;"></div>
+                                <div style="border-bottom:1.3px solid #000; width:170px; height:19px;"></div>
+                                <div class="p2-part-row" style="margin-top:6px;">
+                                    <span>Trade or Occupation</span>
+                                    <span style="min-width:190px; border-bottom:1.3px solid #000; font-weight:700; padding-left:50px;">${escapeHtml(d.occupation)}</span>
+                                </div>
+                                <div class="p2-part-row">
+                                    <span>Mark of identification</span>
+                                    <span style="min-width:190px; border-bottom:1.3px solid #000; font-weight:700; padding-left:55px;">${escapeHtml(d.idMark)}</span>
+                                </div>
+                            </div>
+                            <div class="p2-photo-box" style="overflow:hidden;">${uploadedPhotoDataUrl ? `<img src="${uploadedPhotoDataUrl}" alt="Photo" style="width:100%; height:100%; object-fit:cover; display:block;" />` : 'Photo'}</div>
+                        </div>
+
+                        <div>
+                            <div style="text-align:right; font-weight:700; font-size:13.8px;">
+                                Assistant Commissioner ${escapeHtml(d.tehsilTitleCase)}
+                            </div>
+                            <div style="font-size:13.8px; margin-top:6px;">
+                                Date:${d.fileDate ? ` &nbsp; <span class="u-val" style="min-width:160px; display:inline-block; text-align:center;">${escapeHtml(d.fileDate)}</span>` : '<span class="blank-line" style="min-width:210px;"></span>'}
+                            </div>
+                        </div>
+                    </div>
+                    ${footerEnHtml}
+                </div>
+            </div>
+        </div>`;
+
+        // PAGE 4: AFFIDAVIT (Auto-switches to Father on behalf of Minor when Age < 18 or Father mode selected)
+        const minorChildWord = d.isFemale ? 'daughter' : 'son';
+        const minorPossessive = d.isFemale ? 'her' : 'his';
+        const affidavitOpeningHtml = d.isMinorAffidavit
+            ? `<strong>I</strong> &nbsp; ${fatherEnBlock} &nbsp; S/O &nbsp; ${grandfatherEnBlock} &nbsp; R/O &nbsp; ${addrEnBlock} &nbsp; Do hereby solemnly affirm and declare on behalf of my minor ${minorChildWord} &nbsp; ${nameEnTitle} &nbsp; (Age ${ageBlock} Years, B-Form No. ${cnicBlock}) as under:-`
+            : `<strong>I</strong> &nbsp; ${nameEnTitle} &nbsp; ${escapeHtml(d.relation)} &nbsp; ${fatherEnBlock} &nbsp; R/O &nbsp; ${addrEnBlock} &nbsp; Do hereby solemnly affirm and declare as under:`;
+        const affidavitPointsHtml = d.isMinorAffidavit
+            ? `
+                <li>That my minor ${minorChildWord} ${nameEnTitle} is Muslim national by birth.</li>
+                <li>That I alongwith my said minor ${minorChildWord} am bonafide resident of above address.</li>
+                <li>That my said ${minorChildWord} is not in possession of domicile certificate earlier in any province or any District of Pakistan.</li>
+                <li>That neither I nor my said ${minorChildWord} have applied for domicile certificate prior to this application in any province or any District of Pakistan.</li>
+                <li>That my said ${minorChildWord} has not migrated to any other country of world and returned to Pakistan after ${minorPossessive} birth.</li>
+                <li>That if at any point it becomes apparent two domicile the Department may take legal action against me.</li>`
+            : `
+                <li>That I am Muslim national by birth.</li>
+                <li>That I am bonafide resident of above address.</li>
+                <li>That I am not in possession of domicile certificate earlier in any province or any District of Pakistan.</li>
+                <li>That I have not applied for domicile certificate prior to this application in any province or any District of Pakistan.</li>
+                <li>That I have not migrated to any other country of world and returned to Pakistan after my birth.</li>
+                <li>That if at any point it becomes apparent two domicile the Department may take legal action against me.</li>`;
+        const affidavitDeponentIdBlock = d.isMinorAffidavit ? fatherCnicBlock : cnicBlock;
+        const affidavitBadgeTitle = d.isMinorAffidavit ? 'صفحہ ۴ — AFFIDAVIT (والد کی طرف سے / Minor)' : 'صفحہ ۴ — AFFIDAVIT';
+
+        const page3Html = `
+        <div class="domicile-page ltr-page" id="domicile-page-3" data-page-num="3">
+            ${pageQuickHeader(3, affidavitBadgeTitle, 'صرف Affidavit')}
+            <div class="legal-outer-frame">
+                <div class="legal-inner-frame">
+                    <div class="p3-wrap" style="padding-top:var(--p3-stamp-top, ${escapeHtml(p3MarginVal)}in);">
+                        <div style="text-align:center; font-size:21px; font-weight:800; font-family:'Times New Roman', Georgia, serif !important; letter-spacing:0.06em; margin-bottom:12px;">
+                            AFFIDAVIT
+                        </div>
+
+                        <div style="font-size:14.2px; line-height:1.74; text-align:justify;">
+                            ${affidavitOpeningHtml}
+                        </div>
+
+                        <ol class="p3-list">
+                            ${affidavitPointsHtml}
+                        </ol>
+
+                        <div style="font-size:14.2px; margin-left:65px; margin-top:6px;">
+                            I further affirm that the contents are true to the best of my knowledge and belief.
+                        </div>
+
+                        <div style="margin-top:42px; margin-left:290px; font-size:15px;">
+                            <div style="white-space:nowrap;">ID &nbsp; ${affidavitDeponentIdBlock}</div>
+                            <div style="font-weight:800; margin-top:10px; font-size:14.4px;">Deponent:-</div>
+                            ${d.isMinorAffidavit ? '<div style="font-size:11.5px; font-weight:700; color:#334155;">(Father / Natural Guardian)</div>' : ''}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+
+        // PAGE 1 (FIRST PAGE IN FILE): URDU CLERK & OFFICER REPORT
+        const page4Html = `
+        <div class="domicile-page rtl-page" id="domicile-page-4" data-page-num="4">
+            ${pageQuickHeader(4, 'صفحہ ۱ — کلرک و آفیسر رپورٹ', 'صرف پہلا صفحہ')}
+            <div class="legal-outer-frame">
+                <div class="legal-inner-frame p4-body">
+                    <div style="text-align:center; font-size:19.5px; font-weight:700; margin:0 0 12px 0;">
+                        <span style="border-bottom:1.5px solid #000; padding:0 12px 2px 12px;">عنوان: درخواست برائے حصول ڈومیسائل سرٹیفکیٹ</span>
+                    </div>
+
+                    <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:6px;">
+                        <span style="white-space:nowrap;">نام درخواست دہندہ:</span>
+                        <span style="flex:1; border-bottom:1.5px solid #000; text-align:center;">${urNameHtml}</span>
+                    </div>
+                    <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:6px;">
+                        <span style="white-space:nowrap;">ولدیت:</span>
+                        <span style="flex:1; border-bottom:1.5px solid #000; text-align:center;">${urFatherHtml}</span>
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <div style="text-align:center; border-bottom:1.5px solid #000; padding-bottom:3px; min-height:30px;">
+                            ${urAddressHtml}
+                        </div>
+                        <div style="text-align:right;">پتہ:۔</div>
+                    </div>
+
+                    <div style="padding-right:105px; font-weight:700; margin-bottom:4px;">جناب عالی</div>
+
+                    <div style="text-align:justify;">
+                        عنوان بالا میں سائل / سائلہ نے ڈومیسائل سرٹیفکیٹ کے حصول کیلئے درخواست پیش کی ہے۔ جس کے ساتھ مندرجہ ذیل دستاویزات کی مصدقہ نقول لف ہیں۔
+                    </div>
+
+                    <div style="padding-right:16px; margin-top:10px;">
+                        <div>1۔ نادرا کی جانب سے جاری شدہ شناختی کارڈ کی نقل جس پر سائل کا مستقل پتہ ضلع <span style="font-weight:700;">${escapeHtml(d.districtUr)}</span> کا درج شدہ ہے۔</div>
+                        <div>2۔ نقل پیدائش</div>
+                        <div>3۔ پراپرٹی سرٹیفکیٹ / نقشہ مکان</div>
+                        <div>4۔ بنک چالان مورخہ <span class="en-inline" style="min-width:95px; border-bottom:1.2px dotted #000; text-align:center;">${d.challanDate ? escapeHtml(d.challanDate) : '&nbsp;'}</span> برانچ ${escapeHtml(d.bankBranch)}</div>
+                        <div>5۔ نقل ووٹر لسٹ</div>
+                        <div>6۔ تحصیلدار ${escapeHtml(d.tehsilUr)} کی رپورٹ</div>
+                    </div>
+
+                    <div style="margin:16px 0; display:flex; justify-content:center;">
+                        <div style="border:1.4px solid #000; width:64%; padding:6px 14px; direction:ltr; text-align:left; font-family:Arial, sans-serif !important; font-size:15.5px; font-weight:700;">
+                            CONT NO: ${d.contactNo ? escapeHtml(d.contactNo) : ''}
+                        </div>
+                    </div>
+
+                    <div style="text-align:justify;">
+                        جناب عالی: مذکورہ سائل / سائلہ نے مطلوبہ کوائف / ثبوت پیش کیے ہیں۔ لہذا حسب رپورٹ تحصیلدار صاحب سائل کو ڈومیسائل سرٹیفکیٹ جاری کرنے کی سفارش کی جاتی ہے۔
+                    </div>
+
+                    <div style="text-align:left; margin-top:16px; padding-left:20px;">
+                        <div>ڈومیسائل کلرک</div>
+                        <div style="margin-top:8px;">تاریخ: ${d.fileDate ? `<span class="en-inline u-val">${escapeHtml(d.fileDate)}</span>` : '۔۔۔۔۔۔۔۔۔۔۔۔۔۔'}</div>
+                    </div>
+
+                    <div style="margin-top:auto; padding-top:16px; padding-bottom:4mm; text-align:left; padding-left:14px; font-size:40px; font-weight:800; line-height:1.25;">
+                        آفیسر انچارج
+                    </div>
+                    ${footerUrCompactHtml}
+                </div>
+            </div>
+        </div>`;
+
+        // PAGE 5: URDU STATEMENTS (APPLICANT, NUMBERDAR, TEHSILDAR)
+        const verbKarta = d.isFemale ? 'کرتی' : 'کرتا';
+        const mauzaDisplay = d.mauzaUrdu ? escapeHtml(d.mauzaUrdu) : '۔۔۔۔۔۔۔۔۔';
+
+        const page5Html = `
+        <div class="domicile-page rtl-page" id="domicile-page-5" data-page-num="5">
+            ${pageQuickHeader(5, 'صفحہ ۵ / ۷ — بیان سائل و تحصیلدار')}
+            <div class="legal-outer-frame">
+                <div class="legal-inner-frame p5-body">
+                    <div class="p5-flow">
+                        <div class="p5-section">
+                            <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:6px;">
+                                <span style="white-space:nowrap;">بیان سائل / سائلہ</span>
+                                <span style="flex:1; border-bottom:1.5px solid #000; text-align:center;">${urNameHtml}</span>
+                                <span style="white-space:nowrap;">ولد / دختر</span>
+                                <span style="flex:1; border-bottom:1.5px solid #000; text-align:center;">${urFatherHtml}</span>
+                            </div>
+
+                            <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:8px;">
+                                <span style="white-space:nowrap;">ساکن:</span>
+                                <span style="flex:1; border-bottom:1.5px solid #000; text-align:center;">${urAddressHtml}</span>
+                            </div>
+
+                            <div style="text-align:justify;">
+                                حلفاً بیان کیا کہ میں موضع دیہہ کی پیدائشی و سکونتی ہوں۔ اس سے قبل میں نے کوئی ڈومیسائل نہ بنوایا ہے ثبوت میں نقل شناختی کارڈ / نقل ب فارم، اصل نقل پیدائش سرٹیفکیٹ، نقل سکول سرٹیفکیٹ، ثبوت جائیداد، نقل ووٹ لسٹ، بیان حلفی پیش ${verbKarta} ہوں۔ لہذا استدعا ہے مجھے ڈومیسائل جاری کیا جاوے۔
+                            </div>
+
+                            <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:28px; margin-bottom:14px;">
+                                <div style="padding-right:85px;">دستخط سائل / سائلہ</div>
+                                <div class="p5-tehsildar">تحصیلدار ${escapeHtml(d.tehsilUr)}</div>
+                            </div>
+                        </div>
+
+                        <div class="p5-section">
+                            <div style="padding-right:55px; margin-bottom:4px;">، &nbsp; بیان تصدیق کنندہ ازاں</div>
+
+                            <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:6px;">
+                                <span style="white-space:nowrap;">بیان کیا کہ میں مسمی / مسماۃ</span>
+                                <span style="flex:1; border-bottom:1.5px solid #000; text-align:center;">${urNameHtml}</span>
+                                <span style="white-space:nowrap;">ولد / دختر</span>
+                                <span style="flex:1; border-bottom:1.5px solid #000; text-align:center;">${urFatherHtml}</span>
+                            </div>
+
+                            <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:8px;">
+                                <span style="white-space:nowrap;">ساکن:</span>
+                                <span style="flex:1; border-bottom:1.5px solid #000; text-align:center;">${urAddressHtml}</span>
+                            </div>
+
+                            <div style="text-align:justify;">
+                                ضلع ${escapeHtml(d.districtUr)} کو ذاتی طور پر جانتا ہوں یہی موضع دیہہ کا پیدائشی و سکونتی ہے اس کے بیان بالا کی تصدیق کرتا ہوں۔
+                            </div>
+                            <div style="padding-right:35px; margin-top:4px;">سن کر درست تسلیم کیا۔</div>
+
+                            <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:28px; margin-bottom:14px;">
+                                <div style="padding-right:65px;">دستخط تصدیق کنندہ۔ نمبردار</div>
+                                <div class="p5-tehsildar">تحصیلدار ${escapeHtml(d.tehsilUr)}</div>
+                            </div>
+                        </div>
+
+                        <div class="p5-section">
+                            <div style="text-align:justify; padding-right:65px;">
+                                حسب بیانات سائل و تصدیق کنندہ مطابق ثبوت آمدہ سے عیاں ہے کہ واقع سائل موضع <span style="font-weight:700;">${mauzaDisplay}</span> تحصیل ${escapeHtml(d.tehsilUr)} ضلع ${escapeHtml(d.districtUr)} کا پیدائشی و سکونتی ہے ڈومیسائل سرٹیفکیٹ کی سفارش کی جاتی ہے۔
+                            </div>
+
+                            <div style="text-align:justify; padding-right:65px; margin-top:8px;">
+                                ہمراہ مناسب احکام بدست جناب اسسٹنٹ کمشنر صاحب ${escapeHtml(d.tehsilUr)} مرسل ہووے۔
+                            </div>
+
+                            <div class="p5-tehsildar" style="text-align:left; margin-top:32px; margin-bottom:14px;">
+                                تحصیلدار ${escapeHtml(d.tehsilUr)}
+                            </div>
+                        </div>
+                    </div>
+                    ${footerUrHtml}
+                </div>
+            </div>
+        </div>`;
+
+        // PAGE 6: SELF VOTE LIST
+        const page6Html = `
+        <div class="domicile-page ltr-page" id="domicile-page-6" data-page-num="6">
+            ${pageQuickHeader(6, 'صفحہ ۶ / ۷ — Self VOTE LIST')}
+            <div class="legal-outer-frame">
+                <div class="legal-inner-frame">
+                    <div style="text-align:center; font-size:24px; font-family:'Times New Roman', serif !important; text-decoration:underline; margin-bottom:24px;">
+                        Self VOTE LIST
+                    </div>
+
+                    <div style="font-size:16px; line-height:2.05;">
+                        <div class="p6-row">
+                            <span class="p6-label">NAME :</span>
+                            <span>${nameEnTitle}</span>
+                        </div>
+                        <div class="p6-row">
+                            <span class="p6-label">FATHER NAME :</span>
+                            <span>${fatherEnBlock}</span>
+                        </div>
+                        <div class="p6-row">
+                            <span class="p6-label">SERIAL NO</span>
+                            <span style="min-width:130px; display:inline-block; font-weight:700; text-decoration:underline;">${d.voteSerial ? escapeHtml(d.voteSerial) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</span>
+                            <span style="min-width:120px;">FAMILY NO:</span>
+                            <span style="font-weight:700; text-decoration:underline;">${d.voteFamily ? escapeHtml(d.voteFamily) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</span>
+                        </div>
+                        <div class="p6-row">
+                            <span class="p6-label">CNIC:</span>
+                            <span style="min-width:175px; display:inline-block;">${cnicBlock}</span>
+                            <span style="min-width:120px;">BLOCK CODE:</span>
+                            <span style="font-weight:700; text-decoration:underline;">${d.voteBlock ? escapeHtml(d.voteBlock) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</span>
+                        </div>
+                        <div style="display:flex; align-items:flex-start; gap:10px; font-size:15.5px; margin-top:8px;">
+                            <span class="p6-label">POLLING STATION:</span>
+                            <span style="flex:1; font-weight:700; text-decoration:underline; line-height:1.7;">
+                                ${d.pollingStation ? escapeHtml(d.pollingStation.toUpperCase()) : addrEnBlock}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:115px; display:flex; flex-direction:column; align-items:center; gap:145px;">
+                        <div style="width:68%; border-bottom:1.3px solid #000;"></div>
+                        <div style="width:68%; border-bottom:1.3px solid #000;"></div>
+                        <div style="width:68%; border-bottom:1.3px solid #000;"></div>
+                    </div>
+                    ${footerEnHtml}
+                </div>
+            </div>
+        </div>`;
+
+        // PAGE 7: HOUSE MAP & PATWARI / NUMBERDAR VERIFICATION (Controlled by "نقشہ والد کے نام پر" checkbox)
+        const mapBoxHtml = d.mapInFatherName
+            ? `
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:2px 14px;">
+                    <div><strong>مالک مکان (والد کا نام):</strong> ${urFatherOwnerHtml}</div>
+                    <div><strong>ولد (دادا کا نام):</strong> ${urGrandfatherHtml}</div>
+                    <div><strong>شناختی کارڈ نمبر (والد):</strong> ${urFatherCnicHtml}</div>
+                    <div><strong>موبائل / رابطہ نمبر:</strong> ${d.contactNo ? `<span class="en-inline u-val">${escapeHtml(d.contactNo)}</span>` : '<span>۔۔۔۔۔۔۔۔۔۔۔۔</span>'}</div>
+                    <div><strong>بغرضِ ڈومیسائل (نام سائل):</strong> ${urNameHtml}</div>
+                    <div><strong>شناختی کارڈ نمبر (سائل):</strong> ${urCnicHtml}</div>
+                    <div><strong>موضع / گاؤں:</strong> ${d.mauzaUrdu ? `<span class="u-val">${escapeHtml(d.mauzaUrdu)}</span>` : '<span>۔۔۔۔۔۔۔۔۔۔۔۔</span>'}</div>
+                    <div><strong>تحصیل و ضلع:</strong> <span class="u-val">${escapeHtml(d.tehsilUr)}، ${escapeHtml(d.districtUr)}</span></div>
+                </div>
+                <div style="margin-top:2px;"><strong>مکمل پتہ:</strong> ${urAddressHtml}</div>`
+            : `
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px 16px;">
+                    <div><strong>نام درخواست دہندہ:</strong> ${urNameHtml}</div>
+                    <div><strong>${escapeHtml(d.urduRel)} / شوہر:</strong> ${urFatherHtml}</div>
+                    <div><strong>شناختی کارڈ نمبر:</strong> ${urCnicHtml}</div>
+                    <div><strong>موبائل / رابطہ نمبر:</strong> ${d.contactNo ? `<span class="en-inline u-val">${escapeHtml(d.contactNo)}</span>` : '<span>۔۔۔۔۔۔۔۔۔۔۔۔</span>'}</div>
+                    <div><strong>موضع / گاؤں:</strong> ${d.mauzaUrdu ? `<span class="u-val">${escapeHtml(d.mauzaUrdu)}</span>` : '<span>۔۔۔۔۔۔۔۔۔۔۔۔</span>'}</div>
+                    <div><strong>تحصیل و ضلع:</strong> <span class="u-val">${escapeHtml(d.tehsilUr)}، ${escapeHtml(d.districtUr)}</span></div>
+                </div>
+                <div style="margin-top:3px;"><strong>مکمل پتہ:</strong> ${urAddressHtml}</div>`;
+
+        const mapTopStatementHtml = d.mapInFatherName
+            ? `
+                نقشہ مکان ملکیتی ${urFatherOwnerHtml}
+                ولد ${urGrandfatherHtml}
+                ${d.fatherCnic ? `(شناختی کارڈ نمبر: ${urFatherCnicHtml})` : ''}
+                سکنہ ${urAddressHtml}
+                تحصیل ${escapeHtml(d.tehsilUr)} ضلع ${escapeHtml(d.districtUr)}
+                <span style="font-size:15.5px;">(بغرضِ ڈومیسائل: ${urNameHtml} ${escapeHtml(d.urduRel)} ${urFatherOwnerHtml})</span>`
+            : `
+                نقشہ ${urNameHtml}
+                ${escapeHtml(d.urduRel)} ${urFatherHtml}
+                (شناختی کارڈ نمبر: ${urCnicHtml})
+                سکنہ ${urAddressHtml}
+                تحصیل ${escapeHtml(d.tehsilUr)} ضلع ${escapeHtml(d.districtUr)}`;
+
+        const mapVerifyStatementHtml = d.mapInFatherName
+            ? `
+                ۔ نقشہ مکان ملکیتی ${urFatherOwnerHtml}
+                ولد ${urGrandfatherHtml}
+                سکنہ ${urAddressHtml}
+                تحصیل ${escapeHtml(d.tehsilUr)} ضلع ${escapeHtml(d.districtUr)} درست ہے اور یہی قابض ہے۔`
+            : `
+                ۔ نقشہ مکان ملکیتی ${urNameHtml}
+                ${escapeHtml(d.urduRel)} ${urFatherHtml}
+                سکنہ ${urAddressHtml}
+                تحصیل ${escapeHtml(d.tehsilUr)} ضلع ${escapeHtml(d.districtUr)} درست ہے اور یہی قابض ہے۔`;
+
+        const page7Html = `
+        <div class="domicile-page rtl-page" id="domicile-page-7" data-page-num="7">
+            ${pageQuickHeader(7, d.mapInFatherName ? 'صفحہ ۷ — نقشہ مکان (بنام والد)' : 'صفحہ ۷ — نقشہ مکان برائے ڈومیسائل')}
+            <div class="legal-outer-frame">
+                <div class="legal-inner-frame p7-body">
+                    <div style="text-align:center; font-size:22px; font-weight:800; margin-bottom:7px;">
+                        نقشہ تصدیق برائے ڈومیسائل
+                    </div>
+
+                    <!-- Synced Form Fill-Up Details Box -->
+                    <div style="border:1.2px solid #000; padding:6px 11px; margin-bottom:7px; font-size:15px; line-height:1.62; background:#ffffff;">
+                        ${mapBoxHtml}
+                    </div>
+
+                    <div style="text-align:justify; line-height:1.78; font-size:17px;">
+                        ${mapTopStatementHtml}
+                    </div>
+
+                    <!-- Vector Floor Plan matching Page 7 of original PDF -->
+                    <div class="map-diagram-wrap" style="width:146mm; margin:8px auto 7px auto;">
+                        <svg viewBox="0 0 500 330" width="100%" style="display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Outer plot box -->
+                            <rect x="45" y="10" width="365" height="285" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+                            <!-- Top rooms row -->
+                            <line x1="45" y1="74" x2="410" y2="74" stroke="#000" stroke-width="1.3"/>
+                            <line x1="205" y1="10" x2="205" y2="74" stroke="#000" stroke-width="1.3"/>
+                            <line x1="252" y1="10" x2="252" y2="74" stroke="#000" stroke-width="1.3"/>
+                            <text x="125" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#000">Room No 01</text>
+                            <text x="331" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#000">Room No 01</text>
+
+                            <!-- Veranda row -->
+                            <line x1="45" y1="168" x2="410" y2="168" stroke="#000" stroke-width="1.3"/>
+                            <text x="228" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#000">Veranda</text>
+
+                            <!-- Open left + Right column -->
+                            <line x1="295" y1="168" x2="295" y2="295" stroke="#000" stroke-width="1.3"/>
+                            <line x1="295" y1="224" x2="410" y2="224" stroke="#000" stroke-width="1.3"/>
+                            <text x="170" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#000">Open</text>
+                            <text x="352" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#000">Bath</text>
+                            <text x="352" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#000">Room</text>
+
+                            <!-- Bottom Road line -->
+                            <line x1="0" y1="295" x2="500" y2="295" stroke="#000" stroke-width="1.2"/>
+                            <text x="160" y="318" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#000">Road</text>
+                        </svg>
+                    </div>
+
+                    <div style="margin-top:6px; margin-bottom:16px;">حلقہ نمبردار:۔</div>
+
+                    <div style="margin-top:4px; line-height:1.8; font-size:17.5px;">
+                        ${mapVerifyStatementHtml}
+                    </div>
+
+                    <div style="margin-top:12px; margin-bottom:10px;">حلقہ پٹواری:۔</div>
+                    ${footerUrHtml}
+                </div>
+            </div>
+        </div>`;
+
+        // PAGE 8 (OPTIONAL): DOCUMENT CHECKLIST & CUSTOMER RECEIPT SLIP
+        const docRow = (label, checked) => `
+            <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px dotted #94a3b8; padding:5px 4px; font-size:16.5px;">
+                <span>${label}</span>
+                <span class="en-inline" style="font-size:15px; border:1.4px solid #000; padding:1px 10px; min-width:54px; text-align:center;">${checked ? 'YES ✓' : 'NO'}</span>
+            </div>`;
+        const cfData = getCompanyFooterData();
+        const page8Html = `
+        <div class="domicile-page rtl-page" id="domicile-page-8" data-page-num="8">
+            ${pageQuickHeader(8, 'صفحہ ۸ — فائل چیک لسٹ و کسٹمر رسید')}
+            <div class="legal-outer-frame">
+                <div class="legal-inner-frame" style="justify-content:space-between;">
+                    <div>
+                        <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:8px; margin-bottom:12px;">
+                            <div class="en-inline" style="font-size:19px; font-weight:800;">${escapeHtml(cfData.companyName || 'MUJAHID REVENUE HUB')}</div>
+                            <div style="font-size:22px; font-weight:800; margin-top:2px;">فائل کور شیٹ و دستاویزات چیک لسٹ (ڈومیسائل)</div>
+                        </div>
+
+                        <div style="border:1.3px solid #000; padding:8px 12px; margin-bottom:12px; font-size:16px; line-height:1.8;">
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px 16px;">
+                                <div><strong>ٹوکن / فائل نمبر:</strong> <span class="en-inline u-val">${escapeHtml(d.fileTokenNo || '________')}</span></div>
+                                <div><strong>تاریخ:</strong> <span class="en-inline u-val">${escapeHtml(d.fileDate || formatTodayDdMmYyyy())}</span></div>
+                                <div><strong>نام سائل:</strong> ${urNameHtml}</div>
+                                <div><strong>${escapeHtml(d.urduRel)}:</strong> ${urFatherHtml}</div>
+                                <div><strong>شناختی کارڈ:</strong> ${urCnicHtml}</div>
+                                <div><strong>موبائل نمبر:</strong> <span class="en-inline u-val">${escapeHtml(d.contactNo || '____________')}</span></div>
+                                <div><strong>موضع:</strong> <span class="u-val">${escapeHtml(d.mauzaUrdu || '________')}</span></div>
+                                <div><strong>تحصیل و ضلع:</strong> <span class="u-val">${escapeHtml(d.tehsilUr)}، ${escapeHtml(d.districtUr)}</span></div>
+                            </div>
+                        </div>
+
+                        <div style="font-size:18px; font-weight:800; margin-bottom:6px; background:#f1f5f9; padding:4px 10px; border-right:4px solid #000;">
+                            منسلک دستاویزات کی تفصیل:
+                        </div>
+                        <div style="border:1.2px solid #000; padding:6px 12px;">
+                            ${docRow('1۔ شناختی کارڈ / ب فارم کی مصدقہ نقل', d.docs.cnic)}
+                            ${docRow('2۔ پیدائش سرٹیفکیٹ / اسکول سرٹیفکیٹ', d.docs.birth)}
+                            ${docRow('3۔ بنک چالان (اصل)', d.docs.challan)}
+                            ${docRow('4۔ نقل ووٹر لسٹ (Self Vote List)', d.docs.voter)}
+                            ${docRow('5۔ ثبوتِ جائیداد (فرد / رجسٹری / نقشہ مکان)', d.docs.property)}
+                            ${docRow('6۔ بیانِ حلفی بر اسٹامپ پیپر', d.docs.affidavit)}
+                        </div>
+                    </div>
+
+                    <!-- Cut-off Customer Receipt Slip -->
+                    <div style="border-top:2px dashed #000; padding-top:14px; margin-top:14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <strong style="font-size:19px;">کسٹمر رسید / ٹوکن پرچی (Customer Copy)</strong>
+                            <span class="en-inline" style="font-weight:800; font-size:14px; border:1.5px solid #000; padding:2px 10px;">TOKEN: ${escapeHtml(d.fileTokenNo || '____')}</span>
+                        </div>
+                        <div style="border:1.3px solid #000; padding:8px 12px; font-size:15.5px; line-height:1.85; display:grid; grid-template-columns:1fr 1fr; gap:4px 14px;">
+                            <div><strong>سائل کا نام:</strong> ${urNameHtml}</div>
+                            <div><strong>شناختی کارڈ:</strong> ${urCnicHtml}</div>
+                            <div><strong>جمع شدہ فیس / چارجز:</strong> <span class="en-inline u-val">Rs. ${escapeHtml(d.serviceFee || '______')}</span></div>
+                            <div><strong>تاریخ:</strong> <span class="en-inline u-val">${escapeHtml(d.fileDate || formatTodayDdMmYyyy())}</span></div>
+                            <div style="grid-column:span 2;"><strong>دفتر و رابطہ:</strong> <span class="en-inline" style="font-weight:700;">${escapeHtml(cfData.companyName || 'MUJAHID REVENUE HUB')} | ${escapeHtml(cfData.companyPhone || '____________')}</span></div>
+                        </div>
+                    </div>
+                    ${footerUrHtml}
+                </div>
+            </div>
+        </div>`;
+
+        const previewEl = document.getElementById('preview');
+        if (previewEl) {
+            previewEl.innerHTML = page4Html + page1Html + page1bHtml + page2Html + page3Html + page5Html + page6Html + page7Html + page8Html;
+            syncExcludedPages();
+        }
+    }
+
+    function syncExcludedPages() {
+        const checks = document.querySelectorAll('.page-chk');
+        let lastIncludedPage = null;
+
+        checks.forEach(chk => {
+            const pNum = chk.getAttribute('data-page');
+            const pageEl = document.getElementById('domicile-page-' + pNum);
+            if (!pageEl) return;
+            pageEl.classList.remove('last-printable-page');
+            if (chk.checked) {
+                pageEl.classList.remove('page-excluded');
+                lastIncludedPage = pageEl;
+            } else {
+                pageEl.classList.add('page-excluded');
+            }
+        });
+
+        if (lastIncludedPage) {
+            lastIncludedPage.classList.add('last-printable-page');
+        }
+    }
+
+    function jumpToPage(pageNum, btn) {
+        if (pageNum === 8) {
+            const chk8 = document.getElementById('chkPage8');
+            if (chk8 && !chk8.checked) {
+                chk8.checked = true;
+                toggleChecklistPanel();
+                syncExcludedPages();
+            }
+        }
+        document.querySelectorAll('.jump-pill').forEach(p => p.classList.remove('active-pill'));
+        if (btn) btn.classList.add('active-pill');
+        const target = document.getElementById('domicile-page-' + pageNum);
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    let isUserEdited = false;
+
+    function getCustomerRecords() {
+        try {
+            const raw = localStorage.getItem(CUSTOMER_RECORDS_KEY);
+            const list = raw ? JSON.parse(raw) : [];
+            return Array.isArray(list) ? list : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function updateHistoryCountBadge() {
+        const badge = document.getElementById('historyCountBadge');
+        if (badge) badge.textContent = String(getCustomerRecords().length);
+    }
+
+    function saveCustomerRecord(showNoticeMsg = false) {
+        const d = getFormData();
+        if (!d.fullName && !d.cnic) {
+            if (showNoticeMsg) showToast('ریکارڈ محفوظ کرنے کے لیے کم از کم سائل کا نام یا شناختی کارڈ درج کریں۔', true);
+            return false;
+        }
+        const snapshot = {
+            id: (d.cnic || d.fullName).toLowerCase().replace(/\s+/g, '_') + '_' + (d.fullName || '').toLowerCase().slice(0, 12),
+            savedAt: Date.now(),
+            savedDateLabel: formatTodayDdMmYyyy(),
+            fields: {
+                fullName: d.fullName,
+                relation: d.relation,
+                dobInput: d.dobValue,
+                age: d.age,
+                fatherName: d.fatherName,
+                grandfatherName: d.grandfatherName,
+                fatherCnic: d.fatherCnic,
+                affidavitMode: d.affidavitMode,
+                mapInFatherName: d.mapInFatherName,
+                cnic: d.cnic,
+                cnicIssueDate: d.cnicIssueDate,
+                contactNo: d.contactNo,
+                address: d.address,
+                mauzaUrdu: d.mauzaUrdu,
+                arrivalDuration: d.arrivalDuration,
+                tehsilEn: d.tehsilEn,
+                districtEn: d.districtEn,
+                tehsilUr: d.tehsilUr,
+                districtUr: d.districtUr,
+                provinceEn: d.provinceEn,
+                formerResident: d.formerResident,
+                maritalStatus: d.maritalStatus,
+                occupation: d.occupation,
+                spouseName: d.spouseName,
+                idMark: d.idMark,
+                childrenInfo: d.childrenInfo,
+                voteSerial: d.voteSerial,
+                voteFamily: d.voteFamily,
+                voteBlock: d.voteBlock,
+                challanDate: d.challanDate,
+                fileDate: d.fileDate,
+                pollingStation: document.getElementById('pollingStation')?.value || '',
+                bankBranch: d.bankBranch,
+                fileTokenNo: d.fileTokenNo,
+                serviceFee: d.serviceFee
+            }
+        };
+        const existing = getCustomerRecords().filter(r => r && r.id !== snapshot.id);
+        const updated = [snapshot, ...existing].slice(0, 60);
+        try {
+            localStorage.setItem(CUSTOMER_RECORDS_KEY, JSON.stringify(updated));
+        } catch (e) {}
+        updateHistoryCountBadge();
+        if (showNoticeMsg) showToast('کسٹمر ریکارڈ (' + (d.fullName || d.cnic) + ') محفوظ کر لیا گیا!');
+        return true;
+    }
+
+    function loadCustomerRecord(id) {
+        const rec = getCustomerRecords().find(r => r && r.id === id);
+        if (!rec || !rec.fields) return;
+        const mapChkEl = document.getElementById('mapInFatherName');
+        if (mapChkEl) mapChkEl.checked = Boolean(rec.fields.mapInFatherName);
+        Object.entries(rec.fields).forEach(([fieldId, val]) => {
+            const el = document.getElementById(fieldId);
+            if (el) {
+                if (el.type === 'checkbox') {
+                    el.checked = Boolean(val);
+                } else {
+                    el.value = val || '';
+                }
+                if (typeof el._mrhSyncCal === 'function') el._mrhSyncCal();
+            }
+        });
+        if (!rec.fields.age && rec.fields.dobInput && typeof calculateAgeFromDob === 'function') {
+            calculateAgeFromDob();
+        }
+        toggleSpouseField();
+        isUserEdited = false;
+        renderAllDomicilePages();
+        closeCustomerHistoryModal();
+        showToast('کسٹمر ریکارڈ (' + (rec.fields.fullName || rec.fields.cnic) + ') لوڈ ہو گیا!');
+    }
+
+    function deleteCustomerRecord(id) {
+        const updated = getCustomerRecords().filter(r => r && r.id !== id);
+        try { localStorage.setItem(CUSTOMER_RECORDS_KEY, JSON.stringify(updated)); } catch (e) {}
+        updateHistoryCountBadge();
+        renderCustomerHistoryList();
+    }
+
+    function renderCustomerHistoryList() {
+        const container = document.getElementById('recordsListContainer');
+        if (!container) return;
+        const q = (document.getElementById('recordSearchInput')?.value || '').trim().toLowerCase();
+        const records = getCustomerRecords().filter(r => {
+            if (!q) return true;
+            const f = r.fields || {};
+            return [f.fullName, f.fatherName, f.cnic, f.mauzaUrdu, f.contactNo].some(v => String(v || '').toLowerCase().includes(q));
+        });
+        if (records.length === 0) {
+            container.innerHTML = '<div style="text-align:center; padding:24px; color:#64748b; font-size:13px; font-weight:700;">کوئی محفوظ کسٹمر ریکارڈ نہیں ملا۔ فارم پُر کر کے "محفوظ کریں" دبائیں۔</div>';
+            return;
+        }
+        container.innerHTML = records.map(r => {
+            const f = r.fields || {};
+            return `
+                <div class="record-row">
+                    <div>
+                        <div style="font-size:13.5px; font-weight:800; color:#0f172a;">${escapeHtml(f.fullName || 'بغیر نام')} <span class="ltr-input" style="font-size:11.5px; color:#475569; font-weight:600;">(${escapeHtml(f.relation || 'D/O')} ${escapeHtml(f.fatherName || '')})</span></div>
+                        <div style="font-size:11.5px; color:#475569;">CNIC: <span class="ltr-input">${escapeHtml(f.cnic || '—')}</span> • موضع: <strong>${escapeHtml(f.mauzaUrdu || '—')}</strong> • محفوظ: ${escapeHtml(r.savedDateLabel || '')}</div>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-shrink:0;">
+                        <button type="button" onclick="loadCustomerRecord('${escapeHtml(r.id)}')" style="background:#0f766e; color:#fff; border:none; border-radius:6px; padding:4px 10px; font-size:11.5px; font-weight:700; cursor:pointer;">لوڈ کریں</button>
+                        <button type="button" onclick="deleteCustomerRecord('${escapeHtml(r.id)}')" style="background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; border-radius:6px; padding:4px 8px; font-size:11.5px; font-weight:700; cursor:pointer;"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>`;
+        }).join('');
+    }
+
+    function openCustomerHistoryModal() {
+        renderCustomerHistoryList();
+        document.getElementById('recordsModal')?.classList.add('open');
+    }
+    function closeCustomerHistoryModal() {
+        document.getElementById('recordsModal')?.classList.remove('open');
+    }
+
+    function saveCustomerAndEdits() {
+        saveEditedText(false);
+        const savedRec = saveCustomerRecord(false);
+        showToast(savedRec ? 'فائل اور کسٹمر ریکارڈ محفوظ کر دیا گیا!' : 'فائل کی تبدیلیاں محفوظ کر دی گئیں!');
+    }
+
+    function saveEditedText(showNotice = true) {
+        const previewEl = document.getElementById('preview');
+        if (previewEl) {
+            localStorage.setItem('saved_domicile_html', previewEl.innerHTML);
+            const saveBtn = document.getElementById('save-domicile-btn');
+            if (saveBtn) {
+                const orig = saveBtn.innerHTML;
+                saveBtn.innerHTML = '<i class="fa-solid fa-check"></i> محفوظ ہو گیا!';
+                setTimeout(() => { saveBtn.innerHTML = orig; }, 2000);
+            }
+            const ind = document.getElementById('edit-indicator');
+            if (ind) {
+                ind.innerText = '💾 مکمل فائل محفوظ ہے';
+            }
+            if (showNotice) {
+                showToast('ڈومیسائل فائل کی تمام تبدیلیاں محفوظ کر دی گئی ہیں!');
+            }
+        }
+    }
+
+    function closeConfirmResetModal() {
+        document.getElementById('confirmResetModal')?.classList.remove('open');
+    }
+
+    function resetDomicileForm(skipConfirm = false) {
+        if (!skipConfirm) {
+            document.getElementById('confirmResetModal')?.classList.add('open');
+            return;
+        }
+        localStorage.removeItem('saved_domicile_html');
+        document.getElementById('fullName').value = '';
+        document.getElementById('relation').value = 'D/O';
+        if (document.getElementById('dobInput')) document.getElementById('dobInput').value = '';
+        document.getElementById('age').value = '';
+        document.getElementById('fatherName').value = '';
+        if (document.getElementById('grandfatherName')) document.getElementById('grandfatherName').value = '';
+        if (document.getElementById('fatherCnic')) document.getElementById('fatherCnic').value = '';
+        if (document.getElementById('affidavitMode')) document.getElementById('affidavitMode').value = 'auto';
+        if (document.getElementById('mapInFatherName')) document.getElementById('mapInFatherName').checked = false;
+        document.getElementById('cnic').value = '';
+        document.getElementById('cnicIssueDate').value = '';
+        document.getElementById('contactNo').value = '';
+        if (document.getElementById('mauzaPreset')) document.getElementById('mauzaPreset').value = '';
+        document.getElementById('address').value = '';
+        document.getElementById('mauzaUrdu').value = '';
+        document.getElementById('arrivalDuration').value = 'SINCE BIRTH';
+        document.getElementById('tehsilEn').value = 'HAZRO';
+        document.getElementById('districtEn').value = 'ATTOCK';
+        document.getElementById('tehsilUr').value = 'حضرو';
+        document.getElementById('districtUr').value = 'اٹک';
+        document.getElementById('provinceEn').value = 'PUNJAB';
+        document.getElementById('formerResident').value = 'XXX';
+        document.getElementById('maritalStatus').value = 'UNMARRIED';
+        document.getElementById('occupation').value = 'Student';
+        document.getElementById('spouseName').value = '';
+        document.getElementById('idMark').value = 'Nil';
+        document.getElementById('childrenInfo').value = '';
+        document.getElementById('voteSerial').value = '';
+        document.getElementById('voteFamily').value = '';
+        document.getElementById('voteBlock').value = '';
+        document.getElementById('challanDate').value = '';
+        if (document.getElementById('fileDate')) document.getElementById('fileDate').value = '';
+        document.getElementById('pollingStation').value = '';
+        document.getElementById('bankBranch').value = 'نیشنل بنک حضرو';
+        if (document.getElementById('fileTokenNo')) document.getElementById('fileTokenNo').value = '';
+        if (document.getElementById('serviceFee')) document.getElementById('serviceFee').value = '';
+        removeUploadedPhoto();
+
+        document.querySelectorAll('.page-chk').forEach(chk => {
+            chk.checked = chk.getAttribute('data-page') !== '8';
+        });
+        toggleChecklistPanel();
+        toggleSpouseField();
+        if (window.mrhFillAllDatesWithToday) {
+            window.mrhFillAllDatesWithToday(document, { silent: true });
+        }
+        ['dobInput', 'cnicIssueDate', 'challanDate', 'fileDate'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el && typeof el._mrhSyncCal === 'function') el._mrhSyncCal();
+        });
+        if (typeof calculateAgeFromDob === 'function') calculateAgeFromDob();
+        isUserEdited = false;
+        renderAllDomicilePages();
+
+        const previewEl = document.getElementById('preview');
+        if (previewEl) {
+            previewEl.style.outline = '2px dashed #f59e0b';
+            previewEl.style.backgroundColor = '#fffdf5';
+        }
+        const ind = document.getElementById('edit-indicator');
+        if (ind) {
+            ind.innerText = '✏️ فارم P ڈبل سمیت مکمل صفحات تیار';
+        }
+        try {
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ action: 'DOC_RESET' }, '*');
+            }
+        } catch (e) {}
+        showToast('فارم نئے سائل کے لیے خالی کر دیا گیا!');
+    }
+
+    window.__mrhOnNewCase = function () {
+        resetDomicileForm(true);
+    };
+
+    let firstMissingFieldId = '';
+
+    function getPrePrintMissingItems() {
+        const d = getFormData();
+        const missing = [];
+        firstMissingFieldId = '';
+        const pushMiss = (id, label) => {
+            missing.push(label);
+            if (!firstMissingFieldId) firstMissingFieldId = id;
+        };
+        if (!d.fullName) pushMiss('fullName', 'نام درخواست دہندہ (Full Name)');
+        if (!d.fatherName) pushMiss('fatherName', 'والد / شوہر کا نام');
+        if (d.isMinorAffidavit && !d.grandfatherName) pushMiss('grandfatherName', 'دادا کا نام (والد کے حلف نامہ کے لیے)');
+        if (d.isMinorAffidavit && !d.fatherCnic) pushMiss('fatherCnic', 'والد کا شناختی کارڈ نمبر (والد کے حلف نامہ کے لیے)');
+        const cnicDigits = d.cnic.replace(/\D/g, '');
+        if (!d.cnic || cnicDigits.length !== 13) pushMiss('cnic', 'مکمل 13 ہندسوں کا شناختی کارڈ نمبر');
+        if (!d.address) pushMiss('address', 'مکمل پتہ (Address)');
+        if (!d.mauzaUrdu) pushMiss('mauzaUrdu', 'موضع / گاؤں (اردو صفحہ 5 و 7 کے لیے)');
+        if (!d.contactNo) pushMiss('contactNo', 'موبائل / رابطہ نمبر');
+        return missing;
+    }
+
+    function executeActualPrint() {
+        syncExcludedPages();
+        saveCustomerRecord(false);
+        window.focus();
+        window.print();
+    }
+
+    function printDomicileFile() {
+        const missing = getPrePrintMissingItems();
+        if (missing.length > 0) {
+            const listEl = document.getElementById('prePrintMissingList');
+            if (listEl) {
+                listEl.innerHTML = missing.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+            }
+            document.getElementById('prePrintModal')?.classList.add('open');
+            return;
+        }
+        executeActualPrint();
+    }
+
+    function closePrePrintModal() {
+        document.getElementById('prePrintModal')?.classList.remove('open');
+    }
+
+    function focusFirstMissingField() {
+        closePrePrintModal();
+        if (firstMissingFieldId) {
+            const el = document.getElementById(firstMissingFieldId);
+            if (el) {
+                el.focus();
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    }
+
+    function confirmPrintAnyway() {
+        closePrePrintModal();
+        executeActualPrint();
+    }
+
+    function printSingleDomicilePage(pageNum) {
+        const target = document.getElementById('domicile-page-' + pageNum);
+        if (!target) return;
+        document.querySelectorAll('.domicile-page.single-print-target').forEach(el => el.classList.remove('single-print-target'));
+        target.classList.add('single-print-target');
+        document.body.classList.add('printing-single-page');
+
+        const cleanup = () => {
+            document.body.classList.remove('printing-single-page');
+            target.classList.remove('single-print-target');
+            window.removeEventListener('afterprint', cleanup);
+        };
+        window.addEventListener('afterprint', cleanup);
+        setTimeout(cleanup, 4500);
+        window.focus();
+        window.print();
+    }
+
+    window.onload = function() {
+        localStorage.removeItem('saved_domicile_html');
+        loadCompanyContactFromStorage();
+        loadPage3MarginFromStorage();
+        updateHistoryCountBadge();
+        toggleChecklistPanel();
+        [
+            ['dobInput', 'dobPicker'],
+            ['cnicIssueDate', 'cnicIssueDatePicker'],
+            ['challanDate', 'challanDatePicker'],
+            ['fileDate', 'fileDatePicker']
+        ].forEach(([textId, pickerId]) => {
+            const textEl = document.getElementById(textId);
+            if (textEl) {
+                textEl._mrhSyncCal = () => syncDomicilePicker(textId, pickerId);
+                textEl._mrhSyncCal();
+            }
+        });
+        if (window.mrhFillAllDatesWithToday) {
+            window.mrhFillAllDatesWithToday(document, { onlyIfEmpty: true, silent: true });
+        }
+        const compPhoneEl = document.getElementById('companyPhone');
+        if (compPhoneEl && compPhoneEl.value) formatDomicilePhone(compPhoneEl);
+        if (typeof calculateAgeFromDob === 'function') calculateAgeFromDob();
+        renderAllDomicilePages();
+
+        const form = document.getElementById('domicileUnifiedForm');
+        if (form) {
+            form.addEventListener('input', () => {
+                isUserEdited = false;
+                renderAllDomicilePages();
+            });
+            form.addEventListener('change', (e) => {
+                if (e.target && e.target.classList.contains('page-chk')) {
+                    syncExcludedPages();
+                } else {
+                    isUserEdited = false;
+                    renderAllDomicilePages();
+                }
+            });
+        }
+
+        const previewEl = document.getElementById('preview');
+        if (previewEl) {
+            previewEl.style.outline = '2px dashed #f59e0b';
+            previewEl.style.backgroundColor = '#fffdf5';
+            previewEl.addEventListener('input', () => {
+                isUserEdited = true;
+            });
+        }
+
+        window.addEventListener('storage', function() {
+            loadCompanyContactFromStorage();
+            if (!isUserEdited) renderAllDomicilePages();
+        });
+
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.action === 'SAVE_TEXT') {
+                saveEditedText(true);
+            } else if (event.data && event.data.action === 'SYNC_COMPANY_CONTACT') {
+                loadCompanyContactFromStorage();
+                if (!isUserEdited) renderAllDomicilePages();
+            } else if (event.data && event.data.action === 'FILL_CLIENT_PROFILE' && event.data.client) {
+                const c = event.data.client;
+                const setV = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
+                setV('fullName', c.fullName);
+                setV('cnic', c.cnic);
+                const cnicEl = document.getElementById('cnic');
+                if (cnicEl && typeof formatCnic === 'function') formatCnic(cnicEl);
+                setV('address', c.address);
+                setV('contactNo', c.phone);
+                const contactEl = document.getElementById('contactNo');
+                if (contactEl && typeof formatDomicilePhone === 'function') formatDomicilePhone(contactEl);
+                setV('mauzaUrdu', c.moza);
+                isUserEdited = false;
+                renderAllDomicilePages();
+                if (typeof showToast === 'function') showToast('✔ کلائنٹ کا ڈیٹا ڈومیسائل فارم میں پُر ہو گیا!');
+            }
+        });
+    };
+</script>
+<script src="assets/smart-urdu.js"></script>
+</body>
+</html>

@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقسیمِ اراضی فائل و نقشہ جیم - Mujahid Revenue Hub</title>
+    <link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --bg-main: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --border: #cbd5e1;
+            --p2-stamp-top: 4.5in;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif !important;
+        }
+
+        html, body {
+            min-height: 100vh;
+            background: var(--bg-main);
+            color: var(--text-main);
+            direction: rtl;
+        }
+
+        .en-font, .num-font {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif !important;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+            color: #ffffff;
+            padding: 7px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+        }
+
+        .header-brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .header-brand h1 { font-size: 17px; font-weight: 700; }
+        .header-sub { font-size: 11.5px; color: #fde68a; }
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding-top: 5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .header-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .header-setup-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 7px;
+            padding: 2px 7px;
+            flex-shrink: 0;
+        }
+        .header-setup-label { color: #fde68a; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+        .paper-select,
+        .margin-select {
+            width: auto !important;
+            min-width: 94px;
+            max-width: 118px;
+            height: 26px;
+            padding: 1px 6px !important;
+            border-radius: 5px;
+            border: 1px solid #475569;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 11.5px !important;
+            font-weight: 700;
+            cursor: pointer;
+            flex: 0 0 auto;
+        }
+
+        .btn {
+            padding: 5px 11px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .btn-primary { background: #10b981; color: #ffffff; }
+        .btn-teal { background: #0f766e; color: #ffffff; }
+        .btn-print { background: #f59e0b; color: #0f172a; }
+        .btn-dark { background: #334155; color: #ffffff; }
+        .btn-outline { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
+        .btn-danger-soft { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 440px 1fr;
+            gap: 14px;
+            padding: 12px 14px 28px 14px;
+            align-items: start;
+        }
+        .workspace.form-hidden { grid-template-columns: 1fr; }
+        .workspace.form-hidden .form-card { display: none; }
+
+        .form-card {
+            position: sticky;
+            top: 56px;
+            max-height: calc(100vh - 68px);
+            overflow-y: auto;
+            background: var(--card-bg);
+            padding: 12px 13px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        .quick-fill-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 6px;
+            border-radius: 9px;
+            margin-bottom: 8px;
+            align-items: stretch;
+        }
+        .quick-fill-strip .btn {
+            width: 100%;
+            min-height: 31px;
+            padding: 3px 8px;
+            font-size: 11.5px;
+            line-height: 1.3 !important;
+        }
+
+        .section-title {
+            font-size: 14.5px;
+            color: var(--primary);
+            margin: 10px 0 6px 0;
+            border-bottom: 2px solid #ccfbf1;
+            padding-bottom: 3px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .section-title:first-child { margin-top: 0; }
+
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 9px; }
+        .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+        .form-group { margin-bottom: 5px; }
+        .full-width { grid-column: 1 / -1; }
+        label { display: block; font-weight: 700; font-size: 12px; color: #334155; margin-bottom: 2px; }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1.5px solid var(--border);
+            border-radius: 7px;
+            font-size: 13px;
+            outline: none;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        textarea { resize: vertical; min-height: 48px; }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); background: #ffffff; }
+
+        .allot-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 7px 8px;
+            margin-bottom: 7px;
+        }
+        .allot-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #0f766e;
+        }
+
+        .settings-panel {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 8px 10px;
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .check-row label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+        .check-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
+
+        .pages-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .taqseem-page {
+            background: #fffdf5;
+            width: 100%;
+            max-width: 210mm;
+            min-height: 268mm;
+            padding: 15mm 17mm 13mm 17mm;
+            border: 2px solid #000000;
+            outline: 2px dashed #f59e0b;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 18px;
+            line-height: 1.9;
+            text-align: justify;
+            cursor: text;
+        }
+        .taqseem-page.excluded { opacity: 0.45; filter: grayscale(0.4); }
+
+        .page-toolbar {
+            margin: -6mm -8mm 10px -8mm;
+            padding: 5px 10px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .doc-body { flex: 1; outline: none; }
+        .doc-center-title { text-align: center; font-weight: 700; font-size: 21px; margin-bottom: 10px; }
+        .doc-sub-title { text-align: center; font-weight: 700; font-size: 16.5px; margin-bottom: 8px; border-bottom: 1.5px solid #000; padding-bottom: 4px; }
+        .user-data { font-weight: 700; color: #000; }
+        .missing-text { color: #64748b; }
+
+        .legal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 14.5px;
+            line-height: 1.55;
+        }
+        .legal-table th, .legal-table td {
+            border: 1.3px solid #000000;
+            padding: 4px 6px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .legal-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+        }
+        .legal-table tr.tot-row td {
+            background: #ecfdf5;
+            font-weight: 700;
+        }
+
+        .affidavit-top-space { padding-top: var(--p2-stamp-top); }
+        .thumb-box {
+            display: inline-block;
+            width: 110px;
+            height: 46px;
+            border: 1.5px dashed #334155;
+            margin-top: 6px;
+        }
+        .sig-grid {
+            margin-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 15.5px;
+            font-weight: 700;
+        }
+
+        .company-footer {
+            margin-top: 14px;
+            padding-top: 6px;
+            border-top: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            color: #334155;
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            text-align: left;
+        }
+        .company-footer > div { direction: ltr; unicode-bidi: isolate; text-align: left; }
+        .company-footer strong, .company-footer .cf-brand, .company-footer .cf-address { unicode-bidi: isolate; }
+        .company-footer .cf-contact { direction: ltr; unicode-bidi: embed; font-weight: 700; font-family: 'Segoe UI', Tahoma, sans-serif !important; }
+        .cf-hidden { display: none !important; }
+
+        .toast-notice {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 9999;
+        }
+        .toast-notice.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 9998;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 420px;
+            width: 100%;
+            padding: 16px 18px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .table-scroll-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media screen and (max-width: 1050px) {
+            .workspace { grid-template-columns: 1fr; padding: 10px 10px 24px 10px; }
+            .form-card { position: static; max-height: none; }
+        }
+
+        @media screen and (max-width: 768px) {
+            .taqseem-page {
+                padding: 14px 14px 14px 14px;
+                min-height: auto;
+                font-size: 16px;
+                line-height: 1.75;
+            }
+            .page-toolbar { margin: -6px -6px 10px -6px; flex-wrap: wrap; gap: 6px; }
+            .affidavit-top-space { padding-top: 2rem; }
+            .legal-table { min-width: 680px; font-size: 13px; }
+            .sig-grid { flex-wrap: wrap; gap: 14px; }
+            .company-footer { flex-wrap: wrap; gap: 6px; justify-content: center; text-align: center; }
+        }
+
+        @media screen and (max-width: 560px) {
+            .app-header { padding: 8px 10px; }
+            .header-brand h1 { font-size: 16px; }
+            .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+            .allot-card .form-grid-3 input { grid-column: span 1 !important; }
+        }
+
+        @media print {
+            html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .no-print { display: none !important; }
+            .workspace { display: block !important; padding: 0 !important; }
+            .pages-stack { display: block !important; }
+            .table-scroll-wrap { overflow: visible !important; }
+            .affidavit-top-space { padding-top: var(--p2-stamp-top) !important; }
+            .taqseem-page {
+                background: #ffffff !important;
+                border: none !important;
+                outline: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-height: 0 !important; height: auto !important;
+                padding: 8mm 10mm !important;
+                margin: 0 !important;
+                page-break-after: always;
+                break-after: page;
+            }
+            .taqseem-page.excluded { display: none !important; }
+            .taqseem-page.last-print { page-break-after: auto !important; break-after: auto !important; }
+            body.single-print-active .taqseem-page:not(.single-print-target) { display: none !important; }
+            body.single-print-active .taqseem-page.single-print-target { page-break-after: auto !important; break-after: auto !important; }
+        }
+    </style>
+    <style id="dynamic-print-style">@page { size: A4 portrait; margin: 7mm 8mm; }</style>
+  <style id="mae-jameel-local-font">@font-face{font-family:'Jameel Noori Nastaleeq';src:local('Jameel Noori Nastaleeq'),url('/fonts/Jameel-Noori-Nastaleeq.ttf') format('truetype');font-weight:400 700;font-style:normal;font-display:swap;}html,body{font-variant-numeric:lining-nums tabular-nums;}</style>
+</head>
+<body>
+
+<header class="app-header no-print">
+    <div class="header-brand">
+        <h1>⚖️ مکمل تقسیمِ اراضی فائل و نقشہ جیم</h1>
+        <span class="header-sub">دفعہ 135 لینڈ ریونیو ایکٹ (۴ صفحات: درخواست، بیان حلفی، نقشہ جیم، طریقہ کار و آرڈر)</span>
+    </div>
+    <div class="header-actions">
+        <div class="header-setup-group">
+            <label class="header-setup-label" for="paperSizeSelect">پیپر:</label>
+            <select id="paperSizeSelect" class="paper-select" onchange="changePaperSize()">
+                <option value="A4" selected>A4 سائز</option>
+                <option value="legal">Legal (اسٹامپ)</option>
+            </select>
+            <label class="header-setup-label" for="headerMarginSelect">مارجن:</label>
+            <select id="headerMarginSelect" class="margin-select" onchange="applyHeaderMarginPreset()">
+                <option value="default" selected>معیاری (4.5")</option>
+                <option value="compact">کم مارجن (3.5")</option>
+                <option value="estamp4">اسٹامپ 4.0"</option>
+                <option value="estamp5">اسٹامپ 5.0"</option>
+                <option value="plain">سادہ صفحہ (0.5")</option>
+            </select>
+        </div>
+        <div class="header-btn-row">
+            <button type="button" class="btn btn-outline" onclick="toggleForm()">📝 فارم چھپائیں/دکھائیں</button>
+            <button type="button" class="btn btn-teal" onclick="importFromNaqsha('alif')">📥 نقشہ الف سے لوڈ</button>
+            <button type="button" class="btn btn-teal" onclick="importFromNaqsha('bay')">📥 نقشہ ب سے لوڈ</button>
+            <button type="button" class="btn btn-print" onclick="printIncludedPages()">🖨️ تمام صفحات پرنٹ</button>
+            <button type="button" class="btn btn-danger-soft" onclick="openResetModal()">🔄 نیا کیس</button>
+        </div>
+    </div>
+</header>
+
+<div class="workspace" id="mainWorkspace">
+    <aside class="form-card no-print">
+        <div class="quick-fill-strip">
+            <button type="button" class="btn btn-teal" onclick="importFromNaqsha('alif')">📥 نقشہ الف سے لوڈ</button>
+            <button type="button" class="btn btn-teal" onclick="importFromNaqsha('bay')">📥 نقشہ ب سے لوڈ</button>
+        </div>
+
+        <div class="section-title">۱۔ عدالت و اراضی کے کوائف</div>
+        <div class="form-grid-2">
+            <div class="form-group full-width">
+                <label for="tq_officer">بعدالت / بخدمت جناب:</label>
+                <input type="text" id="tq_officer" value="اسسٹنٹ کمشنر / تحصیلدار (ریونیو آفیسر) حضرو" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="tq_mouza">موضع:</label>
+                <input type="text" id="tq_mouza" placeholder="نام موضع" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="tq_tehsil">تحصیل و ضلع:</label>
+                <input type="text" id="tq_tehsil" value="تحصیل حضرو ضلع اٹک" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="tq_khewat">کھیوٹ / کھاتہ نمبر:</label>
+                <input type="text" id="tq_khewat" placeholder="مثلاً 45" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="tq_khatauni">کھتونی نمبر:</label>
+                <input type="text" id="tq_khatauni" placeholder="مثلاً 112 تا 118" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="tq_khasra">کل خسرہ نمبران:</label>
+                <input type="text" id="tq_khasra" placeholder="مثلاً 412، 413، 414" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="tq_totalArea">کل رقبہ تعداد:</label>
+                <input type="text" id="tq_totalArea" placeholder="مثلاً 16 کنال 0 مرلہ" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="tq_jamabandi">جمعبندی سال:</label>
+                <input type="text" id="tq_jamabandi" value="2020-21" class="num-font" dir="ltr" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="tq_date">تاریخ درخواست:</label>
+                <input type="text" id="tq_date" class="date-auto" placeholder="DD-MM-YYYY" oninput="onInputUpdate()" onchange="onInputUpdate()">
+            </div>
+        </div>
+
+        <div class="section-title">۲۔ سائل (درخواست دہندہ) و فریق دوم</div>
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label for="tq_gender">صنف سائل:</label>
+                <select id="tq_gender" onchange="onInputUpdate()">
+                    <option value="مسمی">مسمی (مرد)</option>
+                    <option value="مسماۃ">مسماۃ (عورت)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="tq_applicant">نام سائل مع ولدیت و قوم:</label>
+                <input type="text" id="tq_applicant" placeholder="نام سائل ولد ..." oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="tq_appCnic">شناختی کارڈ سائل:</label>
+                <input type="text" id="tq_appCnic" placeholder="37104-XXXXXXX-X" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="tq_appPhone">موبائل نمبر:</label>
+                <input type="text" id="tq_appPhone" placeholder="03XX-XXXXXXX" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group full-width">
+                <label for="tq_appAddress">سکنہ / پتہ سائل:</label>
+                <input type="text" id="tq_appAddress" placeholder="موضع ... تحصیل حضرو ضلع اٹک" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group full-width">
+                <label for="tq_respondents">فریق دوم (دیگر جملہ حصہ داران کھاتہ):</label>
+                <textarea id="tq_respondents" placeholder="فریق دوم کے نام مع ولدیت و پتہ درج کریں (یا نیچے نقشہ جیم فہرست سے خودکار بنیں گے)" oninput="onInputUpdate()"></textarea>
+            </div>
+            <div class="form-group full-width">
+                <label for="tq_reason">وجہ تقسیم / نوعیت اراضی:</label>
+                <input type="text" id="tq_reason" value="مشترکہ کھاتہ ہونے کے باعث کاشت، تعمیر و انتظام میں دشواری پیش آ رہی ہے" oninput="onInputUpdate()">
+            </div>
+        </div>
+
+        <div class="section-title">
+            <span>۳۔ نقشہ جیم — حتمی الاٹمنٹ و حصص (<span id="allotCountLbl">0</span>)</span>
+            <button type="button" class="btn btn-primary" style="padding:2px 8px; font-size:11px;" onclick="addAllotRow()">+ حصہ دار</button>
+        </div>
+        <div id="allotRowsContainer"></div>
+
+        <div class="section-title">۴۔ صفحات و پرنٹ سیٹنگز</div>
+        <div class="settings-panel">
+            <div class="check-row"><label><input type="checkbox" id="chkPage1" checked onchange="updateVisibility()"> صفحہ ۱: درخواست تقسیم اراضی (دفعہ 135)</label></div>
+            <div class="check-row"><label><input type="checkbox" id="chkPage2" checked onchange="updateVisibility()"> صفحہ ۲: بیان حلفی سائل (بغیر فوٹر)</label></div>
+            <div class="check-row"><label><input type="checkbox" id="chkPage3" checked onchange="updateVisibility()"> صفحہ ۳: نقشہ (ج) حتمی الاٹمنٹ خسرہ جات</label></div>
+            <div class="check-row"><label><input type="checkbox" id="chkPage4" checked onchange="updateVisibility()"> صفحہ ۴: طریقہ کار تقسیم و آرڈر سند تقسیم</label></div>
+            <div class="check-row"><label><input type="checkbox" id="tq_showFooter" checked onchange="renderCompanyFooter(); saveState();"> کمپنی فوٹر دکھائیں (صفحہ ۱، ۳، ۴)</label></div>
+        </div>
+    </aside>
+
+    <main class="preview-column">
+        <div class="pages-stack">
+            <!-- PAGE 1 -->
+            <section class="taqseem-page" id="preview-page-1">
+                <div>
+                    <div class="page-toolbar no-print">
+                        <strong>صفحہ ۱: درخواست تقسیم اراضی (دفعہ 135)</strong>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11.5px;" onclick="copyPage('p1-body')">📋 کاپی</button>
+                            <button type="button" class="btn btn-print" style="padding:2px 8px; font-size:11.5px;" onclick="printSingle('preview-page-1')">🖨️ پرنٹ</button>
+                        </div>
+                    </div>
+                    <div class="doc-body" id="p1-body" contenteditable="true" oninput="onManualDocEdit()"></div>
+                </div>
+                <div class="company-footer-slot"></div>
+            </section>
+
+            <!-- PAGE 2 -->
+            <section class="taqseem-page" id="preview-page-2">
+                <div>
+                    <div class="page-toolbar no-print">
+                        <strong>صفحہ ۲: بیان حلفی بابت تقسیم اراضی</strong>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11.5px;" onclick="copyPage('p2-body')">📋 کاپی</button>
+                            <button type="button" class="btn btn-print" style="padding:2px 8px; font-size:11.5px;" onclick="printSingle('preview-page-2')">🖨️ پرنٹ</button>
+                        </div>
+                    </div>
+                    <div class="doc-body affidavit-top-space" id="p2-body" contenteditable="true" oninput="onManualDocEdit()"></div>
+                </div>
+            </section>
+
+            <!-- PAGE 3 -->
+            <section class="taqseem-page" id="preview-page-3">
+                <div>
+                    <div class="page-toolbar no-print">
+                        <strong>صفحہ ۳: نقشہ (ج) — حتمی الاٹمنٹ تقسیم</strong>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11.5px;" onclick="copyPage('p3-body')">📋 کاپی</button>
+                            <button type="button" class="btn btn-print" style="padding:2px 8px; font-size:11.5px;" onclick="printSingle('preview-page-3')">🖨️ پرنٹ</button>
+                        </div>
+                    </div>
+                    <div class="doc-body" id="p3-body" contenteditable="true" oninput="onManualDocEdit()"></div>
+                </div>
+                <div class="company-footer-slot"></div>
+            </section>
+
+            <!-- PAGE 4 -->
+            <section class="taqseem-page" id="preview-page-4">
+                <div>
+                    <div class="page-toolbar no-print">
+                        <strong>صفحہ ۴: طریقہ کارِ تقسیم، رپورٹ پٹواری و سندِ تقسیم آرڈر</strong>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11.5px;" onclick="copyPage('p4-body')">📋 کاپی</button>
+                            <button type="button" class="btn btn-print" style="padding:2px 8px; font-size:11.5px;" onclick="printSingle('preview-page-4')">🖨️ پرنٹ</button>
+                        </div>
+                    </div>
+                    <div class="doc-body" id="p4-body" contenteditable="true" oninput="onManualDocEdit()"></div>
+                </div>
+                <div class="company-footer-slot"></div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<div id="toastNotice" class="toast-notice no-print"></div>
+
+<div id="resetConfirmModal" class="modal-backdrop no-print" onclick="closeResetModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <h3 style="font-size:16px; color:#b91c1c; margin-bottom:6px;">🔄 تقسیمِ اراضی فائل ری سیٹ کریں؟</h3>
+        <p style="font-size:13.5px; color:#334155; line-height:1.8; margin-bottom:14px;">
+            کیا آپ تمام درج شدہ کوائف صاف کر کے آج کی تاریخ کے ساتھ نیا کیس شروع کرنا چاہتے ہیں؟
+        </p>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-dark" onclick="closeResetModal()">منسوخ</button>
+            <button type="button" class="btn btn-danger-soft" onclick="confirmResetAll()">ہاں، صاف کریں</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const STORAGE_KEY_TAQSEEM = 'saved_taqseem_file_v1';
+    let allotRows = [];
+    let isManualEdited = false;
+    let toastTimer = null;
+
+    function createEmptyAllotRow() {
+        return { name: '', share: '', khasra: '', kind: 'چاہی / بارانی', maz: '', ghair: '', mizan: '', remarks: 'قبضہ بموجب حصہ' };
+    }
+
+    function escHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function valSpan(val, fallback = '--------') {
+        const clean = String(val || '').trim();
+        return clean ? `<span class="user-data">${escHtml(clean)}</span>` : `<span class="missing-text">${fallback}</span>`;
+    }
+
+    function showToast(msg) {
+        const el = document.getElementById('toastNotice');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    const TQ_MARGIN_PRESETS = {
+        default: { top: '4.5in', pageMm: '7mm 8mm' },
+        compact: { top: '3.5in', pageMm: '5mm 6mm' },
+        estamp4: { top: '4.0in', pageMm: '7mm 8mm' },
+        estamp5: { top: '5.0in', pageMm: '7mm 8mm' },
+        plain:   { top: '0.5in', pageMm: '7mm 8mm' }
+    };
+
+    function changePaperSize(shouldSave = true) {
+        const size = document.getElementById('paperSizeSelect')?.value || 'A4';
+        const presetKey = document.getElementById('headerMarginSelect')?.value || 'default';
+        const preset = TQ_MARGIN_PRESETS[presetKey] || TQ_MARGIN_PRESETS.default;
+        document.documentElement.style.setProperty('--p2-stamp-top', preset.top);
+        const styleEl = document.getElementById('dynamic-print-style');
+        if (styleEl) styleEl.textContent = `@page { size: ${size} portrait; margin: ${preset.pageMm}; }`;
+        if (shouldSave) saveState();
+    }
+
+    function applyHeaderMarginPreset(shouldSave = true) {
+        changePaperSize(shouldSave);
+    }
+
+    function toggleForm() {
+        document.getElementById('mainWorkspace')?.classList.toggle('form-hidden');
+    }
+
+    function addAllotRow() {
+        allotRows.push(createEmptyAllotRow());
+        isManualEdited = false;
+        renderAllotEditor();
+        renderDocs();
+        saveState();
+    }
+
+    function removeAllotRow(idx) {
+        if (allotRows.length <= 1) allotRows = [createEmptyAllotRow()];
+        else allotRows.splice(idx, 1);
+        isManualEdited = false;
+        renderAllotEditor();
+        renderDocs();
+        saveState();
+    }
+
+    function updateAllotField(idx, field, val) {
+        if (!allotRows[idx]) return;
+        allotRows[idx][field] = val;
+        isManualEdited = false;
+        renderDocs();
+        saveState();
+    }
+
+    function renderAllotEditor() {
+        const c = document.getElementById('allotRowsContainer');
+        const lbl = document.getElementById('allotCountLbl');
+        if (lbl) lbl.textContent = String(allotRows.length);
+        if (!c) return;
+        c.innerHTML = '';
+        allotRows.forEach((r, i) => {
+            const d = document.createElement('div');
+            d.className = 'allot-card';
+            d.innerHTML = `
+                <div class="allot-card-head">
+                    <span>حصہ دار ${i + 1}</span>
+                    <button type="button" class="btn btn-danger-soft" style="padding:1px 6px; font-size:11px;" onclick="removeAllotRow(${i})">✕</button>
+                </div>
+                <div class="form-grid-3" style="margin-bottom:4px;">
+                    <input type="text" style="grid-column:span 2;" value="${escHtml(r.name)}" placeholder="نام حصہ دار مع ولدیت" oninput="updateAllotField(${i}, 'name', this.value)">
+                    <input type="text" class="num-font" dir="ltr" value="${escHtml(r.share)}" placeholder="حصہ (1/4)" oninput="updateAllotField(${i}, 'share', this.value)">
+                </div>
+                <div class="form-grid-2" style="margin-bottom:4px;">
+                    <input type="text" value="${escHtml(r.khasra)}" placeholder="الاٹ شدہ خسرہ نمبر" oninput="updateAllotField(${i}, 'khasra', this.value)">
+                    <input type="text" value="${escHtml(r.kind)}" placeholder="قسم اراضی (چاہی/بارانی/سکنی)" oninput="updateAllotField(${i}, 'kind', this.value)">
+                </div>
+                <div class="form-grid-3">
+                    <input type="text" class="num-font" dir="ltr" value="${escHtml(r.maz)}" placeholder="مزروعہ" oninput="updateAllotField(${i}, 'maz', this.value)">
+                    <input type="text" class="num-font" dir="ltr" value="${escHtml(r.ghair)}" placeholder="غیر مزروعہ" oninput="updateAllotField(${i}, 'ghair', this.value)">
+                    <input type="text" class="num-font" dir="ltr" value="${escHtml(r.mizan)}" placeholder="کل میزان" oninput="updateAllotField(${i}, 'mizan', this.value)">
+                </div>
+                <div style="margin-top:4px;">
+                    <input type="text" value="${escHtml(r.remarks)}" placeholder="کیفیت / قبضہ تفصیل" oninput="updateAllotField(${i}, 'remarks', this.value)">
+                </div>
+            `;
+            c.appendChild(d);
+        });
+    }
+
+    function importFromNaqsha(which) {
+        try {
+            const key = which === 'alif' ? 'saved_naqsha_alif_v1' : 'saved_naqsha_bay_v1';
+            const raw = localStorage.getItem(key);
+            if (!raw) {
+                showToast(which === 'alif' ? '⚠️ نقشہ الف میں کوئی محفوظ شدہ ڈیٹا نہیں ملا۔' : '⚠️ نقشہ ب میں کوئی محفوظ شدہ ڈیٹا نہیں ملا۔');
+                return;
+            }
+            const data = JSON.parse(raw);
+            if (data.mouza) document.getElementById('tq_mouza').value = data.mouza;
+            if (data.khewat) document.getElementById('tq_khewat').value = data.khewat;
+            if (data.tehsil || data.district) {
+                document.getElementById('tq_tehsil').value = `تحصیل ${data.tehsil || 'حضرو'} ضلع ${data.district || 'اٹک'}`;
+            }
+
+            const srcRows = which === 'alif' ? (data.parties || []) : (data.rows || []);
+            const valid = srcRows.filter(r => (r.name || '').trim());
+            if (valid.length === 0) {
+                showToast('⚠️ منتخب نقشے میں کوئی فریق درج نہیں ملا۔');
+                return;
+            }
+
+            allotRows = valid.map(r => ({
+                name: r.name || '',
+                share: r.share || '',
+                khasra: r.remarks && /خسرہ/.test(r.remarks) ? r.remarks : (document.getElementById('tq_khasra').value || ''),
+                kind: 'چاہی / بارانی',
+                maz: which === 'alif' ? (r.qabMaz || r.entMaz || '') : (r.allotMaz || r.dueMaz || ''),
+                ghair: which === 'alif' ? (r.qabGhair || r.entGhair || '') : (r.allotGhair || r.dueGhair || ''),
+                mizan: which === 'alif' ? (r.qabMizan || r.entMizan || '') : (r.allotMizan || r.dueMizan || ''),
+                remarks: r.remarks || 'قبضہ بموجب حصہ'
+            }));
+
+            if (!document.getElementById('tq_applicant').value && allotRows[0]?.name) {
+                document.getElementById('tq_applicant').value = allotRows[0].name;
+                if (allotRows.length > 1) {
+                    document.getElementById('tq_respondents').value = allotRows.slice(1).map(r => r.name).join('، ');
+                }
+            }
+
+            isManualEdited = false;
+            renderAllotEditor();
+            renderDocs();
+            saveState();
+            showToast(`📥 ${allotRows.length} حصہ دار ${which === 'alif' ? 'نقشہ الف' : 'نقشہ ب'} سے لوڈ ہو گئے!`);
+        } catch (e) {
+            showToast('ڈیٹا لوڈ کرنے میں دشواری آئی۔');
+        }
+    }
+
+    function renderDocs() {
+        if (isManualEdited) return;
+        const officer = document.getElementById('tq_officer').value;
+        const mouza = document.getElementById('tq_mouza').value;
+        const tehsil = document.getElementById('tq_tehsil').value;
+        const khewat = document.getElementById('tq_khewat').value;
+        const khatauni = document.getElementById('tq_khatauni').value;
+        const khasra = document.getElementById('tq_khasra').value;
+        const totalArea = document.getElementById('tq_totalArea').value;
+        const jamabandi = document.getElementById('tq_jamabandi').value;
+        const dateVal = document.getElementById('tq_date').value;
+        const gender = document.getElementById('tq_gender').value;
+        const applicant = document.getElementById('tq_applicant').value;
+        const appCnic = document.getElementById('tq_appCnic').value;
+        const appPhone = document.getElementById('tq_appPhone').value;
+        const appAddr = document.getElementById('tq_appAddress').value;
+        const respondentsRaw = document.getElementById('tq_respondents').value.trim();
+        const reason = document.getElementById('tq_reason').value;
+
+        const validRows = allotRows.filter(r => (r.name || '').trim());
+        const autoRespondents = validRows.length > 1 ? validRows.slice(1).map(r => r.name.trim()).join('، ') : '';
+        const respText = respondentsRaw || autoRespondents;
+
+        const verb = gender === 'مسماۃ' ? 'کرتی ہوں' : 'کرتا ہوں';
+        const refWord = gender === 'مسماۃ' ? 'سائلہ' : 'سائل';
+
+        // PAGE 1: Section 135 Application
+        document.getElementById('p1-body').innerHTML = `
+            <div class="doc-center-title">بعدالت جناب ${valSpan(officer)}</div>
+            <div style="display:flex; justify-content:space-between; border-bottom:1.5px solid #000; padding-bottom:6px; margin-bottom:10px; font-size:17px;">
+                <div><strong>${valSpan(applicant)}</strong> ... (${refWord})</div>
+                <div><strong>بنام</strong></div>
+                <div><strong>${valSpan(respText || 'جملہ شریک کھاتہ داران')}</strong> ... (مسئول علیہم)</div>
+            </div>
+            <div class="doc-sub-title">عنوان: درخواست برائے تقسیمِ اراضی زیر دفعہ 135 پنجاب لینڈ ریونیو ایکٹ 1967</div>
+            <div>جناب عالی! ${refWord} حسب ذیل عرض پرداز ہے:</div>
+            <ol style="margin-right:24px; margin-top:6px;">
+                <li>یہ کہ اراضی واقع موضع ${valSpan(mouza)} ${valSpan(tehsil)} کھیوٹ نمبر ${valSpan(khewat)}، کھتونی نمبر ${valSpan(khatauni)}، خسرہ نمبر ${valSpan(khasra)}، کل رقبہ تعدادی ${valSpan(totalArea)} بموجب فرد جمعبندی سال <bdi class="num-font">${valSpan(jamabandi)}</bdi> ${refWord} و مسئول علیہم کی مشترکہ ملکیت و مقبوضہ ہے۔</li>
+                <li>یہ کہ مذکورہ مشترکہ کھاتہ ابھی تک سرکاری کاغذاتِ مال میں تقسیم نہ ہوا ہے اور ${valSpan(reason)}، جس کی وجہ سے ${refWord} اپنا حصہ الگ کروانا چاہتا ہے۔</li>
+                <li>یہ کہ مذکورہ اراضی قانوناً قابلِ تقسیم ہے اور اس پر کسی عدالتِ مجاز کا کوئی حکمِ امتناعی (Stay Order) نافذ العمل نہ ہے۔</li>
+                <li>یہ کہ ${refWord} حسبِ ضابطہ جملہ سرکاری اخراجات، نقشہ الف، نقشہ ب و نقشہ جیم کی فیس و پیمائش ادا کرنے کا پابند ہے۔</li>
+            </ol>
+            <p style="margin-top:8px;"><strong>استدعا:</strong> لہٰذا استدعا ہے کہ پٹواری حلقہ سے نقشہ الف و ب طلب فرما کر اراضی متذکرہ بالا کا رقبہ بمطابق حصہ ${refWord} علیحدہ تقسیم فرما کر سندِ تقسیم (نقشہ جیم) جاری فرمائے جانے کا حکم صادر فرمایا جائے۔ عین نوازش ہوگی۔</p>
+            <div class="sig-grid" style="margin-top:26px;">
+                <div>مورخہ: <bdi class="num-font">${valSpan(dateVal)}</bdi></div>
+                <div style="text-align:left;">
+                    <div><strong>العارض (${refWord}):</strong> ${valSpan(applicant)}</div>
+                    <div>سکنہ: ${valSpan(appAddr)}</div>
+                    <div>شناختی کارڈ: <bdi class="num-font">${valSpan(appCnic)}</bdi> ${appPhone ? '· فون: <bdi class="num-font">' + escHtml(appPhone) + '</bdi>' : ''}</div>
+                </div>
+            </div>
+        `;
+
+        // PAGE 2: Affidavit
+        document.getElementById('p2-body').innerHTML = `
+            <div class="doc-center-title">﴿ بیان حلفی بابت تقسیمِ اراضی ﴾</div>
+            <p>منکہ ${escHtml(gender)} ${valSpan(applicant)} سکنہ ${valSpan(appAddr)} شناختی کارڈ نمبر <bdi class="num-font">${valSpan(appCnic)}</bdi> تحریر ہذا بحلف بیان ${verb} کہ:</p>
+            <ol style="margin-right:24px; margin-top:8px;">
+                <li>یہ کہ من محلف اراضی واقع موضع ${valSpan(mouza)} کھیوٹ نمبر ${valSpan(khewat)}، کل رقبہ ${valSpan(totalArea)} میں بحیثیت شریک کھاتہ دار / وارث قابض و مالک ہے۔</li>
+                <li>یہ کہ من محلف نے اپنے حصہ کی تقسیم کے لیے درخواست زیر دفعہ 135 لینڈ ریونیو ایکٹ دائر کی ہے، جس میں جملہ شریک کھاتہ داران کو فریق بنایا گیا ہے اور کسی حقدار کو دانستہ ترک نہیں کیا گیا۔</li>
+                <li>یہ کہ اراضی متذکرہ بالا پر کسی دیوانی یا ریونیو عدالت میں کوئی حکمِ امتناعی (Stay Order) یا تنازعہ وراثت زیر التواء نہیں ہے۔</li>
+                <li>یہ کہ اگر میرا بیان حلفی غلط یا خلافِ واقعہ ثابت ہو تو محکمہ مال و عدالت میرے خلاف قانونی کارروائی کرنے کی مجاز ہوگی۔</li>
+            </ol>
+            <div style="text-align:left; margin-top:30px;">
+                <div><strong>المحلف / ${refWord}:</strong> _______________________</div>
+                <div>${valSpan(applicant)}</div>
+                <div class="thumb-box"></div>
+            </div>
+        `;
+
+        // PAGE 3: Naqsha Jeem (Final Allotment)
+        const tableRows = (validRows.length > 0 ? validRows : [createEmptyAllotRow()]).map((r, idx) => `
+            <tr>
+                <td class="num-font">${idx + 1}</td>
+                <td style="text-align:right; font-weight:700;">${escHtml(r.name || '--------')}</td>
+                <td class="num-font" dir="ltr">${escHtml(r.share || '—')}</td>
+                <td class="num-font">${escHtml(r.khasra || '—')}</td>
+                <td>${escHtml(r.kind || '—')}</td>
+                <td class="num-font" dir="ltr">${escHtml(r.maz || '—')}</td>
+                <td class="num-font" dir="ltr">${escHtml(r.ghair || '—')}</td>
+                <td class="num-font" dir="ltr" style="font-weight:700;">${escHtml(r.mizan || '—')}</td>
+                <td>${escHtml(r.remarks || '')}</td>
+            </tr>
+        `).join('');
+
+        document.getElementById('p3-body').innerHTML = `
+            <div class="doc-center-title" style="font-size:19px;">نقشہ (ج) — حتمی تقسیم اراضی و الاٹمنٹ خسرہ جات</div>
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:15px; border:1px solid #000; padding:4px 8px; background:#ecfdf5; margin-bottom:8px;">
+                <div><strong>موضع:</strong> ${valSpan(mouza)}</div>
+                <div><strong>تحصیل/ضلع:</strong> ${valSpan(tehsil)}</div>
+                <div><strong>کھیوٹ نمبر:</strong> ${valSpan(khewat)}</div>
+                <div><strong>کل رقبہ:</strong> ${valSpan(totalArea)}</div>
+                <div><strong>تاریخ:</strong> <bdi class="num-font">${valSpan(dateVal)}</bdi></div>
+            </div>
+            <div class="table-scroll-wrap">
+            <table class="legal-table">
+                <thead>
+                    <tr>
+                        <th style="width:36px;">نمبر شمار</th>
+                        <th style="width:155px;">نام حصہ دار مع ولدیت</th>
+                        <th style="width:55px;">حصہ</th>
+                        <th style="width:85px;">الاٹ شدہ خسرہ نمبر</th>
+                        <th style="width:75px;">قسم اراضی</th>
+                        <th style="width:65px;">مزروعہ</th>
+                        <th style="width:65px;">غیر مزروعہ</th>
+                        <th style="width:65px;">کل میزان</th>
+                        <th>کیفیت / قبضہ</th>
+                    </tr>
+                </thead>
+                <tbody>${tableRows}</tbody>
+            </table>
+            </div>
+            <p style="font-size:15px; margin-top:10px;"><strong>تصدیق پٹواری و گرداور:</strong> نقشہ (ج) ہذا بمطابق منظور شدہ طریقہ کارِ تقسیم، نقشہ الف و نقشہ ب مرتب کیا گیا ہے اور ہر حصہ دار کو اس کے حصہ کے مطابق رقبہ و راستہ الاٹ کر دیا گیا ہے۔</p>
+            <div class="sig-grid" style="margin-top:34px;">
+                <div>دستخط پٹواری حلقہ</div>
+                <div>دستخط گرداور حلقہ</div>
+                <div>دستخط ریونیو آفیسر / تحصیلدار</div>
+            </div>
+        `;
+
+        // PAGE 4: Mode of Partition + Order
+        document.getElementById('p4-body').innerHTML = `
+            <div class="doc-center-title" style="font-size:19px;">طریقہ کارِ تقسیم (Mode of Partition) و رپورٹ پٹواری / آرڈر</div>
+            <div style="font-size:16px; margin-bottom:8px; border-bottom:1px solid #000; padding-bottom:4px;">
+                <strong>موضع:</strong> ${valSpan(mouza)} &nbsp;|&nbsp; <strong>کھیوٹ نمبر:</strong> ${valSpan(khewat)} &nbsp;|&nbsp; <strong>کل رقبہ:</strong> ${valSpan(totalArea)} &nbsp;|&nbsp; <strong>سائل:</strong> ${valSpan(applicant)}
+            </div>
+            <p><strong>مجوزہ شرائط و طریقہ کارِ تقسیم:</strong></p>
+            <ol style="margin-right:24px; margin-top:4px;">
+                <li>تقسیم کھاتہ میں ہر حصہ دار کے موجودہ قبضہ کا حتی الامکان لحاظ رکھا جائے گا بشرطیکہ حصہ سے تجاوز نہ ہو۔</li>
+                <li>تمام حصہ داران کو زرعی/سکنی اہمیت، سڑک/راستہ فرنٹ اور نوعیتِ زمین کے اعتبار سے متناسب حصہ دیا جائے گا۔</li>
+                <li>مشترکہ راستہ (گزرگاہ) و آبپاشی کھال بدستور مشترکہ رکھے جائیں گے تاکہ کسی حصہ دار کی کاشت متاثر نہ ہو۔</li>
+                <li>کمی و بیشی قبضہ بذریعہ قرعہ یا باہمی رضامندی پوری کی جائے گی اور اس کے مطابق نقشہ (ب) و نقشہ (ج) مرتب ہوں گے۔</li>
+            </ol>
+            <div style="margin-top:16px; border:1px solid #000; padding:10px; min-height:70px;">
+                <strong>بیان و دستخط فریقین / نمبردار:</strong><br><br>
+            </div>
+            <div style="margin-top:14px; border:1px solid #000; padding:10px; min-height:90px;">
+                <strong>رپورٹ پٹواری و گرداور حلقہ:</strong><br><br>
+            </div>
+            <div style="margin-top:14px; border:1px solid #000; padding:10px; min-height:95px;">
+                <strong>حتمی حکم ریونیو آفیسر / تحصیلدار (سندِ تقسیم دفعہ 145):</strong><br><br>
+                <div style="text-align:left; margin-top:26px;"><strong>تحصیلدار / اسسٹنٹ کمشنر</strong> &nbsp;&nbsp; مورخہ: ____________</div>
+            </div>
+        `;
+    }
+
+    function onInputUpdate() {
+        isManualEdited = false;
+        renderDocs();
+        saveState();
+    }
+
+    function onManualDocEdit() {
+        isManualEdited = true;
+        saveState();
+    }
+
+    function updateVisibility() {
+        let lastPg = null;
+        for (let i = 1; i <= 4; i++) {
+            const chk = document.getElementById(`chkPage${i}`);
+            const pg = document.getElementById(`preview-page-${i}`);
+            if (chk && pg) {
+                pg.classList.toggle('excluded', !chk.checked);
+                pg.classList.remove('last-print');
+                if (chk.checked) lastPg = pg;
+            }
+        }
+        if (lastPg) lastPg.classList.add('last-print');
+        saveState();
+    }
+
+    function renderCompanyFooter() {
+        const show = document.getElementById('tq_showFooter')?.checked ?? true;
+        const brand = (localStorage.getItem('hub_company_name') || localStorage.getItem('hub_subtitle') || 'MUJAHID REVENUE HUB').trim();
+        const phone = (localStorage.getItem('hub_company_phone') || '').trim();
+        const storedAddr = localStorage.getItem('hub_company_address');
+        const addr = storedAddr !== null ? storedAddr.trim() : 'Tehsil Hazro, District Attock';
+        const html = `
+            <div class="company-footer ${show ? '' : 'cf-hidden'}">
+                <div><strong class="en-font">${escHtml(brand)}</strong> — <span class="en-font">${escHtml(addr)}</span></div>
+                <div class="cf-contact">Contact: ${phone ? escHtml(phone) : '__________________'}</div>
+            </div>
+        `;
+        document.querySelectorAll('.company-footer-slot').forEach(el => { el.innerHTML = html; });
+    }
+
+    function printIncludedPages() {
+        document.body.classList.remove('single-print-active');
+        document.querySelectorAll('.taqseem-page').forEach(p => p.classList.remove('single-print-target'));
+        window.print();
+    }
+
+    function printSingle(pageId) {
+        const pg = document.getElementById(pageId);
+        if (!pg) return;
+        document.querySelectorAll('.taqseem-page').forEach(p => p.classList.remove('single-print-target'));
+        pg.classList.add('single-print-target');
+        document.body.classList.add('single-print-active');
+        if (typeof window.mrhSyncScreenMargins === 'function') window.mrhSyncScreenMargins();
+        let __cleaned = false;
+        const __cleanup = () => {
+            if (__cleaned) return;
+            __cleaned = true;
+            document.body.classList.remove('single-print-active');
+            pg.classList.remove('single-print-target');
+            window.removeEventListener('afterprint', __cleanup);
+        };
+        window.addEventListener('afterprint', __cleanup, { once: true });
+        setTimeout(() => {
+            window.print();
+            setTimeout(__cleanup, 4000);
+        }, 40);
+    }
+
+    function copyPage(bodyId) {
+        const el = document.getElementById(bodyId);
+        if (!el) return;
+        navigator.clipboard.writeText(el.innerText).then(() => showToast('✔ صفحہ کاپی ہو گیا!'));
+    }
+
+    function saveState() {
+        try {
+            const ids = ['tq_officer', 'tq_mouza', 'tq_tehsil', 'tq_khewat', 'tq_khatauni', 'tq_khasra', 'tq_totalArea', 'tq_jamabandi', 'tq_date', 'tq_gender', 'tq_applicant', 'tq_appCnic', 'tq_appPhone', 'tq_appAddress', 'tq_respondents', 'tq_reason', 'paperSizeSelect', 'headerMarginSelect'];
+            const data = { allotRows, showFooter: document.getElementById('tq_showFooter')?.checked ?? true, updatedAt: Date.now() };
+            ids.forEach(id => { data[id] = document.getElementById(id)?.value || ''; });
+            [1, 2, 3, 4].forEach(i => { data[`chkPage${i}`] = document.getElementById(`chkPage${i}`)?.checked ?? true; });
+            localStorage.setItem(STORAGE_KEY_TAQSEEM, JSON.stringify(data));
+        } catch (e) {}
+    }
+
+    function restoreState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY_TAQSEEM);
+            if (!raw) return false;
+            const d = JSON.parse(raw);
+            const ids = ['tq_officer', 'tq_mouza', 'tq_tehsil', 'tq_khewat', 'tq_khatauni', 'tq_khasra', 'tq_totalArea', 'tq_jamabandi', 'tq_date', 'tq_gender', 'tq_applicant', 'tq_appCnic', 'tq_appPhone', 'tq_appAddress', 'tq_respondents', 'tq_reason', 'paperSizeSelect', 'headerMarginSelect'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && d[id] !== undefined) el.value = d[id];
+            });
+            [1, 2, 3, 4].forEach(i => {
+                const el = document.getElementById(`chkPage${i}`);
+                if (el && typeof d[`chkPage${i}`] === 'boolean') el.checked = d[`chkPage${i}`];
+            });
+            if (typeof d.showFooter === 'boolean') document.getElementById('tq_showFooter').checked = d.showFooter;
+            if (Array.isArray(d.allotRows) && d.allotRows.length > 0) allotRows = d.allotRows;
+            changePaperSize(false);
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function openResetModal() { document.getElementById('resetConfirmModal')?.classList.add('open'); }
+    function closeResetModal() { document.getElementById('resetConfirmModal')?.classList.remove('open'); }
+
+    function confirmResetAll() {
+        closeResetModal();
+        localStorage.removeItem(STORAGE_KEY_TAQSEEM);
+        document.getElementById('tq_officer').value = 'اسسٹنٹ کمشنر / تحصیلدار (ریونیو آفیسر) حضرو';
+        document.getElementById('tq_mouza').value = '';
+        document.getElementById('tq_tehsil').value = 'تحصیل حضرو ضلع اٹک';
+        ['tq_khewat', 'tq_khatauni', 'tq_khasra', 'tq_totalArea', 'tq_applicant', 'tq_appCnic', 'tq_appPhone', 'tq_appAddress', 'tq_respondents'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+        document.getElementById('tq_jamabandi').value = '2020-21';
+        document.getElementById('tq_reason').value = 'مشترکہ کھاتہ ہونے کے باعث کاشت، تعمیر و انتظام میں دشواری پیش آ رہی ہے';
+        if (document.getElementById('paperSizeSelect')) document.getElementById('paperSizeSelect').value = 'A4';
+        if (document.getElementById('headerMarginSelect')) document.getElementById('headerMarginSelect').value = 'default';
+        changePaperSize(false);
+        allotRows = [createEmptyAllotRow(), createEmptyAllotRow()];
+        isManualEdited = false;
+        if (window.mrhFillAllDatesWithToday) {
+            window.mrhFillAllDatesWithToday(document, { silent: true });
+        }
+        renderAllotEditor();
+        renderDocs();
+        updateVisibility();
+        renderCompanyFooter();
+        showToast('🔄 تقسیمِ اراضی کا نیا کیس آج کی تاریخ کے ساتھ تیار ہے!');
+    }
+
+    window.__mrhOnNewCase = function () {
+        confirmResetAll();
+    };
+
+    window.addEventListener('load', function () {
+        const restored = restoreState();
+        if (!restored) {
+            allotRows = [createEmptyAllotRow(), createEmptyAllotRow()];
+            if (window.mrhFillAllDatesWithToday) {
+                window.mrhFillAllDatesWithToday(document, { silent: true, onlyIfEmpty: true });
+            }
+        }
+        renderAllotEditor();
+        renderDocs();
+        updateVisibility();
+        renderCompanyFooter();
+        window.addEventListener('storage', (e) => {
+            if (e.key && e.key.startsWith('hub_')) renderCompanyFooter();
+        });
+        window.addEventListener('message', (e) => {
+            if (!e.data) return;
+            if (e.data.action === 'SYNC_COMPANY_CONTACT') renderCompanyFooter();
+            if (e.data.action === 'PRINT') printIncludedPages();
+        });
+    });
+</script>
+<script src="assets/smart-urdu.js"></script>
+</body>
+</html>

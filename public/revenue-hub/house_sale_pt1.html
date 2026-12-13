@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معاہدہ بیع مکان (PT-1 پراپرٹی) - House Sale Agreement PT-1</title>
+    <link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #065f46;
+            --primary-dark: #064e3b;
+            --bg-main: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --border: #cbd5e1;
+            --stamp-top: 4.5in;
+            --stamp-bottom: 1.5in;
+            --stamp-right: 0.5in;
+            --stamp-left: 0.5in;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif !important;
+        }
+
+        html, body {
+            min-height: 100vh;
+            background: var(--bg-main);
+            color: var(--text-main);
+            direction: rtl;
+        }
+
+        .en-font, .num-font {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif !important;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: linear-gradient(135deg, #0f172a 0%, #065f46 100%);
+            color: #ffffff;
+            padding: 7px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+        }
+
+        .header-brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .header-brand h1 { font-size: 17px; font-weight: 700; }
+        .header-sub { font-size: 11.5px; color: #a7f3d0; }
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding-top: 5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .header-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .header-setup-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 7px;
+            padding: 2px 7px;
+            flex-shrink: 0;
+        }
+        .header-setup-label { color: #fde68a; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+        .paper-select,
+        .margin-select {
+            width: auto !important;
+            min-width: 96px;
+            max-width: 128px;
+            height: 26px;
+            padding: 1px 6px !important;
+            border-radius: 5px;
+            border: 1px solid #475569;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 11.5px !important;
+            font-weight: 700;
+            cursor: pointer;
+            flex: 0 0 auto;
+        }
+
+        .btn {
+            padding: 5px 11px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .btn-print { background: #f59e0b; color: #0f172a; }
+        .btn-outline { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
+        .btn-danger-soft { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(470px, 560px) 1fr;
+            gap: 14px;
+            padding: 10px 14px 28px 14px;
+            align-items: start;
+        }
+        .workspace.form-hidden { grid-template-columns: 1fr; }
+        .workspace.form-hidden .form-card { display: none; }
+        .workspace.full-form { grid-template-columns: 1fr; }
+        .workspace.full-form .form-grid-2 { grid-template-columns: repeat(3, 1fr); gap: 8px 12px; }
+        @media (max-width: 1120px) { .workspace { grid-template-columns: 1fr; } }
+
+        .form-card {
+            background: var(--card-bg);
+            padding: 14px 15px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: var(--primary);
+            margin: 12px 0 6px 0;
+            border-bottom: 2px solid #d1fae5;
+            padding-bottom: 3px;
+            font-weight: 700;
+        }
+        .section-title:first-child { margin-top: 0; }
+
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 9px; }
+        .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 8px; }
+        .form-group { margin-bottom: 5px; }
+        .full-width { grid-column: 1 / -1; }
+        label { display: block; font-weight: 700; font-size: 12px; color: #334155; margin-bottom: 2px; }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1.5px solid var(--border);
+            border-radius: 7px;
+            font-size: 13px;
+            outline: none;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        textarea { resize: vertical; min-height: 44px; }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); background: #ffffff; }
+
+        .settings-panel {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 8px 10px;
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .check-row label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+        .check-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
+        .stamp-margins-box { font-size: 11.5px; color: #334155; margin-top: 3px; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
+        .stamp-margins-title { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 5px; font-size: 11.5px; color: #0f172a; }
+        .stamp-margins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 7px; }
+        .stamp-margin-tab { display: flex; align-items: center; justify-content: space-between; gap: 4px; background: #ffffff; border: 1.5px solid var(--border); border-radius: 7px; padding: 2px 6px; min-height: 29px; }
+        .stamp-margin-tab label { margin: 0; font-size: 11px; font-weight: 700; color: #334155; white-space: nowrap; }
+        .stamp-margin-input-wrap { display: flex; align-items: center; gap: 3px; direction: ltr; }
+        .stamp-margin-tab input[type="number"] {
+            width: 52px; padding: 2px 3px; border: 1px solid #cbd5e1; border-radius: 5px;
+            background: #f8fafc; color: #0f172a; font-size: 12px; font-weight: 700;
+            text-align: center; direction: ltr; font-family: 'Segoe UI', Tahoma, sans-serif !important;
+            outline: none;
+        }
+        .stamp-margin-unit { font-size: 10.5px; font-weight: 700; color: #64748b; font-family: 'Segoe UI', Tahoma, sans-serif !important; }
+
+        .pages-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .doc-page {
+            background: #fffdf5;
+            width: 100%;
+            max-width: 210mm;
+            min-height: 280mm;
+            padding: 15mm 16mm 14mm 16mm;
+            border: 2px solid #000000;
+            outline: 2px dashed #f59e0b;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 17.5px;
+            line-height: 1.9;
+            text-align: justify;
+            cursor: text;
+        }
+        .doc-page.stamp-paper-active {
+            padding: 14mm var(--stamp-right, 0.5in) 10mm var(--stamp-left, 0.5in);
+        }
+
+        .stamp-guide-zone {
+            height: 88px;
+            border: 1.5px dashed #94a3b8;
+            border-radius: 8px;
+            background: repeating-linear-gradient(-45deg, rgba(226,232,240,0.35), rgba(226,232,240,0.35) 10px, rgba(248,250,252,0.5) 10px, rgba(248,250,252,0.5) 20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            user-select: none;
+        }
+        .stamp-guide-zone.hidden-zone { display: none; }
+
+        .page-toolbar {
+            margin: -6mm -6mm 10px -6mm;
+            padding: 5px 10px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .doc-body { flex: 1; outline: none; }
+        .doc-bismillah { text-align: center; font-weight: 700; font-size: 18px; margin-bottom: 4px; }
+        .doc-center-title { text-align: center; font-weight: 700; font-size: 23px; margin-bottom: 2px; }
+        .doc-en-title {
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.6px;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            direction: ltr;
+        }
+        .clause-heading {
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 12px;
+            margin-bottom: 4px;
+            border-bottom: 1px solid #475569;
+            padding-bottom: 2px;
+            break-after: avoid;
+        }
+        .party-heading {
+            font-size: 17.5px;
+            font-weight: 700;
+            margin-top: 9px;
+            margin-bottom: 2px;
+            color: #0f172a;
+            break-after: avoid;
+        }
+        .user-data { font-weight: 700; color: #000000; }
+        .missing-text { color: #475569; }
+
+        .details-grid {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0 8px 0;
+            font-size: 16px;
+            line-height: 1.7;
+            break-inside: avoid;
+        }
+        .details-grid td, .details-grid th {
+            border: 1px solid #334155;
+            padding: 4px 8px;
+            vertical-align: middle;
+        }
+        .details-grid th {
+            background: #f1f5f9;
+            font-weight: 700;
+            text-align: right;
+            width: 24%;
+        }
+
+        .clause-list {
+            margin: 4px 26px 6px 0;
+            padding: 0;
+        }
+        .clause-list li {
+            margin-bottom: 3px;
+        }
+
+        .sig-witness-block {
+            margin-top: 16px;
+            border-top: 1.5px solid #000000;
+            padding-top: 10px;
+            break-inside: avoid;
+        }
+        .two-col-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 6px;
+            break-inside: avoid;
+        }
+        .party-sign-card {
+            border: 1.2px solid #000000;
+            border-radius: 5px;
+            padding: 8px 11px;
+            font-size: 15.5px;
+            line-height: 1.8;
+            background: rgba(255,255,255,0.65);
+        }
+        .thumb-box {
+            display: inline-block;
+            width: 96px;
+            height: 40px;
+            border: 1.3px dashed #334155;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        .attachments-box {
+            margin-top: 14px;
+            border: 1.3px solid #000000;
+            border-radius: 5px;
+            padding: 9px 13px;
+            font-size: 15.5px;
+            line-height: 1.75;
+            break-inside: avoid;
+        }
+
+        .company-footer {
+            margin-top: 14px;
+            padding-top: 6px;
+            border-top: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            color: #334155;
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            text-align: left;
+        }
+        .company-footer .cf-contact { direction: ltr; unicode-bidi: embed; font-weight: 700; font-family: 'Segoe UI', Tahoma, sans-serif !important; }
+        .cf-hidden { display: none !important; }
+
+        .toast-notice {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 9999;
+        }
+        .toast-notice.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 9998;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 420px;
+            width: 100%;
+            padding: 16px 18px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        @media (max-width: 1050px) {
+            .workspace { grid-template-columns: 1fr; }
+            .form-card { position: static; max-height: none; }
+        }
+
+        @page { size: A4 portrait; margin: 14mm 9mm 12mm 9mm; }
+        @page :first { margin-top: 8mm; }
+        @media print {
+            html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .no-print { display: none !important; }
+            .workspace { display: block !important; padding: 0 !important; }
+            .pages-stack { display: block !important; }
+            .doc-page {
+                background: #ffffff !important;
+                border: none !important;
+                outline: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-height: auto !important;
+                padding: 0 8mm 10mm 8mm !important;
+                margin: 0 !important;
+                display: block !important;
+            }
+            .doc-page.stamp-paper-active {
+                padding: 0 var(--stamp-right, 0.5in) 8mm var(--stamp-left, 0.5in) !important;
+            }
+            #preview-page-1.stamp-paper-active #stampZone1 {
+                display: block !important;
+                height: max(0px, calc(var(--stamp-top, 4.5in) - 8mm)) !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                background: transparent !important;
+                color: transparent !important;
+                font-size: 0 !important;
+                line-height: 0 !important;
+                overflow: hidden !important;
+            }
+            #preview-page-1:not(.stamp-paper-active) #stampZone1 {
+                display: none !important;
+            }
+            body:not(.no-print-footer) .company-footer:not(.cf-hidden) {
+                display: flex !important;
+                margin-top: 12px !important;
+                padding-top: 4px !important;
+                border-top: 1px solid #000000 !important;
+                color: #000000 !important;
+                font-size: 10px !important;
+            }
+            .company-footer * { color: #000000 !important; }
+        }
+    </style>
+    <style id="dynamic-print-style">@page { size: A4 portrait; margin: 14mm 9mm 12mm 9mm; } @page :first { margin-top: 8mm; }</style>
+  <style id="mae-jameel-local-font">@font-face{font-family:'Jameel Noori Nastaleeq';src:local('Jameel Noori Nastaleeq'),url('/fonts/Jameel-Noori-Nastaleeq.ttf') format('truetype');font-weight:400 700;font-style:normal;font-display:swap;}html,body{font-variant-numeric:lining-nums tabular-nums;}</style>
+</head>
+<body>
+
+<header class="app-header no-print">
+    <div class="header-brand">
+        <div>
+            <h1>🏠 معاہدہ بیع مکان — PT-1 پراپرٹی</h1>
+            <div class="header-sub en-font">HOUSE SALE AGREEMENT – PT-1 PROPERTY (Bilingual Property Sale Deed Suite)</div>
+        </div>
+    </div>
+    <div class="header-actions">
+        <div class="header-setup-group">
+            <label class="header-setup-label" for="paperSizeSelect">پیپر:</label>
+            <select id="paperSizeSelect" class="paper-select" onchange="changePaperSize()">
+                <option value="A4" selected>A4 سائز</option>
+                <option value="legal">Legal (اسٹامپ)</option>
+            </select>
+            <label class="header-setup-label" for="headerMarginSelect">مارجن:</label>
+            <select id="headerMarginSelect" class="margin-select" onchange="applyHeaderMarginPreset()">
+                <option value="plain" selected>سادہ صفحہ (0.5")</option>
+                <option value="default">اسٹامپ 4.5"</option>
+                <option value="compact">کم اسٹامپ (3.5")</option>
+                <option value="estamp4">اسٹامپ 4.0"</option>
+                <option value="estamp5">اسٹامپ 5.0"</option>
+                <option value="custom">کسٹم</option>
+            </select>
+        </div>
+        <div class="header-btn-row">
+            <button type="button" class="btn btn-outline" id="btnFullFormToggle" onclick="toggleFullFormMode()">📋 پورا فارم کھولیں</button>
+            <button type="button" class="btn btn-outline" onclick="toggleForm()">📝 فارم چھپائیں/دکھائیں</button>
+            <button type="button" class="btn btn-outline" onclick="copyDoc()">📋 مکمل متن کاپی</button>
+            <button type="button" class="btn btn-print" onclick="printDoc()">🖨️ پرنٹ / PDF</button>
+            <button type="button" class="btn btn-danger-soft" onclick="openResetModal()">🔄 نیا معاہدہ</button>
+        </div>
+    </div>
+</header>
+
+<div class="workspace" id="mainWorkspace">
+    <aside class="form-card no-print">
+        <div class="section-title">۱۔ تاریخ، مقام و فریق اول (فروخت کنندہ / SELLER)</div>
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label for="hs_date">تاریخِ معاہدہ (مورخہ):</label>
+                <input type="text" id="hs_date" placeholder="DD-MM-YYYY" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="hs_place">بمقام:</label>
+                <input type="text" id="hs_place" placeholder="شہر / تحصیل" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="hs_sName">نام فروخت کنندہ (جناب):</label>
+                <input type="text" id="hs_sName" placeholder="مکمل نام" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="hs_sFather">ولد:</label>
+                <input type="text" id="hs_sFather" placeholder="والد کا نام" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="hs_sCnic">شناختی کارڈ نمبر:</label>
+                <input type="text" id="hs_sCnic" class="num-font" dir="ltr" placeholder="XXXXX-XXXXXXX-X" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="hs_sCaste">قوم:</label>
+                <input type="text" id="hs_sCaste" placeholder="قوم / برادری" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group full-width">
+                <label for="hs_sAddr">ساکن (پتہ):</label>
+                <input type="text" id="hs_sAddr" placeholder="مکمل پتہ رہائش" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="hs_sTehsil">تحصیل:</label>
+                <input type="text" id="hs_sTehsil" placeholder="تحصیل" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="hs_sDist">ضلع:</label>
+                <input type="text" id="hs_sDist" placeholder="ضلع" oninput="onInputUpdate()">
+            </div>
+        </div>
+
+        <div class="section-title">۲۔ فریق دوم (خریدار / PURCHASER)</div>
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label for="hs_bName">نام خریدار (جناب):</label>
+                <input type="text" id="hs_bName" placeholder="مکمل نام" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="hs_bFather">ولد:</label>
+                <input type="text" id="hs_bFather" placeholder="والد کا نام" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="hs_bCnic">شناختی کارڈ نمبر:</label>
+                <input type="text" id="hs_bCnic" class="num-font" dir="ltr" placeholder="XXXXX-XXXXXXX-X" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="hs_bCaste">قوم:</label>
+                <input type="text" id="hs_bCaste" placeholder="قوم / برادری" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group full-width">
+                <label for="hs_bAddr">ساکن (پتہ):</label>
+                <input type="text" id="hs_bAddr" placeholder="مکمل پتہ رہائش" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="hs_bTehsil">تحصیل:</label>
+                <input type="text" id="hs_bTehsil" placeholder="تحصیل" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="hs_bDist">ضلع:</label>
+                <input type="text" id="hs_bDist" placeholder="ضلع" oninput="onInputUpdate()">
+            </div>
+        </div>
+
+        <div class="section-title">۳۔ تفصیل مکان و حدود اربعہ (PT-1 PROPERTY)</div>
+        <div class="form-grid-2">
+            <div class="form-group"><label for="hs_houseNo">مکان نمبر:</label><input type="text" id="hs_houseNo" placeholder="مکان نمبر" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_street">گلی / محلہ:</label><input type="text" id="hs_street" placeholder="گلی / محلہ" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_mauza">موضع / آبادی:</label><input type="text" id="hs_mauza" placeholder="موضع / آبادی" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_wardNo">وارڈ نمبر:</label><input type="text" id="hs_wardNo" placeholder="وارڈ نمبر" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_pt1No">PT-1 نمبر:</label><input type="text" id="hs_pt1No" class="num-font" dir="ltr" placeholder="PT-1 نمبر" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_taxNo">پراپرٹی ٹیکس نمبر:</label><input type="text" id="hs_taxNo" class="num-font" dir="ltr" placeholder="پراپرٹی ٹیکس نمبر" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_area">کل رقبہ:</label><input type="text" id="hs_area" placeholder="مثلاً 5 مرلہ / 1361 مربع فٹ" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_dimensions">پیمائش (فرنٹ × لمبائی فٹ):</label><input type="text" id="hs_dimensions" placeholder="مثلاً فرنٹ 25 فٹ × لمبائی 54.5 فٹ" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_khewat">کھیوٹ / خسرہ نمبر (اگر ہو):</label><input type="text" id="hs_khewat" placeholder="کھیوٹ / خسرہ نمبر" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_construction">تعمیراتی تفصیل (منزلیں، کمرے):</label><input type="text" id="hs_construction" placeholder="مثلاً دو منزلہ پختہ مکان، 4 کمرے، کچن، گیراج" oninput="onInputUpdate()"></div>
+            <div class="form-group full-width"><label for="hs_meters">سہولیات و میٹرز (بجلی، گیس، پانی و گلی):</label><input type="text" id="hs_meters" placeholder="مثلاً بجلی میٹر، سوئی گیس میٹر، واٹر بور، 16 فٹ پختہ گلی" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_pTehsil">تحصیل (مکان):</label><input type="text" id="hs_pTehsil" placeholder="تحصیل" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_pDist">ضلع (مکان):</label><input type="text" id="hs_pDist" placeholder="ضلع" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_north">شمالاً:</label><input type="text" id="hs_north" placeholder="حدِ شمال" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_south">جنوباً:</label><input type="text" id="hs_south" placeholder="حدِ جنوب" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_east">شرقاً:</label><input type="text" id="hs_east" placeholder="حدِ مشرق" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_west">غرباً:</label><input type="text" id="hs_west" placeholder="حدِ مغرب" oninput="onInputUpdate()"></div>
+        </div>
+
+        <div class="section-title">۴۔ ثبوت ملکیت (OWNERSHIP DETAILS)</div>
+        <div class="form-grid-2">
+            <div class="form-group full-width">
+                <label for="hs_acquiredVia">بذریعہ (ملکیت کیسے حاصل ہوئی):</label>
+                <input type="text" id="hs_acquiredVia" placeholder="مثلاً رجسٹرڈ بیع نامہ / انتقال وراثت / الاٹمنٹ" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group"><label for="hs_prevReg">سابقہ رجسٹری / دستاویز نمبر:</label><input type="text" id="hs_prevReg" placeholder="نمبر دستاویز" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_prevDate">تاریخ:</label><input type="text" id="hs_prevDate" placeholder="DD-MM-YYYY" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_intiqalNo">انتقال نمبر (اگر موجود ہو):</label><input type="text" id="hs_intiqalNo" placeholder="انتقال نمبر" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_allotmentRef">الاٹمنٹ / دیگر ملکیتی حوالہ:</label><input type="text" id="hs_allotmentRef" placeholder="حوالہ" oninput="onInputUpdate()"></div>
+        </div>
+
+        <div class="section-title">۵۔ قیمت فروخت، ادائیگی اور قبضہ</div>
+        <div class="form-grid-2">
+            <div class="form-group"><label for="hs_totalPrice">کل قیمت فروخت (روپے):</label><input type="text" id="hs_totalPrice" class="num-font" dir="ltr" placeholder="5,000,000" oninput="onPriceChange()"></div>
+            <div class="form-group"><label for="hs_priceWords">قیمت الفاظ میں:</label><input type="text" id="hs_priceWords" placeholder="پچاس لاکھ روپے" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_bayana">بیعانہ / پیشگی رقم (روپے):</label><input type="text" id="hs_bayana" class="num-font" dir="ltr" placeholder="1,000,000" oninput="onPriceChange()"></div>
+            <div class="form-group">
+                <label for="hs_payMode">بذریعہ (ادائیگی):</label>
+                <input type="text" id="hs_payMode" value="نقد / بینک ٹرانسفر / پے آرڈر" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group"><label for="hs_balance">باقی رقم (روپے):</label><input type="text" id="hs_balance" class="num-font" dir="ltr" placeholder="4,000,000" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_finalDate">مکمل ادائیگی کی آخری تاریخ:</label><input type="text" id="hs_finalDate" placeholder="DD-MM-YYYY" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_possDate">قبضہ حوالگی تاریخ (مورخہ):</label><input type="text" id="hs_possDate" placeholder="DD-MM-YYYY" oninput="onInputUpdate()"></div>
+            <div class="form-group">
+                <label for="hs_possState">حالتِ قبضہ:</label>
+                <select id="hs_possState" onchange="onInputUpdate()">
+                    <option value="کرے گا / کر چکا ہے">کرے گا / کر چکا ہے</option>
+                    <option value="کرے گا">کرے گا (مکمل ادائیگی پر)</option>
+                    <option value="کر چکا ہے">کر چکا ہے (قبضہ حوالے)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="section-title">۶۔ گواہان (WITNESSES) و تکمیل</div>
+        <div class="form-grid-2">
+            <div class="form-group"><label for="hs_execDate">تکمیل دو اصل نقول مورخہ:</label><input type="text" id="hs_execDate" placeholder="DD-MM-YYYY" oninput="onInputUpdate()"></div>
+            <div class="form-group"></div>
+            <div class="form-group"><label for="hs_w1Name">گواہ 1 نام:</label><input type="text" id="hs_w1Name" placeholder="نام گواہ 1" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_w1Father">گواہ 1 ولدیت:</label><input type="text" id="hs_w1Father" placeholder="ولدیت گواہ 1" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_w1Cnic">گواہ 1 شناختی کارڈ:</label><input type="text" id="hs_w1Cnic" class="num-font" dir="ltr" placeholder="XXXXX-XXXXXXX-X" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_w1Addr">گواہ 1 مکمل پتہ:</label><input type="text" id="hs_w1Addr" placeholder="پتہ گواہ 1" oninput="onInputUpdate()"></div>
+
+            <div class="form-group"><label for="hs_w2Name">گواہ 2 نام:</label><input type="text" id="hs_w2Name" placeholder="نام گواہ 2" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_w2Father">گواہ 2 ولدیت:</label><input type="text" id="hs_w2Father" placeholder="ولدیت گواہ 2" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_w2Cnic">گواہ 2 شناختی کارڈ:</label><input type="text" id="hs_w2Cnic" class="num-font" dir="ltr" placeholder="XXXXX-XXXXXXX-X" oninput="onInputUpdate()"></div>
+            <div class="form-group"><label for="hs_w2Addr">گواہ 2 مکمل پتہ:</label><input type="text" id="hs_w2Addr" placeholder="پتہ گواہ 2" oninput="onInputUpdate()"></div>
+        </div>
+
+        <div class="settings-panel">
+            <div class="check-row"><label><input type="checkbox" id="hs_stampP1" onchange="updateVisibility()"> صفحہ ۱ پر ای-اسٹامپ پیپر کا بالائی حصہ خالی چھوڑیں</label></div>
+            <div class="check-row"><label><input type="checkbox" id="hs_showFooter" checked onchange="renderCompanyFooter(); saveState();"> کمپنی فوٹر دکھائیں</label></div>
+            <div class="stamp-margins-box">
+                <div class="stamp-margins-title">
+                    <span>اسٹامپ / پیج مارجنز (انچ میں):</span>
+                    <span class="num-font" style="font-size:10.5px; color:#64748b;">Inches (in)</span>
+                </div>
+                <div class="stamp-margins-grid">
+                    <div class="stamp-margin-tab">
+                        <label for="hs_mTop">اوپر:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="hs_mTop" min="0" max="7" step="0.05" value="0.5" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="hs_mBottom">نیچے:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="hs_mBottom" min="0" max="5" step="0.05" value="0.5" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="hs_mRight">دائیں:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="hs_mRight" min="0" max="4" step="0.05" value="0.5" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="hs_mLeft">بائیں:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="hs_mLeft" min="0" max="4" step="0.05" value="0.5" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="preview-column">
+        <div class="pages-stack">
+            <section class="doc-page" id="preview-page-1">
+                <div>
+                    <div class="page-toolbar no-print">
+                        <strong>معاہدہ بیع مکان — PT-1 پراپرٹی (براہِ راست قابلِ ترمیم)</strong>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11.5px;" onclick="copyDoc()">📋 کاپی</button>
+                            <button type="button" class="btn btn-print" style="padding:2px 8px; font-size:11.5px;" onclick="printDoc()">🖨️ پرنٹ</button>
+                        </div>
+                    </div>
+                    <div id="stampZone1" class="stamp-guide-zone hidden-zone">🏛️ ای-اسٹامپ پیپر کا بالائی سرکاری حصہ (<bdi id="hsTopGuideVal" class="en-font">0.5 in</bdi> — پرنٹ میں خودکار خالی رہے گا)</div>
+                    <div class="doc-body" id="p1-body" contenteditable="true" oninput="onManualDocEdit()"></div>
+                </div>
+                <div class="company-footer-slot"></div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<div id="toastNotice" class="toast-notice no-print"></div>
+
+<div id="resetConfirmModal" class="modal-backdrop no-print" onclick="closeResetModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <h3 style="font-size:17px; color:#dc2626; margin-bottom:6px;">🔄 نیا معاہدہ شروع کریں؟</h3>
+        <p style="font-size:13.5px; color:#475569; margin-bottom:14px;">موجودہ فارم کا ڈیٹا صاف کر کے آج کی تاریخ خودکار درج کر دی جائے گی۔</p>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-outline" onclick="closeResetModal()">منسوخ</button>
+            <button type="button" class="btn btn-danger-soft" onclick="confirmResetAll()">جی ہاں، صاف کریں</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const STORAGE_KEY_HS = 'saved_house_sale_pt1_v1';
+    let isManualEdited = false;
+
+    const HS_MARGIN_PRESETS = {
+        plain:   { top: 0.5, bottom: 0.5, right: 0.5, left: 0.5, pageTopMm: '12mm', firstTopMm: '10mm', sideMm: '9mm', bottomMm: '12mm', stampOn: false },
+        default: { top: 4.5, bottom: 1.5, right: 0.5, left: 0.5, pageTopMm: '14mm', firstTopMm: '8mm', sideMm: '8mm', bottomMm: '10mm', stampOn: true },
+        compact: { top: 3.5, bottom: 1.25, right: 0.45, left: 0.45, pageTopMm: '14mm', firstTopMm: '7mm', sideMm: '6mm', bottomMm: '10mm', stampOn: true },
+        estamp4: { top: 4.0, bottom: 1.5, right: 0.5, left: 0.5, pageTopMm: '14mm', firstTopMm: '8mm', sideMm: '8mm', bottomMm: '10mm', stampOn: true },
+        estamp5: { top: 5.0, bottom: 1.5, right: 0.5, left: 0.5, pageTopMm: '14mm', firstTopMm: '8mm', sideMm: '8mm', bottomMm: '10mm', stampOn: true }
+    };
+
+    const FORM_IDS = [
+        'hs_date', 'hs_place',
+        'hs_sName', 'hs_sFather', 'hs_sCnic', 'hs_sCaste', 'hs_sAddr', 'hs_sTehsil', 'hs_sDist',
+        'hs_bName', 'hs_bFather', 'hs_bCnic', 'hs_bCaste', 'hs_bAddr', 'hs_bTehsil', 'hs_bDist',
+        'hs_houseNo', 'hs_street', 'hs_mauza', 'hs_wardNo', 'hs_pt1No', 'hs_taxNo', 'hs_area', 'hs_dimensions', 'hs_khewat', 'hs_construction', 'hs_meters', 'hs_pTehsil', 'hs_pDist',
+        'hs_north', 'hs_south', 'hs_east', 'hs_west',
+        'hs_acquiredVia', 'hs_prevReg', 'hs_prevDate', 'hs_intiqalNo', 'hs_allotmentRef',
+        'hs_totalPrice', 'hs_priceWords', 'hs_bayana', 'hs_payMode', 'hs_balance', 'hs_finalDate',
+        'hs_possDate', 'hs_possState', 'hs_execDate',
+        'hs_w1Name', 'hs_w1Father', 'hs_w1Cnic', 'hs_w1Addr',
+        'hs_w2Name', 'hs_w2Father', 'hs_w2Cnic', 'hs_w2Addr',
+        'paperSizeSelect', 'headerMarginSelect', 'hs_mTop', 'hs_mBottom', 'hs_mRight', 'hs_mLeft'
+    ];
+
+    function getTodayDDMMYYYY() {
+        const d = new Date();
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const yyyy = d.getFullYear();
+        return `${dd}-${mm}-${yyyy}`;
+    }
+
+    function escHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function valSpan(val, fallback = '__________________') {
+        const s = String(val || '').trim();
+        return s ? `<span class="user-data">${escHtml(s)}</span>` : `<span class="missing-text">${fallback}</span>`;
+    }
+
+    function v(id) {
+        return document.getElementById(id)?.value || '';
+    }
+
+    function readMarginIn(id, fallback, maxVal) {
+        const parsed = parseFloat(document.getElementById(id)?.value);
+        if (isNaN(parsed)) return fallback;
+        return Math.max(0, Math.min(maxVal, parsed));
+    }
+
+    function syncHeaderMarginPreset(top, bottom, right, left) {
+        const sel = document.getElementById('headerMarginSelect');
+        if (!sel) return;
+        const matchKey = Object.keys(HS_MARGIN_PRESETS).find(k => {
+            const p = HS_MARGIN_PRESETS[k];
+            return Math.abs(p.top - top) < 0.01 &&
+                   Math.abs(p.bottom - bottom) < 0.01 &&
+                   Math.abs(p.right - right) < 0.01 &&
+                   Math.abs(p.left - left) < 0.01;
+        });
+        sel.value = matchKey || 'custom';
+    }
+
+    function updateStampMargins(shouldSave = true) {
+        const top = readMarginIn('hs_mTop', 0.5, 7);
+        const bottom = readMarginIn('hs_mBottom', 0.5, 5);
+        const right = readMarginIn('hs_mRight', 0.5, 4);
+        const left = readMarginIn('hs_mLeft', 0.5, 4);
+        const root = document.documentElement.style;
+        root.setProperty('--stamp-top', `${top}in`);
+        root.setProperty('--stamp-bottom', `${bottom}in`);
+        root.setProperty('--stamp-right', `${right}in`);
+        root.setProperty('--stamp-left', `${left}in`);
+        const tText = `${top.toFixed(2).replace(/\.?0+$/, '')} in`;
+        const el = document.getElementById('hsTopGuideVal');
+        if (el) el.textContent = tText;
+        syncHeaderMarginPreset(top, bottom, right, left);
+        changePaperSize(false);
+        if (shouldSave) saveState();
+    }
+
+    function applyHeaderMarginPreset(shouldSave = true) {
+        const key = document.getElementById('headerMarginSelect')?.value;
+        const preset = HS_MARGIN_PRESETS[key];
+        if (preset) {
+            document.getElementById('hs_mTop').value = String(preset.top);
+            document.getElementById('hs_mBottom').value = String(preset.bottom);
+            document.getElementById('hs_mRight').value = String(preset.right);
+            document.getElementById('hs_mLeft').value = String(preset.left);
+            const stampChk = document.getElementById('hs_stampP1');
+            if (stampChk) stampChk.checked = Boolean(preset.stampOn);
+            updateStampMargins(false);
+            updateVisibility(false);
+        }
+        changePaperSize(shouldSave);
+    }
+
+    function changePaperSize(shouldSave = true) {
+        const size = document.getElementById('paperSizeSelect')?.value || 'A4';
+        const presetKey = document.getElementById('headerMarginSelect')?.value || 'plain';
+        const preset = HS_MARGIN_PRESETS[presetKey] || HS_MARGIN_PRESETS.plain;
+        const stampP1 = document.getElementById('hs_stampP1')?.checked ?? false;
+        const firstTop = stampP1 ? '8mm' : (preset.firstTopMm || '10mm');
+        const styleEl = document.getElementById('dynamic-print-style');
+        if (styleEl) {
+            styleEl.textContent = `@page { size: ${size} portrait; margin: ${preset.pageTopMm} ${preset.sideMm} ${preset.bottomMm} ${preset.sideMm}; }\n@page :first { margin-top: ${firstTop}; }`;
+        }
+        if (shouldSave) saveState();
+    }
+
+    function updateVisibility(shouldSave = true) {
+        const stampP1 = document.getElementById('hs_stampP1')?.checked ?? false;
+        const p1 = document.getElementById('preview-page-1');
+        if (p1) p1.classList.toggle('stamp-paper-active', stampP1);
+        document.getElementById('stampZone1')?.classList.toggle('hidden-zone', !stampP1);
+        changePaperSize(false);
+        if (shouldSave) saveState();
+    }
+
+    function onPriceChange() {
+        const rawTotal = v('hs_totalPrice').replace(/,/g, '').trim();
+        const rawBayana = v('hs_bayana').replace(/,/g, '').trim();
+        const totalNum = Number(rawTotal);
+        const bayanaNum = Number(rawBayana);
+        if (rawTotal && !isNaN(totalNum) && (!rawBayana || !isNaN(bayanaNum))) {
+            const bal = Math.max(0, totalNum - (bayanaNum || 0));
+            const balEl = document.getElementById('hs_balance');
+            if (balEl) balEl.value = bal.toLocaleString('en-US');
+        }
+        onInputUpdate();
+    }
+
+    function toggleFullFormMode() {
+        const ws = document.getElementById('mainWorkspace');
+        const btn = document.getElementById('btnFullFormToggle');
+        if (!ws) return;
+        ws.classList.remove('form-hidden');
+        const isFull = ws.classList.toggle('full-form');
+        if (btn) btn.textContent = isFull ? '📄 سائیڈ بائی سائیڈ ویو' : '📋 پورا فارم کھولیں';
+    }
+
+    function renderDoc() {
+        if (isManualEdited) return;
+        const dateVal = v('hs_date');
+        const execDate = v('hs_execDate') || dateVal;
+
+        const html = `
+            <div class="doc-bismillah">بسم اللہ الرحمٰن الرحیم</div>
+            <div class="doc-center-title">معاہدہ بیع مکان</div>
+            <div class="doc-en-title en-font">HOUSE SALE AGREEMENT – PT-1 PROPERTY</div>
+
+            <p>یہ معاہدہ بیع آج مورخہ <bdi class="num-font">${valSpan(dateVal, '__________')}</bdi> بمقام ${valSpan(v('hs_place'), '__________')} درج ذیل فریقین کے درمیان طے پایا:</p>
+
+            <div class="party-heading">فریق اول: فروخت کنندہ (SELLER)</div>
+            <p>جناب ${valSpan(v('hs_sName'))} ولد ${valSpan(v('hs_sFather'))}، شناختی کارڈ نمبر <bdi class="num-font">${valSpan(v('hs_sCnic'))}</bdi>، قوم ${valSpan(v('hs_sCaste'), '__________')}، ساکن ${valSpan(v('hs_sAddr'), '______________________________')}، تحصیل ${valSpan(v('hs_sTehsil'), '__________')}، ضلع ${valSpan(v('hs_sDist'), '__________')}۔</p>
+
+            <div class="party-heading">فریق دوم: خریدار (PURCHASER)</div>
+            <p>جناب ${valSpan(v('hs_bName'))} ولد ${valSpan(v('hs_bFather'))}، شناختی کارڈ نمبر <bdi class="num-font">${valSpan(v('hs_bCnic'))}</bdi>، قوم ${valSpan(v('hs_bCaste'), '__________')}، ساکن ${valSpan(v('hs_bAddr'), '______________________________')}، تحصیل ${valSpan(v('hs_bTehsil'), '__________')}، ضلع ${valSpan(v('hs_bDist'), '__________')}۔</p>
+
+            <p style="margin-top:6px;">فریقین نے اپنی آزاد مرضی، مکمل ہوش و حواس اور باہمی رضامندی سے درج ذیل شرائط پر یہ معاہدہ تحریر کیا:</p>
+
+            <div class="clause-heading">1۔ تفصیل مکان <span class="en-font" style="font-size:13px;">(PROPERTY DESCRIPTION)</span></div>
+            <p>فریق اول اپنی ملکیتی رہائشی جائیداد بمعہ تمام تعمیرات، ملحقات، راستہ، سہولیات اور متعلقہ حقوق فریق دوم کو فروخت کرنے پر رضامند ہوا ہے، جس کی تفصیل درج ذیل ہے:</p>
+            <table class="details-grid">
+                <tr>
+                    <th>مکان نمبر:</th><td>${valSpan(v('hs_houseNo'))}</td>
+                    <th>گلی / محلہ:</th><td>${valSpan(v('hs_street'))}</td>
+                </tr>
+                <tr>
+                    <th>موضع / آبادی:</th><td>${valSpan(v('hs_mauza'))}</td>
+                    <th>وارڈ نمبر:</th><td>${valSpan(v('hs_wardNo'))}</td>
+                </tr>
+                <tr>
+                    <th>PT-1 نمبر:</th><td class="num-font">${valSpan(v('hs_pt1No'))}</td>
+                    <th>پراپرٹی ٹیکس نمبر:</th><td class="num-font">${valSpan(v('hs_taxNo'))}</td>
+                </tr>
+                <tr>
+                    <th>کل رقبہ:</th><td>${valSpan(v('hs_area'))}</td>
+                    <th>پیمائش (فرنٹ × لمبائی):</th><td>${valSpan(v('hs_dimensions'))}</td>
+                </tr>
+                <tr>
+                    <th>کھیوٹ / خسرہ (اگر ہو):</th><td>${valSpan(v('hs_khewat'), '—')}</td>
+                    <th>تعمیراتی تفصیل:</th><td>${valSpan(v('hs_construction'))}</td>
+                </tr>
+                <tr>
+                    <th>بجلی، گیس و پانی میٹرز:</th><td>${valSpan(v('hs_meters'))}</td>
+                    <th>تحصیل / ضلع:</th><td>تحصیل ${valSpan(v('hs_pTehsil'), '__________')} · ضلع ${valSpan(v('hs_pDist'), '__________')}</td>
+                </tr>
+            </table>
+            <p><strong>حدود اربعہ:</strong></p>
+            <table class="details-grid">
+                <tr>
+                    <th>شمالاً:</th><td>${valSpan(v('hs_north'))}</td>
+                    <th>جنوباً:</th><td>${valSpan(v('hs_south'))}</td>
+                </tr>
+                <tr>
+                    <th>شرقاً:</th><td>${valSpan(v('hs_east'))}</td>
+                    <th>غرباً:</th><td>${valSpan(v('hs_west'))}</td>
+                </tr>
+            </table>
+
+            <div class="clause-heading">2۔ ثبوت ملکیت <span class="en-font" style="font-size:13px;">(OWNERSHIP DETAILS)</span></div>
+            <p>فریق اول اقرار کرتا ہے کہ مذکورہ مکان اس کی قانونی ملکیت ہے، جو اسے بذریعہ ${valSpan(v('hs_acquiredVia'))} حاصل ہوا۔</p>
+            <ul class="clause-list">
+                <li>سابقہ رجسٹری / دستاویز نمبر: ${valSpan(v('hs_prevReg'))}</li>
+                <li>تاریخ: <bdi class="num-font">${valSpan(v('hs_prevDate'))}</bdi></li>
+                <li>انتقال نمبر، اگر موجود ہو: ${valSpan(v('hs_intiqalNo'))}</li>
+                <li>الاٹمنٹ / دیگر ملکیتی حوالہ: ${valSpan(v('hs_allotmentRef'))}</li>
+            </ul>
+            <p>فریق اول اس مکان کو فروخت کرنے کا قانونی اختیار رکھتا ہے اور اس معاہدے میں درج تمام ملکیتی معلومات درست ہونے کی ضمانت دیتا ہے۔</p>
+
+            <div class="clause-heading">3۔ قیمت فروخت اور ادائیگی <span class="en-font" style="font-size:13px;">(SALE PRICE AND PAYMENT)</span></div>
+            <p>مذکورہ مکان کی کل قیمت مبلغ روپے <bdi class="num-font">${valSpan(v('hs_totalPrice'), '__________')}</bdi> (الفاظ میں: روپے ${valSpan(v('hs_priceWords'))} فقط) باہمی رضامندی سے طے پائی ہے۔</p>
+            <p><strong>ادائیگی کی تفصیل:</strong></p>
+            <ul class="clause-list">
+                <li>بیعانہ / پیشگی رقم: روپے <bdi class="num-font">${valSpan(v('hs_bayana'), '__________')}</bdi></li>
+                <li>بذریعہ نقد / بینک ٹرانسفر / پے آرڈر: ${valSpan(v('hs_payMode'), '__________')}</li>
+                <li>باقی رقم: روپے <bdi class="num-font">${valSpan(v('hs_balance'), '__________')}</bdi></li>
+                <li>مکمل ادائیگی کی آخری تاریخ: <bdi class="num-font">${valSpan(v('hs_finalDate'), '__________')}</bdi></li>
+            </ul>
+            <p>فریق اول وصول شدہ رقم کا اقرار کرتا ہے اور باقی رقم کی وصولی کے بعد خریدار کو مکمل رسید فراہم کرے گا۔</p>
+
+            <div class="clause-heading">4۔ قبضہ مکان <span class="en-font" style="font-size:13px;">(POSSESSION)</span></div>
+            <p>فریق اول مکان کا حقیقی اور خالی قبضہ فریق دوم کے حوالے مورخہ <bdi class="num-font">${valSpan(v('hs_possDate'), '__________')}</bdi> کو ${escHtml(v('hs_possState') || 'کرے گا / کر چکا ہے')}۔</p>
+            <p>قبضہ حوالگی کے بعد مکان کے استعمال، حفاظت اور انتظام کی ذمہ داری فریق دوم پر ہوگی۔</p>
+
+            <div class="clause-heading">5۔ ملکیت کی ضمانت <span class="en-font" style="font-size:13px;">(WARRANTY OF TITLE)</span></div>
+            <p>فریق اول ضمانت دیتا ہے کہ:</p>
+            <ol class="clause-list">
+                <li>مذکورہ مکان اس کی قانونی ملکیت ہے اور اسے فروخت کرنے کا مکمل اختیار حاصل ہے۔</li>
+                <li>مکان کسی دوسرے شخص کو فروخت، ہبہ یا منتقل نہیں کیا گیا۔</li>
+                <li>مکان کسی رہن، قرض، قرقی، عدالتی حکم امتناعی یا تیسرے شخص کے دعوے کے تحت نہیں، سوائے ان امور کے جن کی تفصیل تحریری طور پر ظاہر کی گئی ہو۔</li>
+                <li>مکان کے متعلق کوئی زیر التواء مقدمہ یا ملکیتی تنازع موجود نہیں، سوائے ظاہر کردہ امور کے۔</li>
+                <li>فریق اول نے مکان سے متعلق کوئی اہم حقیقت یا قانونی رکاوٹ خریدار سے مخفی نہیں رکھی۔</li>
+            </ol>
+            <p>اگر بعد میں فریق اول کی سابقہ ملکیت یا کسی پوشیدہ دعوے سے متعلق اس کی غلط بیانی ثابت ہو تو وہ قانون کے مطابق خریدار کے نقصان کی تلافی کا ذمہ دار ہوگا۔</p>
+
+            <div class="clause-heading">6۔ رجسٹری، انتقال اور PT-1 ریکارڈ کی منتقلی <span class="en-font" style="font-size:13px;">(REGISTRATION, MUTATION AND PT-1 TRANSFER)</span></div>
+            <p>فریقین اس بات پر متفق اور پابند ہوں گے کہ مذکورہ مکان کی فروخت مکمل ہونے کے بعد اگر رجسٹری، انتقال، PT-1 ریکارڈ میں نام کی تبدیلی، پراپرٹی ٹیکس ریکارڈ کی منتقلی یا کسی دوسری قانونی کارروائی کی ضرورت پیش آئے تو دونوں فریقین متعلقہ مجاز ادارے میں حاضر ہو کر ضروری کارروائی مکمل کروائیں گے۔</p>
+            <ol class="clause-list">
+                <li>فریق اول متعلقہ دفتر میں حاضر ہو کر اپنے دستخط، انگوٹھا نشان، بیان، تصدیق اور دیگر ضروری قانونی کارروائی مکمل کرے گا۔</li>
+                <li>فریق اول خریدار کے نام PT-1 اور متعلقہ پراپرٹی ریکارڈ میں تبدیلی کے لیے ضروری تعاون کرے گا۔</li>
+                <li>فریق اول ضرورت کے مطابق اصل ملکیتی دستاویزات اور دیگر ضروری کاغذات فراہم کرے گا۔</li>
+                <li>فریق دوم ضروری درخواستیں، دستاویزات اور طے شدہ سرکاری فیس ادا کرنے کا ذمہ دار ہوگا۔</li>
+                <li>اگر متعلقہ ادارہ رجسٹرڈ بیع نامہ، انتقال، NOC، حلف نامہ یا دیگر قانونی دستاویز طلب کرے تو فریقین اسے قانون کے مطابق مکمل کروائیں گے۔</li>
+                <li>فریق اول بلاجواز انکار، غیر حاضری یا تاخیر کرکے منتقلی میں رکاوٹ پیدا نہیں کرے گا۔</li>
+                <li>فریق اول اس معاہدے کے بعد مذکورہ مکان کسی دوسرے شخص کو فروخت، ہبہ، رہن یا منتقل نہیں کرے گا۔</li>
+                <li>فریق اول مکمل طے شدہ قیمت وصول ہونے کے بعد مکان پر اپنی سابقہ ملکیت کی بنیاد پر کوئی دعویٰ نہیں کرے گا، سوائے اس معاہدے کی کسی خلاف ورزی یا قانوناً جائز حق کے۔</li>
+                <li>اگر کوئی فریق اپنے وعدے سے منحرف ہو تو دوسرا فریق قانون کے مطابق مجاز عدالت سے معاہدے پر عمل درآمد اور دیگر قانونی چارہ جوئی کا حق رکھے گا۔</li>
+            </ol>
+            <p>PT-1 ریکارڈ میں تبدیلی متعلقہ ادارے کے قواعد اور قانونی تقاضوں کی تکمیل سے مشروط ہوگی۔ یہ معاہدہ بذاتِ خود رجسٹرڈ بیع نامے یا قانونی منتقلی کا متبادل نہیں ہوگا۔</p>
+
+            <div class="clause-heading">7۔ ٹیکس اور واجبات <span class="en-font" style="font-size:13px;">(TAXES AND LIABILITIES)</span></div>
+            <p>مکان کی قبضہ حوالگی کی تاریخ تک کے تمام سابقہ واجب الادا پراپرٹی ٹیکس، بجلی، گیس، پانی اور دیگر واجبات فریق اول ادا کرے گا۔</p>
+            <p>قبضہ حوالگی کے بعد کے واجبات فریق دوم ادا کرے گا۔</p>
+            <p>رجسٹری، انتقال، اسٹامپ ڈیوٹی، ٹیکس اور دیگر قانونی اخراجات فریقین کے باہمی طے شدہ طریقہ کار کے مطابق ادا کیے جائیں گے، بشرطیکہ قانون کسی مخصوص فریق پر ادائیگی لازم نہ کرتا ہو۔</p>
+
+            <div class="clause-heading">8۔ خلاف ورزی اور قانونی چارہ جوئی <span class="en-font" style="font-size:13px;">(BREACH AND LEGAL REMEDY)</span></div>
+            <p>اگر کوئی فریق اس معاہدے کی کسی بنیادی شرط کی خلاف ورزی کرے یا بلاجواز طے شدہ کارروائی سے انکار کرے تو متاثرہ فریق کو قانون کے مطابق معاہدے پر عمل درآمد، حکم امتناعی، ہرجانہ یا دیگر دستیاب قانونی چارہ جوئی کا حق حاصل ہوگا۔</p>
+
+            <div class="clause-heading">9۔ اقرار اور تصدیق <span class="en-font" style="font-size:13px;">(DECLARATION)</span></div>
+            <p>فریقین اقرار کرتے ہیں کہ:</p>
+            <ul class="clause-list">
+                <li>انہوں نے یہ معاہدہ اپنی آزاد مرضی سے کیا ہے۔</li>
+                <li>معاہدے کی تمام شرائط پڑھ اور سمجھ لی ہیں۔</li>
+                <li>کسی فریق پر جبر، دباؤ یا دھوکہ نہیں کیا گیا۔</li>
+                <li>معاہدے میں درج تمام معلومات ان کے علم کے مطابق درست ہیں۔</li>
+                <li>دونوں فریق اس معاہدے کی تمام شرائط کی پابندی قانون کے مطابق کریں گے۔</li>
+            </ul>
+            <p>یہ معاہدہ فریقین اور ان کے قانونی ورثاء، جانشینان اور مجاز نمائندگان پر قانون کے مطابق لازم ہوگا۔</p>
+            <p>یہ معاہدہ مورخہ <bdi class="num-font">${valSpan(execDate, '__________')}</bdi> کو دو اصل نقول میں تیار کیا گیا، جس پر فریقین اور گواہان نے دستخط اور انگوٹھے ثبت کیے۔</p>
+
+            <div class="sig-witness-block">
+                <div class="clause-heading" style="margin-top:0;">دستخط فریقین</div>
+                <div class="two-col-box">
+                    <div class="party-sign-card">
+                        <strong>فریق اول / فروخت کنندہ</strong><br>
+                        نام: ${valSpan(v('hs_sName'))}<br>
+                        شناختی کارڈ نمبر: <bdi class="num-font">${valSpan(v('hs_sCnic'))}</bdi><br>
+                        دستخط: __________________<br>
+                        انگوٹھا نشان: <span class="thumb-box"></span>
+                    </div>
+                    <div class="party-sign-card">
+                        <strong>فریق دوم / خریدار</strong><br>
+                        نام: ${valSpan(v('hs_bName'))}<br>
+                        شناختی کارڈ نمبر: <bdi class="num-font">${valSpan(v('hs_bCnic'))}</bdi><br>
+                        دستخط: __________________<br>
+                        انگوٹھا نشان: <span class="thumb-box"></span>
+                    </div>
+                </div>
+
+                <div class="clause-heading" style="margin-top:12px;">گواہان <span class="en-font" style="font-size:13px;">(WITNESSES)</span></div>
+                <div class="two-col-box">
+                    <div class="party-sign-card">
+                        <strong>گواہ نمبر 1</strong><br>
+                        نام: ${valSpan(v('hs_w1Name'))}<br>
+                        ولدیت: ${valSpan(v('hs_w1Father'))}<br>
+                        شناختی کارڈ نمبر: <bdi class="num-font">${valSpan(v('hs_w1Cnic'))}</bdi><br>
+                        مکمل پتہ: ${valSpan(v('hs_w1Addr'))}<br>
+                        دستخط: __________________
+                    </div>
+                    <div class="party-sign-card">
+                        <strong>گواہ نمبر 2</strong><br>
+                        نام: ${valSpan(v('hs_w2Name'))}<br>
+                        ولدیت: ${valSpan(v('hs_w2Father'))}<br>
+                        شناختی کارڈ نمبر: <bdi class="num-font">${valSpan(v('hs_w2Cnic'))}</bdi><br>
+                        مکمل پتہ: ${valSpan(v('hs_w2Addr'))}<br>
+                        دستخط: __________________
+                    </div>
+                </div>
+            </div>
+
+            <div class="attachments-box">
+                <div style="font-weight:700; font-size:17px; border-bottom:1px solid #475569; margin-bottom:4px;">منسلک دستاویزات</div>
+                <ol class="clause-list">
+                    <li>فریق اول کے شناختی کارڈ کی نقل۔</li>
+                    <li>فریق دوم کے شناختی کارڈ کی نقل۔</li>
+                    <li>PT-1 کی نقل۔</li>
+                    <li>سابقہ ملکیتی دستاویز / رجسٹری۔</li>
+                    <li>متعلقہ انتقال یا الاٹمنٹ دستاویز، اگر موجود ہو۔</li>
+                    <li>تازہ پراپرٹی ٹیکس رسید۔</li>
+                    <li>دیگر ضروری قانونی دستاویزات۔</li>
+                </ol>
+                <p style="margin-top:6px;"><strong>نوٹ:</strong> تمام خالی جگہیں فریقین کی اصل معلومات اور متعلقہ دستاویزات کے مطابق پُر کی جائیں۔</p>
+            </div>
+        `;
+        document.getElementById('p1-body').innerHTML = html;
+    }
+
+    function onInputUpdate() {
+        isManualEdited = false;
+        renderDoc();
+        saveState();
+    }
+
+    function onManualDocEdit() {
+        isManualEdited = true;
+        saveState();
+    }
+
+    function toggleForm() {
+        document.getElementById('mainWorkspace')?.classList.toggle('form-hidden');
+    }
+
+    function renderCompanyFooter() {
+        const show = document.getElementById('hs_showFooter')?.checked ?? true;
+        document.body.classList.toggle('no-print-footer', !show);
+        const brand = (localStorage.getItem('hub_company_name') || localStorage.getItem('hub_subtitle') || 'MUJAHID REVENUE HUB').trim();
+        const phone = (localStorage.getItem('hub_company_phone') || '').trim();
+        const storedAddr = localStorage.getItem('hub_company_address');
+        const addr = storedAddr !== null ? storedAddr.trim() : 'Tehsil Hazro, District Attock';
+        const html = `
+            <div class="company-footer ${show ? '' : 'cf-hidden'}">
+                <div><strong class="en-font">${escHtml(brand)}</strong> — <span class="en-font">${escHtml(addr)}</span></div>
+                <div class="cf-contact">Contact: ${phone ? escHtml(phone) : '__________________'}</div>
+            </div>
+        `;
+        document.querySelectorAll('.company-footer-slot').forEach(el => { el.innerHTML = html; });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+        const el = document.getElementById('toastNotice');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function copyDoc() {
+        const el = document.getElementById('p1-body');
+        if (!el) return;
+        navigator.clipboard.writeText(el.innerText).then(() => showToast('✔ مکمل معاہدہ کاپی ہو گیا!'));
+    }
+
+    function printDoc() {
+        changePaperSize(false);
+        window.print();
+    }
+
+    function saveState() {
+        try {
+            const data = {
+                stampP1: document.getElementById('hs_stampP1')?.checked ?? false,
+                showFooter: document.getElementById('hs_showFooter')?.checked ?? true,
+                updatedAt: Date.now()
+            };
+            FORM_IDS.forEach(id => { data[id] = document.getElementById(id)?.value || ''; });
+            localStorage.setItem(STORAGE_KEY_HS, JSON.stringify(data));
+        } catch (e) {}
+    }
+
+    function restoreState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY_HS);
+            if (!raw) {
+                document.getElementById('hs_date').value = getTodayDDMMYYYY();
+                updateStampMargins(false);
+                updateVisibility(false);
+                return false;
+            }
+            const d = JSON.parse(raw);
+            FORM_IDS.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && d[id] !== undefined && d[id] !== '') el.value = d[id];
+            });
+            if (!document.getElementById('hs_date').value) {
+                document.getElementById('hs_date').value = getTodayDDMMYYYY();
+            }
+            if (typeof d.stampP1 === 'boolean') document.getElementById('hs_stampP1').checked = d.stampP1;
+            if (typeof d.showFooter === 'boolean') document.getElementById('hs_showFooter').checked = d.showFooter;
+            updateStampMargins(false);
+            updateVisibility(false);
+            return true;
+        } catch (e) {
+            document.getElementById('hs_date').value = getTodayDDMMYYYY();
+            updateStampMargins(false);
+            updateVisibility(false);
+            return false;
+        }
+    }
+
+    function openResetModal() { document.getElementById('resetConfirmModal')?.classList.add('open'); }
+    function closeResetModal() { document.getElementById('resetConfirmModal')?.classList.remove('open'); }
+
+    function confirmResetAll() {
+        closeResetModal();
+        localStorage.removeItem(STORAGE_KEY_HS);
+        FORM_IDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (id === 'hs_date') el.value = getTodayDDMMYYYY();
+            else if (id === 'hs_payMode') el.value = 'نقد / بینک ٹرانسفر / پے آرڈر';
+            else if (id === 'hs_possState') el.value = 'کرے گا / کر چکا ہے';
+            else if (id === 'paperSizeSelect') el.value = 'A4';
+            else if (id === 'headerMarginSelect') el.value = 'plain';
+            else if (id === 'hs_mTop' || id === 'hs_mBottom' || id === 'hs_mRight' || id === 'hs_mLeft') el.value = '0.5';
+            else el.value = '';
+        });
+        document.getElementById('hs_stampP1').checked = false;
+        document.getElementById('hs_showFooter').checked = true;
+        isManualEdited = false;
+        updateStampMargins(false);
+        updateVisibility(false);
+        renderCompanyFooter();
+        renderDoc();
+        saveState();
+        showToast('✔ نیا معاہدہ تیار ہے');
+    }
+
+    (function init() {
+        restoreState();
+        renderCompanyFooter();
+        renderDoc();
+    })();
+</script>
+  <script src="./assets/smart-urdu.js"></script>
+</body>
+</html>

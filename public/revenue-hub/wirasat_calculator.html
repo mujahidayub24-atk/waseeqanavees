@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وراثت حصہ کیلکولیٹر - Mujahid Revenue Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jameel+Noori+Nastaleeq&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Jameel Noori Nastaleeq', sans-serif !important;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            direction: rtl;
+            margin: 0;
+            padding: 14px;
+            min-height: 100vh;
+        }
+        .en-font, .num-input {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+        }
+        .num-input {
+            font-weight: 700;
+            text-align: center;
+            font-size: 14px;
+        }
+        .panel-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 1px 7px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .status-fard { background: #dbeafe; color: #1e40af; }
+        .status-asabah { background: #dcfce7; color: #166534; }
+        .status-blocked { background: #fee2e2; color: #991b1b; }
+        .status-special { background: #fef3c7; color: #92400e; }
+
+        .company-footer {
+            margin-top: 12px;
+            padding-top: 6px;
+            border-top: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #334155;
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            text-align: left;
+        }
+        .company-footer > div { direction: ltr; unicode-bidi: isolate; text-align: left; }
+        .company-footer strong, .company-footer .cf-brand, .company-footer .cf-address { unicode-bidi: isolate; }
+        .company-footer .cf-contact {
+            direction: ltr;
+            unicode-bidi: embed;
+            font-weight: 700;
+        }
+        .print-only-block { display: none; }
+
+        .toast-notice {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #fde68a;
+            border: 1px solid #f59e0b;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.22s ease;
+        }
+        .toast-notice.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 6px; }
+
+        .print-frame-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .print-frame-table > tbody > tr > td.print-frame-cell,
+        .print-frame-table > tfoot > tr > td.print-frame-cell {
+            border: none;
+            padding: 0;
+            background: transparent;
+            vertical-align: top;
+        }
+        .print-footer-spacer {
+            display: none;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 8mm 10mm 9mm 10mm;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            html, body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                height: auto !important;
+                overflow: visible !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .main-wrapper {
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .panel-card {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                border-radius: 0 !important;
+            }
+            .print-full {
+                grid-column: span 12 / span 12 !important;
+                width: 100% !important;
+            }
+            .print-frame-table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+            .print-frame-table > thead { display: table-header-group !important; }
+            .print-frame-table > tfoot { display: table-footer-group !important; }
+            .print-frame-table > tbody > tr > td.print-frame-cell,
+            .print-frame-table > tfoot > tr > td.print-frame-cell {
+                border: none !important;
+                padding: 0 !important;
+                background: transparent !important;
+            }
+            .print-footer-spacer {
+                display: block !important;
+                height: 11mm !important;
+            }
+            #wirasat-print-sheet .overflow-x-auto {
+                overflow: visible !important;
+                border: none !important;
+                border-radius: 0 !important;
+            }
+            #wirasat-print-sheet table.wc-share-table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                font-size: 11.5px !important;
+                line-height: 1.45 !important;
+            }
+            #wirasat-print-sheet table.wc-share-table thead { display: table-header-group; }
+            #wirasat-print-sheet table.wc-share-table tr {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            #wirasat-print-sheet table.wc-share-table th,
+            #wirasat-print-sheet table.wc-share-table td {
+                border: 1px solid #1e293b !important;
+                color: #000000 !important;
+                padding: 5px 6px !important;
+            }
+            #wirasat-print-sheet table.wc-share-table thead th {
+                background: #e2e8f0 !important;
+                color: #000000 !important;
+                font-weight: 800 !important;
+            }
+            #wirasat-print-sheet table.wc-share-table tfoot td {
+                background: #f1f5f9 !important;
+                color: #000000 !important;
+                font-weight: 800 !important;
+            }
+            body.print-table-only #wc_summary_cards,
+            body.print-table-only #wc_group_chips,
+            body.print-table-only #wc_charts_card,
+            body.print-table-only #wc_rule_note,
+            body.print-table-only #wc_mutation_box {
+                display: none !important;
+            }
+            #wc_charts_card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            body.print-table-only #wc_table_print_meta {
+                display: flex !important;
+            }
+            .print-only-block { display: block !important; }
+            .company-footer,
+            #wc_company_footer {
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                height: 8.5mm !important;
+                margin: 0 !important;
+                padding: 2px 1mm 0 1mm !important;
+                background: #ffffff !important;
+                border-top: 1px solid #000000 !important;
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                color: #000000 !important;
+                font-size: 10.5px !important;
+                z-index: 50 !important;
+            }
+        }
+    </style>
+  <style id="mae-jameel-local-font">@font-face{font-family:'Jameel Noori Nastaleeq';src:local('Jameel Noori Nastaleeq'),url('/fonts/Jameel-Noori-Nastaleeq.ttf') format('truetype');font-weight:400 700;font-style:normal;font-display:swap;}html,body{font-variant-numeric:lining-nums tabular-nums;}</style>
+</head>
+<body>
+    <div class="main-wrapper max-w-7xl mx-auto space-y-4">
+
+        <!-- Top Header Bar -->
+        <div class="no-print bg-gradient-to-l from-emerald-950 via-emerald-900 to-green-900 text-white rounded-2xl p-4 border-b-4 border-amber-400 shadow-lg flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-yellow-300 flex items-center justify-center text-emerald-950 text-xl shadow">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black text-amber-300 leading-tight">وراثت حصہ کیلکولیٹر (شرعی و محکمہ مال)</h1>
+                    <p class="text-[11.5px] text-emerald-100">فقہ حنفی و پٹوار نظام کے مطابق تمام ورثاء کے ناموں، شرعی حصہ (بٹہ) اور سہام کی خودکار تقسیم</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+                <button type="button" onclick="importFromWirasatFile()" class="bg-emerald-700 hover:bg-emerald-600 border border-emerald-500 text-white font-bold px-3 py-1.5 rounded-xl shadow cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-import text-amber-300"></i> وراثت فائل سے ورثاء لوڈ
+                </button>
+                <button type="button" onclick="openInShajra()" class="bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-white font-bold px-3 py-1.5 rounded-xl shadow cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-sitemap text-amber-300"></i> شجرہ نسب
+                </button>
+                <button type="button" onclick="sendHeirsToWirasatFile()" class="bg-sky-700 hover:bg-sky-600 border border-sky-500 text-white font-bold px-3 py-1.5 rounded-xl shadow cursor-pointer flex items-center gap-1.5" title="شرعی حصص و ورثاء کو 6 صفحات کی وراثت فائل میں براہِ راست منتقل کریں">
+                    <i class="fa-solid fa-file-export text-amber-300"></i> وراثت فائل میں حصص بھیجیں
+                </button>
+                <button type="button" id="btnToggleEdit" onclick="toggleSheetEdit()" class="bg-emerald-950 hover:bg-emerald-800 text-amber-300 border border-emerald-700 font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-pen-to-square"></i> متن ایڈٹ
+                </button>
+                <button type="button" onclick="downloadWirasatCsv()" class="bg-teal-700 hover:bg-teal-600 text-white font-bold px-3 py-1.5 rounded-xl shadow cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-csv"></i> Excel / CSV
+                </button>
+                <button type="button" onclick="copyMutationStatement()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 rounded-xl shadow cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-quote-right"></i> کاپی عبارت انتقال
+                </button>
+                <button type="button" onclick="copyWirasatTable()" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-3 py-1.5 rounded-xl shadow cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-regular fa-copy"></i> کاپی جدول
+                </button>
+                <button type="button" onclick="printTableOnly()" class="bg-white hover:bg-emerald-50 text-emerald-950 border-2 border-emerald-400 font-bold px-3.5 py-1.5 rounded-xl shadow cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-table"></i> پرنٹ جدول
+                </button>
+                <button type="button" onclick="printSheet()" class="bg-emerald-50 hover:bg-amber-50 text-emerald-950 font-bold px-3 py-1.5 rounded-xl shadow cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-print"></i> مکمل پرنٹ
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+            <!-- Left Input Panel -->
+            <div class="lg:col-span-5 panel-card p-4 sm:p-5 space-y-3.5 no-print">
+                <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+                    <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-folder-open text-amber-600"></i> ۱۔ کوائفِ متوفی و متروکہ جائیداد
+                    </h2>
+                    <div class="flex items-center gap-1.5 text-[11px] bg-slate-100 p-1 rounded-lg border border-slate-200">
+                        <span class="text-slate-600 font-bold px-1 shrink-0">مرلہ:</span>
+                        <div class="grid grid-cols-4 gap-1">
+                            <button type="button" id="btn-std-272" data-std="272" onclick="setMarlaStd(272)" class="h-7 px-2 rounded font-bold bg-amber-500 text-slate-950 cursor-pointer en-font flex items-center justify-center leading-none">272</button>
+                            <button type="button" id="btn-std-272-25" data-std="272.25" onclick="setMarlaStd(272.25)" class="h-7 px-2 rounded text-slate-600 hover:text-slate-900 cursor-pointer en-font flex items-center justify-center leading-none">272.25</button>
+                            <button type="button" id="btn-std-250" data-std="250" onclick="setMarlaStd(250)" class="h-7 px-2 rounded text-slate-600 hover:text-slate-900 cursor-pointer en-font flex items-center justify-center leading-none">250</button>
+                            <button type="button" id="btn-std-225" data-std="225" onclick="setMarlaStd(225)" class="h-7 px-2 rounded text-slate-600 hover:text-slate-900 cursor-pointer en-font flex items-center justify-center leading-none">225</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deceased Info -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">نام متوفی / متوفیہ:</label>
+                        <input type="text" id="wc_deceased" placeholder="مثلاً: محمد اسلم مرحوم" oninput="onInputChange()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-xl text-xs font-bold bg-slate-50 focus:bg-white focus:border-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">موضع / کھاتہ / کھیوٹ:</label>
+                        <input type="text" id="wc_moza" placeholder="مثلاً: موضع حضرو، کھیوٹ 45" oninput="onInputChange()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-xl text-xs font-bold bg-slate-50 focus:bg-white focus:border-amber-500 outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-0.5">ولدیت / زوجیت متوفی:</label>
+                        <input type="text" id="wc_deceased_father" placeholder="ولد / زوجہ..." oninput="onInputChange()" class="w-full px-2 py-1 border border-slate-300 rounded-lg text-xs font-bold bg-slate-50 focus:bg-white focus:border-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-0.5">تاریخ وفات:</label>
+                        <input type="text" id="wc_death_date" placeholder="مثلاً: 14-05-2024" oninput="onInputChange()" class="w-full px-2 py-1 border border-slate-300 rounded-lg text-xs font-bold bg-slate-50 focus:bg-white focus:border-amber-500 outline-none en-font">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-0.5">نمبر انتقال / کیس:</label>
+                        <input type="text" id="wc_mutation_no" placeholder="اختیاری" oninput="onInputChange()" class="w-full px-2 py-1 border border-slate-300 rounded-lg text-xs font-bold bg-slate-50 focus:bg-white focus:border-amber-500 outline-none">
+                    </div>
+                </div>
+
+                <!-- Land Area -->
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-800 mb-1">کل رقبہ کھاتہ / متروکہ اراضی (کنال / مرلہ / فٹ):</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <input type="number" id="wc_k" value="10" min="0" oninput="onInputChange()" class="w-full px-2 py-1.5 border border-slate-300 rounded-xl num-input bg-white">
+                                <span class="block text-[10px] text-center text-slate-500 mt-0.5">کنال (Kanal)</span>
+                            </div>
+                            <div>
+                                <input type="number" id="wc_m" value="0" min="0" max="19" oninput="onInputChange()" class="w-full px-2 py-1.5 border border-slate-300 rounded-xl num-input bg-white">
+                                <span class="block text-[10px] text-center text-slate-500 mt-0.5">مرلہ (Marla)</span>
+                            </div>
+                            <div>
+                                <input type="number" id="wc_f" value="0" min="0" max="272.25" step="any" oninput="onInputChange()" class="w-full px-2 py-1.5 border border-slate-300 rounded-xl num-input bg-white">
+                                <span class="block text-[10px] text-center text-slate-500 mt-0.5">مربع فٹ (SqFt)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deceased Share inside Khata + Cash -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-1 border-t border-slate-200">
+                        <div class="sm:col-span-7">
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1" title="اگر فرد میں کل کھاتہ زیادہ ہو اور متوفی کا صرف مخصوص حصہ ہو تو یہاں لکھیں ورنہ 1 / 1 رہنے دیں">کھاتہ میں متوفی کا حصہ (بٹہ / سہام):</label>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="wc_khata_num" value="1" min="0.0001" step="any" oninput="onInputChange()" class="w-full px-2 py-1 border border-slate-300 rounded-lg num-input bg-white" title="متوفی کے حصے">
+                                <span class="font-bold text-slate-600 en-font">/</span>
+                                <input type="number" id="wc_khata_den" value="1" min="1" step="any" oninput="onInputChange()" class="w-full px-2 py-1 border border-slate-300 rounded-lg num-input bg-white" title="کل کھاتہ سہام">
+                            </div>
+                        </div>
+                        <div class="sm:col-span-5">
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">نقد رقم / ترکہ (روپے):</label>
+                            <input type="number" id="wc_cash" value="0" min="0" placeholder="اختیاری" oninput="onInputChange()" class="w-full px-2 py-1 border border-slate-300 rounded-lg num-input bg-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gender & Makhraj -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">میت کی جنس:</label>
+                        <select id="wc_gender" onchange="onInputChange()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-xl text-xs font-bold bg-slate-50">
+                            <option value="male" selected>مرحوم (مرد — بیوہ)</option>
+                            <option value="female">مرحومہ (عورت — شوہر)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">کل سہام / مخرج:</label>
+                        <select id="wc_base" onchange="toggleCustomBaseInput(); onInputChange();" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-xl text-xs font-bold bg-slate-50">
+                            <option value="auto" selected>خودکار (شرعی مخرج)</option>
+                            <option value="240">240 سہام (پٹوار)</option>
+                            <option value="2880">2880 سہام</option>
+                            <option value="100">100 فیصد</option>
+                            <option value="custom">کسٹم سہام (اپنی مرضی)</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="wc_custom_base_wrap" class="hidden bg-amber-50/70 border border-amber-200 rounded-xl p-2 flex items-center justify-between gap-2">
+                    <label for="wc_custom_base" class="text-[11px] font-bold text-amber-950 shrink-0">کسٹم کل سہام (مخرج):</label>
+                    <input type="number" id="wc_custom_base" value="48" min="1" step="1" oninput="onInputChange()" onchange="onInputChange()" class="w-28 px-2 py-1 border border-amber-300 rounded-lg num-input bg-white">
+                </div>
+
+                <!-- MFLO 1961 Section 4 Toggle -->
+                <label class="flex items-center gap-2 p-2 bg-amber-50 border border-amber-200 rounded-xl text-[11.5px] font-bold text-amber-950 cursor-pointer">
+                    <input type="checkbox" id="wc_mflo" onchange="onInputChange()" class="accent-amber-600">
+                    <span>پاکستانی عائلی قوانین (MFLO 1961 دفعہ 4): یتیم پوتا / پوتی کو متوفی بیٹے کا حصہ دیں</span>
+                </label>
+
+                <!-- Named Heirs Builder -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <h3 class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                            <i class="fa-solid fa-users text-amber-600"></i> ۲۔ فہرست وارثان (مع نام و رشتہ):
+                        </h3>
+                        <div class="flex flex-wrap items-center gap-1">
+                            <label class="inline-flex items-center justify-center gap-1 h-7 leading-[1.25] text-[11px] bg-white border border-slate-300 text-slate-700 font-bold px-2 rounded-lg cursor-pointer" title="وارثان کی ولدیت اور شناختی کارڈ فیلڈز دکھائیں">
+                                <input type="checkbox" id="wc_show_heir_details" onchange="renderHeirsEditor(); saveState();" class="accent-amber-600">
+                                <span>ولدیت / CNIC</span>
+                            </label>
+                            <button type="button" onclick="clearNamesOnly()" class="h-7 leading-[1.25] inline-flex items-center justify-center text-[11px] bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2 rounded-lg cursor-pointer">نام صاف</button>
+                            <button type="button" onclick="resetSample()" class="h-7 leading-[1.25] inline-flex items-center justify-center text-[11px] bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-2 rounded-lg cursor-pointer">نمونہ</button>
+                            <button type="button" onclick="addHeirRow(true)" class="h-7 leading-[1.25] inline-flex items-center justify-center text-[11px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 rounded-lg shadow cursor-pointer gap-1">
+                                <i class="fa-solid fa-plus"></i> نیا وارث
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Relatives Count Grid (auto-syncs with heirsList & recalculates Siham/Shares) -->
+                    <div class="bg-white border border-slate-200 rounded-xl p-2 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+                            <span class="font-bold text-emerald-900 flex items-center gap-1">
+                                <i class="fa-solid fa-sliders text-amber-600"></i> رشتہ داروں کی تعداد (فوری تبدیلی):
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <label class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold cursor-pointer select-none" title="تعداد یا حصے تبدیل ہونے پر سہام اور وراثت کا حصہ خودکار اپڈیٹ کریں">
+                                    <input type="checkbox" id="wc_auto_update" checked onchange="onAutoUpdateToggle()" class="accent-emerald-700">
+                                    <span>Auto-Update</span>
+                                </label>
+                                <button type="button" id="wc_btn_manual_recalc" onclick="onInputChange(true)" class="hidden px-2 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">🔄 اپڈیٹ</button>
+                                <button type="button" onclick="toggleExtraRelCounts()" id="wc_btn_extra_rels" class="text-[10.5px] font-bold text-sky-700 hover:text-sky-900 cursor-pointer">مزید رشتے ▾</button>
+                            </div>
+                        </div>
+                        <div id="wc_rel_counts_grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
+                        <div id="wc_rel_counts_extra" class="hidden grid grid-cols-2 sm:grid-cols-3 gap-1.5 pt-1 border-t border-dashed border-slate-200"></div>
+                    </div>
+
+                    <div id="wc_heirs_list" class="space-y-1.5 max-h-[310px] overflow-y-auto pl-1"></div>
+
+                    <!-- Live Siham & Share Recalculation Strip -->
+                    <div id="wc_live_calc_strip" class="p-2 bg-emerald-950 text-white rounded-xl text-[11px] space-y-1 border border-emerald-800"></div>
+
+                    <p class="text-[10.5px] text-slate-500">
+                        شامل رشتے: بیوہ، شوہر، والد، والدہ، پسر، دختر، دادا، دادی، نانی، پوتا، پوتی، برادر (سگا بھائی)، ہمشیرہ (سگی بہن)۔ نام لکھ کر <strong>Enter</strong> دبائیں۔
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Printable Sheet -->
+            <div class="lg:col-span-7 print-full panel-card p-4 sm:p-6">
+                <!-- Printable Table Controls Bar -->
+                <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
+                    <div class="flex items-center gap-2 text-xs font-bold text-slate-800">
+                        <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                            <i class="fa-solid fa-table-list"></i> پرنٹ ایبل جدول شرعی حصص مع نام
+                        </span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-slate-700">
+                        <label class="inline-flex items-center justify-center gap-1 h-7 leading-[1.25] bg-slate-100 hover:bg-slate-200 px-2 rounded-lg cursor-pointer">
+                            <input type="checkbox" id="col_parentage" onchange="onInputChange()" class="accent-amber-600">
+                            <span>ولدیت / CNIC</span>
+                        </label>
+                        <label class="inline-flex items-center justify-center gap-1 h-7 leading-[1.25] bg-slate-100 hover:bg-slate-200 px-2 rounded-lg cursor-pointer">
+                            <input type="checkbox" id="col_sig" onchange="onInputChange()" class="accent-amber-600">
+                            <span>دستخط / انگوٹھا</span>
+                        </label>
+                        <label class="inline-flex items-center justify-center gap-1 h-7 leading-[1.25] bg-slate-100 hover:bg-slate-200 px-2 rounded-lg cursor-pointer">
+                            <input type="checkbox" id="col_mut" checked onchange="onInputChange()" class="accent-amber-600">
+                            <span>عبارت انتقال</span>
+                        </label>
+                        <label class="inline-flex items-center justify-center gap-1 h-7 leading-[1.25] bg-indigo-50 hover:bg-indigo-100 text-indigo-800 px-2 rounded-lg cursor-pointer border border-indigo-200">
+                            <input type="checkbox" id="col_charts" checked onchange="onInputChange()" class="accent-indigo-600">
+                            <span>بصری گراف</span>
+                        </label>
+                        <button type="button" onclick="printTableOnly()" class="h-7 leading-[1.25] bg-emerald-900 hover:bg-emerald-800 text-amber-300 font-bold px-3 rounded-lg shadow cursor-pointer inline-flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-print"></i> پرنٹ جدول
+                        </button>
+                    </div>
+                </div>
+
+                <div id="wirasat-print-sheet">
+                    <table class="print-frame-table">
+                        <tbody>
+                            <tr>
+                                <td class="print-frame-cell">
+                                    <div class="space-y-3.5">
+
+                    <!-- Official Print Header -->
+                    <div class="text-center border-b-2 border-slate-900 pb-2.5">
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-950">نقشہ شرعی تقسیمِ وراثت و حصص وارثان (فقہ حنفی)</h2>
+                        <p id="wc_case_subtitle" class="text-xs sm:text-sm font-bold text-slate-700 mt-1"></p>
+                    </div>
+
+                    <!-- Concise A4 Print-Table-Only Meta Bar -->
+                    <div id="wc_table_print_meta" class="hidden justify-between items-center flex-wrap gap-2 px-3 py-1.5 border border-slate-800 bg-slate-50 text-[11.5px] font-bold text-slate-950 rounded"></div>
+
+                    <!-- Top Summary Grid -->
+                    <div id="wc_summary_cards" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs"></div>
+
+                    <!-- Group Chips -->
+                    <div id="wc_group_chips" class="flex flex-wrap gap-1.5 text-[11.5px]"></div>
+
+                    <!-- Printable Share Table -->
+                    <div class="overflow-x-auto border border-slate-300 rounded-xl">
+                        <table class="wc-share-table w-full text-xs sm:text-sm text-right border-collapse">
+                            <thead class="bg-emerald-900 text-amber-300">
+                                <tr id="wc_table_head"></tr>
+                            </thead>
+                            <tbody id="wc_table_body" class="divide-y divide-slate-200 bg-white"></tbody>
+                            <tfoot id="wc_table_foot" class="bg-amber-50/90 border-t-2 border-slate-800 font-bold text-slate-950"></tfoot>
+                        </table>
+                    </div>
+
+                    <!-- Visual Pie Chart & Bar Graph Card -->
+                    <div id="wc_charts_card" class="p-3 sm:p-4 bg-slate-50/90 border border-slate-300 rounded-xl space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+                            <div class="flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-900 text-amber-300 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-chart-pie"></i>
+                                </span>
+                                <div>
+                                    <h3 class="text-xs sm:text-sm font-black text-slate-900">بصری تقسیم گراف — پائی چارٹ و بار گراف (سہام کے حساب سے)</h3>
+                                    <p class="text-[10.5px] text-slate-500 no-print">کسی بھی حصے، نام یا بار پر ماؤس لے جائیں یا کلک کر کے ہر وارث کے سہام اور حصہ دیکھیں</p>
+                                </div>
+                            </div>
+                            <div class="no-print grid grid-cols-3 gap-1 bg-white p-1 rounded-lg border border-slate-200 text-[11px] font-bold">
+                                <button type="button" id="chart-mode-both" onclick="setChartMode('both')" class="h-7 px-2.5 rounded bg-emerald-900 text-amber-300 cursor-pointer flex items-center justify-center leading-[1.25]">دونوں</button>
+                                <button type="button" id="chart-mode-pie" onclick="setChartMode('pie')" class="h-7 px-2.5 rounded text-slate-600 hover:text-slate-900 cursor-pointer flex items-center justify-center leading-[1.25]">پائی چارٹ</button>
+                                <button type="button" id="chart-mode-bar" onclick="setChartMode('bar')" class="h-7 px-2.5 rounded text-slate-600 hover:text-slate-900 cursor-pointer flex items-center justify-center leading-[1.25]">بار گراف</button>
+                            </div>
+                        </div>
+
+                        <div id="wc_charts_grid" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                            <!-- Pie / Donut Container (By Siham) -->
+                            <div id="wc_pie_panel" class="md:col-span-5 flex flex-col items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200">
+                                <div id="wc_pie_siham_header" class="w-full flex items-center justify-between gap-2 text-[11px] font-bold bg-amber-50/90 border border-amber-200 rounded-lg px-2.5 py-1 text-amber-950"></div>
+                                <div class="relative w-52 h-52 flex items-center justify-center">
+                                    <svg id="wc_pie_svg" viewBox="0 0 200 200" class="w-full h-full overflow-visible"></svg>
+                                    <div id="wc_pie_center" class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-10"></div>
+                                </div>
+                                <div id="wc_pie_legend" class="w-full flex flex-wrap justify-center gap-1.5 text-[11px]"></div>
+                            </div>
+
+                            <!-- Horizontal Bar Graph Container -->
+                            <div id="wc_bar_panel" class="md:col-span-7 bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+                                <div id="wc_bar_list" class="space-y-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sharia Rules / Awl / Radd Note -->
+                    <div id="wc_rule_note" class="p-2.5 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-950 leading-relaxed"></div>
+
+                    <!-- Official Urdu Mutation Text -->
+                    <div id="wc_mutation_box" class="p-3 bg-slate-50 border border-slate-300 rounded-xl space-y-1">
+                        <div class="text-[11px] font-bold text-slate-600 flex items-center justify-between">
+                            <span>عبارت برائے انتقال وراثت / درخواست:</span>
+                        </div>
+                        <p id="wc_mutation_text" class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Print Sign-off -->
+                    <div class="print-only-block pt-6">
+                        <div class="flex justify-between items-end text-xs font-bold text-slate-900 px-2">
+                            <div>مرتب کردہ / دستخط: _____________________</div>
+                            <div>تصدیق / مہر پٹواری یا افسر: _____________________</div>
+                        </div>
+                    </div>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td class="print-frame-cell"><div class="print-footer-spacer"></div></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <!-- Synced Company Footer -->
+                    <div id="wc_company_footer" class="company-footer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastNotice" class="toast-notice no-print"></div>
+
+    <script>
+        const STORAGE_KEY = 'saved_wirasat_calc_v1';
+        const DEFAULT_HEIRS = [
+            { name: 'عائشہ بی بی', relation: 'بیوہ' },
+            { name: 'احمد علی', relation: 'پسر' },
+            { name: 'عمران خان', relation: 'پسر' },
+            { name: 'فاطمہ بی بی', relation: 'دختر' },
+            { name: 'زینب بی بی', relation: 'دختر' }
+        ];
+
+        let marlaStd = 272;
+        let heirsList = JSON.parse(JSON.stringify(DEFAULT_HEIRS));
+        let isSheetEditable = false;
+        let toastTimer = null;
+        let chartMode = 'both';
+        let lastChartMeta = { totalCount: 0, makhraj: 1, totSihamText: '0', pinnedIdx: null, items: [] };
+        let lastCalcChangeAt = 0;
+        let shouldBroadcastLiveCalcSync = false;
+        let wirasatCalcSyncChannel = null;
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                wirasatCalcSyncChannel = new BroadcastChannel('wirasat_calc_sync_v1');
+            }
+        } catch (e) {}
+        const CHART_COLORS = [
+            '#d97706', '#059669', '#2563eb', '#7c3aed', '#e11d48',
+            '#0d9488', '#ea580c', '#4f46e5', '#0284c7', '#65a30d',
+            '#c026d3', '#dc2626'
+        ];
+
+        const RELATIONS = [
+            { val: 'بیوہ', label: 'بیوہ' },
+            { val: 'شوہر', label: 'شوہر' },
+            { val: 'والد', label: 'والد' },
+            { val: 'والدہ', label: 'والدہ' },
+            { val: 'پسر', label: 'پسر / بیٹا' },
+            { val: 'دختر', label: 'دختر / بیٹی' },
+            { val: 'دادا', label: 'دادا (جد صحیح)' },
+            { val: 'دادی', label: 'دادی' },
+            { val: 'نانی', label: 'نانی' },
+            { val: 'پوتا', label: 'پوتا (ابن الابن)' },
+            { val: 'پوتی', label: 'پوتی (بنت الابن)' },
+            { val: 'نواسہ', label: 'نواسہ (اولادِ بیٹی)' },
+            { val: 'نواسی', label: 'نواسی (اولادِ بیٹی)' },
+            { val: 'برادر', label: 'برادر (سگا بھائی)' },
+            { val: 'ہمشیرہ', label: 'ہمشیرہ (سگی بہن)' },
+            { val: 'داماد', label: 'داماد (فوت شدہ بیٹی کا خاوند — کوئی حصہ نہیں)' },
+            { val: 'بہو', label: 'بہو (فوت شدہ بیٹے کی بیوی — کوئی حصہ نہیں)' }
+        ];
+
+        function escHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toastNotice');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+        }
+
+        function gcd(a, b) {
+            a = Math.abs(Math.round(a));
+            b = Math.abs(Math.round(b));
+            while (b !== 0) { const t = b; b = a % b; a = t; }
+            return a || 1;
+        }
+        function lcm(a, b) {
+            if (!a || !b) return 1;
+            return (a * b) / gcd(a, b);
+        }
+
+        function makeFrac(n, d) {
+            if (!d || n === 0) return { n: 0, d: 1 };
+            const g = gcd(n, d);
+            return { n: n / g, d: d / g };
+        }
+        function addFrac(a, b) { return makeFrac(a.n * b.d + b.n * a.d, a.d * b.d); }
+        function subFrac(a, b) { return makeFrac(a.n * b.d - b.n * a.d, a.d * b.d); }
+
+        function formatFeetClean(v) {
+            const r = Math.round(v * 100) / 100;
+            return Number.isInteger(r) ? String(r) : String(Number(r.toFixed(2)));
+        }
+
+        function formatSqFtDisplay(v) {
+            const r = Math.round(v * 100) / 100;
+            return Number.isInteger(r)
+                ? r.toLocaleString()
+                : r.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function sqFtToKmfText(sqft) {
+            const safe = Math.max(0, Number.isFinite(sqft) ? sqft : 0);
+            const totalCents = Math.round(safe * 100);
+            const stdCents = Math.round(marlaStd * 100);
+            const kanalCents = 20 * stdCents;
+            const k = Math.floor(totalCents / kanalCents);
+            const rem = totalCents % kanalCents;
+            const m = Math.floor(rem / stdCents);
+            const f = (rem % stdCents) / 100;
+            return `${k} - ${m} - ${formatFeetClean(f)}`;
+        }
+
+        function reconcileTotalToRows(totalValueCents, exactItems) {
+            if (!exactItems || exactItems.length === 0) return [];
+            const floors = exactItems.map(item => Math.floor(item.rawCents + 1e-9));
+            let diff = totalValueCents - floors.reduce((a, b) => a + b, 0);
+            if (diff !== 0) {
+                const order = exactItems
+                    .map((item, idx) => ({ idx, frac: item.rawCents - floors[idx] }))
+                    .filter(o => exactItems[o.idx].active)
+                    .sort((a, b) => diff > 0 ? (b.frac - a.frac) : (a.frac - b.frac));
+                let ptr = 0;
+                while (diff !== 0 && order.length > 0) {
+                    const targetIdx = order[ptr % order.length].idx;
+                    if (diff > 0) {
+                        floors[targetIdx] += 1;
+                        diff -= 1;
+                    } else if (floors[targetIdx] > 0) {
+                        floors[targetIdx] -= 1;
+                        diff += 1;
+                    }
+                    ptr++;
+                    if (ptr > order.length * 4 && diff < 0) break;
+                }
+            }
+            return floors;
+        }
+
+        function setMarlaStd(std) {
+            const parsed = parseFloat(std);
+            marlaStd = [272.25, 272, 250, 225].includes(parsed) ? parsed : 272;
+            const fInput = document.getElementById('wc_f');
+            if (fInput) fInput.max = String(marlaStd);
+            document.querySelectorAll('[id^="btn-std-"]').forEach(btn => {
+                const bStd = parseFloat(btn.getAttribute('data-std'));
+                const isActive = Math.abs(bStd - marlaStd) < 1e-6;
+                btn.className = isActive
+                    ? 'h-7 px-2 rounded font-bold bg-amber-500 text-slate-950 cursor-pointer en-font flex items-center justify-center leading-none'
+                    : 'h-7 px-2 rounded text-slate-600 hover:text-slate-900 cursor-pointer en-font flex items-center justify-center leading-none';
+            });
+            onInputChange();
+        }
+
+        function renderCompanyFooter() {
+            const slot = document.getElementById('wc_company_footer');
+            if (!slot) return;
+            const brand = (localStorage.getItem('hub_company_name') || localStorage.getItem('hub_subtitle') || 'MUJAHID REVENUE HUB').trim();
+            const phone = (localStorage.getItem('hub_company_phone') || '').trim();
+            const storedAddr = localStorage.getItem('hub_company_address');
+            const address = storedAddr !== null ? storedAddr.trim() : 'Tehsil Hazro, District Attock';
+            slot.innerHTML = `
+                <div><strong class="en-font">${escHtml(brand)}</strong> — <span class="en-font">${escHtml(address)}</span></div>
+                <div class="cf-contact">Contact: ${phone ? escHtml(phone) : '__________________'}</div>
+            `;
+        }
+
+        function relationLabel(rel) {
+            const found = RELATIONS.find(r => r.val === rel);
+            return found ? found.label : rel;
+        }
+
+        function normalizeRelation(rel) {
+            const r = (rel || '').trim();
+            if (r.includes('داماد')) return 'داماد';
+            if (r.includes('بہو')) return 'بہو';
+            if (r.includes('بیوہ')) return 'بیوہ';
+            if (r.includes('شوہر')) return 'شوہر';
+            if (r === 'والد') return 'والد';
+            if (r === 'والدہ') return 'والدہ';
+            if (r.includes('دادا')) return 'دادا';
+            if (r.includes('دادی')) return 'دادی';
+            if (r.includes('نانی')) return 'نانی';
+            if (r.includes('نواسہ') || r.includes('نواسا')) return 'نواسہ';
+            if (r.includes('نواسی')) return 'نواسی';
+            if (r.includes('پوتا')) return 'پوتا';
+            if (r.includes('پوتی')) return 'پوتی';
+            if (r.includes('برادر') || r.includes('بھائی')) return 'برادر';
+            if (r.includes('ہمشیرہ') || r.includes('بہن')) return 'ہمشیرہ';
+            if (r.includes('دختر') || r.includes('بیٹی')) return 'دختر';
+            return 'پسر';
+        }
+
+        function formatSihamClean(val) {
+            const rounded = Math.round(val * 100) / 100;
+            return Math.abs(rounded - Math.round(rounded)) < 1e-6
+                ? String(Math.round(rounded))
+                : rounded.toFixed(2);
+        }
+
+        function toggleCustomBaseInput() {
+            const baseVal = document.getElementById('wc_base')?.value || 'auto';
+            const wrap = document.getElementById('wc_custom_base_wrap');
+            if (wrap) wrap.classList.toggle('hidden', baseVal !== 'custom');
+        }
+
+        let showExtraRelCounts = false;
+        function toggleExtraRelCounts() {
+            showExtraRelCounts = !showExtraRelCounts;
+            const extraEl = document.getElementById('wc_rel_counts_extra');
+            const btnEl = document.getElementById('wc_btn_extra_rels');
+            if (extraEl) extraEl.classList.toggle('hidden', !showExtraRelCounts);
+            if (btnEl) btnEl.textContent = showExtraRelCounts ? 'کم رشتے ▴' : 'مزید رشتے ▾';
+        }
+
+        let hasPendingCalcChanges = false;
+        function isAutoUpdateEnabled() {
+            const el = document.getElementById('wc_auto_update');
+            return el ? !!el.checked : true;
+        }
+
+        function updateAutoUpdateStatusUi() {
+            const btn = document.getElementById('wc_btn_manual_recalc');
+            if (!btn) return;
+            const showManual = !isAutoUpdateEnabled();
+            btn.classList.toggle('hidden', !showManual);
+            if (showManual) {
+                btn.textContent = hasPendingCalcChanges ? '🔄 اپڈیٹ (تبدیلیاں باقی)' : '🔄 اپڈیٹ';
+            }
+        }
+
+        function onAutoUpdateToggle() {
+            saveState();
+            updateAutoUpdateStatusUi();
+            if (isAutoUpdateEnabled()) {
+                hasPendingCalcChanges = false;
+                calculateWirasat();
+                showToast('✔ Auto-Update فعال: سہام اور حصص خودکار اپڈیٹ ہوں گے');
+            } else {
+                showToast('⏸ Auto-Update عارضی طور پر بند کر دیا گیا');
+            }
+        }
+
+        function onRelativeCountInput(rel, inputEl) {
+            if (!inputEl) return;
+            const raw = String(inputEl.value || '').trim();
+            if (raw === '') return;
+            setRelationCount(rel, raw, { preserveFocusRel: rel });
+        }
+
+        function setRelationCount(rel, nextCountRaw, opts = {}) {
+            let nextCount = Math.max(0, Math.min(20, parseInt(nextCountRaw, 10) || 0));
+            if (rel === 'شوہر' || rel === 'والد' || rel === 'والدہ') nextCount = Math.min(1, nextCount);
+            if (rel === 'بیوہ') nextCount = Math.min(4, nextCount);
+
+            const currentIndices = [];
+            heirsList.forEach((h, idx) => {
+                if (h.relation === rel) currentIndices.push(idx);
+            });
+            const curr = currentIndices.length;
+            if (nextCount === curr) return;
+
+            if (nextCount > curr) {
+                const toAdd = nextCount - curr;
+                for (let i = 0; i < toAdd; i++) {
+                    heirsList.push({ name: '', relation: rel, parentage: '', cnic: '' });
+                }
+                if (rel === 'شوہر') document.getElementById('wc_gender').value = 'female';
+                else if (rel === 'بیوہ') document.getElementById('wc_gender').value = 'male';
+            } else {
+                let toRemove = curr - nextCount;
+                // Remove unnamed rows first from the end, then named rows from the end
+                for (let pass = 0; pass < 2 && toRemove > 0; pass++) {
+                    for (let i = heirsList.length - 1; i >= 0 && toRemove > 0; i--) {
+                        if (heirsList[i].relation !== rel) continue;
+                        const isBlank = !(heirsList[i].name || '').trim();
+                        if ((pass === 0 && isBlank) || pass === 1) {
+                            heirsList.splice(i, 1);
+                            toRemove--;
+                        }
+                    }
+                }
+            }
+
+            renderHeirsEditor(opts.preserveFocusRel);
+            onInputChange();
+        }
+
+        function renderRelativesCountGrid(preserveFocusRel = '') {
+            const mainGrid = document.getElementById('wc_rel_counts_grid');
+            const extraGrid = document.getElementById('wc_rel_counts_extra');
+            if (!mainGrid || !extraGrid) return;
+
+            const counts = {};
+            RELATIONS.forEach(r => { counts[r.val] = 0; });
+            heirsList.forEach(h => {
+                if (counts[h.relation] !== undefined) counts[h.relation]++;
+            });
+
+            const primaryRels = [
+                { val: 'بیوہ', label: 'بیوہ', max: 4 },
+                { val: 'شوہر', label: 'شوہر', max: 1 },
+                { val: 'والد', label: 'والد', max: 1 },
+                { val: 'والدہ', label: 'والدہ', max: 1 },
+                { val: 'پسر', label: 'پسر / بیٹا', max: 20 },
+                { val: 'دختر', label: 'دختر / بیٹی', max: 20 }
+            ];
+            const extraRels = [
+                { val: 'پوتا', label: 'پوتا', max: 20 },
+                { val: 'پوتی', label: 'پوتی', max: 20 },
+                { val: 'نواسہ', label: 'نواسہ', max: 20 },
+                { val: 'نواسی', label: 'نواسی', max: 20 },
+                { val: 'برادر', label: 'برادر', max: 20 },
+                { val: 'ہمشیرہ', label: 'ہمشیرہ', max: 20 },
+                { val: 'دادا', label: 'دادا', max: 1 },
+                { val: 'دادی', label: 'دادی', max: 4 },
+                { val: 'نانی', label: 'نانی', max: 4 },
+                { val: 'داماد', label: 'داماد (کوئی حصہ نہیں)', max: 20 },
+                { val: 'بہو', label: 'بہو (کوئی حصہ نہیں)', max: 20 }
+            ];
+
+            const renderItem = (item) => {
+                const c = counts[item.val] || 0;
+                const activeCls = c > 0 ? 'border-amber-300 bg-amber-50/70' : 'border-slate-200 bg-slate-50';
+                return `
+                    <div class="flex items-center justify-between gap-1 px-1.5 py-1 rounded-lg border ${activeCls}">
+                        <span class="text-[11px] font-bold text-slate-800 truncate">${item.label}</span>
+                        <div class="flex items-center gap-0.5 shrink-0">
+                            <button type="button" onclick="setRelationCount('${item.val}', ${Math.max(0, c - 1)})" class="w-5 h-5 rounded bg-white border border-slate-300 hover:bg-red-50 text-slate-700 font-bold text-xs flex items-center justify-center cursor-pointer leading-none">−</button>
+                            <input type="number" id="wc_rel_count_${item.val}" min="0" max="${item.max}" value="${c}" oninput="onRelativeCountInput('${item.val}', this)" onchange="setRelationCount('${item.val}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();setRelationCount('${item.val}', this.value);}" class="w-8 h-5 text-center border border-slate-200 rounded text-[11px] font-bold bg-white en-font outline-none">
+                            <button type="button" onclick="setRelationCount('${item.val}', ${Math.min(item.max, c + 1)})" class="w-5 h-5 rounded bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center cursor-pointer leading-none">+</button>
+                        </div>
+                    </div>
+                `;
+            };
+
+            mainGrid.innerHTML = primaryRels.map(renderItem).join('');
+            extraGrid.innerHTML = extraRels.map(renderItem).join('');
+
+            if (preserveFocusRel) {
+                const targetInput = document.getElementById(`wc_rel_count_${preserveFocusRel}`);
+                if (targetInput) {
+                    targetInput.focus();
+                    const v = targetInput.value;
+                    targetInput.value = '';
+                    targetInput.value = v;
+                }
+            }
+        }
+
+        function renderHeirsEditor(preserveFocusRel = '') {
+            renderRelativesCountGrid(preserveFocusRel);
+            const list = document.getElementById('wc_heirs_list');
+            if (!list) return;
+            const showDetails = !!document.getElementById('wc_show_heir_details')?.checked;
+            list.innerHTML = '';
+            heirsList.forEach((h, idx) => {
+                const row = document.createElement('div');
+                row.className = 'bg-white p-1.5 rounded-lg border border-slate-200 space-y-1.5';
+                const opts = RELATIONS.map(r => `<option value="${r.val}" ${h.relation === r.val ? 'selected' : ''}>${r.label}</option>`).join('');
+                row.innerHTML = `
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[11px] font-bold text-slate-400 w-5 text-center shrink-0 en-font">${idx + 1}</span>
+                        <input type="text" id="wc_heir_name_${idx}" value="${escHtml(h.name || '')}" placeholder="وارث کا نام..." class="flex-1 min-w-0 px-2 py-1 border border-slate-200 rounded-lg text-xs font-bold bg-slate-50 focus:bg-white focus:border-amber-500 outline-none">
+                        <select class="px-2 py-1 border border-slate-200 rounded-lg text-xs font-bold bg-slate-50 outline-none shrink-0">${opts}</select>
+                        <span id="wc_heir_badge_${idx}" class="px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-900 en-font shrink-0 whitespace-nowrap" title="وراثت کا حصہ و سہام">—</span>
+                        <button type="button" onclick="removeHeirRow(${idx})" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold cursor-pointer shrink-0" title="حذف کریں">✕</button>
+                    </div>
+                    ${showDetails ? `
+                    <div class="grid grid-cols-2 gap-1.5 pr-6">
+                        <input type="text" data-field="parentage" value="${escHtml(h.parentage || '')}" placeholder="ولد / زوجہ / دختر..." class="px-2 py-1 border border-slate-200 rounded-lg text-[11px] font-bold bg-slate-50 focus:bg-white focus:border-amber-500 outline-none">
+                        <input type="text" data-field="cnic" value="${escHtml(h.cnic || '')}" placeholder="شناختی کارڈ / نوٹ" class="px-2 py-1 border border-slate-200 rounded-lg text-[11px] font-bold bg-slate-50 focus:bg-white focus:border-amber-500 outline-none en-font">
+                    </div>` : ''}
+                `;
+                list.appendChild(row);
+
+                const nameEl = row.querySelector(`#wc_heir_name_${idx}`);
+                const relEl = row.querySelector('select');
+                const parEl = row.querySelector('input[data-field="parentage"]');
+                const cnicEl = row.querySelector('input[data-field="cnic"]');
+
+                nameEl.addEventListener('input', function () {
+                    heirsList[idx].name = this.value;
+                    onInputChange();
+                });
+                nameEl.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        addHeirRow(true);
+                    }
+                });
+                relEl.addEventListener('change', function () {
+                    heirsList[idx].relation = this.value;
+                    if (this.value === 'شوہر') document.getElementById('wc_gender').value = 'female';
+                    else if (this.value === 'بیوہ') document.getElementById('wc_gender').value = 'male';
+                    renderRelativesCountGrid();
+                    onInputChange();
+                });
+                if (parEl) {
+                    parEl.addEventListener('input', function () {
+                        heirsList[idx].parentage = this.value;
+                        onInputChange();
+                    });
+                }
+                if (cnicEl) {
+                    cnicEl.addEventListener('input', function () {
+                        heirsList[idx].cnic = this.value;
+                        onInputChange();
+                    });
+                }
+            });
+        }
+
+        function addHeirRow(focusNew = false) {
+            heirsList.push({ name: '', relation: 'پسر', parentage: '', cnic: '' });
+            renderHeirsEditor();
+            onInputChange();
+            if (focusNew) {
+                const idx = heirsList.length - 1;
+                setTimeout(() => document.getElementById(`wc_heir_name_${idx}`)?.focus(), 30);
+            }
+        }
+
+        function removeHeirRow(idx) {
+            if (heirsList.length === 1) {
+                heirsList[0].name = '';
+                heirsList[0].parentage = '';
+                heirsList[0].cnic = '';
+            } else {
+                heirsList.splice(idx, 1);
+            }
+            renderHeirsEditor();
+            onInputChange();
+        }
+
+        function clearNamesOnly() {
+            heirsList = heirsList.map(h => ({ ...h, name: '', parentage: '', cnic: '' }));
+            renderHeirsEditor();
+            onInputChange();
+            showToast('وارثان کے نام صاف کر دیے گئے');
+        }
+
+        function resetSample() {
+            heirsList = JSON.parse(JSON.stringify(DEFAULT_HEIRS));
+            document.getElementById('wc_gender').value = 'male';
+            renderHeirsEditor();
+            onInputChange();
+            showToast('نمونہ ورثاء بحال ہو گئے');
+        }
+
+        function importFromWirasatFile() {
+            try {
+                const appRaw = localStorage.getItem('autofill_source_wirasat_app');
+                const affRaw = localStorage.getItem('autofill_source_wirasat_affidavit');
+                const formRaw = localStorage.getItem('saved_wirasat_unified_form_data');
+                const src = appRaw ? JSON.parse(appRaw) : (affRaw ? JSON.parse(affRaw) : (formRaw ? JSON.parse(formRaw) : null));
+                if (!src) {
+                    showToast('وراثت فائل میں ابھی کوئی محفوظ ڈیٹا نہیں ملا');
+                    return;
+                }
+
+                const dName = (src.deceasedName || src.deceasedFullName || '').trim();
+                const dFather = (src.deceasedFatherName || '').trim();
+                const dDate = (src.deathDate || '').trim();
+                const moza = (src.moza || '').trim();
+                if (dName) document.getElementById('wc_deceased').value = dName;
+                if (dFather) document.getElementById('wc_deceased_father').value = dFather;
+                if (dDate) document.getElementById('wc_death_date').value = dDate;
+                if (moza) document.getElementById('wc_moza').value = moza;
+
+                const imported = [];
+                const rawList = Array.isArray(src.heirsData) ? src.heirsData : [];
+                let hasHusband = false, hasWidow = false, hasFather = false, hasMother = false, hasPredeceasedBranch = false;
+
+                rawList.forEach((item, itemIdx) => {
+                    const nm = (item?.name || '').trim();
+                    const rel = normalizeRelation(item?.relation);
+                    const flag = item?.shajraFlag || 'normal';
+                    const isDead = flag === 'deceased' || flag === 'deceased_issueless';
+                    if (!nm && rawList.length === 1) return;
+
+                    if (isDead) {
+                        if (flag === 'deceased' && Array.isArray(item.children)) {
+                            item.children.forEach(c => {
+                                const cName = (c?.name || '').trim();
+                                const cFlag = c?.shajraFlag || 'normal';
+                                const cDead = cFlag === 'deceased' || cFlag === 'deceased_issueless';
+                                if (!cName || cDead) return;
+                                hasPredeceasedBranch = true;
+                                imported.push({
+                                    name: cName,
+                                    relation: normalizeRelation(c?.relation || 'پوتا'),
+                                    parentage: nm ? `اولادِ ${nm}` : '',
+                                    cnic: '',
+                                    branchGroup: `pre_${itemIdx}`,
+                                    branchParentRel: rel
+                                });
+                            });
+                        }
+                        return;
+                    }
+
+                    if (rel === 'شوہر') hasHusband = true;
+                    if (rel === 'بیوہ') hasWidow = true;
+                    if (rel === 'والد') hasFather = true;
+                    if (rel === 'والدہ') hasMother = true;
+                    imported.push({
+                        name: nm,
+                        relation: rel,
+                        parentage: (item?.parentage || item?.fatherName || '').trim(),
+                        cnic: (item?.cnic || '').trim()
+                    });
+                });
+
+                const pStatus = src.parentsStatus || '';
+                if (!hasFather && (pStatus === 'both_alive' || pStatus === 'mother_deceased' || pStatus === 'father_alive')) {
+                    const fName = (src.aliveFatherName || '').trim() || 'والد مرحوم';
+                    imported.unshift({ name: fName, relation: 'والد', parentage: '', cnic: '' });
+                }
+                if (!hasMother && (pStatus === 'both_alive' || pStatus === 'father_deceased' || pStatus === 'mother_alive')) {
+                    const mName = (src.aliveMotherName || '').trim() || 'والدہ مرحوم';
+                    imported.unshift({ name: mName, relation: 'والدہ', parentage: '', cnic: '' });
+                }
+
+                if (imported.length === 0) {
+                    showToast('وراثت فائل میں کوئی وارث درج نہیں ملا');
+                    return;
+                }
+
+                if (hasPredeceasedBranch && document.getElementById('wc_mflo')) {
+                    document.getElementById('wc_mflo').checked = true;
+                }
+
+                if (hasHusband && !hasWidow) document.getElementById('wc_gender').value = 'female';
+                else if (hasWidow) document.getElementById('wc_gender').value = 'male';
+
+                heirsList = imported;
+                renderHeirsEditor();
+                onInputChange(false, { skipModifiedBump: true });
+                showToast(`✔ وراثت فائل سے ${imported.length} ورثاء لوڈ ہو گئے!`);
+            } catch (e) {
+                showToast('وراثت فائل سے ڈیٹا پڑھنے میں دشواری آئی');
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    deceased: document.getElementById('wc_deceased')?.value || '',
+                    deceasedFather: document.getElementById('wc_deceased_father')?.value || '',
+                    deathDate: document.getElementById('wc_death_date')?.value || '',
+                    mutationNo: document.getElementById('wc_mutation_no')?.value || '',
+                    moza: document.getElementById('wc_moza')?.value || '',
+                    k: document.getElementById('wc_k')?.value || '10',
+                    m: document.getElementById('wc_m')?.value || '0',
+                    f: document.getElementById('wc_f')?.value || '0',
+                    khataNum: document.getElementById('wc_khata_num')?.value || '1',
+                    khataDen: document.getElementById('wc_khata_den')?.value || '1',
+                    cash: document.getElementById('wc_cash')?.value || '0',
+                    gender: document.getElementById('wc_gender')?.value || 'male',
+                    base: document.getElementById('wc_base')?.value || 'auto',
+                    customBase: document.getElementById('wc_custom_base')?.value || '48',
+                    mflo: !!document.getElementById('wc_mflo')?.checked,
+                    autoUpdate: isAutoUpdateEnabled(),
+                    showHeirDetails: !!document.getElementById('wc_show_heir_details')?.checked,
+                    colParentage: !!document.getElementById('col_parentage')?.checked,
+                    colSqft: !!document.getElementById('col_sqft')?.checked,
+                    colSig: !!document.getElementById('col_sig')?.checked,
+                    colMut: document.getElementById('col_mut') ? !!document.getElementById('col_mut').checked : true,
+                    colCharts: document.getElementById('col_charts') ? !!document.getElementById('col_charts').checked : true,
+                    chartMode,
+                    marlaStd,
+                    heirs: heirsList,
+                    userModifiedAt: lastCalcChangeAt,
+                    updatedAt: Date.now()
+                }));
+            } catch (e) {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const d = JSON.parse(raw);
+                if (typeof d.userModifiedAt === 'number' && !isNaN(d.userModifiedAt)) {
+                    lastCalcChangeAt = d.userModifiedAt;
+                }
+                if (d.deceased !== undefined) document.getElementById('wc_deceased').value = d.deceased;
+                if (d.deceasedFather !== undefined) document.getElementById('wc_deceased_father').value = d.deceasedFather;
+                if (d.deathDate !== undefined) document.getElementById('wc_death_date').value = d.deathDate;
+                if (d.mutationNo !== undefined) document.getElementById('wc_mutation_no').value = d.mutationNo;
+                if (d.moza !== undefined) document.getElementById('wc_moza').value = d.moza;
+                if (d.k !== undefined) document.getElementById('wc_k').value = d.k;
+                if (d.m !== undefined) document.getElementById('wc_m').value = d.m;
+                if (d.f !== undefined) document.getElementById('wc_f').value = d.f;
+                if (d.khataNum !== undefined) document.getElementById('wc_khata_num').value = d.khataNum;
+                if (d.khataDen !== undefined) document.getElementById('wc_khata_den').value = d.khataDen;
+                if (d.cash !== undefined) document.getElementById('wc_cash').value = d.cash;
+                if (d.gender) document.getElementById('wc_gender').value = d.gender;
+                if (d.base) document.getElementById('wc_base').value = d.base;
+                if (d.customBase !== undefined && document.getElementById('wc_custom_base')) {
+                    document.getElementById('wc_custom_base').value = d.customBase;
+                }
+                toggleCustomBaseInput();
+                if (document.getElementById('wc_mflo')) document.getElementById('wc_mflo').checked = !!d.mflo;
+                if (document.getElementById('wc_auto_update') && typeof d.autoUpdate === 'boolean') {
+                    document.getElementById('wc_auto_update').checked = d.autoUpdate;
+                }
+                updateAutoUpdateStatusUi();
+                if (document.getElementById('wc_show_heir_details')) document.getElementById('wc_show_heir_details').checked = !!d.showHeirDetails;
+                if (document.getElementById('col_parentage')) document.getElementById('col_parentage').checked = !!d.colParentage;
+                if (document.getElementById('col_sqft')) document.getElementById('col_sqft').checked = !!d.colSqft;
+                if (document.getElementById('col_sig')) document.getElementById('col_sig').checked = !!d.colSig;
+                if (document.getElementById('col_mut') && d.colMut !== undefined) document.getElementById('col_mut').checked = !!d.colMut;
+                if (document.getElementById('col_charts') && d.colCharts !== undefined) document.getElementById('col_charts').checked = !!d.colCharts;
+                if (d.chartMode && ['both', 'pie', 'bar'].includes(d.chartMode)) chartMode = d.chartMode;
+                if ([272.25, 272, 250, 225].includes(d.marlaStd)) {
+                    marlaStd = d.marlaStd;
+                }
+                if (Array.isArray(d.heirs) && d.heirs.length > 0) {
+                    heirsList = d.heirs;
+                }
+            } catch (e) {}
+        }
+
+        function onInputChange(force = false, opts = {}) {
+            if (!opts?.skipModifiedBump) {
+                lastCalcChangeAt = Date.now();
+                shouldBroadcastLiveCalcSync = true;
+            }
+            saveState();
+            if (force || isAutoUpdateEnabled()) {
+                hasPendingCalcChanges = false;
+                updateAutoUpdateStatusUi();
+                calculateWirasat();
+            } else {
+                hasPendingCalcChanges = true;
+                updateAutoUpdateStatusUi();
+            }
+        }
+
+        function calculateWirasat() {
+            const deceased = (document.getElementById('wc_deceased')?.value || '').trim();
+            const moza = (document.getElementById('wc_moza')?.value || '').trim();
+            const k = Math.max(0, parseFloat(document.getElementById('wc_k')?.value) || 0);
+            const m = Math.max(0, parseFloat(document.getElementById('wc_m')?.value) || 0);
+            const f = Math.max(0, parseFloat(document.getElementById('wc_f')?.value) || 0);
+            const khataNum = Math.max(0, parseFloat(document.getElementById('wc_khata_num')?.value) || 0);
+            const khataDen = Math.max(1, parseFloat(document.getElementById('wc_khata_den')?.value) || 1);
+            const cashTotal = Math.max(0, parseFloat(document.getElementById('wc_cash')?.value) || 0);
+            const hasCash = cashTotal > 0;
+            const gender = document.getElementById('wc_gender')?.value || 'male';
+            const baseOpt = document.getElementById('wc_base')?.value || 'auto';
+
+            const grossSqFt = (k * 20 * marlaStd) + (m * marlaStd) + f;
+            const netSqFt = grossSqFt * (khataNum / khataDen);
+
+            // Count heirs by relation (expanding predeceased child branchGroups as per-stirpes parent slots)
+            const counts = {
+                'بیوہ': 0, 'شوہر': 0, 'والد': 0, 'والدہ': 0,
+                'پسر': 0, 'دختر': 0, 'دادا': 0, 'دادی': 0, 'نانی': 0,
+                'پوتا': 0, 'پوتی': 0, 'برادر': 0, 'ہمشیرہ': 0
+            };
+            let warnMsg = '';
+            const branchGroups = new Map();
+            const getBranchMemberWeight = (rel) => {
+                if (rel === 'داماد' || rel === 'بہو') return 0;
+                if (['پوتی', 'نواسی', 'دختر', 'ہمشیرہ'].includes(rel)) return 1;
+                return 2;
+            };
+
+            heirsList.forEach(h => {
+                if (h.branchGroup) {
+                    if (!branchGroups.has(h.branchGroup)) {
+                        const pRel = normalizeRelation(h.branchParentRel || ((h.relation === 'نواسہ' || h.relation === 'نواسی') ? 'دختر' : 'پسر'));
+                        branchGroups.set(h.branchGroup, { parentRel: pRel, totalWeight: 0 });
+                        if (counts[pRel] !== undefined) counts[pRel]++;
+                    }
+                    branchGroups.get(h.branchGroup).totalWeight += getBranchMemberWeight(h.relation);
+                } else if (counts[h.relation] !== undefined) {
+                    counts[h.relation]++;
+                }
+            });
+
+            if (gender === 'male' && counts['شوہر'] > 0) {
+                warnMsg = 'توجہ: میت کی جنس "مرحوم (مرد)" ہے لیکن فہرست میں "شوہر" درج ہے۔ شوہر کا حصہ منہا کیا گیا ہے، درستگی کے لیے جنس تبدیل کریں۔';
+            } else if (gender === 'female' && counts['بیوہ'] > 0) {
+                warnMsg = 'توجہ: میت کی جنس "مرحومہ (عورت)" ہے لیکن فہرست میں "بیوہ" درج ہے۔ بیوہ کا حصہ منہا کیا گیا ہے۔';
+            }
+            if (counts['بیوہ'] > 4) warnMsg = 'توجہ: شرعاً بیوہ کی تعداد 4 سے زیادہ نہیں ہو سکتی۔';
+            if (counts['شوہر'] > 1) warnMsg = 'توجہ: شوہر کی تعداد 1 سے زائد نہیں ہو سکتی۔';
+            if (counts['والد'] > 1 || counts['والدہ'] > 1) warnMsg = 'توجہ: والد یا والدہ کی تعداد 1 سے زائد نہیں ہو سکتی۔';
+
+            const widows = gender === 'male' ? counts['بیوہ'] : 0;
+            const husbands = gender === 'female' ? counts['شوہر'] : 0;
+            const fathers = counts['والد'];
+            const mothers = counts['والدہ'];
+            const sons = counts['پسر'];
+            const daughters = counts['دختر'];
+            const grandfathers = counts['دادا'];
+            const dadis = counts['دادی'];
+            const nanis = counts['نانی'];
+            const grandsons = counts['پوتا'];
+            const granddaughters = counts['پوتی'];
+            const brothers = counts['برادر'];
+            const sisters = counts['ہمشیرہ'];
+
+            const hasMaleDesc = sons > 0 || grandsons > 0;
+            const hasDesc = sons > 0 || daughters > 0 || grandsons > 0 || granddaughters > 0;
+            const siblingsCount = brothers + sisters;
+
+            // Group fraction & status per relation
+            const group = {};
+            const setGrp = (rel, totalFrac, statusText, statusClass) => {
+                group[rel] = { totalFrac, count: counts[rel], statusText, statusClass };
+            };
+
+            // 1. Spouse
+            let spouseFrac = makeFrac(0, 1);
+            if (widows > 0) {
+                spouseFrac = hasDesc ? makeFrac(1, 8) : makeFrac(1, 4);
+                setGrp('بیوہ', spouseFrac, `صاحبِ فرض (${spouseFrac.n}/${spouseFrac.d})`, 'status-fard');
+            }
+            if (counts['بیوہ'] > 0 && gender === 'female') {
+                setGrp('بیوہ', makeFrac(0, 1), 'غیر متعلقہ', 'status-blocked');
+            }
+            if (husbands > 0) {
+                spouseFrac = hasDesc ? makeFrac(1, 4) : makeFrac(1, 2);
+                setGrp('شوہر', spouseFrac, `صاحبِ فرض (${spouseFrac.n}/${spouseFrac.d})`, 'status-fard');
+            }
+            if (counts['شوہر'] > 0 && gender === 'male') {
+                setGrp('شوہر', makeFrac(0, 1), 'غیر متعلقہ', 'status-blocked');
+            }
+
+            // 2. Mother
+            let motherFrac = makeFrac(0, 1);
+            if (mothers > 0) {
+                if (hasDesc || siblingsCount >= 2) {
+                    motherFrac = makeFrac(1, 6);
+                    setGrp('والدہ', motherFrac, 'صاحبِ فرض (1/6)', 'status-fard');
+                } else if (fathers > 0 && (widows > 0 || husbands > 0)) {
+                    const remSp = subFrac(makeFrac(1, 1), spouseFrac);
+                    motherFrac = makeFrac(remSp.n, remSp.d * 3);
+                    setGrp('والدہ', motherFrac, 'عمریتین (1/3 بقایا)', 'status-special');
+                } else {
+                    motherFrac = makeFrac(1, 3);
+                    setGrp('والدہ', motherFrac, 'صاحبِ فرض (1/3)', 'status-fard');
+                }
+            }
+
+            // 3. Grandmothers (Dadi / Nani)
+            const dadiEligible = dadis > 0 && mothers === 0 && fathers === 0;
+            const naniEligible = nanis > 0 && mothers === 0;
+            const gmCount = (dadiEligible ? dadis : 0) + (naniEligible ? nanis : 0);
+            let dadiFrac = makeFrac(0, 1);
+            let naniFrac = makeFrac(0, 1);
+            if (dadis > 0) {
+                if (dadiEligible) {
+                    dadiFrac = makeFrac(dadis, 6 * gmCount);
+                    setGrp('دادی', dadiFrac, 'جدہ صحیحہ (1/6)', 'status-fard');
+                } else {
+                    setGrp('دادی', makeFrac(0, 1), mothers > 0 ? 'محجوب (بوجہ والدہ)' : 'محجوب (بوجہ والد)', 'status-blocked');
+                }
+            }
+            if (nanis > 0) {
+                if (naniEligible) {
+                    naniFrac = makeFrac(nanis, 6 * gmCount);
+                    setGrp('نانی', naniFrac, 'جدہ صحیحہ (1/6)', 'status-fard');
+                } else {
+                    setGrp('نانی', makeFrac(0, 1), 'محجوب (بوجہ والدہ)', 'status-blocked');
+                }
+            }
+
+            // 4. Father & Grandfather (Hanafi rules)
+            let fatherFixedFrac = makeFrac(0, 1);
+            let grandfatherFixedFrac = makeFrac(0, 1);
+            if (fathers > 0) {
+                fatherFixedFrac = hasDesc ? makeFrac(1, 6) : makeFrac(0, 1);
+            }
+            if (grandfathers > 0) {
+                if (fathers > 0) {
+                    setGrp('دادا', makeFrac(0, 1), 'محجوب (بوجہ والد)', 'status-blocked');
+                } else {
+                    grandfatherFixedFrac = hasDesc ? makeFrac(1, 6) : makeFrac(0, 1);
+                }
+            }
+
+            const mfloEnabled = !!document.getElementById('wc_mflo')?.checked;
+
+            // 5. Daughters & Son's Daughters Fixed Shares
+            let daughtersFixedFrac = makeFrac(0, 1);
+            let granddaughtersFixedFrac = makeFrac(0, 1);
+            const mfloAppliesToBranch = mfloEnabled && (sons > 0 || daughters > 0) && (grandsons > 0 || granddaughters > 0);
+            if (sons === 0 && daughters > 0 && !mfloAppliesToBranch) {
+                daughtersFixedFrac = daughters === 1 ? makeFrac(1, 2) : makeFrac(2, 3);
+                setGrp('دختر', daughtersFixedFrac, `صاحبِ فرض (${daughtersFixedFrac.n}/${daughtersFixedFrac.d})`, 'status-fard');
+            }
+            if (sons === 0 && grandsons === 0 && granddaughters > 0 && !mfloAppliesToBranch) {
+                if (daughters === 0) {
+                    granddaughtersFixedFrac = granddaughters === 1 ? makeFrac(1, 2) : makeFrac(2, 3);
+                    setGrp('پوتی', granddaughtersFixedFrac, `صاحبِ فرض (${granddaughtersFixedFrac.n}/${granddaughtersFixedFrac.d})`, 'status-fard');
+                } else if (daughters === 1) {
+                    granddaughtersFixedFrac = makeFrac(1, 6);
+                    setGrp('پوتی', granddaughtersFixedFrac, 'تکملۃ الثلثین (1/6)', 'status-fard');
+                } else {
+                    setGrp('پوتی', makeFrac(0, 1), 'محجوب (دو بیٹیاں)', 'status-blocked');
+                }
+            }
+
+            // 6. Siblings Fixed Shares (when no father/grandfather/male desc/female desc)
+            let sistersFixedFrac = makeFrac(0, 1);
+            const siblingsBlocked = fathers > 0 || grandfathers > 0 || sons > 0 || grandsons > 0 || mfloAppliesToBranch;
+            if (siblingsBlocked) {
+                const reason = fathers > 0 ? 'والد' : (grandfathers > 0 ? 'دادا' : 'پسر/پوتا');
+                if (brothers > 0) setGrp('برادر', makeFrac(0, 1), `محجوب (بوجہ ${reason})`, 'status-blocked');
+                if (sisters > 0) setGrp('ہمشیرہ', makeFrac(0, 1), `محجوب (بوجہ ${reason})`, 'status-blocked');
+            } else if (brothers === 0 && daughters === 0 && granddaughters === 0 && sisters > 0) {
+                sistersFixedFrac = sisters === 1 ? makeFrac(1, 2) : makeFrac(2, 3);
+                setGrp('ہمشیرہ', sistersFixedFrac, `صاحبِ فرض (${sistersFixedFrac.n}/${sistersFixedFrac.d})`, 'status-fard');
+            }
+
+            // Sum all fixed shares before residue
+            const totalFixed = [
+                spouseFrac, motherFrac, dadiFrac, naniFrac,
+                fatherFixedFrac, grandfatherFixedFrac,
+                daughtersFixedFrac, granddaughtersFixedFrac, sistersFixedFrac
+            ].reduce((a, b) => addFrac(a, b), makeFrac(0, 1));
+
+            let remainder = subFrac(makeFrac(1, 1), totalFixed);
+            if (remainder.n < 0) remainder = makeFrac(0, 1);
+
+            // 7. Asabah (Residue distribution priority: Sons+Daughters -> MFLO Orphaned Branch -> Grandsons+Granddaughters -> Father -> Grandfather -> Full Siblings)
+            if (sons > 0 || mfloAppliesToBranch) {
+                if (mfloAppliesToBranch) {
+                    // MFLO 1961 Sec 4: orphaned grandchildren represent 1 predeceased son branch (2 parts) alongside living sons (2 each) and daughters (1 each)
+                    const branchParts = (sons + 1) * 2 + daughters;
+                    if (sons > 0) {
+                        setGrp('پسر', makeFrac(remainder.n * (sons * 2), remainder.d * branchParts), 'عصبہ (2:1)', 'status-asabah');
+                    }
+                    if (daughters > 0) {
+                        setGrp('دختر', makeFrac(remainder.n * daughters, remainder.d * branchParts), 'عصبہ بالغیر (2:1)', 'status-asabah');
+                    }
+                    const orphanBranchFrac = makeFrac(remainder.n * 2, remainder.d * branchParts);
+                    const gcParts = grandsons * 2 + granddaughters;
+                    if (grandsons > 0) {
+                        setGrp('پوتا', makeFrac(orphanBranchFrac.n * (grandsons * 2), orphanBranchFrac.d * gcParts), 'دفعہ 4 عائلی قوانین 1961', 'status-special');
+                    }
+                    if (granddaughters > 0) {
+                        setGrp('پوتی', makeFrac(orphanBranchFrac.n * granddaughters, orphanBranchFrac.d * gcParts), 'دفعہ 4 عائلی قوانین 1961', 'status-special');
+                    }
+                } else {
+                    const parts = sons * 2 + daughters;
+                    setGrp('پسر', makeFrac(remainder.n * (sons * 2), remainder.d * parts), 'عصبہ (2:1)', 'status-asabah');
+                    if (daughters > 0) {
+                        setGrp('دختر', makeFrac(remainder.n * daughters, remainder.d * parts), 'عصبہ بالغیر (2:1)', 'status-asabah');
+                    }
+                    if (grandsons > 0) setGrp('پوتا', makeFrac(0, 1), 'محجوب (بوجہ پسر)', 'status-blocked');
+                    if (granddaughters > 0) setGrp('پوتی', makeFrac(0, 1), 'محجوب (بوجہ پسر)', 'status-blocked');
+                }
+                remainder = makeFrac(0, 1);
+            } else if (grandsons > 0) {
+                const parts = grandsons * 2 + granddaughters;
+                setGrp('پوتا', makeFrac(remainder.n * (grandsons * 2), remainder.d * parts), 'عصبہ (2:1)', 'status-asabah');
+                if (granddaughters > 0) {
+                    setGrp('پوتی', makeFrac(remainder.n * granddaughters, remainder.d * parts), 'عصبہ بالغیر (2:1)', 'status-asabah');
+                }
+                remainder = makeFrac(0, 1);
+            }
+
+            if (fathers > 0) {
+                if (hasMaleDesc) {
+                    setGrp('والد', fatherFixedFrac, 'صاحبِ فرض (1/6)', 'status-fard');
+                } else if (hasDesc) {
+                    const fatherTot = addFrac(fatherFixedFrac, remainder);
+                    const lbl = remainder.n > 0 ? 'فرض (1/6) + عصبہ' : 'صاحبِ فرض (1/6)';
+                    setGrp('والد', fatherTot, lbl, 'status-asabah');
+                    remainder = makeFrac(0, 1);
+                } else {
+                    setGrp('والد', remainder, 'عصبہ (بقیہ ترکہ)', 'status-asabah');
+                    remainder = makeFrac(0, 1);
+                }
+            } else if (grandfathers > 0) {
+                if (hasMaleDesc) {
+                    setGrp('دادا', grandfatherFixedFrac, 'صاحبِ فرض (1/6)', 'status-fard');
+                } else if (hasDesc) {
+                    const gfTot = addFrac(grandfatherFixedFrac, remainder);
+                    const lbl = remainder.n > 0 ? 'فرض (1/6) + عصبہ' : 'صاحبِ فرض (1/6)';
+                    setGrp('دادا', gfTot, lbl, 'status-asabah');
+                    remainder = makeFrac(0, 1);
+                } else {
+                    setGrp('دادا', remainder, 'عصبہ (بقیہ ترکہ)', 'status-asabah');
+                    remainder = makeFrac(0, 1);
+                }
+            } else if (!siblingsBlocked) {
+                if (brothers > 0) {
+                    const parts = brothers * 2 + sisters;
+                    setGrp('برادر', makeFrac(remainder.n * (brothers * 2), remainder.d * parts), 'عصبہ (2:1)', 'status-asabah');
+                    if (sisters > 0) {
+                        setGrp('ہمشیرہ', makeFrac(remainder.n * sisters, remainder.d * parts), 'عصبہ بالغیر (2:1)', 'status-asabah');
+                    }
+                    remainder = makeFrac(0, 1);
+                } else if (sisters > 0 && (daughters > 0 || granddaughters > 0)) {
+                    setGrp('ہمشیرہ', remainder, 'عصبہ مع الغیر', 'status-asabah');
+                    remainder = makeFrac(0, 1);
+                }
+            }
+
+            // 8. Check Awl or Radd
+            const activeKeys = Object.keys(group).filter(key => group[key].totalFrac.n > 0);
+            const totalAssigned = activeKeys.reduce((acc, key) => addFrac(acc, group[key].totalFrac), makeFrac(0, 1));
+            let ruleNote = '';
+
+            if (totalAssigned.n > 0 && totalAssigned.n !== totalAssigned.d) {
+                if (totalAssigned.n > totalAssigned.d) {
+                    ruleNote = `مسئلہ عول (Awl): مقررہ حصص کا مجموعہ ${totalAssigned.n}/${totalAssigned.d} یعنی 100% سے زائد ہو گیا، لہٰذا تمام حقداران کے حصص متناسب کم کر کے مخرج ${totalAssigned.n} پر تقسیم کر دیے گئے۔`;
+                    activeKeys.forEach(key => {
+                        const tf = group[key].totalFrac;
+                        group[key].totalFrac = makeFrac(tf.n * totalAssigned.d, tf.d * totalAssigned.n);
+                        group[key].statusText += ' (عول)';
+                        group[key].statusClass = 'status-special';
+                    });
+                } else {
+                    const nonSpouseKeys = activeKeys.filter(k => k !== 'بیوہ' && k !== 'شوہر');
+                    if (nonSpouseKeys.length > 0) {
+                        const remNonSpouse = subFrac(makeFrac(1, 1), spouseFrac);
+                        const nonSpouseSum = nonSpouseKeys.reduce((acc, k) => addFrac(acc, group[k].totalFrac), makeFrac(0, 1));
+                        nonSpouseKeys.forEach(k => {
+                            const tf = group[k].totalFrac;
+                            group[k].totalFrac = makeFrac(tf.n * remNonSpouse.n * nonSpouseSum.d, tf.d * remNonSpouse.d * nonSpouseSum.n);
+                            group[k].statusText += ' + رد';
+                            group[k].statusClass = 'status-special';
+                        });
+                        ruleNote = 'مسئلہ رد (Radd): کوئی عصبہ موجود نہ ہونے کے باعث بچ جانے والا بقیہ حصہ زوج/زوجہ کے علاوہ دیگر ذوی الفروض میں ان کے حصص کے تناسب سے تقسیم کر دیا گیا۔';
+                    } else {
+                        ruleNote = `صرف شریکِ حیات (${totalAssigned.n}/${totalAssigned.d}) موجود ہے؛ بقیہ حصہ دیگر قریبی رشتہ داروں (ذوی الارحام) یا قانونِ وراثت کے تحت جائے گا۔`;
+                    }
+                }
+            }
+
+            // 9. Per-Heir Calculation & Makhraj
+            let commonDen = 1;
+            const rows = heirsList.map((h, idx) => {
+                const isNoShareInLaw = h.relation === 'داماد' || h.relation === 'بہو';
+                let eachFrac = makeFrac(0, 1);
+                let statusText = '—';
+                let statusClass = 'status-blocked';
+
+                if (isNoShareInLaw) {
+                    statusText = 'شجرہ میں شامل / کوئی حصہ نہیں';
+                    statusClass = 'status-blocked';
+                } else if (h.branchGroup && branchGroups.has(h.branchGroup)) {
+                    const bInfo = branchGroups.get(h.branchGroup);
+                    const pGrp = group[bInfo.parentRel];
+                    const myW = getBranchMemberWeight(h.relation);
+                    if (pGrp && pGrp.count > 0 && pGrp.totalFrac.n > 0 && bInfo.totalWeight > 0 && myW > 0) {
+                        const branchFrac = makeFrac(pGrp.totalFrac.n, pGrp.totalFrac.d * pGrp.count);
+                        eachFrac = makeFrac(branchFrac.n * myW, branchFrac.d * bInfo.totalWeight);
+                        commonDen = lcm(commonDen, eachFrac.d);
+                        statusText = 'اولادِ پہلے فوت شدہ (دفعہ 4 عائلی قوانین)';
+                        statusClass = 'status-special';
+                    } else {
+                        statusText = pGrp ? pGrp.statusText : 'محجوب';
+                        statusClass = 'status-blocked';
+                    }
+                } else {
+                    const grp = group[h.relation];
+                    statusText = grp ? grp.statusText : ((h.relation === 'نواسہ' || h.relation === 'نواسی') ? 'ذوی الارحام / محجوب' : '—');
+                    statusClass = grp ? grp.statusClass : 'status-blocked';
+                    if (grp && grp.count > 0 && grp.totalFrac.n > 0) {
+                        eachFrac = makeFrac(grp.totalFrac.n, grp.totalFrac.d * grp.count);
+                        commonDen = lcm(commonDen, eachFrac.d);
+                    }
+                }
+                const rawName = (h.name || '').trim();
+                return {
+                    index: idx + 1,
+                    name: rawName || `وارث نمبر ${idx + 1}`,
+                    parentage: (h.parentage || '').trim(),
+                    cnic: (h.cnic || '').trim(),
+                    isPlaceholder: !rawName,
+                    relation: h.relation,
+                    relLabel: relationLabel(h.relation),
+                    eachFrac,
+                    statusText,
+                    statusClass
+                };
+            });
+
+            let makhraj = commonDen;
+            if (baseOpt === 'custom') {
+                makhraj = Math.max(1, parseInt(document.getElementById('wc_custom_base')?.value, 10) || commonDen || 1);
+            } else if (baseOpt !== 'auto') {
+                makhraj = Math.max(1, parseInt(baseOpt, 10) || commonDen || 1);
+            }
+            const showParentageCol = !!document.getElementById('col_parentage')?.checked;
+            const showSigCol = !!document.getElementById('col_sig')?.checked;
+            const showMutBox = document.getElementById('col_mut') ? !!document.getElementById('col_mut').checked : true;
+
+            let sumRatio = 0;
+            rows.forEach(r => {
+                sumRatio += r.eachFrac.n > 0 ? (r.eachFrac.n / r.eachFrac.d) : 0;
+            });
+
+            const mutBox = document.getElementById('wc_mutation_box');
+            if (mutBox) mutBox.style.display = showMutBox ? '' : 'none';
+
+            // Render Header & Subtitle
+            const subEl = document.getElementById('wc_case_subtitle');
+            if (subEl) {
+                const dFather = (document.getElementById('wc_deceased_father')?.value || '').trim();
+                const dDate = (document.getElementById('wc_death_date')?.value || '').trim();
+                const mutNo = (document.getElementById('wc_mutation_no')?.value || '').trim();
+                const sub = [];
+                if (deceased) sub.push(`مرحوم / مرحومہ: ${deceased}${dFather ? ' (' + dFather + ')' : ''}`);
+                if (dDate) sub.push(`تاریخ وفات: ${dDate}`);
+                if (moza) sub.push(`موضع / کھاتہ: ${moza}`);
+                if (mutNo) sub.push(`انتقال / کیس نمبر: ${mutNo}`);
+                sub.push(`تاریخ مرتب: ${new Date().toLocaleDateString('en-GB')}`);
+                subEl.textContent = sub.join('  |  ');
+            }
+
+            // Render Summary Cards & Concise A4 Table Print Meta Bar (focused on Share & Siham)
+            const totFracSummary = Math.abs(sumRatio - 1) < 1e-6 ? '1 / 1' : `${totalAssigned.n} / ${totalAssigned.d}`;
+            const totPctSummary = (sumRatio * 100).toFixed(2);
+            const totSihamSummary = formatSihamClean(sumRatio * makhraj);
+            const khataIsPartial = Math.abs(khataNum - khataDen) > 1e-6 && khataDen > 0;
+            const khataIsIntFrac = khataIsPartial && Number.isInteger(khataNum) && Number.isInteger(khataDen);
+            const khataFracObj = khataIsIntFrac ? makeFrac(khataNum, khataDen) : null;
+
+            const printMetaEl = document.getElementById('wc_table_print_meta');
+            if (printMetaEl) {
+                const cashSpan = hasCash ? `<span>کل نقد رقم: <strong class="en-font">Rs. ${cashTotal.toLocaleString()}</strong></span>` : '';
+                const khataSpan = khataIsPartial ? `<span>کھاتہ حصہ: <strong class="en-font">${khataNum}/${khataDen}</strong></span>` : '';
+                const ruleBadge = mfloAppliesToBranch ? `<span>قانون: <strong>دفعہ 4 عائلی قوانین</strong></span>` : '';
+                printMetaEl.innerHTML = `
+                    <span>شرعی مخرج / کل سہام: <strong class="en-font">${totSihamSummary} / ${makhraj}</strong></span>
+                    <span>کل تقسیم شدہ حصہ: <strong class="en-font">${totFracSummary} (${totPctSummary}%)</strong></span>
+                    ${khataSpan}
+                    <span>تعداد ورثاء: <strong class="en-font">${rows.length}</strong></span>
+                    ${ruleBadge}
+                    ${cashSpan}
+                `;
+            }
+
+            const cardsEl = document.getElementById('wc_summary_cards');
+            if (cardsEl) {
+                cardsEl.innerHTML = `
+                    <div class="p-2.5 bg-amber-50 border border-amber-200 rounded-xl">
+                        <span class="text-[11px] text-amber-800 block">شرعی مخرج / کل سہام</span>
+                        <strong class="text-sm text-amber-950 en-font">${totSihamSummary} / ${makhraj} سہام</strong>
+                        <span class="text-[10.5px] text-amber-700 block">کل ورثاء: ${rows.length}</span>
+                    </div>
+                    <div class="p-2.5 bg-blue-50 border border-blue-200 rounded-xl">
+                        <span class="text-[11px] text-blue-800 block">کل تقسیم شدہ وراثت کا حصہ</span>
+                        <strong class="text-sm text-blue-950 en-font">${totFracSummary} (${totPctSummary}%)</strong>
+                        <span class="text-[10.5px] text-blue-700 block">${mfloAppliesToBranch ? 'دفعہ 4 عائلی قوانین لاگو' : 'مطابق فقہ حنفی'}</span>
+                    </div>
+                    <div class="p-2.5 ${hasCash ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'} border rounded-xl col-span-2 sm:col-span-1">
+                        <span class="text-[11px] ${hasCash ? 'text-emerald-800' : 'text-slate-500'} block">${hasCash ? 'قابلِ تقسیم نقد رقم' : 'کھاتہ / تقسیم کی صورتحال'}</span>
+                        <strong class="text-sm ${hasCash ? 'text-emerald-950' : 'text-slate-900'} en-font">${hasCash ? 'Rs. ' + cashTotal.toLocaleString() : (khataIsPartial ? `کھاتہ حصہ ${khataNum}/${khataDen}` : 'مکمل ترکہ (1/1)')}</strong>
+                        <span class="text-[10.5px] text-slate-500 block">سہام اور حصہ پر مرکوز</span>
+                    </div>
+                `;
+            }
+
+            // Render Group Chips (Share & Siham)
+            const chipsEl = document.getElementById('wc_group_chips');
+            if (chipsEl) {
+                chipsEl.innerHTML = Object.keys(group).map(rel => {
+                    const g = group[rel];
+                    const gRatio = g.totalFrac.n > 0 ? (g.totalFrac.n / g.totalFrac.d) : 0;
+                    const gSiham = formatSihamClean(gRatio * makhraj);
+                    const cls = g.totalFrac.n > 0 ? 'bg-slate-800 text-amber-300 border-slate-700' : 'bg-red-50 text-red-700 border-red-200';
+                    return `<span class="px-2.5 py-0.5 rounded-full border font-bold ${cls}">${relationLabel(rel)} (${g.count}): <span class="en-font">${g.totalFrac.n}/${g.totalFrac.d} • ${gSiham} سہام</span></span>`;
+                }).join('');
+            }
+
+            // Table Head (No Area Column — Focus on Name + Share & Siham)
+            const thead = document.getElementById('wc_table_head');
+            const totalCols = 7 + (showParentageCol ? 1 : 0) + (hasCash ? 1 : 0) + (showSigCol ? 1 : 0);
+            if (thead) {
+                thead.innerHTML = `
+                    <th class="p-2 border-b border-slate-700 text-center w-9">شمار</th>
+                    <th class="p-2 border-b border-slate-700">نام وارث (مع مخصوص حصہ)</th>
+                    ${showParentageCol ? '<th class="p-2 border-b border-slate-700">ولدیت / شناختی کارڈ</th>' : ''}
+                    <th class="p-2 border-b border-slate-700 text-center">رشتہ</th>
+                    <th class="p-2 border-b border-slate-700 text-center">حیثیت</th>
+                    <th class="p-2 border-b border-slate-700 text-center">وراثت کا حصہ (بٹہ)</th>
+                    <th class="p-2 border-b border-slate-700 text-center">فیصد</th>
+                    <th class="p-2 border-b border-slate-700 text-center">سہام</th>
+                    ${hasCash ? '<th class="p-2 border-b border-slate-700 text-center">رقم (روپے)</th>' : ''}
+                    ${showSigCol ? '<th class="p-2 border-b border-slate-700 text-center w-24">دستخط / انگوٹھا</th>' : ''}
+                `;
+            }
+
+            // Table Body & Footer
+            const tbody = document.getElementById('wc_table_body');
+            const tfoot = document.getElementById('wc_table_foot');
+            if (!tbody || !tfoot) return;
+
+            const targetTotalCents = Math.round(netSqFt * sumRatio * 100);
+            const reconciledCents = reconcileTotalToRows(
+                targetTotalCents,
+                rows.map(r => {
+                    const ratio = r.eachFrac.n > 0 ? (r.eachFrac.n / r.eachFrac.d) : 0;
+                    return { rawCents: netSqFt * ratio * 100, active: ratio > 0 };
+                })
+            );
+            const targetCash = hasCash ? Math.round(cashTotal * sumRatio) : 0;
+            const reconciledCash = hasCash
+                ? reconcileTotalToRows(
+                    targetCash,
+                    rows.map(r => {
+                        const ratio = r.eachFrac.n > 0 ? (r.eachFrac.n / r.eachFrac.d) : 0;
+                        return { rawCents: cashTotal * ratio, active: ratio > 0 };
+                    })
+                )
+                : [];
+
+            rows.forEach((r, idx) => {
+                r.reconciledSqFt = (reconciledCents[idx] || 0) / 100;
+                r.reconciledCash = hasCash ? (reconciledCash[idx] || 0) : 0;
+            });
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${totalCols}" class="p-4 text-center text-slate-500">کم از کم ایک وارث شامل کریں</td></tr>`;
+                tfoot.innerHTML = '';
+            } else {
+                tbody.innerHTML = rows.map(r => {
+                    const ratio = r.eachFrac.n > 0 ? (r.eachFrac.n / r.eachFrac.d) : 0;
+                    const pct = (ratio * 100).toFixed(2);
+                    const siham = ratio * makhraj;
+                    const sihamStr = formatSihamClean(siham);
+                    const parText = [r.parentage, r.cnic].filter(Boolean).join(' — ') || '—';
+                    const parCell = showParentageCol ? `<td class="p-2 text-[11px] font-bold text-slate-700">${escHtml(parText)}</td>` : '';
+                    const cashCell = hasCash ? `<td class="p-2 text-center en-font font-bold text-emerald-800">${r.reconciledCash.toLocaleString()}</td>` : '';
+                    const sigCell = showSigCol ? `<td class="p-2 text-center text-[10px] text-slate-300"></td>` : '';
+                    const zeroShareLabel = (r.relation === 'داماد' || r.relation === 'بہو') ? 'کوئی حصہ نہیں (0)' : 'محجوب (0)';
+                    const sharePillText = ratio > 0 ? `${r.eachFrac.n}/${r.eachFrac.d}` : zeroShareLabel;
+                    const sharePillCls = ratio > 0
+                        ? 'bg-blue-50 text-blue-800 border-blue-200'
+                        : 'bg-red-50 text-red-700 border-red-200';
+                    let khataShareSub = '';
+                    if (khataIsPartial && ratio > 0) {
+                        if (khataFracObj) {
+                            const kf = makeFrac(r.eachFrac.n * khataFracObj.n, r.eachFrac.d * khataFracObj.d);
+                            khataShareSub = `<span class="block text-[10px] font-bold text-slate-500">کھاتہ میں: ${kf.n}/${kf.d}</span>`;
+                        } else {
+                            const kPct = ((ratio * (khataNum / khataDen)) * 100).toFixed(2);
+                            khataShareSub = `<span class="block text-[10px] font-bold text-slate-500">کھاتہ میں: ${kPct}%</span>`;
+                        }
+                    }
+                    return `
+                        <tr class="hover:bg-amber-50/40">
+                            <td class="p-2 text-center en-font font-bold text-slate-500">${r.index}</td>
+                            <td class="p-2 font-bold ${r.isPlaceholder ? 'text-slate-400 italic' : 'text-slate-950'}">
+                                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                                    <span>${escHtml(r.name)}</span>
+                                    <span class="px-2 py-0.5 rounded-md border text-[11px] font-black en-font whitespace-nowrap ${sharePillCls}" title="مخصوص وراثتی حصہ">${sharePillText}</span>
+                                </div>
+                            </td>
+                            ${parCell}
+                            <td class="p-2 text-center font-bold text-slate-700">${escHtml(r.relLabel)}</td>
+                            <td class="p-2 text-center"><span class="status-badge ${r.statusClass}">${escHtml(r.statusText)}</span></td>
+                            <td class="p-2 text-center en-font font-bold text-blue-700">${r.eachFrac.n} / ${r.eachFrac.d}${khataShareSub}</td>
+                            <td class="p-2 text-center en-font font-bold text-emerald-700">${pct}%</td>
+                            <td class="p-2 text-center en-font font-bold text-amber-800">${sihamStr} / ${makhraj}</td>
+                            ${cashCell}
+                            ${sigCell}
+                        </tr>
+                    `;
+                }).join('');
+
+                const totPct = (sumRatio * 100).toFixed(2);
+                const totSiham = formatSihamClean(sumRatio * makhraj);
+                const totFracLabel = Math.abs(sumRatio - 1) < 1e-6 ? '1 / 1' : `${totalAssigned.n} / ${totalAssigned.d}`;
+                const totCashVal = reconciledCash.reduce((a, b) => a + b, 0);
+                const totCashCell = hasCash ? `<td class="p-2 text-center en-font font-black text-emerald-900">${totCashVal.toLocaleString()}</td>` : '';
+                const totSigCell = showSigCol ? `<td class="p-2"></td>` : '';
+                const footColSpan = 4 + (showParentageCol ? 1 : 0);
+
+                tfoot.innerHTML = `
+                    <tr>
+                        <td colspan="${footColSpan}" class="p-2 text-right font-black">کل میزان (${rows.length} ورثاء):</td>
+                        <td class="p-2 text-center en-font font-black text-blue-900">${totFracLabel}</td>
+                        <td class="p-2 text-center en-font font-black text-emerald-900">${totPct}%</td>
+                        <td class="p-2 text-center en-font font-black text-amber-900">${totSiham} / ${makhraj}</td>
+                        ${totCashCell}
+                        ${totSigCell}
+                    </tr>
+                `;
+            }
+
+            // Update live per-heir Siham & Share badges + live summary strip inside left panel
+            rows.forEach((r, idx) => {
+                const badgeEl = document.getElementById(`wc_heir_badge_${idx}`);
+                if (!badgeEl) return;
+                const ratio = r.eachFrac.n > 0 ? (r.eachFrac.n / r.eachFrac.d) : 0;
+                const sihamStr = formatSihamClean(ratio * makhraj);
+                const zeroBadgeLabel = (r.relation === 'داماد' || r.relation === 'بہو') ? 'کوئی حصہ نہیں (0)' : 'محجوب (0)';
+                badgeEl.textContent = ratio > 0
+                    ? `${r.eachFrac.n}/${r.eachFrac.d} (${sihamStr} سہام)`
+                    : zeroBadgeLabel;
+                badgeEl.className = ratio > 0
+                    ? 'px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-900 en-font shrink-0 whitespace-nowrap'
+                    : 'px-1.5 py-0.5 rounded bg-red-50 border border-red-200 text-[10px] font-bold text-red-700 en-font shrink-0 whitespace-nowrap';
+            });
+
+            const liveStrip = document.getElementById('wc_live_calc_strip');
+            if (liveStrip) {
+                const totSihamStrip = formatSihamClean(sumRatio * makhraj);
+                const totPctStrip = (sumRatio * 100).toFixed(2);
+                const khataNoteStrip = khataIsPartial ? `<span class="text-emerald-200">کھاتہ حصہ: <strong class="en-font text-white">${khataNum}/${khataDen}</strong></span>` : '';
+                liveStrip.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-bold text-amber-300">کل سہام: <strong class="en-font text-white">${totSihamStrip} / ${makhraj}</strong></span>
+                        <span>وراثت تقسیم: <strong class="en-font text-amber-300">${totPctStrip}%</strong></span>
+                        ${khataNoteStrip}
+                    </div>
+                `;
+            }
+
+            // Render Visual Pie Chart & Bar Graph
+            renderShareCharts(rows, netSqFt, makhraj, sumRatio, cashTotal);
+
+            // Note Box
+            const noteEl = document.getElementById('wc_rule_note');
+            if (noteEl) {
+                noteEl.innerHTML = warnMsg
+                    ? `<strong class="text-red-700">${escHtml(warnMsg)}</strong>`
+                    : (ruleNote || 'تمام شرعی حصص فقہ حنفی کے اصولوں کے مطابق درست تناسب سے تقسیم ہو چکے ہیں۔ اگر کسی خاص صورت میں مقامی پٹوار یا عالمِ دین سے تصدیق درکار ہو تو ضرور کروائیں۔');
+            }
+
+            // Official Mutation Statement
+            const mutEl = document.getElementById('wc_mutation_text');
+            if (mutEl) {
+                const activeHeirs = rows.filter(r => r.eachFrac.n > 0);
+                if (activeHeirs.length === 0) {
+                    mutEl.textContent = 'وارثان شامل کرنے پر عبارتِ انتقال خودکار تیار ہو جائے گی۔';
+                } else {
+                    const headerText = deceased
+                        ? `وراثت ${deceased} کی تقسیم بمطابق شرعی حصص (${makhraj} سہام) یوں قرار پائی: `
+                        : `تقسیمِ وراثت بمطابق شرعی حصص (${makhraj} سہام): `;
+                    const parts = activeHeirs.map(r => {
+                        const siham = formatSihamClean((r.eachFrac.n / r.eachFrac.d) * makhraj);
+                        const parInfo = r.parentage ? ` ${r.parentage}` : '';
+                        return `${r.name}${parInfo} (${r.relLabel}) بحق ${siham}/${makhraj} سہام (${r.eachFrac.n}/${r.eachFrac.d} حصہ)`;
+                    });
+                    mutEl.textContent = headerText + parts.join('، ') + '۔';
+                }
+            }
+
+            const dFatherExport = (document.getElementById('wc_deceased_father')?.value || '').trim();
+            const dDateExport = (document.getElementById('wc_death_date')?.value || '').trim();
+            const mutNoExport = (document.getElementById('wc_mutation_no')?.value || '').trim();
+            window.__mrhLastCalcExport = {
+                deceasedName: deceased,
+                deceasedFatherName: dFatherExport,
+                deathDate: dDateExport,
+                moza,
+                mutationNo: mutNoExport,
+                makhraj,
+                baseOpt,
+                netSqFt,
+                gender,
+                mflo: mfloEnabled,
+                userModifiedAt: lastCalcChangeAt,
+                heirs: rows.map((r, idx) => {
+                    const srcHeir = heirsList[idx] || {};
+                    const ratio = r.eachFrac.n > 0 ? (r.eachFrac.n / r.eachFrac.d) : 0;
+                    const kmf = ratio > 0 ? sqFtToKmfText(r.reconciledSqFt) : '';
+                    const zeroShareExport = (r.relation === 'داماد' || r.relation === 'بہو') ? 'کوئی حصہ نہیں (0)' : 'محجوب (0)';
+                    const shareFracText = r.eachFrac.n > 0 ? `${r.eachFrac.n}/${r.eachFrac.d}` : zeroShareExport;
+                    const sihamVal = formatSihamClean(ratio * makhraj);
+                    return {
+                        name: r.name,
+                        isPlaceholder: !!r.isPlaceholder,
+                        relation: r.relation,
+                        parentage: r.parentage || '',
+                        cnic: r.cnic || '',
+                        branchGroup: srcHeir.branchGroup || '',
+                        branchParentRel: srcHeir.branchParentRel || '',
+                        shareFraction: shareFracText,
+                        siham: sihamVal,
+                        makhraj,
+                        pct: (ratio * 100).toFixed(2),
+                        kmf,
+                        shareText: shareFracText
+                    };
+                })
+            };
+            try {
+                const livePayload = {
+                    ...window.__mrhLastCalcExport,
+                    updatedAt: Date.now()
+                };
+                localStorage.setItem('wirasat_calc_live_shares_v1', JSON.stringify(livePayload));
+                if (shouldBroadcastLiveCalcSync && lastCalcChangeAt > 0) {
+                    shouldBroadcastLiveCalcSync = false;
+                    if (wirasatCalcSyncChannel) {
+                        wirasatCalcSyncChannel.postMessage({ type: 'CALC_UPDATED', payload: livePayload });
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function setChartMode(mode) {
+            chartMode = mode;
+            ['both', 'pie', 'bar'].forEach(m => {
+                const btn = document.getElementById(`chart-mode-${m}`);
+                if (!btn) return;
+                btn.className = m === mode
+                    ? 'h-7 px-2.5 rounded bg-emerald-900 text-amber-300 cursor-pointer flex items-center justify-center leading-[1.25]'
+                    : 'h-7 px-2.5 rounded text-slate-600 hover:text-slate-900 cursor-pointer flex items-center justify-center leading-[1.25]';
+            });
+            const piePanel = document.getElementById('wc_pie_panel');
+            const barPanel = document.getElementById('wc_bar_panel');
+            if (piePanel && barPanel) {
+                if (mode === 'pie') {
+                    piePanel.className = 'md:col-span-12 flex flex-col items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200';
+                    barPanel.className = 'hidden';
+                } else if (mode === 'bar') {
+                    piePanel.className = 'hidden';
+                    barPanel.className = 'md:col-span-12 bg-white p-3 rounded-xl border border-slate-200 space-y-2';
+                } else {
+                    piePanel.className = 'md:col-span-5 flex flex-col items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200';
+                    barPanel.className = 'md:col-span-7 bg-white p-3 rounded-xl border border-slate-200 space-y-2';
+                }
+            }
+            saveState();
+        }
+
+        function togglePinChartHeir(itemIdx) {
+            if (lastChartMeta.pinnedIdx === itemIdx) {
+                lastChartMeta.pinnedIdx = null;
+                clearChartHighlight(true);
+            } else {
+                lastChartMeta.pinnedIdx = itemIdx;
+                highlightChartHeir(itemIdx);
+            }
+            updatePieSihamHeader();
+        }
+
+        function unpinChartHeir() {
+            lastChartMeta.pinnedIdx = null;
+            clearChartHighlight(true);
+            updatePieSihamHeader();
+        }
+
+        function updatePieSihamHeader() {
+            const header = document.getElementById('wc_pie_siham_header');
+            if (!header) return;
+            if (!lastChartMeta.totalCount) {
+                header.innerHTML = '<span>تقسیمِ سہام (Pie Chart)</span><span class="en-font">0 سہام</span>';
+                return;
+            }
+            const pinnedItem = lastChartMeta.pinnedIdx !== null ? lastChartMeta.items[lastChartMeta.pinnedIdx] : null;
+            if (pinnedItem) {
+                header.innerHTML = `
+                    <span class="truncate">منتخب: <strong class="text-slate-900">${escHtml(pinnedItem.name)}</strong> (${pinnedItem.siham}/${lastChartMeta.makhraj} سہام)</span>
+                    <button type="button" onclick="unpinChartHeir()" class="no-print shrink-0 px-1.5 py-0.5 rounded bg-white border border-amber-300 text-[10px] text-amber-900 hover:bg-amber-100 cursor-pointer">کل سہام</button>
+                `;
+            } else {
+                header.innerHTML = `
+                    <span>تقسیمِ سہام (پائی چارٹ)</span>
+                    <span class="en-font text-emerald-900">مجموعی سہام: ${lastChartMeta.totSihamText} / ${lastChartMeta.makhraj}</span>
+                `;
+            }
+        }
+
+        function highlightChartHeir(itemIdx) {
+            const item = lastChartMeta.items[itemIdx];
+            if (!item) return;
+            const center = document.getElementById('wc_pie_center');
+            if (center) {
+                center.innerHTML = `
+                    <span class="text-[11px] font-black text-slate-900 leading-tight line-clamp-1">${escHtml(item.name)}</span>
+                    <span class="text-[9.5px] text-slate-500 leading-tight">${escHtml(item.relLabel)}</span>
+                    <span class="text-sm font-black en-font mt-0.5 leading-tight" style="color:${item.color}">${item.siham} / ${lastChartMeta.makhraj} سہام</span>
+                    <span class="text-[10px] font-bold text-slate-700 en-font leading-tight">${item.fracText} (${item.pct}%)</span>
+                `;
+            }
+            document.querySelectorAll('#wc_pie_svg circle[data-idx]').forEach(el => {
+                const isTarget = Number(el.getAttribute('data-idx')) === itemIdx;
+                el.setAttribute('stroke-width', isTarget ? '35' : '27');
+                el.style.opacity = isTarget ? '1' : '0.42';
+            });
+            document.querySelectorAll('#wc_pie_legend [data-leg-idx]').forEach(el => {
+                const isTarget = Number(el.getAttribute('data-leg-idx')) === itemIdx;
+                el.style.borderColor = isTarget ? '#f59e0b' : '';
+                el.style.backgroundColor = isTarget ? '#fffbeb' : '';
+            });
+            document.querySelectorAll('#wc_bar_list [data-bar-idx]').forEach(el => {
+                const isTarget = Number(el.getAttribute('data-bar-idx')) === itemIdx;
+                el.style.backgroundColor = isTarget ? '#fffbeb' : '';
+                el.style.borderColor = isTarget ? '#f59e0b' : '';
+            });
+        }
+
+        function clearChartHighlight(forceReset) {
+            if (!forceReset && lastChartMeta.pinnedIdx !== null && lastChartMeta.items[lastChartMeta.pinnedIdx]) {
+                highlightChartHeir(lastChartMeta.pinnedIdx);
+                return;
+            }
+            const center = document.getElementById('wc_pie_center');
+            if (center) {
+                center.innerHTML = `
+                    <span class="text-[10px] font-bold text-slate-500 leading-tight">کل سہام</span>
+                    <span class="text-base font-black text-slate-950 en-font leading-tight mt-0.5">${lastChartMeta.totSihamText || '0'} / ${lastChartMeta.makhraj}</span>
+                    <span class="text-[10px] font-bold text-amber-700 mt-0.5">${lastChartMeta.totalCount} ورثاء</span>
+                `;
+            }
+            document.querySelectorAll('#wc_pie_svg circle[data-idx]').forEach(el => {
+                el.setAttribute('stroke-width', '30');
+                el.style.opacity = '1';
+            });
+            document.querySelectorAll('#wc_pie_legend [data-leg-idx]').forEach(el => {
+                el.style.borderColor = '';
+                el.style.backgroundColor = '';
+            });
+            document.querySelectorAll('#wc_bar_list [data-bar-idx]').forEach(el => {
+                el.style.backgroundColor = '';
+                el.style.borderColor = '';
+            });
+        }
+
+        function renderShareCharts(rows, netSqFt, makhraj, sumRatio, cashTotal) {
+            const card = document.getElementById('wc_charts_card');
+            const showCharts = document.getElementById('col_charts') ? !!document.getElementById('col_charts').checked : true;
+            if (!card) return;
+            card.style.display = showCharts ? '' : 'none';
+            if (!showCharts) return;
+
+            const pieSvg = document.getElementById('wc_pie_svg');
+            const pieLegend = document.getElementById('wc_pie_legend');
+            const barList = document.getElementById('wc_bar_list');
+            if (!pieSvg || !pieLegend || !barList) return;
+
+            setChartMode(chartMode);
+
+            if (!rows || rows.length === 0) {
+                pieSvg.innerHTML = '<circle cx="100" cy="100" r="64" fill="none" stroke="#e2e8f0" stroke-width="30"></circle>';
+                pieLegend.innerHTML = '';
+                barList.innerHTML = '<p class="text-xs text-center text-slate-500 py-4">گراف دیکھنے کے لیے کم از کم ایک وارث شامل کریں</p>';
+                lastChartMeta = { totalCount: 0, makhraj, totSihamText: '0', pinnedIdx: null, items: [] };
+                updatePieSihamHeader();
+                clearChartHighlight(true);
+                return;
+            }
+
+            const prevPinnedIdx = lastChartMeta.pinnedIdx;
+            const items = rows.map((r, i) => {
+                const ratio = r.eachFrac.n > 0 ? (r.eachFrac.n / r.eachFrac.d) : 0;
+                const sihamNum = ratio * makhraj;
+                return {
+                    idx: i,
+                    name: r.name,
+                    relation: r.relation,
+                    relLabel: r.relLabel,
+                    ratio,
+                    pct: (ratio * 100).toFixed(2),
+                    fracText: r.eachFrac.n > 0 ? `${r.eachFrac.n}/${r.eachFrac.d}` : '0',
+                    sihamNum,
+                    siham: formatSihamClean(sihamNum),
+                    cash: r.reconciledCash !== undefined ? r.reconciledCash : (cashTotal > 0 ? Math.round(cashTotal * ratio) : 0),
+                    color: ratio > 0 ? CHART_COLORS[i % CHART_COLORS.length] : '#cbd5e1',
+                    isBlocked: ratio <= 0
+                };
+            });
+
+            const totalAllocatedSiham = items.reduce((acc, it) => acc + it.sihamNum, 0);
+            const totSihamText = formatSihamClean(totalAllocatedSiham);
+            const validPinned = (prevPinnedIdx !== null && items[prevPinnedIdx] && items[prevPinnedIdx].sihamNum > 0) ? prevPinnedIdx : null;
+            lastChartMeta = { totalCount: rows.length, makhraj, totSihamText, pinnedIdx: validPinned, items };
+
+            const cx = 100;
+            const cy = 100;
+            const radius = 64;
+            const circumference = 2 * Math.PI * radius;
+            const activeItems = items.filter(it => it.sihamNum > 0);
+            const denomSiham = Math.max(makhraj, totalAllocatedSiham, 1e-9);
+
+            let offset = 0;
+            let angleCursor = -Math.PI / 2;
+            let ringCircles = `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#f1f5f9" stroke-width="30"></circle>`;
+            let sliceLabels = '';
+
+            activeItems.forEach(it => {
+                const segFrac = it.sihamNum / denomSiham;
+                const segLen = circumference * segFrac;
+                ringCircles += `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${it.color}" stroke-width="30" stroke-dasharray="${segLen.toFixed(2)} ${(circumference - segLen).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" data-idx="${it.idx}" style="cursor:pointer;transition:stroke-width 0.15s, opacity 0.15s;" onmouseenter="highlightChartHeir(${it.idx})" onmouseleave="clearChartHighlight()" onclick="togglePinChartHeir(${it.idx})"><title>${escHtml(it.name)} (${escHtml(it.relLabel)}): ${it.siham}/${makhraj} سہام — حصہ ${it.fracText} (${it.pct}%)</title></circle>`;
+
+                if (segFrac >= 0.055) {
+                    const sweep = segFrac * 2 * Math.PI;
+                    const midAngle = angleCursor + sweep / 2;
+                    const lx = cx + radius * Math.cos(midAngle);
+                    const ly = cy + radius * Math.sin(midAngle);
+                    const labelText = segFrac >= 0.14 ? `${it.siham} سہام` : `${it.siham}`;
+                    sliceLabels += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-size="${segFrac >= 0.12 ? '9.5' : '8.5'}" font-weight="800" class="en-font pointer-events-none" style="paint-order:stroke;stroke:rgba(15,23,42,0.55);stroke-width:2.5px;stroke-linejoin:round;">${labelText}</text>`;
+                }
+
+                offset += segLen;
+                angleCursor += segFrac * 2 * Math.PI;
+            });
+
+            const remSiham = makhraj - totalAllocatedSiham;
+            if (totalAllocatedSiham > 0 && remSiham > 1e-6) {
+                const remFrac = remSiham / denomSiham;
+                const remLen = circumference * remFrac;
+                const remSihamText = formatSihamClean(remSiham);
+                ringCircles += `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#cbd5e1" stroke-width="26" stroke-dasharray="${remLen.toFixed(2)} ${(circumference - remLen).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"><title>بقیہ غیر تقسیم شدہ سہام: ${remSihamText}/${makhraj} (${((remSiham / makhraj) * 100).toFixed(2)}%)</title></circle>`;
+            }
+
+            pieSvg.innerHTML = `<g transform="rotate(-90 ${cx} ${cy})">${ringCircles}</g>${sliceLabels}`;
+            updatePieSihamHeader();
+            clearChartHighlight();
+
+            pieLegend.innerHTML = items.map(it => {
+                if (it.isBlocked) {
+                    const zeroLegendTxt = (it.relation === 'داماد' || it.relation === 'بہو') ? 'کوئی حصہ نہیں (0 سہام)' : 'محجوب (0 سہام)';
+                    return `
+                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-slate-200 bg-slate-50 text-slate-400">
+                            <span class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
+                            <span class="font-bold">${escHtml(it.name)}</span>
+                            <span class="text-[10px]">${zeroLegendTxt}</span>
+                        </span>
+                    `;
+                }
+                return `
+                    <button type="button" data-leg-idx="${it.idx}" onclick="togglePinChartHeir(${it.idx})" onmouseenter="highlightChartHeir(${it.idx})" onmouseleave="clearChartHighlight()" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-slate-200 hover:bg-amber-50/70 transition cursor-pointer">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${it.color}"></span>
+                        <span class="font-bold text-slate-800">${escHtml(it.name)}</span>
+                        <span class="px-1 py-0.2 rounded bg-amber-50 border border-amber-200 text-amber-900 font-black en-font">${it.siham} سہام</span>
+                        <span class="px-1 py-0.2 rounded bg-blue-50 text-blue-800 font-bold en-font">${it.fracText}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const maxSiham = Math.max(...items.map(it => it.sihamNum), 1e-9);
+            barList.innerHTML = items.map(it => {
+                const barWidth = it.sihamNum > 0 ? Math.max(3, (it.sihamNum / maxSiham) * 100) : 0;
+                const cashBadge = it.cash > 0 ? ` • Rs. ${it.cash.toLocaleString()}` : '';
+                return `
+                    <div data-bar-idx="${it.idx}" onclick="togglePinChartHeir(${it.idx})" onmouseenter="highlightChartHeir(${it.idx})" onmouseleave="clearChartHighlight()" class="p-1.5 rounded-lg border border-transparent transition cursor-pointer">
+                        <div class="flex items-center justify-between gap-2 text-[11.5px] mb-1">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${it.color}"></span>
+                                <span class="font-bold text-slate-900 truncate">${escHtml(it.name)}</span>
+                                <span class="px-1.5 py-0.5 rounded bg-blue-50 border border-blue-200 text-blue-800 text-[10.5px] font-black en-font shrink-0">${it.fracText}</span>
+                                <span class="text-[10.5px] text-slate-500 shrink-0">(${escHtml(it.relLabel)})</span>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0 en-font font-bold text-[11px]">
+                                <span class="text-amber-800">${it.siham} / ${makhraj} سہام</span>
+                                ${cashBadge ? `<span class="text-emerald-700">${cashBadge}</span>` : ''}
+                                <span class="px-1.5 py-0.5 rounded ${it.isBlocked ? 'bg-red-50 text-red-700' : 'bg-slate-100 text-slate-950'}">${it.pct}%</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-300" style="width:${barWidth.toFixed(1)}%;background:${it.color}"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleSheetEdit() {
+            isSheetEditable = !isSheetEditable;
+            const sheet = document.getElementById('wirasat-print-sheet');
+            const btn = document.getElementById('btnToggleEdit');
+            if (sheet) {
+                sheet.contentEditable = isSheetEditable ? 'true' : 'false';
+                sheet.spellcheck = false;
+                sheet.style.outline = isSheetEditable ? '2px dashed #f59e0b' : '';
+                sheet.style.padding = isSheetEditable ? '8px' : '';
+                sheet.style.borderRadius = isSheetEditable ? '10px' : '';
+            }
+            if (btn) {
+                btn.innerHTML = isSheetEditable
+                    ? '<i class="fa-solid fa-check"></i> ترمیم مکمل'
+                    : '<i class="fa-solid fa-pen-to-square"></i> متن ایڈٹ';
+                btn.className = isSheetEditable
+                    ? 'bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5'
+                    : 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5';
+            }
+        }
+
+        function printSheet() {
+            if (isSheetEditable) toggleSheetEdit();
+            document.body.classList.remove('print-table-only');
+            window.print();
+        }
+
+        function printTableOnly() {
+            if (isSheetEditable) toggleSheetEdit();
+            document.body.classList.add('print-table-only');
+            const cleanup = () => {
+                document.body.classList.remove('print-table-only');
+                window.removeEventListener('afterprint', cleanup);
+            };
+            window.addEventListener('afterprint', cleanup);
+            setTimeout(() => document.body.classList.remove('print-table-only'), 3000);
+            window.print();
+        }
+
+        function openInShajra() {
+            try {
+                const deceased = (document.getElementById('wc_deceased')?.value || '').trim();
+                const moza = (document.getElementById('wc_moza')?.value || '').trim();
+                localStorage.setItem('autofill_source_wirasat_app', JSON.stringify({
+                    deceasedName: deceased,
+                    deceasedFullName: deceased,
+                    deceasedFatherName: (document.getElementById('wc_deceased_father')?.value || '').trim(),
+                    deathDate: (document.getElementById('wc_death_date')?.value || '').trim(),
+                    moza,
+                    heirsData: heirsList.map(h => ({ name: h.name || '', relation: h.relation || 'پسر', parentage: h.parentage || '', cnic: h.cnic || '' }))
+                }));
+                localStorage.setItem('shajra_auto_import', '1');
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ action: 'NAVIGATE_PAGE', page: 'shajra.html' }, '*');
+                } else {
+                    window.location.href = 'shajra.html';
+                }
+            } catch (e) {
+                showToast('شجرہ نسب کھولنے میں دشواری آئی');
+            }
+        }
+
+        function sendHeirsToWirasatFile() {
+            try {
+                calculateWirasat();
+                const exportData = window.__mrhLastCalcExport;
+                if (!exportData || !Array.isArray(exportData.heirs) || exportData.heirs.length === 0) {
+                    showToast('پہلے کم از کم ایک وارث شامل کریں');
+                    return;
+                }
+                const payload = {
+                    ...exportData,
+                    updatedAt: Date.now()
+                };
+                localStorage.setItem('wirasat_heirs_from_calc_v1', JSON.stringify(payload));
+                localStorage.setItem('wirasat_file_auto_import_calc', '1');
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ action: 'NAVIGATE_PAGE', page: 'wirasat.html' }, '*');
+                } else {
+                    window.location.href = 'wirasat.html';
+                }
+            } catch (e) {
+                showToast('وراثت فائل میں حصص منتقل کرنے میں دشواری آئی');
+            }
+        }
+
+        function downloadWirasatCsv() {
+            const headers = Array.from(document.querySelectorAll('#wc_table_head th')).map(th => `"${th.innerText.replace(/"/g, '""')}"`);
+            const bodyRows = Array.from(document.querySelectorAll('#wc_table_body tr, #wc_table_foot tr')).map(tr =>
+                Array.from(tr.children).map(td => `"${td.innerText.replace(/\s+/g, ' ').trim().replace(/"/g, '""')}"`).join(',')
+            );
+            const csv = '\uFEFF' + [headers.join(','), ...bodyRows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `wirasat_shares_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('✔ جدولِ حصص CSV فائل ڈاؤن لوڈ ہو گئی!');
+        }
+
+        function copyMutationStatement() {
+            const txt = document.getElementById('wc_mutation_text')?.innerText || '';
+            navigator.clipboard.writeText(txt).then(() => {
+                showToast('✔ عبارت برائے انتقال وراثت کاپی ہو گئی!');
+            }).catch(() => showToast('کاپی کرنے میں دشواری آئی۔'));
+        }
+
+        function copyWirasatTable() {
+            const deceased = (document.getElementById('wc_deceased')?.value || '').trim();
+            const moza = (document.getElementById('wc_moza')?.value || '').trim();
+            const head = ['📜 نقشہ شرعی تقسیم وراثت و حصص وارثان'];
+            if (deceased) head.push(`مرحوم / مرحومہ: ${deceased}`);
+            if (moza) head.push(`موضع / کھاتہ: ${moza}`);
+            const headCols = Array.from(document.querySelectorAll('#wc_table_head th')).map(th => th.innerText.trim()).join(' | ');
+            const rows = Array.from(document.querySelectorAll('#wc_table_body tr, #wc_table_foot tr')).map(tr =>
+                Array.from(tr.children).map(td => td.innerText.trim()).join(' | ')
+            );
+            const mut = document.getElementById('wc_mutation_text')?.innerText || '';
+            const fullText = `${head.join('\n')}\n\n${headCols}\n${rows.join('\n')}\n\n${mut}`;
+            navigator.clipboard.writeText(fullText).then(() => {
+                showToast('✔ مکمل جدول وراثت کاپی ہو گیا!');
+            }).catch(() => showToast('کاپی کرنے میں دشواری آئی۔'));
+        }
+
+        window.__mrhOnNewCase = function () {
+            localStorage.removeItem(STORAGE_KEY);
+            ['wc_deceased', 'wc_deceased_father', 'wc_mutation_no', 'wc_moza', 'wc_k', 'wc_m', 'wc_f', 'wc_cash'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            document.getElementById('wc_khata_num').value = '1';
+            document.getElementById('wc_khata_den').value = '1';
+            document.getElementById('wc_gender').value = 'male';
+            document.getElementById('wc_base').value = 'auto';
+            toggleCustomBaseInput();
+            heirsList = [
+                { name: '', relation: 'بیوہ', parentage: '', cnic: '' },
+                { name: '', relation: 'پسر', parentage: '', cnic: '' }
+            ];
+            lastCalcChangeAt = 0;
+            shouldBroadcastLiveCalcSync = false;
+            if (window.mrhFillAllDatesWithToday) {
+                window.mrhFillAllDatesWithToday(document, { silent: true });
+            }
+            renderHeirsEditor();
+            calculateWirasat();
+            showToast('🆕 نیا وراثت کیس شروع کر دیا گیا');
+        };
+
+        window.onload = function () {
+            const hasSavedState = !!localStorage.getItem(STORAGE_KEY);
+            loadState();
+            setMarlaStd(marlaStd);
+            const isAutoImporting = localStorage.getItem('wirasat_calc_auto_import') === '1';
+            if (isAutoImporting) {
+                localStorage.removeItem('wirasat_calc_auto_import');
+                importFromWirasatFile();
+            }
+            if (!hasSavedState && !isAutoImporting && window.mrhFillAllDatesWithToday) {
+                window.mrhFillAllDatesWithToday(document, { onlyIfEmpty: true, silent: true });
+            }
+            renderHeirsEditor();
+            calculateWirasat();
+            renderCompanyFooter();
+
+            window.addEventListener('storage', function (e) {
+                if (e.key && e.key.startsWith('hub_')) renderCompanyFooter();
+            });
+            window.addEventListener('message', function (event) {
+                if (!event.data) return;
+                if (event.data.action === 'SYNC_COMPANY_CONTACT') renderCompanyFooter();
+                if (event.data.action === 'SAVE_TEXT') {
+                    saveState();
+                    showToast('💾 وراثت حساب و جدول محفوظ ہو گیا!');
+                }
+                if (event.data.action === 'PRINT') printSheet();
+                if (event.data.action === 'FILL_CLIENT_PROFILE' && event.data.client) {
+                    const c = event.data.client;
+                    if (c.fullName && !document.getElementById('wc_deceased').value.trim()) {
+                        document.getElementById('wc_deceased').value = c.fullName;
+                    }
+                    if (c.fatherName && !document.getElementById('wc_deceased_father').value.trim()) {
+                        document.getElementById('wc_deceased_father').value = c.fatherName;
+                    }
+                    if (c.moza && !document.getElementById('wc_moza').value.trim()) {
+                        document.getElementById('wc_moza').value = c.moza;
+                    }
+                    onInputChange();
+                }
+            });
+        };
+    </script>
+<script src="assets/smart-urdu.js"></script>
+</body>
+</html>

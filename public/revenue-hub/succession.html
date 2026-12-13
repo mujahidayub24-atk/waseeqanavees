@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جانشینی سرٹیفکیٹ فائل (بینک، پنشن و وراثت) - Mujahid Revenue Hub</title>
+    <link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --bg-main: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --border: #cbd5e1;
+            --p2-stamp-top: 4.5in;
+            --p2-stamp-right: 0.5in;
+            --p2-stamp-bottom: 0.5in;
+            --p2-stamp-left: 0.5in;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif !important;
+        }
+
+        html, body {
+            min-height: 100vh;
+            background: var(--bg-main);
+            color: var(--text-main);
+            direction: rtl;
+        }
+
+        .en-font { font-family: 'Segoe UI', Tahoma, Arial, sans-serif !important; }
+
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+            color: #ffffff;
+            padding: 7px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+        }
+
+        .header-brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .header-brand h1 { font-size: 17px; font-weight: 700; }
+        .header-badge {
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fde68a;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding-top: 5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .header-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .header-setup-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 7px;
+            padding: 2px 7px;
+            flex-shrink: 0;
+        }
+        .header-setup-label { color: #fde68a; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+        .paper-select,
+        .margin-select {
+            width: auto !important;
+            min-width: 94px;
+            max-width: 118px;
+            height: 26px;
+            padding: 1px 6px !important;
+            border-radius: 5px;
+            border: 1px solid #475569;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 11.5px !important;
+            font-weight: 700;
+            cursor: pointer;
+            flex: 0 0 auto;
+        }
+
+        .btn {
+            padding: 5px 11px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .btn-primary { background: #10b981; color: #ffffff; }
+        .btn-print { background: #f59e0b; color: #0f172a; }
+        .btn-blue { background: #2563eb; color: #ffffff; }
+        .btn-dark { background: #334155; color: #ffffff; }
+        .btn-danger-soft { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
+        .btn-today { background: #0f766e; color: #ffffff; padding: 3px 8px; font-size: 11.5px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 460px 1fr;
+            gap: 14px;
+            padding: 12px 14px 28px 14px;
+            align-items: start;
+        }
+
+        .form-card {
+            position: sticky;
+            top: 56px;
+            max-height: calc(100vh - 70px);
+            overflow-y: auto;
+            background: var(--card-bg);
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        .section-title {
+            font-size: 15px;
+            color: #0f766e;
+            margin: 10px 0 6px 0;
+            border-bottom: 2px solid #ccfbf1;
+            padding-bottom: 3px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .section-title:first-child { margin-top: 0; }
+
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+        .form-group { margin-bottom: 5px; }
+        .full-width { grid-column: span 2; }
+        label { display: block; font-weight: bold; font-size: 12.5px; color: #334155; margin-bottom: 2px; }
+
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1.5px solid var(--border);
+            border-radius: 7px;
+            font-size: 13.5px;
+            outline: none;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        input:focus, select:focus { border-color: var(--primary); background: #ffffff; }
+
+        .dyn-row {
+            display: grid;
+            gap: 4px;
+            align-items: center;
+            margin-bottom: 5px;
+            background: #f8fafc;
+            padding: 4px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+        .dyn-row-heir { grid-template-columns: 1.2fr 0.9fr 1.1fr 26px; }
+        .dyn-row-asset { grid-template-columns: 1.2fr 1.1fr 0.8fr 26px; }
+        .del-btn {
+            border: none;
+            background: #fee2e2;
+            color: #b91c1c;
+            border-radius: 5px;
+            height: 26px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .settings-panel {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 8px 10px;
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .check-row label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 12.5px;
+            margin-bottom: 0;
+        }
+        .check-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
+        .stamp-margins-box { font-size: 11.5px; color: #334155; margin-top: 3px; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
+        .stamp-margins-title { display: flex; justify-content: space-between; align-items: center; font-weight: bold; margin-bottom: 5px; font-size: 11.5px; color: #0f172a; }
+        .stamp-margins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 7px; }
+        .stamp-margin-tab { display: flex; align-items: center; justify-content: space-between; gap: 4px; background: #ffffff; border: 1.5px solid var(--border); border-radius: 7px; padding: 2px 6px; min-height: 29px; line-height: 1.3 !important; transition: border-color 0.15s ease; }
+        .stamp-margin-tab:focus-within { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12); }
+        .stamp-margin-tab label { margin: 0; font-size: 11px; font-weight: bold; color: #334155; white-space: nowrap; line-height: 1.25 !important; }
+        .stamp-margin-input-wrap { display: flex; align-items: center; gap: 3px; direction: ltr; }
+        .stamp-margin-tab input[type="number"] {
+            width: 52px; padding: 2px 3px; border: 1px solid #cbd5e1; border-radius: 5px;
+            background: #f8fafc; color: #0f172a; font-size: 12px; font-weight: 700;
+            text-align: center; direction: ltr; font-family: 'Segoe UI', Tahoma, sans-serif !important;
+            font-variant-numeric: tabular-nums; outline: none;
+        }
+        .stamp-margin-tab input[type="number"]:focus { border-color: var(--primary); background: #ffffff; }
+        .stamp-margin-unit { font-size: 10.5px; font-weight: 700; color: #64748b; font-family: 'Segoe UI', Tahoma, sans-serif !important; }
+
+        .pages-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .succession-page {
+            background: #fffdf5;
+            width: 100%;
+            max-width: 210mm;
+            min-height: 268mm;
+            padding: 14mm 16mm 12mm 16mm;
+            border: 2px solid #000000;
+            outline: 2px dashed #f59e0b;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 18px;
+            line-height: 1.88;
+            text-align: justify;
+            cursor: text;
+        }
+        .succession-page.affidavit-page {
+            padding: 14mm var(--p2-stamp-right, 0.5in) var(--p2-stamp-bottom, 0.5in) var(--p2-stamp-left, 0.5in);
+        }
+        .succession-page.affidavit-page .page-toolbar {
+            margin: -6mm 0 10px 0;
+        }
+        .succession-page.excluded { opacity: 0.45; filter: grayscale(0.4); }
+
+        .page-toolbar {
+            margin: -6mm -7mm 10px -7mm;
+            padding: 5px 10px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: default;
+            user-select: none;
+        }
+        .page-tag { font-size: 12.5px; font-weight: bold; color: #0f766e; }
+        .mini-print-btn {
+            padding: 3px 10px;
+            border-radius: 5px;
+            border: none;
+            background: #0f766e;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .doc-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 6px 0 8px 0;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+        .user-data { font-weight: bold; }
+        .missing-text { color: #dc2626; font-weight: bold; }
+        .thumb-box { width: 118px; height: 68px; border: 2px dashed #334155; border-radius: 6px; margin: 6px auto 0 auto; }
+
+        .stamp-guide-zone {
+            height: 95px;
+            border: 1.5px dashed #94a3b8;
+            border-radius: 8px;
+            background: repeating-linear-gradient(-45deg, rgba(226,232,240,0.35), rgba(226,232,240,0.35) 10px, rgba(248,250,252,0.5) 10px, rgba(248,250,252,0.5) 20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-size: 12.5px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            user-select: none;
+        }
+
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0;
+            font-size: 15px;
+            line-height: 1.55;
+        }
+        .doc-table th, .doc-table td {
+            border: 1.5px solid #000000;
+            padding: 4px 7px;
+        }
+        .doc-table th { background: #f1f5f9; font-weight: bold; }
+
+        .company-footer {
+            margin-top: 12px;
+            padding-top: 5px;
+            border-top: 1px solid #94a3b8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            color: #1e293b;
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            text-align: left;
+        }
+        .company-footer > div { direction: ltr; unicode-bidi: isolate; text-align: left; }
+        .company-footer strong, .company-footer .cf-brand, .company-footer .cf-address { unicode-bidi: isolate; }
+        .company-footer.cf-hidden { display: none !important; }
+        .company-footer .cf-contact { direction: ltr; unicode-bidi: embed; font-weight: 700; }
+
+        .toast-notice {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #fde68a;
+            border: 1px solid #f59e0b;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: bold;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.22s ease;
+        }
+        .toast-notice.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 120;
+            padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box { background: #fff; border-radius: 14px; max-width: 400px; width: 100%; padding: 18px; border: 1px solid #cbd5e1; }
+
+        @media (max-width: 1080px) {
+            .workspace { grid-template-columns: 1fr; }
+            .form-card { position: static; max-height: none; }
+        }
+
+        @media print {
+            html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .no-print, .app-header, .form-card, .page-toolbar, .stamp-guide-zone, .toast-notice, .modal-backdrop { display: none !important; }
+            .workspace, .pages-stack { display: block !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
+            .succession-page {
+                max-width: none !important;
+                width: 100% !important;
+                min-height: 0 !important; height: auto !important;
+                border: 2px solid #000000 !important;
+                outline: none !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                border-radius: 0 !important;
+                padding: 13mm 15mm 9mm 15mm !important;
+                page-break-after: always;
+                break-after: page;
+            }
+            .succession-page:last-of-type,
+            .succession-page.last-printable-page { page-break-after: auto !important; break-after: auto !important; }
+            .succession-page.excluded { display: none !important; }
+            .succession-page.affidavit-page {
+                border: none !important;
+                padding: var(--p2-stamp-top, 4.5in) var(--p2-stamp-right, 0.5in) var(--p2-stamp-bottom, 0.5in) var(--p2-stamp-left, 0.5in) !important;
+            }
+            .company-footer:not(.cf-hidden) {
+                display: flex !important;
+                color: #000000 !important;
+                border-top: 1px solid #000000 !important;
+                margin-top: 10px !important;
+                padding-top: 4px !important;
+                font-size: 10.5px !important;
+            }
+            body.single-print-active .succession-page { display: none !important; }
+            body.single-print-active .succession-page.single-print-target {
+                display: flex !important;
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+        }
+    </style>
+    <style id="dynamic-print-style">@page { size: A4 portrait; margin: 8mm; }</style>
+  <style id="mae-jameel-local-font">@font-face{font-family:'Jameel Noori Nastaleeq';src:local('Jameel Noori Nastaleeq'),url('/fonts/Jameel-Noori-Nastaleeq.ttf') format('truetype');font-weight:400 700;font-style:normal;font-display:swap;}html,body{font-variant-numeric:lining-nums tabular-nums;}</style>
+</head>
+<body>
+
+<header class="app-header no-print">
+    <div class="header-brand">
+        <h1>جانشینی سرٹیفکیٹ فائل جنریٹر (Succession Certificate)</h1>
+        <span class="header-badge">۴ صفحات مکمل سیٹ — بینک، پنشن و منقولہ وراثت</span>
+    </div>
+    <div class="header-actions">
+        <div class="header-setup-group">
+            <label class="header-setup-label" for="paperSizeSelect">پیپر:</label>
+            <select id="paperSizeSelect" class="paper-select" onchange="changePaperSize()">
+                <option value="A4" selected>A4 سائز</option>
+                <option value="legal">Legal (اسٹامپ)</option>
+            </select>
+            <label class="header-setup-label" for="headerMarginSelect">مارجن:</label>
+            <select id="headerMarginSelect" class="margin-select" onchange="applyHeaderMarginPreset()">
+                <option value="default" selected>معیاری (4.5")</option>
+                <option value="compact">کم مارجن (3.5")</option>
+                <option value="estamp4">اسٹامپ 4.0"</option>
+                <option value="estamp5">اسٹامپ 5.0"</option>
+                <option value="plain">سادہ صفحہ (0.5")</option>
+                <option value="custom">کسٹم</option>
+            </select>
+        </div>
+        <div class="header-btn-row">
+            <button type="button" class="btn btn-blue" onclick="autofillFromWirasat()">📥 وراثت فائل سے آٹو لوڈ</button>
+            <button type="button" class="btn btn-primary" onclick="saveFormData(true)">💾 محفوظ کریں</button>
+            <button type="button" class="btn btn-print" onclick="printIncluded()">🖨️ مکمل فائل پرنٹ</button>
+            <button type="button" class="btn btn-danger-soft" onclick="openResetModal()">🔄 ری سیٹ</button>
+        </div>
+    </div>
+</header>
+
+<div class="workspace">
+    <form id="successionForm" class="form-card no-print" onsubmit="event.preventDefault(); saveFormData(true);" autocomplete="off">
+        <div class="section-title">۱۔ فورم اور متوفی کے کوائف</div>
+        <div class="form-grid-2">
+            <div class="form-group full-width">
+                <label>مخاطب عدالت / دفتر جانشینی:</label>
+                <select id="forum" onchange="renderAllPages()">
+                    <option value="جناب سینیئر سول جج صاحب (عدالتِ جانشینی)" selected>۱۔ عدالتِ سینیئر سول جج صاحب (Succession Act)</option>
+                    <option value="جناب آفیسر انچارج نادرا جانشینی سہولت یونٹ (SFU)">۲۔ نادرا جانشینی سہولت یونٹ (NADRA Succession Certificate)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>شہر / تحصیل:</label>
+                <input type="text" id="city" value="حضرو ضلع اٹک">
+            </div>
+            <div class="form-group">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <label style="margin-bottom:0;">تاریخِ درخواست:</label>
+                    <button type="button" class="btn-today" onclick="applyTodayDate()">آج</button>
+                </div>
+                <input type="text" id="appDate" placeholder="14-11-2026" maxlength="10" oninput="formatDate(this)">
+            </div>
+            <div class="form-group">
+                <label>نام متوفی / متوفیہ:</label>
+                <input type="text" id="deceasedName" placeholder="مرحوم کا پورا نام">
+            </div>
+            <div class="form-group">
+                <label>ولدیت / زوجیت متوفی:</label>
+                <input type="text" id="deceasedFather" placeholder="نام والد / شوہر">
+            </div>
+            <div class="form-group">
+                <label>شناختی کارڈ متوفی:</label>
+                <input type="text" id="deceasedCnic" placeholder="37101-0000000-0" maxlength="15" oninput="formatCnic(this)">
+            </div>
+            <div class="form-group">
+                <label>تاریخِ وفات:</label>
+                <input type="text" id="deathDate" placeholder="10-08-2026" maxlength="10" oninput="formatDate(this)">
+            </div>
+            <div class="form-group full-width">
+                <label>آخری مستقل سکونت متوفی:</label>
+                <input type="text" id="lastAddr" placeholder="موضع و تحصیل حضرو، ضلع اٹک">
+            </div>
+        </div>
+
+        <div class="section-title">۲۔ درخواست گزار (سائل) کے کوائف</div>
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label>نام سائل:</label>
+                <input type="text" id="applicantName" placeholder="نام و ولدیت سائل">
+            </div>
+            <div class="form-group">
+                <label>رشتہ از متوفی:</label>
+                <select id="applicantRel">
+                    <option value="بیوہ">بیوہ</option>
+                    <option value="پسر (بیٹا)">پسر (بیٹا)</option>
+                    <option value="دختر (بیٹی)">دختر (بیٹی)</option>
+                    <option value="شوہر">شوہر</option>
+                    <option value="والد">والد</option>
+                    <option value="والدہ">والدہ</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>CNIC سائل:</label>
+                <input type="text" id="applicantCnic" placeholder="37101-0000000-0" maxlength="15" oninput="formatCnic(this)">
+            </div>
+            <div class="form-group">
+                <label>موبائل نمبر:</label>
+                <input type="text" id="applicantPhone" placeholder="0300-0000000">
+            </div>
+        </div>
+
+        <div class="section-title">
+            <span>۳۔ قانونی ورثاء کی فہرست</span>
+            <button type="button" class="btn-today" onclick="addHeirRow()">+ وارث شامل</button>
+        </div>
+        <div id="heirsContainer"></div>
+
+        <div class="section-title">
+            <span>۴۔ منقولہ اثاثہ جات (بینک، پنشن، سرٹیفکیٹس)</span>
+            <button type="button" class="btn-today" onclick="addAssetRow()">+ اثاثہ شامل</button>
+        </div>
+        <div id="assetsContainer"></div>
+
+        <div class="section-title">۵۔ دو گواہان / شناخت کنندگان</div>
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label>گواہ ۱ (نام و ولدیت):</label>
+                <input type="text" id="w1Name" placeholder="گواہ اول">
+            </div>
+            <div class="form-group">
+                <label>CNIC گواہ ۱:</label>
+                <input type="text" id="w1Cnic" maxlength="15" oninput="formatCnic(this)">
+            </div>
+            <div class="form-group">
+                <label>گواہ ۲ (نام و ولدیت):</label>
+                <input type="text" id="w2Name" placeholder="گواہ دوم">
+            </div>
+            <div class="form-group">
+                <label>CNIC گواہ ۲:</label>
+                <input type="text" id="w2Cnic" maxlength="15" oninput="formatCnic(this)">
+            </div>
+        </div>
+
+        <div class="settings-panel">
+            <div class="check-row"><label><input type="checkbox" id="chkP1" checked onchange="updateVis()"> صفحہ ۱: درخواست جانشینی + جدولِ ورثاء و اثاثہ</label></div>
+            <div class="check-row"><label><input type="checkbox" id="chkP2" checked onchange="updateVis()"> صفحہ ۲: بیان حلفی جانشینی (اسٹامپ پیپر)</label></div>
+            <div class="check-row"><label><input type="checkbox" id="chkP3" checked onchange="updateVis()"> صفحہ ۳: عدم اعتراض (NOC) ورثاء و گواہان</label></div>
+            <div class="check-row"><label><input type="checkbox" id="chkP4" checked onchange="updateVis()"> صفحہ ۴: مسودہ اخبار اشتہار + چیک لسٹ و رسید</label></div>
+            <div class="check-row"><label><input type="checkbox" id="chkFooter" checked onchange="renderAllPages()"> صفحات ۱، ۳، ۴ پر کمپنی فوٹر (بیان حلفی پر نہیں)</label></div>
+            <div class="stamp-margins-box">
+                <div class="stamp-margins-title">
+                    <span>صفحہ ۲ اسٹامپ پیپر مارجنز (انچ میں):</span>
+                    <span class="en-font" style="font-size:10.5px; color:#64748b;">Inches (in)</span>
+                </div>
+                <div class="stamp-margins-grid">
+                    <div class="stamp-margin-tab">
+                        <label for="p2MarginRange">اوپر:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="p2MarginRange" min="0" max="7" step="0.05" value="4.5" oninput="updateMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="p2MarginBottom">نیچے:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="p2MarginBottom" min="0" max="5" step="0.05" value="0.5" oninput="updateMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="p2MarginRight">دائیں:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="p2MarginRight" min="0" max="4" step="0.05" value="0.5" oninput="updateMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="p2MarginLeft">بائیں:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="p2MarginLeft" min="0" max="4" step="0.05" value="0.5" oninput="updateMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="pages-stack">
+        <!-- PAGE 1 -->
+        <div id="page-1" class="succession-page" contenteditable="true" spellcheck="false">
+            <div class="page-toolbar no-print" contenteditable="false">
+                <span class="page-tag">📄 صفحہ ۱ — درخواست جانشینی سرٹیفکیٹ + فہرست اثاثہ جات</span>
+                <button type="button" class="mini-print-btn" onclick="printSingle('page-1')">🖨️ صرف صفحہ ۱</button>
+            </div>
+            <div id="body-p1" style="flex:1;"></div>
+            <div id="footer-p1" contenteditable="false"></div>
+        </div>
+
+        <!-- PAGE 2: AFFIDAVIT (STRICTLY NO FOOTER) -->
+        <div id="page-2" class="succession-page affidavit-page" contenteditable="true" spellcheck="false">
+            <div class="page-toolbar no-print" contenteditable="false">
+                <span class="page-tag">📜 صفحہ ۲ — بیان حلفی جانشینی (اسٹامپ پیپر)</span>
+                <button type="button" class="mini-print-btn" onclick="printSingle('page-2')">🖨️ صرف صفحہ ۲</button>
+            </div>
+            <div class="stamp-guide-zone no-print" contenteditable="false">
+                اسٹامپ پیپر اوپری خالی جگہ (پرنٹ مارجن: <span id="stampLbl" class="en-font" style="margin-right:4px;">4.5 in</span>)
+            </div>
+            <div id="body-p2" style="flex:1;"></div>
+        </div>
+
+        <!-- PAGE 3 -->
+        <div id="page-3" class="succession-page" contenteditable="true" spellcheck="false">
+            <div class="page-toolbar no-print" contenteditable="false">
+                <span class="page-tag">📝 صفحہ ۳ — عدم اعتراض نامہ (NOC) ورثاء و بیانات گواہان</span>
+                <button type="button" class="mini-print-btn" onclick="printSingle('page-3')">🖨️ صرف صفحہ ۳</button>
+            </div>
+            <div id="body-p3" style="flex:1;"></div>
+            <div id="footer-p3" contenteditable="false"></div>
+        </div>
+
+        <!-- PAGE 4 -->
+        <div id="page-4" class="succession-page" contenteditable="true" spellcheck="false">
+            <div class="page-toolbar no-print" contenteditable="false">
+                <span class="page-tag">📰 صفحہ ۴ — مسودہ اخبار اشتہار، چیک لسٹ و سائل رسید</span>
+                <button type="button" class="mini-print-btn" onclick="printSingle('page-4')">🖨️ صرف صفحہ ۴</button>
+            </div>
+            <div id="body-p4" style="flex:1;"></div>
+            <div id="footer-p4" contenteditable="false"></div>
+        </div>
+    </div>
+</div>
+
+<div id="toastNotice" class="toast-notice no-print"></div>
+<div id="confirmResetModal" class="modal-backdrop no-print" onclick="closeResetModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <h3 style="font-size:17px; color:#b91c1c; margin-bottom:6px;">🔄 جانشینی فائل ری سیٹ کریں؟</h3>
+        <p style="font-size:14px; color:#334155; line-height:1.8; margin-bottom:14px;">
+            کیا آپ جانشینی سرٹیفکیٹ فائل کا تمام ڈیٹا صاف کرنا چاہتے ہیں؟
+        </p>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-dark" onclick="closeResetModal()">منسوخ</button>
+            <button type="button" class="btn btn-danger-soft" onclick="confirmResetAction()">ہاں، ری سیٹ کریں</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const STORAGE_KEY = 'saved_succession_file_v1';
+    let toastTimer = null;
+
+    let heirsList = [
+        { name: '', relation: 'بیوہ', cnic: '' },
+        { name: '', relation: 'پسر (بیٹا)', cnic: '' },
+        { name: '', relation: 'دختر (بیٹی)', cnic: '' }
+    ];
+
+    let assetsList = [
+        { institution: 'نیشنل بینک آف پاکستان / HBL برانچ', accountNo: 'PK00-XXXX-0000-00', amount: '500000' },
+        { institution: 'پنشن / بقایا تنخواہ و گریجویٹی محکمہ', accountNo: 'PPO / EMP No.', amount: '300000' }
+    ];
+
+    function showToast(msg) {
+        const el = document.getElementById('toastNotice');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function v(id, fallback = '________') {
+        const val = document.getElementById(id)?.value.trim() || '';
+        return val ? `<span class="user-data">${esc(val)}</span>` : `<span class="missing-text">${fallback}</span>`;
+    }
+
+    function formatCnic(input) {
+        let s = input.value.replace(/\D/g, '');
+        if (s.length > 5 && s.length <= 12) s = s.slice(0, 5) + '-' + s.slice(5);
+        else if (s.length > 12) s = s.slice(0, 5) + '-' + s.slice(5, 12) + '-' + s.slice(12, 13);
+        input.value = s;
+    }
+
+    function formatDate(input) {
+        let s = input.value.replace(/\D/g, '');
+        if (s.length > 2 && s.length <= 4) s = s.slice(0, 2) + '-' + s.slice(2);
+        else if (s.length > 4) s = s.slice(0, 2) + '-' + s.slice(2, 4) + '-' + s.slice(4, 8);
+        input.value = s;
+    }
+
+    function applyTodayDate() {
+        const d = new Date();
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        document.getElementById('appDate').value = `${dd}-${mm}-${d.getFullYear()}`;
+        renderAllPages();
+        showToast('📅 آج کی تاریخ درج کر دی گئی');
+    }
+
+    function readMarginIn(id, fallback, maxVal) {
+        const raw = document.getElementById(id)?.value;
+        const parsed = parseFloat(raw);
+        if (isNaN(parsed)) return fallback;
+        return Math.max(0, Math.min(maxVal, parsed));
+    }
+
+    const SC_MARGIN_PRESETS = {
+        default: { top: 4.5, bottom: 0.5, right: 0.5, left: 0.5, pageMm: '8mm' },
+        compact: { top: 3.5, bottom: 0.4, right: 0.4, left: 0.4, pageMm: '5mm' },
+        estamp4: { top: 4.0, bottom: 0.5, right: 0.5, left: 0.5, pageMm: '8mm' },
+        estamp5: { top: 5.0, bottom: 0.5, right: 0.5, left: 0.5, pageMm: '8mm' },
+        plain:   { top: 0.5, bottom: 0.5, right: 0.5, left: 0.5, pageMm: '8mm' }
+    };
+
+    function changePaperSize(shouldSave = true) {
+        const size = document.getElementById('paperSizeSelect')?.value || 'A4';
+        const presetKey = document.getElementById('headerMarginSelect')?.value || 'default';
+        const pageMm = SC_MARGIN_PRESETS[presetKey]?.pageMm || '8mm';
+        const styleEl = document.getElementById('dynamic-print-style');
+        if (styleEl) styleEl.textContent = `@page { size: ${size} portrait; margin: ${pageMm}; }`;
+        if (shouldSave) saveFormData(false);
+    }
+
+    function applyHeaderMarginPreset() {
+        const key = document.getElementById('headerMarginSelect')?.value;
+        const preset = SC_MARGIN_PRESETS[key];
+        if (!preset) {
+            changePaperSize(true);
+            return;
+        }
+        const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
+        setV('p2MarginRange', preset.top);
+        setV('p2MarginBottom', preset.bottom);
+        setV('p2MarginRight', preset.right);
+        setV('p2MarginLeft', preset.left);
+        updateMargins(false);
+        changePaperSize(true);
+    }
+
+    function syncHeaderMarginPreset(top, bottom, right, left) {
+        const sel = document.getElementById('headerMarginSelect');
+        if (!sel) return;
+        const matchKey = Object.keys(SC_MARGIN_PRESETS).find(k => {
+            const p = SC_MARGIN_PRESETS[k];
+            return Math.abs(p.top - top) < 0.01 &&
+                   Math.abs(p.bottom - bottom) < 0.01 &&
+                   Math.abs(p.right - right) < 0.01 &&
+                   Math.abs(p.left - left) < 0.01;
+        });
+        sel.value = matchKey || 'custom';
+    }
+
+    function updateMargins(shouldSave = true) {
+        const top = readMarginIn('p2MarginRange', 4.5, 7);
+        const bottom = readMarginIn('p2MarginBottom', 0.5, 5);
+        const right = readMarginIn('p2MarginRight', 0.5, 4);
+        const left = readMarginIn('p2MarginLeft', 0.5, 4);
+        document.documentElement.style.setProperty('--p2-stamp-top', `${top}in`);
+        document.documentElement.style.setProperty('--p2-stamp-bottom', `${bottom}in`);
+        document.documentElement.style.setProperty('--p2-stamp-right', `${right}in`);
+        document.documentElement.style.setProperty('--p2-stamp-left', `${left}in`);
+        const lbl = document.getElementById('stampLbl');
+        if (lbl) lbl.textContent = `اوپر ${top}in | نیچے ${bottom}in | دائیں ${right}in | بائیں ${left}in`;
+        syncHeaderMarginPreset(top, bottom, right, left);
+        changePaperSize(false);
+        if (shouldSave) saveFormData(false);
+    }
+
+    function updateMargin(val) {
+        const el = document.getElementById('p2MarginRange');
+        if (el && val !== undefined) el.value = val;
+        updateMargins(true);
+    }
+
+    function updateVis() {
+        let lastVisible = null;
+        [1, 2, 3, 4].forEach(i => {
+            const on = document.getElementById(`chkP${i}`).checked;
+            const pageEl = document.getElementById(`page-${i}`);
+            pageEl.classList.toggle('excluded', !on);
+            pageEl.classList.remove('last-printable-page');
+            if (on) lastVisible = pageEl;
+        });
+        if (lastVisible) lastVisible.classList.add('last-printable-page');
+        saveFormData(false);
+    }
+
+    function renderHeirsEditor() {
+        const box = document.getElementById('heirsContainer');
+        if (!box) return;
+        box.innerHTML = '';
+        heirsList.forEach((h, i) => {
+            const row = document.createElement('div');
+            row.className = 'dyn-row dyn-row-heir';
+            row.innerHTML = `
+                <input type="text" value="${esc(h.name)}" placeholder="نام وارث ${i + 1}">
+                <input type="text" value="${esc(h.relation)}" placeholder="رشتہ">
+                <input type="text" value="${esc(h.cnic)}" placeholder="شناختی کارڈ" maxlength="15">
+                <button type="button" class="del-btn" onclick="removeHeirRow(${i})">✕</button>
+            `;
+            const inputs = row.querySelectorAll('input');
+            inputs[0].addEventListener('input', e => { heirsList[i].name = e.target.value; renderAllPages(); saveFormData(false); });
+            inputs[1].addEventListener('input', e => { heirsList[i].relation = e.target.value; renderAllPages(); saveFormData(false); });
+            inputs[2].addEventListener('input', e => { formatCnic(e.target); heirsList[i].cnic = e.target.value; renderAllPages(); saveFormData(false); });
+            box.appendChild(row);
+        });
+    }
+
+    function addHeirRow() {
+        heirsList.push({ name: '', relation: 'پسر / دختر', cnic: '' });
+        renderHeirsEditor();
+        renderAllPages();
+    }
+    function removeHeirRow(idx) {
+        if (heirsList.length <= 1) return;
+        heirsList.splice(idx, 1);
+        renderHeirsEditor();
+        renderAllPages();
+        saveFormData(false);
+    }
+
+    function renderAssetsEditor() {
+        const box = document.getElementById('assetsContainer');
+        if (!box) return;
+        box.innerHTML = '';
+        assetsList.forEach((a, i) => {
+            const row = document.createElement('div');
+            row.className = 'dyn-row dyn-row-asset';
+            row.innerHTML = `
+                <input type="text" value="${esc(a.institution)}" placeholder="بینک / محکمہ کا نام">
+                <input type="text" value="${esc(a.accountNo)}" placeholder="اکاؤنٹ / سرٹیفکیٹ / PPO نمبر" class="en-font">
+                <input type="number" value="${esc(a.amount)}" placeholder="رقم" class="en-font">
+                <button type="button" class="del-btn" onclick="removeAssetRow(${i})">✕</button>
+            `;
+            const inputs = row.querySelectorAll('input');
+            inputs[0].addEventListener('input', e => { assetsList[i].institution = e.target.value; renderAllPages(); saveFormData(false); });
+            inputs[1].addEventListener('input', e => { assetsList[i].accountNo = e.target.value; renderAllPages(); saveFormData(false); });
+            inputs[2].addEventListener('input', e => { assetsList[i].amount = e.target.value; renderAllPages(); saveFormData(false); });
+            box.appendChild(row);
+        });
+    }
+
+    function addAssetRow() {
+        assetsList.push({ institution: '', accountNo: '', amount: '0' });
+        renderAssetsEditor();
+        renderAllPages();
+    }
+    function removeAssetRow(idx) {
+        if (assetsList.length <= 1) return;
+        assetsList.splice(idx, 1);
+        renderAssetsEditor();
+        renderAllPages();
+        saveFormData(false);
+    }
+
+    function autofillFromWirasat() {
+        try {
+            const raw = localStorage.getItem('autofill_source_wirasat_app') || localStorage.getItem('saved_wirasat_unified_form_data');
+            if (!raw) {
+                showToast('وراثت فائل میں ابھی کوئی ڈیٹا موجود نہیں ہے۔');
+                return;
+            }
+            const d = JSON.parse(raw);
+            if (d.deceasedName) document.getElementById('deceasedName').value = d.deceasedName;
+            if (d.deathDate) document.getElementById('deathDate').value = d.deathDate;
+            if (d.moza) document.getElementById('lastAddr').value = d.moza;
+            else if (d.address) document.getElementById('lastAddr').value = d.address;
+            if (d.applicant) document.getElementById('applicantName').value = d.applicant;
+            if (d.cnic) document.getElementById('applicantCnic').value = d.cnic;
+            if (Array.isArray(d.heirsData) && d.heirsData.length > 0) {
+                const mapped = d.heirsData
+                    .filter(h => h && (h.name || h.rel))
+                    .map(h => ({ name: h.name || '', relation: h.rel || 'وارث', cnic: h.cnic || '' }));
+                if (mapped.length) {
+                    heirsList = mapped;
+                    renderHeirsEditor();
+                }
+            }
+            renderAllPages();
+            saveFormData(false);
+            showToast('📥 وراثت فائل سے کوائف و ورثاء آٹو لوڈ ہو گئے!');
+        } catch (e) {
+            showToast('ڈیٹا لوڈ کرنے میں دشواری آئی۔');
+        }
+    }
+
+    function buildFooterHtml() {
+        const enabled = document.getElementById('chkFooter').checked;
+        if (!enabled) return '<div class="company-footer cf-hidden"></div>';
+        const brand = (localStorage.getItem('hub_company_name') || localStorage.getItem('hub_subtitle') || 'MUJAHID REVENUE HUB').trim();
+        const phone = (localStorage.getItem('hub_company_phone') || '').trim();
+        const storedAddr = localStorage.getItem('hub_company_address');
+        const addr = storedAddr !== null ? storedAddr.trim() : 'Tehsil Hazro, District Attock';
+        return `
+            <div class="company-footer">
+                <div><strong class="en-font">${esc(brand)}</strong> — <span class="en-font">${esc(addr)}</span></div>
+                <div class="cf-contact">Contact: ${phone ? esc(phone) : '__________________'}</div>
+            </div>
+        `;
+    }
+
+    function renderAllPages() {
+        const totalAssetAmount = assetsList.reduce((sum, a) => sum + (parseFloat(a.amount) || 0), 0);
+        const heirsRows = heirsList.map((h, i) => `
+            <tr>
+                <td style="text-align:center;" class="en-font">${i + 1}</td>
+                <td>${h.name ? esc(h.name) : '<span class="missing-text">________</span>'}</td>
+                <td style="text-align:center;">${esc(h.relation || 'وارث')}</td>
+                <td style="text-align:center;" class="en-font">${h.cnic ? esc(h.cnic) : '______________'}</td>
+            </tr>
+        `).join('');
+
+        const assetsRows = assetsList.map((a, i) => `
+            <tr>
+                <td style="text-align:center;" class="en-font">${i + 1}</td>
+                <td>${esc(a.institution || '________')}</td>
+                <td style="text-align:center;" class="en-font">${esc(a.accountNo || '________')}</td>
+                <td style="text-align:center; font-weight:bold;" class="en-font">Rs. ${(parseFloat(a.amount) || 0).toLocaleString()}/-</td>
+            </tr>
+        `).join('');
+
+        // PAGE 1: SUCCESSION PETITION + HEIRS + ASSETS SCHEDULE
+        document.getElementById('body-p1').innerHTML = `
+            <div style="text-align:center; font-weight:bold; font-size:20px;">بخدمت ${v('forum')} — ${v('city')}</div>
+            <div class="doc-title">درخواست برائے حصولِ جانشینی سرٹیفکیٹ (Succession Certificate)</div>
+            <p style="font-size:17px;"><strong>سائل:</strong> ${v('applicantName')} (${v('applicantRel')} متوفی) شناختی کارڈ نمبر <bdi class="en-font">${v('applicantCnic')}</bdi> سکنہ ${v('lastAddr')}</p>
+            <p style="text-indent:28px; margin-top:6px;">
+                جناب عالی! گزارش ہے کہ متوفی / متوفیہ <strong>${v('deceasedName')}</strong> ولد/زوجہ ${v('deceasedFather')} (شناختی کارڈ نمبر <bdi class="en-font">${v('deceasedCnic')}</bdi>) مورخہ <bdi class="en-font">${v('deathDate')}</bdi> کو وفات پا گئے ہیں۔ بوقتِ وفات متوفی نے ذیل میں درج شرعی و قانونی ورثاء اور منقولہ اثاثہ جات (بینک رقم، پنشن، سرٹیفکیٹس) چھوڑے ہیں:
+            </p>
+            <table class="doc-table">
+                <thead><tr><th style="width:36px;">نمبر</th><th>نام قانونی وارث</th><th style="width:95px;">رشتہ از متوفی</th><th style="width:140px;">شناختی کارڈ نمبر</th></tr></thead>
+                <tbody>${heirsRows}</tbody>
+            </table>
+            <table class="doc-table">
+                <thead><tr><th style="width:36px;">نمبر</th><th>تفصیل بینک / محکمہ (منقولہ اثاثہ)</th><th>اکاؤنٹ / سرٹیفکیٹ / PPO نمبر</th><th style="width:125px;">تخمینی رقم</th></tr></thead>
+                <tbody>
+                    ${assetsRows}
+                    <tr style="background:#fffbeb; font-weight:bold;">
+                        <td colspan="3">کل مجموعی مالیت منقولہ اثاثہ جات (Total Amount):</td>
+                        <td style="text-align:center;" class="en-font">Rs. ${totalAssetAmount.toLocaleString()}/-</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top:6px;">
+                استدعا ہے کہ متوفی کے مذکورہ بالا منقولہ اثاثہ جات کی وصولی و شرعی تقسیم کے لیے سائل / ورثاء کے حق میں باقاعدہ <strong>جانشینی سرٹیفکیٹ (Succession Certificate)</strong> جاری فرمانے کا حکم صادر فرمایا جائے۔
+            </p>
+            <div style="margin-top:12px; display:flex; justify-content:space-between; font-size:17px;">
+                <span>مورخہ: <bdi class="en-font">${v('appDate')}</bdi></span>
+                <span><strong>العارض:</strong> ${v('applicantName')} (فون: <bdi class="en-font">${v('applicantPhone')}</bdi>)</span>
+            </div>
+        `;
+
+        // PAGE 2: AFFIDAVIT (STRICTLY NO FOOTER)
+        document.getElementById('body-p2').innerHTML = `
+            <div style="text-align:center; font-weight:bold; font-size:24px; margin-bottom:10px;">﴿ بیان حلفی برائے حصولِ جانشینی سرٹیفکیٹ ﴾</div>
+            <p style="text-indent:28px;">
+                منکہ ${v('applicantName')} شناختی کارڈ نمبر <bdi class="en-font">${v('applicantCnic')}</bdi> سکنہ ${v('lastAddr')} حلفاً بیان کرتا/کرتی ہوں کہ:
+            </p>
+            <ol style="margin:8px 24px 8px 0;">
+                <li>یہ کہ متوفی/متوفیہ ${v('deceasedName')} ولد/زوجہ ${v('deceasedFather')} مورخہ <bdi class="en-font">${v('deathDate')}</bdi> کو وفات پا گئے تھے اور من المحلف ان کا قریبی وارث (${v('applicantRel')}) ہے۔</li>
+                <li>یہ کہ متوفی کے صرف و صرف وہی ${heirsList.length} قانونی ورثاء ہیں جو درخواست جانشینی میں درج کیے گئے ہیں اور ان کے علاوہ کوئی دیگر بیوہ، اولاد یا شرعی وارث زندہ یا موجود نہ ہے۔</li>
+                <li>یہ کہ متوفی کی کل منقولہ رقم مبلغ <strong class="en-font">Rs. ${totalAssetAmount.toLocaleString()}/-</strong> کی بابت قبل ازیں پاکستان کی کسی عدالت یا نادرا یونٹ سے کوئی جانشینی سرٹیفکیٹ حاصل نہیں کیا گیا۔</li>
+                <li>یہ کہ جانشینی سرٹیفکیٹ کے اجراء پر وصول ہونے والی کل رقم تمام ورثاء میں ان کے شرعی حصص کے مطابق تقسیم کی جائے گی۔ اگر میرا بیان یا ورثاء کی فہرست غلط ثابت ہو تو قانونی کارروائی کا ذمہ دار من المحلف خود ہوگا۔</li>
+            </ol>
+            <div style="text-align:center; margin-top:20px;">
+                <div style="font-size:22px; font-weight:bold;">المحلف</div>
+                <div>${v('applicantName')}</div>
+                <div class="thumb-box"></div>
+            </div>
+        `;
+
+        // PAGE 3: NOC BY OTHER HEIRS + WITNESSES
+        const nocRows = heirsList.map((h, i) => `
+            <tr>
+                <td style="text-align:center;" class="en-font">${i + 1}</td>
+                <td>${esc(h.name || '________')} (${esc(h.relation)})</td>
+                <td class="en-font" style="text-align:center;">${esc(h.cnic || '______________')}</td>
+                <td style="height:34px;"></td>
+            </tr>
+        `).join('');
+        document.getElementById('body-p3').innerHTML = `
+            <div class="doc-title">عدم اعتراض نامہ (NOC) از دیگر ورثاء و بیاناتِ گواہان</div>
+            <p style="text-indent:28px;">
+                ہم جملہ قانونی ورثاء متوفی ${v('deceasedName')} (مورخہ وفات <bdi class="en-font">${v('deathDate')}</bdi>) بقائمی ہوش و حواس اقرار و تصدیق کرتے ہیں کہ اگر عدالتِ عالیہ / نادرا دفتر جانشینی سرٹیفکیٹ مسمی/مسماۃ <strong>${v('applicantName')}</strong> کے حق میں (مبلغ <span class="en-font">Rs. ${totalAssetAmount.toLocaleString()}/-</span> منقولہ اثاثہ جات کی وصولی کے لیے) جاری فرما دے تو ہم جملہ ورثاء کو ہرگز کوئی عذر یا اعتراض نہ ہے۔
+            </p>
+            <table class="doc-table">
+                <thead><tr><th style="width:38px;">نمبر</th><th>نام و رشتہ وارث</th><th style="width:140px;">شناختی کارڈ نمبر</th><th style="width:140px;">دستخط و نشان انگوٹھا</th></tr></thead>
+                <tbody>${nocRows}</tbody>
+            </table>
+            <div style="margin-top:16px; padding:10px 12px; border:1.5px solid #000; border-radius:6px;">
+                <div style="font-weight:bold; text-decoration:underline; margin-bottom:6px;">بیاناتِ گواہان / شناخت کنندگان:</div>
+                <p>ہم حلفاً تصدیق کرتے ہیں کہ متوفی ${v('deceasedName')} کے مذکورہ بالا ورثاء ہی واحد شرعی و قانونی ورثاء ہیں اور سائل کا بیان بالکل درست ہے۔</p>
+                <p style="margin-top:14px;"><strong>گواہ نمبر ۱:</strong> ${v('w1Name')} — CNIC: <bdi class="en-font">${v('w1Cnic')}</bdi> — دستخط / انگوٹھا: ____________</p>
+                <p style="margin-top:14px;"><strong>گواہ نمبر ۲:</strong> ${v('w2Name')} — CNIC: <bdi class="en-font">${v('w2Cnic')}</bdi> — دستخط / انگوٹھا: ____________</p>
+            </div>
+        `;
+
+        // PAGE 4: NEWSPAPER NOTICE + CHECKLIST + RECEIPT
+        document.getElementById('body-p4').innerHTML = `
+            <div class="doc-title">مسودہ اشتہارِ عام (اخبار) و چیک لسٹ کاغذات جانشینی</div>
+            <div style="border:2px solid #000; padding:10px 14px; border-radius:6px; background:#f8fafc; margin-bottom:14px;">
+                <div style="text-align:center; font-weight:bold; font-size:19px; text-decoration:underline; margin-bottom:4px;">📢 اشتہارِ عام بابت حصولِ جانشینی سرٹیفکیٹ</div>
+                <p style="font-size:17px;">
+                    عوام الناس و جملہ متعلقین کو مطلع کیا جاتا ہے کہ مسمی/مسماۃ <strong>${v('applicantName')}</strong> (${v('applicantRel')}) سکنہ ${v('lastAddr')} نے متوفی/متوفیہ <strong>${v('deceasedName')}</strong> (مورخہ وفات <bdi class="en-font">${v('deathDate')}</bdi>) کے منقولہ اثاثہ جات (کل مالیت <span class="en-font">Rs. ${totalAssetAmount.toLocaleString()}/-</span>) کے حصول کے لیے ${v('forum')} ${v('city')} میں درخواست برائے <strong>جانشینی سرٹیفکیٹ</strong> دائر کر دی ہے۔ اگر کسی شخص یا دعویدار کو اس ضمن میں کوئی عذر یا اعتراض ہو تو اندر میعاد ۱۵ یوم اشتہار ہذا عدالت/دفتر میں پیش ہو کر اپنا عذر پیش کرے ورنہ یکطرفہ کارروائی عمل میں لائی جائے گی۔
+                </p>
+            </div>
+            <table class="doc-table">
+                <thead><tr><th style="width:42px;">نمبر</th><th>جانشینی فائل کے ضروری منسلکات (Checklist)</th><th style="width:85px;">حالت</th></tr></thead>
+                <tbody>
+                    <tr><td style="text-align:center;">۱</td><td>اصل ڈیتھ سرٹیفکیٹ (NADRA / یونین کونسل) + کاپی CNIC متوفی</td><td style="text-align:center;">☐</td></tr>
+                    <tr><td style="text-align:center;">۲</td><td>فیملی رجسٹریشن سرٹیفکیٹ (FRC — نادرا سے مصدقہ)</td><td style="text-align:center;">☐</td></tr>
+                    <tr><td style="text-align:center;">۳</td><td>تمام ورثاء کے قومی شناختی کارڈ / ب فارم کی کاپیاں</td><td style="text-align:center;">☐</td></tr>
+                    <tr><td style="text-align:center;">۴</td><td>بینک اکاؤنٹ اسٹیٹمنٹ / بیلنس سرٹیفکیٹ / پنشن PPO یا بانڈز کی کاپی</td><td style="text-align:center;">☐</td></tr>
+                    <tr><td style="text-align:center;">۵</td><td>اسٹامپ پیپر بیان حلفی (اصل) + عدم اعتراض نامہ (NOC) ورثاء</td><td style="text-align:center;">☐</td></tr>
+                    <tr><td style="text-align:center;">۶</td><td>عدالتی اسٹامپ فیس / نادرا سرکاری فیس چالان و اخبار اشتہار</td><td style="text-align:center;">☐</td></tr>
+                </tbody>
+            </table>
+            <div style="margin-top:16px; border:2px dashed #000; border-radius:8px; padding:10px 14px; font-size:16.5px;">
+                <div style="text-align:center; font-weight:bold; font-size:18.5px; margin-bottom:4px;">رسید فائل برائے سائل</div>
+                <p><strong>نام سائل:</strong> ${v('applicantName')} | <strong>موبائل:</strong> <bdi class="en-font">${v('applicantPhone')}</bdi></p>
+                <p><strong>متوفی:</strong> ${v('deceasedName')} | <strong>کل اثاثہ جات:</strong> <span class="en-font">Rs. ${totalAssetAmount.toLocaleString()}/-</span> | <strong>تاریخ:</strong> <bdi class="en-font">${v('appDate')}</bdi></p>
+                <div style="margin-top:12px; text-align:left;">دستخط دفتر / وثیقہ نویس: ___________________</div>
+            </div>
+        `;
+
+        const fHtml = buildFooterHtml();
+        document.getElementById('footer-p1').innerHTML = fHtml;
+        document.getElementById('footer-p3').innerHTML = fHtml;
+        document.getElementById('footer-p4').innerHTML = fHtml;
+    }
+
+    function printIncluded() {
+        const any = [1, 2, 3, 4].some(i => document.getElementById(`chkP${i}`).checked);
+        if (!any) {
+            showToast('کم از کم ایک صفحہ پرنٹ کے لیے منتخب کریں');
+            return;
+        }
+        document.body.classList.remove('single-print-active');
+        document.querySelectorAll('.succession-page').forEach(p => p.classList.remove('single-print-target'));
+        window.print();
+    }
+
+    function printSingle(pageId) {
+        const el = document.getElementById(pageId);
+        if (!el) return;
+        document.querySelectorAll('.succession-page').forEach(p => p.classList.remove('single-print-target'));
+        el.classList.add('single-print-target');
+        document.body.classList.add('single-print-active');
+        if (typeof window.mrhSyncScreenMargins === 'function') window.mrhSyncScreenMargins();
+        let __cleaned = false;
+        const __cleanup = () => {
+            if (__cleaned) return;
+            __cleaned = true;
+            document.body.classList.remove('single-print-active');
+            el.classList.remove('single-print-target');
+            window.removeEventListener('afterprint', __cleanup);
+        };
+        window.addEventListener('afterprint', __cleanup, { once: true });
+        setTimeout(() => {
+            window.print();
+            setTimeout(__cleanup, 4000);
+        }, 40);
+    }
+
+    function saveFormData(showNotice = true) {
+        const ids = ['forum','city','appDate','deceasedName','deceasedFather','deceasedCnic','deathDate','lastAddr','applicantName','applicantRel','applicantCnic','applicantPhone','w1Name','w1Cnic','w2Name','w2Cnic','p2MarginRange','p2MarginBottom','p2MarginRight','p2MarginLeft','paperSizeSelect','headerMarginSelect'];
+        const chks = ['chkP1','chkP2','chkP3','chkP4','chkFooter'];
+        const d = { heirsList, assetsList, updatedAt: Date.now() };
+        ids.forEach(id => { const el = document.getElementById(id); if (el) d[id] = el.value; });
+        chks.forEach(id => { const el = document.getElementById(id); if (el) d[id] = el.checked; });
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+            if (showNotice) showToast('💾 جانشینی فائل محفوظ کر دی گئی!');
+        } catch (e) {}
+    }
+
+    function restoreFormData() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            const d = JSON.parse(raw);
+            if (Array.isArray(d.heirsList) && d.heirsList.length) heirsList = d.heirsList;
+            if (Array.isArray(d.assetsList) && d.assetsList.length) assetsList = d.assetsList;
+            Object.entries(d).forEach(([id, val]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (el.type === 'checkbox') el.checked = !!val;
+                else if (typeof val === 'string' || typeof val === 'number') el.value = val;
+            });
+            updateMargins(false);
+        } catch (e) {}
+    }
+
+    function openResetModal() { document.getElementById('confirmResetModal')?.classList.add('open'); }
+    function closeResetModal() { document.getElementById('confirmResetModal')?.classList.remove('open'); }
+
+    function confirmResetAction() {
+        closeResetModal();
+        localStorage.removeItem(STORAGE_KEY);
+        ['appDate','deceasedName','deceasedFather','deceasedCnic','deathDate','lastAddr','applicantName','applicantCnic','applicantPhone','w1Name','w1Cnic','w2Name','w2Cnic'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+        document.getElementById('city').value = 'حضرو ضلع اٹک';
+        if (document.getElementById('paperSizeSelect')) document.getElementById('paperSizeSelect').value = 'A4';
+        if (document.getElementById('headerMarginSelect')) document.getElementById('headerMarginSelect').value = 'default';
+        document.getElementById('p2MarginRange').value = '4.5';
+        document.getElementById('p2MarginBottom').value = '0.5';
+        document.getElementById('p2MarginRight').value = '0.5';
+        document.getElementById('p2MarginLeft').value = '0.5';
+        updateMargins(false);
+        heirsList = [
+            { name: '', relation: 'بیوہ', cnic: '' },
+            { name: '', relation: 'پسر (بیٹا)', cnic: '' },
+            { name: '', relation: 'دختر (بیٹی)', cnic: '' }
+        ];
+        assetsList = [
+            { institution: 'نیشنل بینک آف پاکستان / HBL برانچ', accountNo: 'PK00-XXXX-0000-00', amount: '500000' },
+            { institution: 'پنشن / بقایا تنخواہ و گریجویٹی محکمہ', accountNo: 'PPO / EMP No.', amount: '300000' }
+        ];
+        if (window.mrhFillAllDatesWithToday) {
+            window.mrhFillAllDatesWithToday(document, { silent: true });
+        }
+        renderHeirsEditor();
+        renderAssetsEditor();
+        renderAllPages();
+        showToast('🔄 جانشینی فائل ری سیٹ کر دی گئی');
+    }
+
+    window.__mrhOnNewCase = function () {
+        confirmResetAction();
+    };
+
+    window.onload = function () {
+        const hasSavedDraft = !!localStorage.getItem(STORAGE_KEY);
+        restoreFormData();
+        if (!hasSavedDraft && window.mrhFillAllDatesWithToday) {
+            window.mrhFillAllDatesWithToday(document, { onlyIfEmpty: true, silent: true });
+        }
+        renderHeirsEditor();
+        renderAssetsEditor();
+        updateVis();
+        renderAllPages();
+
+        const form = document.getElementById('successionForm');
+        form.addEventListener('input', () => { renderAllPages(); saveFormData(false); });
+        form.addEventListener('change', () => { renderAllPages(); saveFormData(false); });
+        window.addEventListener('storage', (e) => { if (e.key && e.key.startsWith('hub_')) renderAllPages(); });
+        window.addEventListener('message', (e) => {
+            if (!e.data) return;
+            if (e.data.action === 'SYNC_COMPANY_CONTACT') renderAllPages();
+            else if (e.data.action === 'SAVE_TEXT') saveFormData(true);
+            else if (e.data.action === 'FILL_CLIENT_PROFILE' && e.data.client) {
+                const c = e.data.client;
+                const setV = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
+                setV('applicantName', c.fullName);
+                setV('applicantCnic', c.cnic);
+                setV('applicantPhone', c.phone);
+                setV('lastAddr', c.address || c.moza);
+                renderAllPages();
+                saveFormData(false);
+                showToast('✔ کلائنٹ کا ڈیٹا جانشینی فارم میں پُر ہو گیا!');
+            }
+        });
+    };
+</script>
+<script src="assets/smart-urdu.js"></script>
+</body>
+</html>

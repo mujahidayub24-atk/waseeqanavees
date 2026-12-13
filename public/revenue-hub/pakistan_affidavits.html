@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آل پاکستان بیاناتِ حلفی و انڈرٹیکنگ سینٹر (63 اقسام) - Mujahid Revenue Hub</title>
+    <link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --accent: #d97706;
+            --bg-main: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --border: #cbd5e1;
+            --stamp-top: 4.2in;
+            --stamp-right: 0.5in;
+            --stamp-bottom: 1.5in;
+            --stamp-left: 0.5in;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        html, body {
+            min-height: 100vh;
+            background: var(--bg-main);
+            color: var(--text-main);
+            direction: rtl;
+        }
+
+        .en-font, .num-font {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif !important;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .en-doc, .en-doc * {
+            font-family: 'Times New Roman', Georgia, 'Segoe UI', serif !important;
+            direction: ltr;
+        }
+        .en-doc {
+            text-align: justify;
+            font-size: 15px;
+            line-height: 1.75;
+        }
+        .en-doc .doc-title {
+            font-size: 19px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .en-doc .doc-sub {
+            font-size: 13.5px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+            color: #ffffff;
+            padding: 7px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+        }
+        .header-brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .header-brand h1 { font-size: 17px; font-weight: 700; }
+        .header-sub { font-size: 11.5px; color: #99f6e4; }
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding-top: 5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .header-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .header-setup-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 7px;
+            padding: 2px 7px;
+            flex-shrink: 0;
+        }
+        .header-setup-label { color: #fde68a; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+        .paper-select,
+        .margin-select {
+            width: auto !important;
+            min-width: 94px;
+            max-width: 118px;
+            height: 26px;
+            padding: 1px 6px !important;
+            border-radius: 5px;
+            border: 1px solid #475569;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 11.5px !important;
+            font-weight: 700;
+            cursor: pointer;
+            flex: 0 0 auto;
+        }
+
+        .btn {
+            padding: 5px 11px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .btn-primary { background: #10b981; color: #ffffff; }
+        .btn-print { background: #f59e0b; color: #0f172a; }
+        .btn-outline { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
+        .btn-danger-soft { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
+
+        .cat-bar {
+            background: #0f172a;
+            padding: 7px 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 5px;
+            border-bottom: 2px solid #0f766e;
+            align-items: stretch;
+        }
+        .cat-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            min-height: 31px;
+            padding: 3px 7px;
+            border-radius: 7px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #cbd5e1;
+            font-size: 11.5px;
+            font-weight: 700;
+            line-height: 1.35 !important;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .cat-btn:hover { background: #334155; color: #ffffff; }
+        .cat-btn.active {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #0f172a;
+            border-color: #fbbf24;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 455px 1fr;
+            gap: 14px;
+            padding: 10px 14px 28px 14px;
+            align-items: start;
+        }
+        .workspace.form-hidden { grid-template-columns: 1fr; }
+        .workspace.form-hidden .form-card { display: none; }
+
+        .form-card {
+            position: sticky;
+            top: 56px;
+            max-height: calc(100vh - 68px);
+            overflow-y: auto;
+            background: var(--card-bg);
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        .section-title {
+            font-size: 14.5px;
+            color: var(--primary);
+            margin: 10px 0 6px 0;
+            border-bottom: 2px solid #ccfbf1;
+            padding-bottom: 3px;
+            font-weight: 700;
+        }
+        .section-title:first-child { margin-top: 0; }
+
+        .affidavit-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+        .aff-item-row {
+            display: flex;
+            align-items: stretch;
+            gap: 4px;
+        }
+        .aff-chip {
+            flex: 1;
+            min-width: 0;
+            min-height: 32px;
+            text-align: right;
+            padding: 4px 8px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.35 !important;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .aff-chip:hover { border-color: var(--primary); background: #f0fdfa; }
+        .aff-chip.pinned {
+            border-color: #f59e0b;
+            background: #fffbeb;
+        }
+        .aff-chip.active {
+            background: #0f766e;
+            border-color: #0f766e;
+            color: #ffffff;
+        }
+        .aff-chip small { font-size: 10.5px; opacity: 0.85; font-weight: 400; flex-shrink: 0; line-height: 1.25 !important; }
+        .aff-pin-btn {
+            width: 32px;
+            min-height: 32px;
+            flex-shrink: 0;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+        .aff-pin-btn:hover { border-color: #f59e0b; color: #d97706; background: #fffbeb; }
+        .aff-pin-btn.pinned {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #b45309;
+        }
+        .active-fav-btn {
+            padding: 3px 9px;
+            border-radius: 6px;
+            border: 1px solid #f59e0b;
+            background: #ffffff;
+            color: #92400e;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .active-fav-btn.pinned {
+            background: #d97706;
+            color: #ffffff;
+            border-color: #b45309;
+        }
+
+        .search-toolbar {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .search-toolbar input { flex: 1; }
+        .search-toolbar select { width: auto; min-width: 105px; font-size: 12px; padding: 5px 6px; }
+        .quick-tags-row {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 4px;
+            margin-top: 5px;
+            align-items: stretch;
+        }
+        .qtag-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            min-height: 27px;
+            padding: 2px 5px;
+            border-radius: 5px;
+            border: 1px solid #cbd5e1;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.25 !important;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .qtag-btn:hover { border-color: var(--primary); color: var(--primary); background: #f0fdfa; }
+        .qtag-btn.active { background: #0f766e; border-color: #0f766e; color: #ffffff; }
+
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 9px; }
+        .form-group { margin-bottom: 5px; }
+        .full-width { grid-column: 1 / -1; }
+        label { display: block; font-weight: 700; font-size: 12px; color: #334155; margin-bottom: 2px; }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1.5px solid var(--border);
+            border-radius: 7px;
+            font-size: 13.5px;
+            outline: none;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        textarea { resize: vertical; min-height: 48px; }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); background: #ffffff; }
+
+        .settings-panel {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 8px 10px;
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .check-row label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+        .check-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
+        .stamp-margins-box { font-size: 11.5px; color: #334155; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
+        .stamp-margins-title { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 5px; font-size: 11.5px; color: #0f172a; }
+        .stamp-margins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 7px; }
+        .stamp-margin-tab { display: flex; align-items: center; justify-content: space-between; gap: 4px; background: #ffffff; border: 1.5px solid var(--border); border-radius: 7px; padding: 2px 6px; min-height: 29px; line-height: 1.3 !important; transition: border-color 0.15s ease; }
+        .stamp-margin-tab:focus-within { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12); }
+        .stamp-margin-tab label { margin: 0; font-size: 11px; font-weight: 700; color: #334155; white-space: nowrap; line-height: 1.25 !important; }
+        .stamp-margin-input-wrap { display: flex; align-items: center; gap: 3px; direction: ltr; }
+        .stamp-margin-tab input[type="number"] {
+            width: 52px; padding: 2px 3px; border: 1px solid #cbd5e1; border-radius: 5px;
+            background: #f8fafc; color: #0f172a; font-size: 12px; font-weight: 700;
+            text-align: center; direction: ltr; font-family: 'Segoe UI', Tahoma, sans-serif !important;
+            font-variant-numeric: tabular-nums; outline: none;
+        }
+        .stamp-margin-tab input[type="number"]:focus { border-color: var(--primary); background: #ffffff; }
+        .stamp-margin-unit { font-size: 10.5px; font-weight: 700; color: #64748b; font-family: 'Segoe UI', Tahoma, sans-serif !important; }
+
+        .preview-column { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+        .edit-banner {
+            width: 100%;
+            max-width: 210mm;
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 9px;
+            padding: 6px 12px;
+            font-size: 12px;
+            color: #92400e;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .paper-sheet {
+            width: 100%;
+            max-width: 210mm;
+            min-height: 272mm;
+            background: #fffdf5;
+            border: 2px solid #000000;
+            outline: 2px dashed #f59e0b;
+            border-radius: 6px;
+            padding: 14mm 16mm 12mm 16mm;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 18px;
+            line-height: 1.9;
+            text-align: justify;
+            cursor: text;
+        }
+        .paper-sheet.stamp-paper-active {
+            padding: 14mm var(--stamp-right, 0.5in) 12mm var(--stamp-left, 0.5in);
+        }
+
+        .stamp-guide-zone {
+            height: 92px;
+            border: 1.5px dashed #94a3b8;
+            border-radius: 8px;
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(226, 232, 240, 0.35),
+                rgba(226, 232, 240, 0.35) 10px,
+                rgba(248, 250, 252, 0.5) 10px,
+                rgba(248, 250, 252, 0.5) 20px
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            user-select: none;
+        }
+        .stamp-guide-zone.hidden-zone { display: none; }
+        .stamp-sign-guide-zone {
+            height: var(--stamp-bottom, 1.5in);
+            min-height: 0.45in;
+            border-top: 1.5px dashed #f59e0b;
+            border-radius: 6px;
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(254, 243, 199, 0.35),
+                rgba(254, 243, 199, 0.35) 10px,
+                rgba(255, 251, 235, 0.55) 10px,
+                rgba(255, 251, 235, 0.55) 20px
+            );
+            margin-top: 12px;
+            padding: 4px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #92400e;
+            font-size: 12.5px;
+            font-weight: 700;
+            user-select: none;
+        }
+        .stamp-sign-guide-zone.hidden-zone { display: none; }
+        table.print-frame-table { width: 100%; border-collapse: collapse; }
+        table.print-frame-table > tbody > tr > td { padding: 0; border: none; vertical-align: top; }
+        table.print-frame-table > tfoot { display: none; }
+        .print-footer-spacer { height: calc(var(--stamp-bottom, 1.5in) + 11mm); }
+
+        .doc-body { flex: 1; outline: none; }
+        .doc-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 4px;
+        }
+        .doc-sub {
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+        .user-data { font-weight: 700; color: #000000; }
+        .missing-text { color: #64748b; }
+        .clause-list { margin: 8px 24px 8px 0; }
+        .en-doc .clause-list { margin: 8px 0 8px 24px; }
+        .clause-list li { margin-bottom: 4px; }
+
+        .legal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+        .legal-table th, .legal-table td {
+            border: 1.3px solid #000000;
+            padding: 4px 7px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .legal-table th { background: #f1f5f9; font-weight: 700; }
+
+        .sig-block {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            margin-top: 22px;
+            padding-top: 10px;
+            border-top: 1px dashed #64748b;
+            font-size: 16px;
+        }
+        .en-doc .sig-block { font-size: 14px; }
+        .thumb-box {
+            width: 105px;
+            height: 50px;
+            border: 1.5px dashed #334155;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        .attest-box {
+            margin-top: 16px;
+            border: 1.3px solid #000000;
+            padding: 7px 11px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .company-footer {
+            margin-top: 12px;
+            padding-top: 5px;
+            border-top: 1px solid #94a3b8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #334155;
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            text-align: left;
+        }
+        .company-footer > div { direction: ltr; unicode-bidi: isolate; text-align: left; }
+        .company-footer strong, .company-footer .cf-brand, .company-footer .cf-address { unicode-bidi: isolate; }
+        .company-footer .cf-contact { direction: ltr; unicode-bidi: embed; font-weight: 700; font-family: 'Segoe UI', Tahoma, sans-serif !important; }
+        .cf-hidden { display: none !important; }
+
+        .toast-notice {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #fde68a;
+            border: 1px solid #f59e0b;
+            padding: 8px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 9999;
+        }
+        .toast-notice.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.58);
+            z-index: 9998;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 410px;
+            width: 100%;
+            padding: 16px 18px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        @media (max-width: 1050px) {
+            .workspace { grid-template-columns: 1fr; }
+            .form-card { position: static; max-height: none; }
+        }
+        @media (max-width: 520px) {
+            .quick-tags-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @page { size: A4 portrait; margin: 16mm 8mm 8mm 8mm; }
+        @page :first { margin-top: 8mm; }
+        @media print {
+            html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .no-print, .app-header, .cat-bar, .form-card, .edit-banner, .stamp-guide-zone, .stamp-sign-guide-zone, .toast-notice, .modal-backdrop { display: none !important; }
+            .workspace, .preview-column { display: block !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
+            .paper-sheet {
+                max-width: none !important;
+                width: 100% !important;
+                min-height: auto !important;
+                border: none !important;
+                outline: none !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                border-radius: 0 !important;
+                padding: 0 14mm 0 14mm !important;
+                display: block !important;
+            }
+            .paper-sheet.stamp-paper-active {
+                padding: max(0px, calc(var(--stamp-top, 4.2in) - 8mm)) var(--stamp-right, 0.5in) 0 var(--stamp-left, 0.5in) !important;
+            }
+            table.print-frame-table { width: 100% !important; border-collapse: collapse !important; }
+            body:not(.no-print-footer) table.print-frame-table > tfoot,
+            body.stamp-mode-on table.print-frame-table > tfoot { display: table-footer-group !important; }
+            body.no-print-footer:not(.stamp-mode-on) table.print-frame-table > tfoot { display: none !important; }
+            body.stamp-mode-on:not(.no-print-footer) .print-footer-spacer {
+                height: calc(var(--stamp-bottom, 1.5in) + 11mm) !important;
+            }
+            body:not(.stamp-mode-on):not(.no-print-footer) .print-footer-spacer {
+                height: 12mm !important;
+            }
+            body.no-print-footer.stamp-mode-on .print-footer-spacer {
+                height: var(--stamp-bottom, 1.5in) !important;
+            }
+            table.print-frame-table > tfoot td { padding: 0 !important; border: none !important; background: transparent !important; }
+            body:not(.no-print-footer) .company-footer:not(.cf-hidden) {
+                display: flex !important;
+                position: fixed !important;
+                bottom: 2mm !important;
+                left: 8mm !important;
+                right: 8mm !important;
+                height: 8mm !important;
+                margin: 0 !important;
+                padding: 3px 0 0 0 !important;
+                border-top: 1px solid #000000 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                z-index: 50 !important;
+                font-size: 10px !important;
+            }
+            .company-footer * { color: #000000 !important; }
+            .thumb-box { border: 1.5px solid #000000 !important; }
+        }
+    </style>
+    <style id="dynamic-print-style">@page { size: A4 portrait; margin: 16mm 8mm 8mm 8mm; } @page :first { margin-top: 8mm; }</style>
+  <style id="mae-jameel-local-font">@font-face{font-family:'Jameel Noori Nastaleeq';src:local('Jameel Noori Nastaleeq'),url('/fonts/Jameel-Noori-Nastaleeq.ttf') format('truetype');font-weight:400 700;font-style:normal;font-display:swap;}html,body{font-variant-numeric:lining-nums tabular-nums;}</style>
+</head>
+<body>
+
+<header class="app-header no-print">
+    <div class="header-brand">
+        <h1>آل پاکستان بیاناتِ حلفی و انڈرٹیکنگ سینٹر</h1>
+        <span class="header-sub">۱۰ شعبہ جات • ۶۳ مکمل اردو و انگریزی بیاناتِ حلفی و انڈرٹیکنگز + ای اسٹامپ</span>
+    </div>
+    <div class="header-actions">
+        <div class="header-setup-group">
+            <label class="header-setup-label" for="paperSizeSelect">پیپر:</label>
+            <select id="paperSizeSelect" class="paper-select" onchange="changePaperSize()">
+                <option value="A4" selected>A4 سائز</option>
+                <option value="legal">Legal (اسٹامپ)</option>
+            </select>
+            <label class="header-setup-label" for="headerMarginSelect">مارجن:</label>
+            <select id="headerMarginSelect" class="margin-select" onchange="applyHeaderMarginPreset()">
+                <option value="default" selected>معیاری (4.2")</option>
+                <option value="compact">کم مارجن (3.5")</option>
+                <option value="estamp4">اسٹامپ 4.0"</option>
+                <option value="estamp5">اسٹامپ 5.0"</option>
+                <option value="plain">سادہ صفحہ (0.5")</option>
+                <option value="custom">کسٹم</option>
+            </select>
+        </div>
+        <div class="header-btn-row">
+            <button type="button" class="btn btn-outline" onclick="toggleForm()">👁️ فارم</button>
+            <button type="button" class="btn btn-outline" onclick="copyCurrentDoc()">📋 کاپی</button>
+            <button type="button" class="btn btn-primary" onclick="saveEditedText(true)">💾 محفوظ</button>
+            <button type="button" class="btn btn-print" onclick="window.print()">🖨️ پرنٹ کریں</button>
+            <button type="button" class="btn btn-danger-soft" onclick="openResetModal()">🔄 نیا کیس</button>
+        </div>
+    </div>
+</header>
+
+<nav class="cat-bar no-print" id="categoryBar">
+    <button type="button" class="cat-btn" data-cat="favorites" onclick="switchCategory('favorites')">★ پسندیدہ (<span id="favCatCount">0</span>)</button>
+    <button type="button" class="cat-btn active" data-cat="nadra" onclick="switchCategory('nadra')">۱۔ نادرا و شناختی کارڈ (۵)</button>
+    <button type="button" class="cat-btn" data-cat="education" onclick="switchCategory('education')">۲۔ تعلیم، بورڈ و HEC (۱۱)</button>
+    <button type="button" class="cat-btn" data-cat="property" onclick="switchCategory('property')">۳۔ اراضی، میٹر و سوسائٹی (۷)</button>
+    <button type="button" class="cat-btn" data-cat="overseas" onclick="switchCategory('overseas')">۴۔ پاسپورٹ، امیگریشن و اوورسیز (۵)</button>
+    <button type="button" class="cat-btn" data-cat="employment" onclick="switchCategory('employment')">۵۔ ملازمت و پنشن (۴)</button>
+    <button type="button" class="cat-btn" data-cat="police" onclick="switchCategory('police')">۶۔ گاڑی، ایکسائز و پولیس (۴)</button>
+    <button type="button" class="cat-btn" data-cat="bank" onclick="switchCategory('bank')">۷۔ بینک، زکوٰۃ CZ-50 (۴)</button>
+    <button type="button" class="cat-btn" data-cat="courts" onclick="switchCategory('courts')">۸۔ عدالتی، ضمانت و فیملی (۴)</button>
+    <button type="button" class="cat-btn" data-cat="departments" onclick="switchCategory('departments')">۹۔ باقی محکمہ جات — بجلی/گیس/FBR (۱۱)</button>
+    <button type="button" class="cat-btn" data-cat="undertakings" onclick="switchCategory('undertakings')">۱۰۔ ٹینڈر، میڈیکل و انڈرٹیکنگ (۸)</button>
+</nav>
+
+<div class="workspace" id="mainWorkspace">
+    <aside class="form-card no-print">
+        <div class="section-title">۰۔ فوری تلاش (ٹیگ ترجیح و شعبہ وار فلٹر)</div>
+        <div class="form-group">
+            <div class="search-toolbar">
+                <input type="text" id="affSearchInput" placeholder="تلاش: بجلی، گیس، IESCO، SNGPL، education، تعلیم، BISE..." oninput="renderAffidavitSelector()">
+                <select id="affSearchScope" onchange="renderAffidavitSelector()" title="تلاش کا دائرہ">
+                    <option value="all">تمام ۶۳</option>
+                    <option value="cat">منتخب شعبہ</option>
+                </select>
+            </div>
+            <div class="quick-tags-row" id="quickTagsRow">
+                <button type="button" class="qtag-btn" data-qtag="بجلی گیس" onclick="applyQuickTag('بجلی گیس')">#بجلی / گیس</button>
+                <button type="button" class="qtag-btn" data-qtag="education" onclick="applyQuickTag('education')">#تعلیم / Education</button>
+                <button type="button" class="qtag-btn" data-qtag="bise" onclick="applyQuickTag('bise')">#BISE بورڈ</button>
+                <button type="button" class="qtag-btn" data-qtag="hec" onclick="applyQuickTag('hec')">#HEC / ڈگری</button>
+                <button type="button" class="qtag-btn" data-qtag="undertaking" onclick="applyQuickTag('undertaking')">#انڈرٹیکنگ</button>
+                <button type="button" class="qtag-btn" data-qtag="scholarship" onclick="applyQuickTag('scholarship')">#اسکالرشپ</button>
+                <button type="button" class="qtag-btn" data-qtag="cz-50" onclick="applyQuickTag('cz-50')">#زکوٰۃ CZ-50</button>
+                <button type="button" class="qtag-btn" data-qtag="ppra" onclick="applyQuickTag('ppra')">#ٹینڈر PPRA</button>
+            </div>
+        </div>
+
+        <div class="section-title" id="affListHeading">۱۔ مطلوبہ بیانِ حلفی منتخب کریں</div>
+        <div id="affidavitSelectorList" class="affidavit-grid"></div>
+
+        <div class="section-title">۲۔ المحلف (Deponent) کا بنیادی ریکارڈ</div>
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label>خطاب / جنس:</label>
+                <select id="af_gender" onchange="onFormChange()">
+                    <option value="مسمی">مسمی (مرد / Deponent)</option>
+                    <option value="مسماۃ">مسماۃ (خاتون / Female)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>تاریخِ تحریر (DD-MM-YYYY):</label>
+                <input type="text" id="af_date" class="num-font" dir="ltr" placeholder="DD-MM-YYYY" oninput="onFormChange()">
+            </div>
+            <div class="form-group full-width">
+                <label>نام مع ولدیت / زوجیت (اردو یا انگریزی):</label>
+                <input type="text" id="af_name" placeholder="مثلاً: محمد احمد ولد محمد اسلم / Muhammad Ahmed S/O Muhammad Aslam" oninput="onFormChange()">
+            </div>
+            <div class="form-group">
+                <label>شناختی کارڈ / NICOP نمبر:</label>
+                <input type="text" id="af_cnic" class="num-font" dir="ltr" placeholder="37104-XXXXXXX-X" maxlength="15" oninput="formatCnicInput(this); onFormChange();">
+            </div>
+            <div class="form-group">
+                <label>پاسپورٹ / موبائل (اختیاری):</label>
+                <input type="text" id="af_passport" class="en-font" dir="ltr" placeholder="Passport / 03XX-XXXXXXX" oninput="onFormChange()">
+            </div>
+            <div class="form-group full-width">
+                <label>مکمل پتہ / سکنہ:</label>
+                <input type="text" id="af_address" placeholder="موضع / محلہ، تحصیل، ضلع" oninput="onFormChange()">
+            </div>
+            <div class="form-group">
+                <label>مقامِ تصدیق (شہر / تحصیل):</label>
+                <input type="text" id="af_place" value="تحصیل حضرو، ضلع اٹک" oninput="onFormChange()">
+            </div>
+            <div class="form-group">
+                <label>تصدیق کنندہ (Attestation):</label>
+                <select id="af_attest" onchange="onFormChange()">
+                    <option value="oath">Oath Commissioner / Notary Public</option>
+                    <option value="magistrate">مجسٹریٹ درجہ اول (1st Class Magistrate)</option>
+                    <option value="none">صرف المحلف (بغیر تصدیقی باکس)</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="dynamicExtraFields"></div>
+
+        <div class="section-title">۴۔ اسٹامپ پیپر و گواہان سیٹنگز</div>
+        <div class="settings-panel">
+            <div class="check-row"><label><input type="checkbox" id="chkStampMode" checked onchange="toggleStampMode()"> ای-اسٹامپ پیپر اوپر خالی جگہ فعال کریں</label></div>
+            <div class="check-row"><label><input type="checkbox" id="chkWitnesses" onchange="onFormChange()"> گواہان (گواہ ۱ و گواہ ۲) کا خانہ شامل کریں</label></div>
+            <div class="check-row"><label><input type="checkbox" id="chkShowFooter" onchange="renderCompanyFooter(); saveState();"> کمپنی فوٹر دکھائیں</label></div>
+            <div class="stamp-margins-box">
+                <div class="stamp-margins-title">
+                    <span>ای-اسٹامپ پیپر مارجنز (انچ میں):</span>
+                    <span class="num-font" style="font-size:10.5px; color:#64748b;">Inches (in)</span>
+                </div>
+                <div class="stamp-margins-grid">
+                    <div class="stamp-margin-tab">
+                        <label for="st_stampTop">اوپر:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="st_stampTop" min="0" max="7" step="0.05" value="4.2" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="st_stampBottom">نیچے (دستخط):</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="st_stampBottom" min="0" max="5" step="0.05" value="1.5" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="st_stampRight">دائیں:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="st_stampRight" min="0" max="4" step="0.05" value="0.5" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="st_stampLeft">بائیں:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="st_stampLeft" min="0" max="4" step="0.05" value="0.5" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="preview-column">
+        <div class="edit-banner no-print">
+            <span><strong>✍️ براہِ راست ایڈیٹنگ:</strong> آپ پرنٹ شیٹ پر کسی بھی جملے پر کلک کر کے خود تبدیلی کر سکتے ہیں۔</span>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <button type="button" id="activeFavBtn" class="active-fav-btn" onclick="toggleFavoriteAffidavit(activeAffId)">☆ پسندیدہ میں پن کریں</button>
+                <span id="activeTypeBadge" style="font-weight:700;"></span>
+            </div>
+        </div>
+
+        <div id="preview" class="paper-sheet stamp-paper-active">
+            <div>
+                <div id="stampGuideZone" class="stamp-guide-zone no-print">
+                    ═══ ای-اسٹامپ پیپر بارکوڈ و سرکاری ہیڈر کی محفوظ جگہ (<bdi id="paTopGuideVal" class="en-font">4.2 in</bdi> — پرنٹ میں خودکار خالی رہے گی) ═══
+                </div>
+                <table class="print-frame-table">
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div id="p1-body" class="doc-body" data-editable="true" contenteditable="true" oninput="onManualDocEdit()"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr><td><div class="print-footer-spacer"></div></td></tr>
+                    </tfoot>
+                </table>
+                <div id="stampSignGuideZone" class="stamp-sign-guide-zone no-print">
+                    ✍️ دستخط و انگوٹھا کی محفوظ جگہ (پرنٹ میں فوٹر سے اوپر <bdi id="paBottomGuideVal" class="en-font">1.5 in</bdi> خالی رہے گی)
+                </div>
+            </div>
+            <div class="company-footer-slot"></div>
+        </div>
+    </main>
+</div>
+
+<div id="toastNotice" class="toast-notice no-print"></div>
+
+<div id="resetConfirmModal" class="modal-backdrop no-print" onclick="closeResetModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <h3 style="font-size:17px; color:#dc2626; margin-bottom:6px;">🔄 نیا بیانِ حلفی / نیا کیس شروع کریں؟</h3>
+        <p style="font-size:13.5px; color:#475569; margin-bottom:14px;">موجودہ فارم کا ڈیٹا صاف کر کے آج کی تاریخ درج کر دی جائے گی۔</p>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-outline" onclick="closeResetModal()">منسوخ</button>
+            <button type="button" class="btn btn-danger-soft" onclick="confirmResetAll()">جی ہاں، صاف کریں</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const STORAGE_KEY_PA = 'saved_pakistan_affidavits_v1';
+    const STORAGE_KEY_FAV_PA = 'hub_favorite_affidavits_v1';
+
+    const CATEGORY_LABELS = {
+        favorites: '★ پسندیدہ و پن شدہ بیاناتِ حلفی (Favorites)',
+        nadra: '۱۔ نادرا و شناختی کارڈ بیاناتِ حلفی',
+        education: '۲۔ تعلیم، بورڈ (BISE) و HEC بیاناتِ حلفی',
+        property: '۳۔ اراضی، میٹر و ہاؤسنگ سوسائٹی بیاناتِ حلفی',
+        overseas: '۴۔ پاسپورٹ، امیگریشن و اوورسیز بیاناتِ حلفی',
+        employment: '۵۔ سرکاری ملازمت، ڈومیسائل و پنشن بیاناتِ حلفی',
+        police: '۶۔ گاڑی، ایکسائز، لائسنس و پولیس بیاناتِ حلفی',
+        bank: '۷۔ بینک، وراثت و زکوٰۃ استثنیٰ (CZ-50)',
+        courts: '۸۔ عدالتی، ضمانت، راضی نامہ و فیملی بیاناتِ حلفی',
+        departments: '۹۔ باقی سرکاری محکمہ جات (FBR، TMA، PTA، WAPDA، EOBI)',
+        undertakings: '۱۰۔ ٹینڈر (PPRA)، میڈیکل، کسٹمز و خصوصی انڈرٹیکنگز'
+    };
+
+    const AFFIDAVITS = [
+        // 1. NADRA & CIVIC
+        {
+            id: 'name_correction', cat: 'nadra', lang: 'ur',
+            title: '۱۔ درستگی نام / ولدیت / شوہر کا نام و ہجے', sub: 'NADRA / بورڈ / سروس ریکارڈ',
+            keywords: 'نام درستگی ولدیت ہجے نادرا spelling nadra',
+            fields: [
+                { k: 'f1', l: 'غلط درج شدہ نام / ولدیت:', p: 'مثلاً: محمد بلال / Mohd Bilal' },
+                { k: 'f2', l: 'درست اصل نام / ولدیت:', p: 'مثلاً: محمد بلال خان / Muhammad Bilal Khan' },
+                { k: 'f3', l: 'متعلقہ دستاویز / دفتر:', p: 'NADRA / میٹرک سند / بینک ریکارڈ' }
+            ]
+        },
+        {
+            id: 'dob_correction', cat: 'nadra', lang: 'ur',
+            title: '۲۔ درستگی تاریخِ پیدائش / عمر', sub: 'NADRA / میٹرک / برتھ سرٹیفکیٹ',
+            keywords: 'تاریخ پیدائش عمر dob date of birth nadra',
+            fields: [
+                { k: 'f1', l: 'غلط درج تاریخِ پیدائش:', p: 'DD-MM-YYYY' },
+                { k: 'f2', l: 'درست اصل تاریخِ پیدائش:', p: 'DD-MM-YYYY' },
+                { k: 'f3', l: 'شواہد / دستاویز (سند / بی فارم):', p: 'میٹرک سرٹیفکیٹ / یونین کونسل پیدائش ریکارڈ' }
+            ]
+        },
+        {
+            id: 'address_change', cat: 'nadra', lang: 'ur',
+            title: '۳۔ تبدیلیِ مستقل / عارضی پتہ و سکونت', sub: 'NADRA / بل / کرایہ نامہ تصدیق',
+            keywords: 'پتہ تبدیلی سکونت address change',
+            fields: [
+                { k: 'f1', l: 'سابقہ پتہ (جو شناختی کارڈ پر ہے):', p: 'پرانا پتہ' },
+                { k: 'f2', l: 'نیا پتہ (جو درج کرانا مطلوب ہے):', p: 'نیا پتہ' },
+                { k: 'f3', l: 'رہائشی ثبوت (بجلی بل / رجسٹری / کرایہ نامہ):', p: 'بجلی بل حوالہ نمبر / ملکیتی ثبوت' }
+            ]
+        },
+        {
+            id: 'name_change_islam', cat: 'nadra', lang: 'ur',
+            title: '۴۔ تبدیلیِ نام / قبولِ اسلام و نیا نام', sub: 'گزٹ نوٹیفکیشن و NADRA ریکارڈ',
+            keywords: 'تبدیلی نام قبول اسلام گزٹ',
+            fields: [
+                { k: 'f1', l: 'سابقہ / پرانا نام:', p: 'پہلے درج نام' },
+                { k: 'f2', l: 'نیا رکھا گیا نام:', p: 'نیا قانونی نام' },
+                { k: 'f3', l: 'وجہ تبدیلی / مدرسہ سند نمبر (اگر ہو):', p: 'شرعی / ذاتی وجوہات / سند قبولِ اسلام' }
+            ]
+        },
+        {
+            id: 'lost_cnic', cat: 'nadra', lang: 'ur',
+            title: '۵۔ گمشدگی اصل شناختی کارڈ / ب فارم / FRC', sub: 'NADRA ڈپلیکیٹ / رپٹ تصدیق',
+            keywords: 'گمشدگی شناختی کارڈ بی فارم cnic lost',
+            fields: [
+                { k: 'f1', l: 'گمشدہ دستاویز کی تفصیل:', p: 'اصل کمپیوٹرائزڈ شناختی کارڈ / ب فارم' },
+                { k: 'f2', l: 'تھانہ رپٹ نمبر و تاریخ (اگر ہو):', p: 'رپٹ نمبر ___ مورخہ ___' },
+                { k: 'f3', l: 'گمشدگی کی جگہ / تفصیل:', p: 'راستے میں / بازار میں گر کر گم ہو گیا' }
+            ]
+        },
+
+        // 2. EDUCATION, BISE & HEC
+        {
+            id: 'bise_lost_cert', cat: 'education', lang: 'ur',
+            title: '۶۔ گمشدگی میٹرک / انٹر / ڈگری سند (BISE)', sub: 'ڈپلیکیٹ سرٹیفکیٹ و رزلٹ کارڈ',
+            keywords: 'بورڈ میٹرک انٹر ڈگری سند گمشدگی bise duplicate',
+            fields: [
+                { k: 'f1', l: 'امتحان، بورڈ / یونیورسٹی کا نام:', p: 'میٹرک / انٹرمیڈیٹ، راولپنڈی بورڈ' },
+                { k: 'f2', l: 'رول نمبر، سال و رجسٹریشن نمبر:', p: 'رول نمبر ______، سال ______' },
+                { k: 'f3', l: 'اخبار اشتہار / تھانہ رپٹ حوالہ:', p: 'رپٹ نمبر و اشتہار تفصیل' }
+            ]
+        },
+        {
+            id: 'edu_admission_gap', cat: 'education', lang: 'ur',
+            title: '۷۔ تعلیمی داخلہ، گیپ ایئر و نظم و ضبط حلف نامہ', sub: 'کالج / یونیورسٹی داخلہ و Gap Period',
+            keywords: 'داخلہ گیپ یئر gap year admission university college',
+            fields: [
+                { k: 'f1', l: 'ادارے و شعبہ کا نام:', p: 'گورنمنٹ کالج / یونیورسٹی ______' },
+                { k: 'f2', l: 'گیپ کا دورانیہ (سن تا سن):', p: 'سال 2023 تا 2025 (عدمِ داخلہ مدت)' },
+                { k: 'f3', l: 'گیپ کی وجہ و سرگرمی:', p: 'تیاری ٹیسٹ / گھریلو و صحت کے مسائل' }
+            ]
+        },
+        {
+            id: 'fee_concession', cat: 'education', lang: 'ur',
+            title: '۸۔ اسکالرشپ، فیس معافی و کم آمدنی حلف نامہ', sub: 'PEEF / HEC / ہونہار اسکالرشپ (والد/سرپرست)',
+            keywords: 'اسکالرشپ فیس معافی کم آمدنی peef hec scholarship',
+            fields: [
+                { k: 'f1', l: 'طالبعلم کا نام و رول نمبر / کلاس:', p: 'نام طالبعلم، کلاس و رول نمبر' },
+                { k: 'f2', l: 'پیشہ و کل ماہانہ آمدنی (روپے):', p: 'مزدوری / کاشتکاری، ماہانہ مبلغ _______ روپے' },
+                { k: 'f3', l: 'اسکالرشپ / ادارے کا نام:', p: 'PEEF / HEC / کالج فیس معافی' }
+            ]
+        },
+        {
+            id: 'hec_same_person_en', cat: 'education', lang: 'en',
+            title: '۹۔ English HEC / BISE "One & Same Person" Affidavit', sub: 'Degree / Transcript Spelling Match',
+            keywords: 'hec same person spelling degree transcript english',
+            fields: [
+                { k: 'f1', l: 'Name as per Academic Degree / Board:', p: 'e.g. Mohd Bilal' },
+                { k: 'f2', l: 'Name as per CNIC / Passport:', p: 'e.g. Muhammad Bilal' },
+                { k: 'f3', l: 'Institution / HEC / Board Authority:', p: 'Higher Education Commission (HEC) / BISE' }
+            ]
+        },
+        {
+            id: 'hostel_nonpolitical', cat: 'education', lang: 'ur',
+            title: '۱۰۔ ہاسٹل داخلہ، نیک چال چلن و عدمِ سیاسی سرگرمی', sub: 'تعلیمی و ہاسٹل نظم و ضبط حلف نامہ',
+            keywords: 'ہاسٹل عدم سیاسی سرگرمی نظم و ضبط',
+            fields: [
+                { k: 'f1', l: 'یونیورسٹی / ہاسٹل کا نام:', p: 'ہاسٹل بلاک / یونیورسٹی ______' },
+                { k: 'f2', l: 'ڈگری / سمسٹر و رول نمبر:', p: 'بی ایس، سمسٹر ___، رول نمبر ___' },
+                { k: 'f3', l: 'والد / سرپرست کا فون و شناختی کارڈ:', p: 'والد کا نام و رابطہ نمبر' }
+            ]
+        },
+        {
+            id: 'edu_migration_noc', cat: 'education', lang: 'ur',
+            title: '۳۷۔ مائگریشن / ہجرت سرٹیفکیٹ و عدمِ دوہرا داخلہ انڈرٹیکنگ', sub: 'BISE بورڈ یا یونیورسٹی تبدیلی و NOC',
+            keywords: 'مائگریشن ہجرت migration noc dual admission board university',
+            fields: [
+                { k: 'f1', l: 'سابقہ بورڈ / یونیورسٹی کا نام و رجسٹریشن نمبر:', p: 'راولپنڈی بورڈ، رجسٹریشن نمبر ______' },
+                { k: 'f2', l: 'نئے تعلیمی ادارے / بورڈ کا نام:', p: 'فیڈرل بورڈ / پنجاب یونیورسٹی ______' },
+                { k: 'f3', l: 'پروگرام / کلاس و تعلیمی سیشن:', p: 'انٹرمیڈیٹ / بی ایس سیشن 2026' }
+            ]
+        },
+        {
+            id: 'edu_result_awaiting_en', cat: 'education', lang: 'en',
+            title: '۳۸۔ English Result Awaiting / Provisional Admission Undertaking', sub: 'University / MDCAT / ECAT Conditional Enrollment',
+            keywords: 'result awaiting provisional conditional admission undertaking university english',
+            fields: [
+                { k: 'f1', l: 'University / College & Degree Program:', p: 'BS / MBBS / Engineering at ______' },
+                { k: 'f2', l: 'Awaited Exam / Board & Roll No.:', p: 'HSSC-II / BS-VIII, Roll No. ______, Board ______' },
+                { k: 'f3', l: 'Minimum Eligibility & Deadline Date:', p: '60% Marks / Submission by ______' }
+            ]
+        },
+        {
+            id: 'edu_surety_bond_medical', cat: 'education', lang: 'ur',
+            title: '۳۹۔ میڈیکل / انجینئرنگ / سرکاری اسکالرشپ سروس و فیس شورٹی انڈرٹیکنگ', sub: 'MBBS / BDS / HEC / بیرونِ ملک اسکالرشپ بانڈ',
+            keywords: 'میڈیکل انجینئرنگ اسکالرشپ شورٹی بانڈ انڈرٹیکنگ medical surety bond',
+            fields: [
+                { k: 'f1', l: 'ادارہ / میڈیکل کالج و اسکالرشپ پروگرام:', p: 'KEMU / RMC / HEC / NUST پروگرام ______' },
+                { k: 'f2', l: 'شورٹی رقم / بانڈ کی مالیت و مدت:', p: 'مبلغ _______ روپے، مدت تکمیلِ ڈگری / سروس __ سال' },
+                { k: 'f3', l: 'ضامن (والد/سرپرست) کا نام و شناختی کارڈ:', p: 'نام ضامن مع CNIC' }
+            ]
+        },
+        {
+            id: 'edu_parents_undertaking_en', cat: 'education', lang: 'en',
+            title: '۴۰۔ English Parents / Guardian Financial & Conduct Undertaking', sub: 'Cadet College / Private University / School Fee & Discipline',
+            keywords: 'parents guardian undertaking fee conduct school cadet college english',
+            fields: [
+                { k: 'f1', l: 'Student Name, Class / Program & Admission No.:', p: 'Student Name, Class/Program ______' },
+                { k: 'f2', l: 'Institution Name:', p: 'Cadet College / University / School ______' },
+                { k: 'f3', l: 'Relation & Emergency Contact:', p: 'Father / Mother / Guardian, Mobile ______' }
+            ]
+        },
+        {
+            id: 'edu_original_docs_return', cat: 'education', lang: 'ur',
+            title: '۴۱۔ اصل اسناد کی تصدیق (IBCC / HEC) و واپسی ذمہ داری انڈرٹیکنگ', sub: 'جعلی نہ ہونے، بورڈ ویریفیکیشن و دستاویزات حفاظت',
+            keywords: 'اصل اسناد تصدیق ibcc hec verification genuine undertaking',
+            fields: [
+                { k: 'f1', l: 'اسناد کی تفصیل (میٹرک / انٹر / ڈگری):', p: 'میٹرک و ایف ایس سی اصل اسناد مع رزلٹ کارڈ' },
+                { k: 'f2', l: 'متعلقہ تصدیقی ادارہ (IBCC / HEC / بورڈ / دفتر):', p: 'IBCC / HEC / متعلقہ یونیورسٹی' },
+                { k: 'f3', l: 'رول نمبر و سالِ امتحان:', p: 'رول نمبر ______، سال ______' }
+            ]
+        },
+        {
+            id: 'edu_laptop_stipend_benazir', cat: 'education', lang: 'ur',
+            title: '۴۲۔ لیپ ٹاپ اسکیم / احساس / بینظیر تعلیمی وظائف حاضری و اہلیت انڈرٹیکنگ', sub: 'سرکاری طلبہ اسکیمز و وظیفہ شرائط',
+            keywords: 'لیپ ٹاپ احساس بینظیر تعلیمی وظائف حاضری laptop stipend wazaif',
+            fields: [
+                { k: 'f1', l: 'طالبعلم کا نام، ادارہ و کلاس / سمسٹر:', p: 'نام، اسکول/یونیورسٹی، سمسٹر ______' },
+                { k: 'f2', l: 'اسکیم کا نام (PM لیپ ٹاپ / ہونہار / BISP تعلیمی وظائف):', p: 'پرائم منسٹر لیپ ٹاپ اسکیم / تعلیمی وظیفہ' },
+                { k: 'f3', l: 'حاضری و تعلیمی کارکردگی معیار:', p: 'کم از کم 75% حاضری و عدمِ فروخت حلف' }
+            ]
+        },
+
+        // 3. PROPERTY, REVENUE & HOUSING
+        {
+            id: 'seller_clear_title', cat: 'property', lang: 'ur',
+            title: '۱۱۔ فروخت کنندہ (بائع) ملکیت، قبضہ و عدمِ بار حلف نامہ', sub: 'No Stay / Free From Encumbrance / رجسٹری و انتقال',
+            keywords: 'فروخت بائع ملکیت عدم بار رجسٹری انتقال stay',
+            fields: [
+                { k: 'f1', l: 'مشتری (خریدار) کا نام و شناختی کارڈ:', p: 'نام و ولدیت خریدار' },
+                { k: 'f2', l: 'رقبہ، کھیوٹ / خسرہ و موضع:', p: 'رقبہ __ مرلہ، کھیوٹ __، خسرہ __، موضع __' },
+                { k: 'f3', l: 'وصول شدہ رقم و بیعانہ / رجسٹری تفصیل:', p: 'مبلغ _______ روپے' }
+            ]
+        },
+        {
+            id: 'hiba_shufa_waiver', cat: 'property', lang: 'ur',
+            title: '۱۲۔ ہبہ قبولیت / دستبرداری حقِ شفعہ و فیملی سیٹلمنٹ', sub: 'شرعی ہبہ و حقِ شفعہ دستبرداری',
+            keywords: 'ہبہ شفعہ دستبرداری فیملی سیٹلمنٹ',
+            fields: [
+                { k: 'f1', l: 'واہب / بائع یا مشتری کا نام:', p: 'نام فریق ثانی' },
+                { k: 'f2', l: 'رقبہ و موضع تفصیل:', p: 'رقبہ __ کنال __ مرلہ، کھیوٹ __، موضع __' },
+                { k: 'f3', l: 'نوعیت (ہبہ قبولیت یا شفعہ دستبرداری):', p: 'حقِ شفعہ سے غیر مشروط دستبرداری / ہبہ قبولیت' }
+            ]
+        },
+        {
+            id: 'wirasat_heirs_decl', cat: 'property', lang: 'ur',
+            title: '۱۳۔ کل ورثاء و شجرہ نسب تصدیق حلف نامہ', sub: 'انتقال وراثت / NADRA جانشینی',
+            keywords: 'ورثاء شجرہ نسب وراثت انتقال متوفی',
+            fields: [
+                { k: 'f1', l: 'متوفی / متوفیہ کا نام و تاریخ وفات:', p: 'مرحوم/مرحومہ ______، وفات ______' },
+                { k: 'f2', l: 'تمام شرعی ورثاء کے نام و رشتہ:', p: 'بیوہ، پسران، دختران، والدین کے مکمل نام' },
+                { k: 'f3', l: 'موضع / جائیداد / بینک تفصیل:', p: 'موضع ______ / بینک کھاتہ' }
+            ]
+        },
+        {
+            id: 'utility_meter_noc', cat: 'property', lang: 'ur',
+            title: '۱۴۔ بجلی، گیس و پانی میٹر NOC و عدمِ بقایا حلف نامہ', sub: 'IESCO / WAPDA / SNGPL / WASA کنکشن و تبدیلی نام',
+            keywords: 'بجلی گیس میٹر iesco sngpl wapda noc utility',
+            fields: [
+                { k: 'f1', l: 'محکمہ و میٹر کی قسم (بجلی / گیس / پانی):', p: 'IESCO بجلی میٹر / SNGPL سوئی گیس میٹر' },
+                { k: 'f2', l: 'پلاٹ / گھر نمبر و پتہ:', p: 'مکان / پلاٹ واقع ______' },
+                { k: 'f3', l: 'حوالہ نمبر / ملکیت ثبوت:', p: 'ریفرنس نمبر / فرد ملکیت / رجسٹری' }
+            ]
+        },
+        {
+            id: 'utility_name_transfer_noc', cat: 'property', lang: 'ur',
+            title: '۵۹۔ بجلی / گیس میٹر نام تبدیلی (Change of Name) و انڈیمنٹی بیانِ حلفی', sub: 'سابقہ مالک، وراثتی منتقلی و سیکیورٹی ڈپازٹ ٹرانسفر',
+            keywords: 'بجلی گیس میٹر نام تبدیلی ٹرانسفر انڈیمنٹی iesco sngpl wapda transfer',
+            fields: [
+                { k: 'f1', l: 'کمپنی و ریفرنس / اکاؤنٹ نمبر:', p: 'IESCO / SNGPL ریفرنس نمبر ______' },
+                { k: 'f2', l: 'سابقہ مالک / مرحوم صارف کا نام:', p: 'سابقہ صارف ______' },
+                { k: 'f3', l: 'انتقال / رجسٹری / وراثت بنیاد و پتہ:', p: 'بمطابق رجسٹری/انتقال، مکان واقع ______' }
+            ]
+        },
+        {
+            id: 'tenant_utility_bill_indemnity', cat: 'property', lang: 'ur',
+            title: '۶۰۔ کرایہ دار بجلی و گیس بل ادائیگی، عدمِ چوری و مالک NOC حلف نامہ', sub: 'کرایہ داری کے دوران میٹر تحفظ و بل کلیئرنس اقرار نامہ',
+            keywords: 'بجلی گیس کرایہ دار بل ادائیگی مالک noc tenant utility',
+            fields: [
+                { k: 'f1', l: 'مالکِ مکان / فریق دوم کا نام و CNIC:', p: 'نام مالکِ مکان مع شناختی کارڈ' },
+                { k: 'f2', l: 'میٹر ریفرنس / اکاؤنٹ نمبرز و ابتدائی ریڈنگ:', p: 'بجلی Ref ______، گیس Acct ______' },
+                { k: 'f3', l: 'کرایہ شدہ مکان / دکان کا پتہ:', p: 'مکان / دکان واقع ______' }
+            ]
+        },
+        {
+            id: 'society_plot_transfer', cat: 'property', lang: 'ur',
+            title: '۱۵۔ ہاؤسنگ سوسائٹی / DHA / CDA پلاٹ ٹرانسفر و گمشدگی الاٹمنٹ', sub: 'NDC / ٹرانسفر لیٹر / گمشدہ الاٹمنٹ لیٹر',
+            keywords: 'سوسائٹی پلاٹ dha cda lda ٹرانسفر الاٹمنٹ ndc',
+            fields: [
+                { k: 'f1', l: 'سوسائٹی / اتھارٹی کا نام:', p: 'DHA / CDA / LDA / پرائیویٹ ہاؤسنگ سوسائٹی' },
+                { k: 'f2', l: 'پلاٹ / فائل نمبر، بلاک و سائز:', p: 'پلاٹ نمبر ___، سیکٹر/بلاک ___، سائز ___' },
+                { k: 'f3', l: 'مقصد (ٹرانسفر NOC یا گمشدگی الاٹمنٹ):', p: 'بنام خریدار ٹرانسفر / ڈپلیکیٹ الاٹمنٹ لیٹر اجراء' }
+            ]
+        },
+
+        // 4. PASSPORT & OVERSEAS
+        {
+            id: 'en_bachelorhood', cat: 'overseas', lang: 'en',
+            title: '۱۶۔ English Bachelorhood / Marital Status Affidavit', sub: 'Embassy / Marriage Registration / Visa',
+            keywords: 'bachelorhood unmarried marriage visa embassy english',
+            fields: [
+                { k: 'f1', l: 'Marital Status (Unmarried / Married to):', p: 'Unmarried / Single (OR Married to ______)' },
+                { k: 'f2', l: 'Date of Birth & Place of Birth:', p: 'DD-MM-YYYY, Attock' },
+                { k: 'f3', l: 'Concerned Embassy / Country / Purpose:', p: 'Embassy / MOFA / Visa File' }
+            ]
+        },
+        {
+            id: 'en_lost_passport', cat: 'overseas', lang: 'en',
+            title: '۱۷۔ English Lost Passport Affidavit', sub: 'Directorate of Immigration & Passports / Police',
+            keywords: 'lost passport english police report immigration',
+            fields: [
+                { k: 'f1', l: 'Lost Passport No. & Issue/Expiry Date:', p: 'Passport No. ________' },
+                { k: 'f2', l: 'Police Station Report / DD No. & Date:', p: 'Rapat No. ____ dated ____' },
+                { k: 'f3', l: 'Circumstances / Place of Loss:', p: 'Misplaced during travel / lost unintentionally' }
+            ]
+        },
+        {
+            id: 'en_child_passport_noc', cat: 'overseas', lang: 'en',
+            title: '۱۸۔ English Child Passport / Travel Parental Consent NOC', sub: 'Minor Passport & International Travel Consent',
+            keywords: 'child passport minor consent travel parents noc',
+            fields: [
+                { k: 'f1', l: 'Minor Child Full Name, DOB & B-Form No.:', p: 'Child Name, DOB, CRC 37104-XXXXXXX-X' },
+                { k: 'f2', l: 'Accompanying Parent / Guardian Name:', p: 'Spouse / Parent Name & CNIC' },
+                { k: 'f3', l: 'Destination Country / Purpose:', p: 'Issuance of Passport & Travel to ______' }
+            ]
+        },
+        {
+            id: 'en_visa_sponsorship', cat: 'overseas', lang: 'en',
+            title: '۱۹۔ English Visa Financial Sponsorship & Return Guarantee', sub: 'Study / Visit / Family Visa Sponsor Affidavit',
+            keywords: 'sponsorship visa financial support guarantee english',
+            fields: [
+                { k: 'f1', l: 'Applicant / Beneficiary Name & Passport No.:', p: 'Name & Relationship (Son/Daughter/Spouse)' },
+                { k: 'f2', l: 'Sponsor Monthly Income & Bank Balance:', p: 'PKR ________ / month & Savings' },
+                { k: 'f3', l: 'Destination Country & Visa Type:', p: 'UK / UAE / Saudi Arabia / Schengen Study or Visit' }
+            ]
+        },
+        {
+            id: 'en_dual_nationality', cat: 'overseas', lang: 'en',
+            title: '۲۰۔ English Overseas / Dual Nationality & Life Verification', sub: 'NICOP / POC / Overseas Property Attorney Verification',
+            keywords: 'dual nationality overseas nicop poc life verification',
+            fields: [
+                { k: 'f1', l: 'Foreign Nationality / Residence Permit No.:', p: 'Country & Foreign Passport / ID No.' },
+                { k: 'f2', l: 'Authorized Representative / Attorney in Pakistan:', p: 'Name, CNIC & Relationship' },
+                { k: 'f3', l: 'Matter / Embassy / Department:', p: 'Consulate / Revenue / NADRA Verification' }
+            ]
+        },
+
+        // 5. EMPLOYMENT, DOMICILE & PENSION
+        {
+            id: 'govt_job_joining', cat: 'employment', lang: 'ur',
+            title: '۲۱۔ سرکاری ملازمت تعیناتی، عدمِ سزا و دوہری ملازمت نہ ہونے کا حلف', sub: 'Police / Army / PPSC / Education / Health Joining',
+            keywords: 'سرکاری ملازمت تعیناتی نوکری عدم سزا joining job',
+            fields: [
+                { k: 'f1', l: 'محکمہ، عہدہ و گریڈ (BPS):', p: 'محکمہ تعلیم / پولیس، عہدہ ______ (BPS-__)' },
+                { k: 'f2', l: 'تقرری لیٹر نمبر و تاریخ:', p: 'آرڈر نمبر ______ مورخہ ______' },
+                { k: 'f3', l: 'اعزازی / سروس شرط (دوہری ملازمت / مقدمہ):', p: 'کسی اور سرکاری محکمہ میں ملازم نہیں اور کوئی فوجداری مقدمہ نہیں' }
+            ]
+        },
+        {
+            id: 'single_domicile', cat: 'employment', lang: 'ur',
+            title: '۲۲۔ ڈومیسائل و عدمِ دوہرا ڈومیسائل حلف نامہ', sub: 'ڈی سی آفس / اسسٹنٹ کمشنر ڈومیسائل اجراء',
+            keywords: 'ڈومیسائل domicile dc office',
+            fields: [
+                { k: 'f1', l: 'مطلوبہ ضلع کا نام:', p: 'ضلع اٹک' },
+                { k: 'f2', l: 'مدتِ مستقل سکونت:', p: 'پیدائش سے / گذشتہ __ سال سے مستقل رہائش پذیر' },
+                { k: 'f3', l: 'مقصد (نیا ڈومیسائل / ڈپلیکیٹ):', p: 'نئے ڈومیسائل سرٹیفکیٹ کے اجراء' }
+            ]
+        },
+        {
+            id: 'widow_pension_life', cat: 'employment', lang: 'ur',
+            title: '۲۳۔ بیوہ پنشنر عدمِ عقدِ ثانی و حیات حلف نامہ', sub: 'AGPR / خزانہ دفتر / بینک فیملی پنشن',
+            keywords: 'بیوہ پنشن عقد ثانی حیات widow pension life',
+            fields: [
+                { k: 'f1', l: 'مرحوم شوہر کا نام، عہدہ و محکمہ:', p: 'مرحوم ______، سابق ملازم ______' },
+                { k: 'f2', l: 'PPO / پنشن اکاؤنٹ و بینک کا نام:', p: 'PPO نمبر ______، بینک ______' },
+                { k: 'f3', l: 'بچوں / کفالت کی تفصیل (اگر ہو):', p: 'بیوہ تا حال غیر شادی شدہ (عقدِ ثانی نہیں کیا)' }
+            ]
+        },
+        {
+            id: 'unemployment_income', cat: 'employment', lang: 'ur',
+            title: '۲۴۔ بے روزگاری و کل ذرائع آمدن حلف نامہ', sub: 'EOBI / بیت المال / بینظیر انکم / لیبر کورٹ',
+            keywords: 'بے روزگاری آمدن بیت المال eobi income',
+            fields: [
+                { k: 'f1', l: 'موجودہ پیشہ / بے روزگاری کیفیت:', p: 'مکمل بے روزگار / یومیہ مزدور' },
+                { k: 'f2', l: 'کل ماہانہ آمدنی (اگر کوئی ہو):', p: 'صفر روپے / تقریباً _______ روپے ماہانہ' },
+                { k: 'f3', l: 'مطلوبہ ادارہ و مقصد:', p: 'پاکستان بیت المال / EOBI / نادرا / تعلیمی رعایت' }
+            ]
+        },
+
+        // 6. POLICE, VEHICLE & EXCISE
+        {
+            id: 'vehicle_sale_transfer', cat: 'police', lang: 'ur',
+            title: '۲۵۔ گاڑی / موٹر سائیکل فروخت و ایکسائز ٹرانسفر حلف نامہ', sub: 'بائع / مشتری ذمہ داری و اوپن لیٹر انڈیمنٹی',
+            keywords: 'گاڑی موٹر سائیکل ایکسائز ٹرانسفر بائیومیٹرک vehicle excise',
+            fields: [
+                { k: 'f1', l: 'خریدار / فریق دوم کا نام و شناختی کارڈ:', p: 'نام خریدار و شناختی کارڈ' },
+                { k: 'f2', l: 'رجسٹریشن نمبر، ماڈل، انجن و چیسز نمبر:', p: 'نمبر ___، ماڈل ___، چیسز ___، انجن ___' },
+                { k: 'f3', l: 'حوالگی تاریخ و رقم:', p: 'مبلغ _______ روپے، تاریخ و وقت حوالگی ______' }
+            ]
+        },
+        {
+            id: 'lost_excise_book', cat: 'police', lang: 'ur',
+            title: '۲۶۔ گمشدگی گاڑی رجسٹریشن بک / اسمارٹ کارڈ / نمبر پلیٹ', sub: 'محکمہ ایکسائز اینڈ ٹیکسیشن ڈپلیکیٹ',
+            keywords: 'گمشدگی رجسٹریشن بک اسمارٹ کارڈ ایکسائز نمبر پلیٹ',
+            fields: [
+                { k: 'f1', l: 'گاڑی نمبر، میک و ماڈل:', p: 'نمبر ______، ماڈل ______' },
+                { k: 'f2', l: 'گمشدہ شے (رجسٹریشن بک / اسمارٹ کارڈ / پلیٹ):', p: 'اصل اسمارٹ رجسٹریشن کارڈ' },
+                { k: 'f3', l: 'تھانہ رپٹ نمبر و تاریخ:', p: 'رپٹ نمبر ______ مورخہ ______' }
+            ]
+        },
+        {
+            id: 'arms_driving_license', cat: 'police', lang: 'ur',
+            title: '۲۷۔ اسلحہ لائسنس / ڈرائیونگ لائسنس اجراء و گمشدگی حلف', sub: 'ڈی سی آفس اسلحہ برانچ / ٹریفک پولیس',
+            keywords: 'اسلحہ لائسنس ڈرائیونگ لائسنس arms driving license',
+            fields: [
+                { k: 'f1', l: 'لائسنس کی قسم و نمبر (اگر تجدید/گمشدگی ہو):', p: 'اسلحہ لائسنس 12 بور / LTV ڈرائیونگ لائسنس' },
+                { k: 'f2', l: 'دھماکہ خیز/فوجداری عدمِ مقدمہ و ذمہ داری:', p: 'کسی مقدمہ میں ملوث نہ ہوں اور قانونی حفاظت کا پابند ہوں' },
+                { k: 'f3', l: 'متعلقہ دفتر (ڈی سی آفس / ٹریفک پولیس):', p: 'ڈپٹی کمشنر آفس / ٹریفک لائسنسنگ برانچ' }
+            ]
+        },
+        {
+            id: 'tenant_staff_police', cat: 'police', lang: 'ur',
+            title: '۲۸۔ کرایہ دار / ملازم پولیس تصدیق و ذمہ داری حلف نامہ', sub: 'تھانہ اندراج و مالک مکان / ملازم ذمہ داری',
+            keywords: 'کرایہ دار ملازم پولیس تصدیق tenant police',
+            fields: [
+                { k: 'f1', l: 'کرایہ دار / ملازم یا مالک کا نام و CNIC:', p: 'نام، ولدیت و شناختی کارڈ نمبر' },
+                { k: 'f2', l: 'مکان / دکان / دفتر کا پتہ:', p: 'پتہ جایئداد کرایہ شد' },
+                { k: 'f3', l: 'تھانہ و تاریخ شروع سکونت:', p: 'متعلقہ تھانہ ______، مورخہ ______' }
+            ]
+        },
+
+        // 7. BANK, ZAKAT & FINANCIAL
+        {
+            id: 'bank_lost_instrument', cat: 'bank', lang: 'ur',
+            title: '۲۹۔ بینک گمشدہ چیک بک / اے ٹی ایم / سیونگ سرٹیفکیٹ انڈیمنٹی', sub: 'قومی بچت / کمرشل بینک ڈپلیکیٹ اجراء',
+            keywords: 'بینک چیک بک اے ٹی ایم قومی بچت انڈیمنٹی bank lost cheque',
+            fields: [
+                { k: 'f1', l: 'بینک برانچ / قومی بچت مرکز کا نام:', p: 'نیشنل بینک / HBL / قومی بچت مرکز ______' },
+                { k: 'f2', l: 'اکاؤنٹ / سرٹیفکیٹ / گمشدہ چیک نمبر:', p: 'اکاؤنٹ نمبر ______، چیک/سرٹیفکیٹ نمبر ______' },
+                { k: 'f3', l: 'گمشدگی کی تفصیل و ضمانت:', p: 'کسی شخص کو بطور ضمانت/رہن نہیں دیا گیا' }
+            ]
+        },
+        {
+            id: 'bank_deceased_claim', cat: 'bank', lang: 'ur',
+            title: '۳۰۔ متوفی بینک اکاؤنٹ / لاکر رقم حصول انڈیمنٹی حلف نامہ', sub: 'ورثاء کا مشترکہ یا جانشین انڈیمنٹی بیانِ حلفی',
+            keywords: 'متوفی بینک اکاؤنٹ لاکر وراثت bank deceased indemnity',
+            fields: [
+                { k: 'f1', l: 'مرحوم کھاتہ دار کا نام و تاریخ وفات:', p: 'مرحوم ______، وفات ______' },
+                { k: 'f2', l: 'بینک برانچ و اکاؤنٹ نمبر / رقم:', p: 'بینک ______، اکاؤنٹ ______، اندازاً رقم ______' },
+                { k: 'f3', l: 'دیگر ورثاء / سرٹیفکیٹ حوالہ:', p: 'جانشینی سرٹیفکیٹ / دیگر ورثاء کے نام' }
+            ]
+        },
+        {
+            id: 'zakat_cz50', cat: 'bank', lang: 'ur',
+            title: '۳۱۔ زکوٰۃ کٹوتی استثنیٰ حلف نامہ (فارم CZ-50)', sub: 'بینک / قومی بچت زکوٰۃ و عشر آرڈیننس 1980 دفعہ 1(3)',
+            keywords: 'زکوٰۃ استثنیٰ cz-50 cz50 zakat bank',
+            fields: [
+                { k: 'f1', l: 'بینک / قومی بچت برانچ کا نام:', p: 'تمام بینکس / متعلقہ برانچ ______' },
+                { k: 'f2', l: 'اکاؤنٹ / سرٹیفکیٹ نمبر:', p: 'اکاؤنٹ / سرٹیفکیٹ نمبر ______' },
+                { k: 'f3', l: 'مسلک و شرعی استثنیٰ بنیاد (فقہ جعفریہ / حنفیہ وغیرہ):', p: 'فقہ جعفریہ (یا شرعی و قانونی استثنیٰ بمطابق سیکشن 1(3) زکوٰۃ آرڈیننس)' }
+            ]
+        },
+        {
+            id: 'loan_no_dues', cat: 'bank', lang: 'ur',
+            title: '۳۲۔ قرضہ واپسی / مالی ضمانت و بے باق حساب حلف نامہ', sub: 'شخصی و کاروباری مالی لین دین تحفظ',
+            keywords: 'قرضہ بے باق مالی ضمانت loan no dues',
+            fields: [
+                { k: 'f1', l: 'فریق دوم کا نام و شناختی کارڈ:', p: 'نام و ولدیت فریق دوم' },
+                { k: 'f2', l: 'کل رقم (روپے) و معاہدہ تفصیل:', p: 'مبلغ _______ روپے' },
+                { k: 'f3', l: 'ادائیگی کی تاریخ / طریقہ کار:', p: 'نقد / چیک نمبر ___ مورخہ ___' }
+            ]
+        },
+
+        // 8. COURTS, BAIL & FAMILY
+        {
+            id: 'bail_surety_affidavit', cat: 'courts', lang: 'ur',
+            title: '۳۳۔ ضمانت / مچلکہ و حاضری ملزم حلف نامہ', sub: 'دفعہ 497 / 498 ضابطہ فوجداری — ضامن بیانِ حلفی',
+            keywords: 'ضمانت مچلکہ ملزم عدالت ضامن bail surety',
+            fields: [
+                { k: 'f1', l: 'عدالت، مقدمہ نمبر (FIR) و دفعات:', p: 'عدالت جناب جج صاحب، مقدمہ نمبر ___، بجرم ___، تھانہ ___' },
+                { k: 'f2', l: 'ملزم کا نام و ولدیت:', p: 'ملزم ______ ولد ______' },
+                { k: 'f3', l: 'رقمِ ضمانت و کفالتی اثاثہ (فرد/تنخواہ):', p: 'مبلغ _______ روپے، بمطابق فرد ملکیت / سروس کارڈ' }
+            ]
+        },
+        {
+            id: 'court_compromise', cat: 'courts', lang: 'ur',
+            title: '۳۴۔ عدالتی راضی نامہ و دستبرداری مقدمہ حلف نامہ', sub: 'فوجداری دفعہ 345 / دیوانی صلح نامہ بیانِ حلفی',
+            keywords: 'راضی نامہ صلح مقدمہ دستبرداری compromise 345',
+            fields: [
+                { k: 'f1', l: 'عدالت، مقدمہ / FIR نمبر و تھانہ:', p: 'عدالت ______، مقدمہ / FIR نمبر ______' },
+                { k: 'f2', l: 'فریق مخالف (ملزم / مدعا علیہ) کا نام:', p: 'نام فریق ثانی' },
+                { k: 'f3', l: 'صلح کی شرائط (بغیر لالچ و دباؤ معافی):', p: 'معززین علاقہ کی مداخلت سے فی سبیل اللہ / باہمی تصفیہ صلح' }
+            ]
+        },
+        {
+            id: 'nikah_khula_iddat', cat: 'courts', lang: 'ur',
+            title: '۳۵۔ نکاح، طلاق، خلع و تکمیلِ عدت تصدیق حلف نامہ', sub: 'یونین کونسل / فیملی کورٹ / نکاح رجسٹرار',
+            keywords: 'نکاح طلاق خلع عدت فیملی nikah khula iddat',
+            fields: [
+                { k: 'f1', l: 'سابقہ یا موجودہ شریکِ حیات کا نام:', p: 'نام شوہر / اہلیہ' },
+                { k: 'f2', l: 'نکاح / طلاق / خلع کی تاریخ:', p: 'مورخہ ______ (بمطابق نکاح نامہ / ڈگری)' },
+                { k: 'f3', l: 'موجودہ شرعی حیثیت (عدت مکمل / نکاح برقرار):', p: 'شرعی عدت مکمل ہو چکی ہے / دونوں باہمی رشتہ زوجیت میں منسلک ہیں' }
+            ]
+        },
+        {
+            id: 'guardian_minor_welfare', cat: 'courts', lang: 'ur',
+            title: '۳۶۔ سرپرستی نابالغ و فلاحِ اطفال حلف نامہ', sub: 'گارڈین کورٹ / بینک / پنشن / تعلیم',
+            keywords: 'سرپرستی نابالغ گارڈین یتیم بچے guardian minor',
+            fields: [
+                { k: 'f1', l: 'نابالغ بچوں کے نام و عمریں:', p: 'نابالغ ______ عمر __ سال' },
+                { k: 'f2', l: 'والد/والدہ کی وفات یا سرپرستی کی وجہ:', p: 'والد کی وفات مورخہ ______ کے بعد حقیقی سرپرست' },
+                { k: 'f3', l: 'مقصد (عدالت گارڈین سرٹیفکیٹ / بینک / پنشن):', p: 'نابالغ کی تعلیم، پرورش و پنشن/بینک رقم حفاظت' }
+            ]
+        },
+
+        // 9. REMAINING GOVT DEPARTMENTS
+        {
+            id: 'fbr_tax_nonfiler', cat: 'departments', lang: 'ur',
+            title: '۴۳۔ ایف بی آر (FBR) انکم ٹیکس، ٹیکس استثنیٰ و کاروباری حیثیت حلف نامہ', sub: 'NTN / 236K / 236C / زرعی آمدن و انکم ٹیکس آفس',
+            keywords: 'ایف بی آر ٹیکس استثنیٰ زرعی آمدن fbr ntn tax filer',
+            fields: [
+                { k: 'f1', l: 'NTN / ریفرنس نمبر و متعلقہ ٹیکس آفس (RTO):', p: 'NTN ______، RTO راولپنڈی/اٹک' },
+                { k: 'f2', l: 'آمدنی کا ذریعہ (زرعی / تنخواہ / تجارت / عدمِ آمدن):', p: 'خالص زرعی آمدنی / قابلِ ٹیکس حد سے کم آمدن' },
+                { k: 'f3', l: 'متعلقہ مالی سال / پراپرٹی ٹرانزیکشن:', p: 'مالی سال 2025-26 / ود ہولڈنگ ٹیکس استثنیٰ' }
+            ]
+        },
+        {
+            id: 'tma_building_map', cat: 'departments', lang: 'ur',
+            title: '۴۴۔ ٹی ایم اے (TMA) / LDA / بلڈنگ نقشہ، سیٹ بیک و غیر تجاوز انڈرٹیکنگ', sub: 'مکان / کمرشل تعمیر منظوری و سرکاری راستہ تحفظ',
+            keywords: 'ٹی ایم اے نقشہ مکان تعمیر تجاوز tma lda rda building map undertaking',
+            fields: [
+                { k: 'f1', l: 'اتھارٹی / کمیٹی کا نام (TMA / MC / RDA / LDA):', p: 'میونسپل کمیٹی / TMA حضرو' },
+                { k: 'f2', l: 'پلاٹ / خسرہ نمبر، رقبہ و محلہ:', p: 'پلاٹ رقبہ ___ مرلہ، واقع ______' },
+                { k: 'f3', l: 'تعمیر کی نوعیت (رہائشی / کمرشل و منزلیں):', p: 'رہائشی مکان (گراؤنڈ + فرسٹ فلور)' }
+            ]
+        },
+        {
+            id: 'pta_mobile_imei', cat: 'departments', lang: 'ur',
+            title: '۴۵۔ پی ٹی اے (PTA) گمشدہ موبائل بلاکنگ، IMEI و سم ملکیت بیانِ حلفی', sub: 'CPLC / PTA / موبائل فرنچائز سم و فون ریکارڈ',
+            keywords: 'پی ٹی اے موبائل آئی ایم ای آئی سم pta imei cplc mobile sim lost',
+            fields: [
+                { k: 'f1', l: 'موبائل ماڈل و 15 ہندسوں کا IMEI نمبر:', p: 'ماڈل ______، IMEI: _______________' },
+                { k: 'f2', l: 'استعمال شدہ موبائل نمبر / نیٹ ورک و سم تفصیل:', p: '03XX-XXXXXXX (Jazz/Zong/Telenor/Ufone)' },
+                { k: 'f3', l: 'تھانہ رپٹ نمبر و گمشدگی / بلاکنگ مقصد:', p: 'گمشدہ موبائل IMEI بلاک/ان بلاک یا سم ملکیت تصدیق' }
+            ]
+        },
+        {
+            id: 'env_industry_noc', cat: 'departments', lang: 'ur',
+            title: '۴۶۔ ماحولیاتی تحفظ (EPA) / فوڈ اتھارٹی و سول ڈیفنس انڈرٹیکنگ', sub: 'کاروبار، پٹرول پمپ، فیکٹری، بیکری یا ہوٹل لائسنس NOC',
+            keywords: 'ماحولیات فوڈ اتھارٹی سول ڈیفنس پٹرول پمپ epa food authority safety',
+            fields: [
+                { k: 'f1', l: 'محکمہ (EPA / پنجاب فوڈ اتھارٹی / سول ڈیفنس):', p: 'پنجاب فوڈ اتھارٹی / ماحولیاتی تحفظ ایجنسی' },
+                { k: 'f2', l: 'کاروبار / یونٹ کا نام و مکمل پتہ:', p: 'کاروبار ______، واقع ______' },
+                { k: 'f3', l: 'حفظانِ صحت، فائر سیفٹی و ماحولیاتی پابندیاں:', p: 'صفائی، فائر ایکسٹینگوشر و ماحولیاتی قوانین پر عملدرآمد' }
+            ]
+        },
+        {
+            id: 'wapda_solar_netmeter', cat: 'departments', lang: 'ur',
+            title: '۴۷۔ واپڈا / DISCO سولر نیٹ میٹرنگ، تھری فیز و سیفٹی انڈرٹیکنگ', sub: 'IESCO / LESCO / GEPCO گرین میٹر و لوڈ توسیع',
+            keywords: 'واپڈا بجلی سولر نیٹ میٹرنگ گرین میٹر iesco lesco solar net metering',
+            fields: [
+                { k: 'f1', l: 'کمپنی و سب ڈویژن (IESCO / LESCO وغیرہ) و حوالہ نمبر:', p: 'IESCO سب ڈویژن ___، ریفرنس نمبر ______' },
+                { k: 'f2', l: 'سولر سسٹم گنجائش (kW) / مطلوبہ لوڈ:', p: '10 kW آن گرڈ سولر سسٹم مع گرین میٹر' },
+                { k: 'f3', l: 'انورٹر / ارتھنگ و سیفٹی معیار (NEPRA):', p: 'NEPRA منظور شدہ انورٹر و معیاری ارتھنگ سیفٹی' }
+            ]
+        },
+        {
+            id: 'wapda_new_meter_affidavit', cat: 'departments', lang: 'ur',
+            title: '۶۱۔ نیا بجلی میٹر کنکشن، وائرنگ و عدمِ بقایاجات بیانِ حلفی (WAPDA / DISCO)', sub: 'IESCO / LESCO / GEPCO / MEPCO / KE نیا گھریلو یا کمرشل میٹر',
+            keywords: 'بجلی میٹر نیا کنکشن واپڈا iesco lesco mepco wapda new meter',
+            fields: [
+                { k: 'f1', l: 'کمپنی و سب ڈویژن (IESCO / LESCO وغیرہ):', p: 'IESCO سب ڈویژن حضرو' },
+                { k: 'f2', l: 'جگہ کا پتہ و ملکیت ثبوت (فرد / رجسٹری / کرایہ):', p: 'مکان 5 مرلہ واقع ______ بمطابق رجسٹری' },
+                { k: 'f3', l: 'ٹیرف و لوڈ (گھریلو / کمرشل / ہمسایہ ریفرنس):', p: 'گھریلو سنگل فیز (2 kW)، ہمسایہ Ref ______' }
+            ]
+        },
+        {
+            id: 'sngpl_new_gas_affidavit', cat: 'departments', lang: 'ur',
+            title: '۶۲۔ نیا سوئی گیس میٹر، ہاؤس لائن فٹنس و عدمِ کمپریسر انڈرٹیکنگ (SNGPL / SSGC)', sub: 'سوئی گیس کنکشن درخواست کے ساتھ لازمی حفاظتی و عدمِ بقایا حلف نامہ',
+            keywords: 'گیس سوئی گیس میٹر نیا کنکشن کمپریسر sngpl ssgc gas meter',
+            fields: [
+                { k: 'f1', l: 'گیس کمپنی و ریجنل آفس (SNGPL / SSGC):', p: 'SNGPL ریجنل آفس راولپنڈی / اٹک' },
+                { k: 'f2', l: 'پلاٹ / مکان کا پتہ و ہمسایہ گیس اکاؤنٹ نمبر:', p: 'مکان واقع ______، ہمسایہ Acct ______' },
+                { k: 'f3', l: 'منصوبہ بند گیس آلات و ہاؤس لائن تفصیل:', p: 'ڈومیسٹک کنکشن، ۱ چولہا، ۱ گیزر (بغیر کمپریسر)' }
+            ]
+        },
+        {
+            id: 'damaged_stolen_meter_affidavit', cat: 'departments', lang: 'ur',
+            title: '۶۳۔ خراب / جلا ہوا یا چوری شدہ بجلی/گیس میٹر تبدیلی و عدمِ چوری حلف نامہ', sub: 'M&T لیب جانچ، بل درستگی، اقساط یا جلے/چوری شدہ میٹر کی بحالی',
+            keywords: 'بجلی گیس خراب میٹر جلا ہوا چوری بل درستگی اقساط meter damaged stolen',
+            fields: [
+                { k: 'f1', l: 'محکمہ و ریفرنس / اکاؤنٹ نمبر:', p: 'IESCO / SNGPL ریفرنس نمبر ______' },
+                { k: 'f2', l: 'واقعہ / خرابی کی تفصیل و رپٹ نمبر (اگر چوری ہو):', p: 'میٹر شارٹ سرکٹ سے جل گیا / چوری رپٹ نمبر ______' },
+                { k: 'f3', l: 'موجودہ بل ماہ / رقم و مطلوبہ کارروائی:', p: 'نیا میٹر تنصیب / اوسط بل درستگی و اقساط' }
+            ]
+        },
+        {
+            id: 'social_welfare_ngo', cat: 'departments', lang: 'ur',
+            title: '۴۸۔ سوشل ویلفیئر، فلاحی تنظیم / NGO رجسٹریشن و عدمِ منافع حلف نامہ', sub: 'Social Welfare Act / Societies Act 1860 عہدیدار بیانِ حلفی',
+            keywords: 'سوشل ویلفیئر فلاحی تنظیم این جی او ngo social welfare society',
+            fields: [
+                { k: 'f1', l: 'تنظیم / فلاحی ادارے کا نام و پتہ:', p: '______ ویلفیئر سوسائٹی، تحصیل حضرو' },
+                { k: 'f2', l: 'عہدہ (صدر / جنرل سیکرٹری / فنانس سیکرٹری):', p: 'صدر / جنرل سیکرٹری' },
+                { k: 'f3', l: 'رجسٹریشن قانون و آڈٹ / عدمِ سیاسی شق:', p: 'سوشل ویلفیئر آرڈیننس 1961 / سالانہ آڈٹ و غیر منافع بخش' }
+            ]
+        },
+        {
+            id: 'zakat_usher_baitulmal', cat: 'departments', lang: 'ur',
+            title: '۴۹۔ بیت المال / ضلعی زکوٰۃ کمیٹی مالی امداد و علاج حلف نامہ', sub: 'پاکستان بیت المال / ہیلتھ کارڈ / جہیز و علاج معالجہ امداد',
+            keywords: 'بیت المال زکوٰۃ کمیٹی علاج معالجہ مستحق baitul mal financial aid',
+            fields: [
+                { k: 'f1', l: 'ادارہ (پاکستان بیت المال / ضلعی زکوٰۃ کمیٹی):', p: 'پاکستان بیت المال / ضلعی زکوٰۃ آفس اٹک' },
+                { k: 'f2', l: 'امداد کا مقصد (علاج معالجہ / بیوہ امداد / تعلیم):', p: 'ہسپتال علاج معالجہ / مستحق مالی امداد' },
+                { k: 'f3', l: 'گھرانے کے افراد و کل ماہانہ آمدنی:', p: '___ افراد کفالت، ماہانہ آمدنی _______ روپے' }
+            ]
+        },
+        {
+            id: 'labour_eobi_factory', cat: 'departments', lang: 'ur',
+            title: '۵۰۔ محکمہ لیبر، EOBI و سوشل سیکیورٹی (PESSI) ملازم و حادثہ حلف نامہ', sub: 'مزدور پنشن، سروس دورانیہ و صنعتی تحفظ',
+            keywords: 'لیبر ای او بی آئی سوشل سیکیورٹی مزدور پنشن labour eobi pessi',
+            fields: [
+                { k: 'f1', l: 'ادارہ / فیکٹری کا نام و EOBI / PESSI نمبر:', p: 'EOBI نمبر ______، فیکٹری / کمپنی ______' },
+                { k: 'f2', l: 'عہدہ و مدتِ ملازمت (تاریخ تا تاریخ):', p: 'ملازم بطور ___، سن ___ تا ___' },
+                { k: 'f3', l: 'مقصد (اولڈ ایج پنشن / وفات گرانٹ / مزدور حق):', p: 'EOBI پنشن کلیم / سروس تصدیق' }
+            ]
+        },
+
+        // 10. TENDERS, MEDICAL & SPECIAL UNDERTAKINGS
+        {
+            id: 'tender_non_blacklist', cat: 'undertakings', lang: 'ur',
+            title: '۵۱۔ سرکاری ٹینڈر / پیپرا (PPRA) عدمِ بلیک لسٹ و قانونی اہلیت حلف نامہ', sub: 'سرکاری و نیم سرکاری ٹھیکہ / سپلائی ٹینڈر کا لازمی حلف نامہ',
+            keywords: 'ٹینڈر پیپرا بلیک لسٹ ٹھیکہ سپلائی ppra tender non blacklisting',
+            fields: [
+                { k: 'f1', l: 'کمپنی / فرم کا نام و عہدہ (پروپرائٹر / ڈائریکٹر):', p: 'M/s ______ (پروپرائٹر / مجاز نمائندہ)' },
+                { k: 'f2', l: 'متعلقہ سرکاری محکمہ و ٹینڈر نمبر:', p: 'ٹینڈر / NIT نمبر ______، محکمہ ______' },
+                { k: 'f3', l: 'کمپنی NTN / PEC / GST رجسٹریشن نمبر:', p: 'NTN ______, PEC ______' }
+            ]
+        },
+        {
+            id: 'contractor_safety_undertaking', cat: 'undertakings', lang: 'ur',
+            title: '۵۲۔ ٹھیکیدار کام کے معیار، مزدور سیفٹی و بروقت تکمیل انڈرٹیکنگ', sub: 'سرکاری و نجی تعمیراتی کام و مشینری ذمہ داری',
+            keywords: 'ٹھیکیدار سیفٹی تعمیرات معیار انڈرٹیکنگ contractor safety quality undertaking',
+            fields: [
+                { k: 'f1', l: 'منصوبہ / تعمیراتی کام و مقام کا نام:', p: 'تعمیر ______، واقع ______' },
+                { k: 'f2', l: 'محکمہ / کلائنٹ کا نام و ورک آرڈر نمبر:', p: 'ورک آرڈر نمبر ______، محکمہ / مالک ______' },
+                { k: 'f3', l: 'تکمیل کی تاریخ و مزدور بیمہ/سیفٹی شرط:', p: 'مورخہ ______ تک تکمیل مع مکمل حفاظتی انتظامات' }
+            ]
+        },
+        {
+            id: 'medical_fitness_pmdc', cat: 'undertakings', lang: 'ur',
+            title: '۵۳۔ ہسپتال علاج، آپریشن / خون عطیہ و میڈیکل بورڈ انڈرٹیکنگ', sub: 'سرجری رضامندی، میڈیکل فٹنس و پرائیویٹ ہیلتھ کیئر کمیٹی',
+            keywords: 'ہسپتال آپریشن میڈیکل بورڈ عطیہ خون سرجری medical hospital undertaking',
+            fields: [
+                { k: 'f1', l: 'ہسپتال / میڈیکل بورڈ کا نام:', p: 'DHQ ہسپتال / پمز / متعلقہ میڈیکل بورڈ' },
+                { k: 'f2', l: 'مریض کا نام و رشتہ / نوعیت کارروائی:', p: 'مریض ______، آپریشن / میڈیکل چیک اپ / ڈونر' },
+                { k: 'f3', l: 'رضامندی و ذمہ داری شق:', p: 'بغیر کسی دباؤ کے مکمل طبی خطرات سمجھ کر رضامندی' }
+            ]
+        },
+        {
+            id: 'govt_quarter_allotment', cat: 'undertakings', lang: 'ur',
+            title: '۵۴۔ سرکاری رہائش گاہ / کوارٹر الاٹمنٹ و عدمِ ذاتی مکان حلف نامہ', sub: 'اسٹیٹ آفس / محکمہ تعمیرات سرکاری کوارٹر و ہاسٹل',
+            keywords: 'سرکاری کوارٹر رہائش گاہ اسٹیٹ آفس الاٹمنٹ estate office govt quarter',
+            fields: [
+                { k: 'f1', l: 'محکمہ، عہدہ و الاٹمنٹ دفتر (اسٹیٹ آفس / ڈسٹرکٹ پول):', p: 'اسٹیٹ آفس / ڈسٹرکٹ ہاؤسنگ کمیٹی' },
+                { k: 'f2', l: 'موجودہ پے اسکیل و سروس نمبر:', p: 'BPS-__، سروس/پے رول نمبر ______' },
+                { k: 'f3', l: 'مطلوبہ رہائش گاہ کی قسم و مدت:', p: 'سرکاری کوارٹر کیٹیگری __ (عدمِ ذاتی مکان و عدمِ کرایہ داری)' }
+            ]
+        },
+        {
+            id: 'pension_gp_fund_nomination', cat: 'undertakings', lang: 'ur',
+            title: '۵۵۔ جی پی فنڈ، بینوولینٹ فنڈ، گروپ انشورنس و وفات کلیم انڈرٹیکنگ', sub: 'سرکاری ملازم / ورثاء AGPR و خزانہ دفتر کلیم',
+            keywords: 'جی پی فنڈ بینوولینٹ گروپ انشورنس وفات کلیم gp fund benevolent',
+            fields: [
+                { k: 'f1', l: 'ملازم / مرحوم کا نام، عہدہ و محکمہ:', p: 'نام ______، سابق عہدہ ______، محکمہ ______' },
+                { k: 'f2', l: 'GP فنڈ / PPO / بینوولینٹ اکاؤنٹ نمبر:', p: 'GP فنڈ نمبر ______' },
+                { k: 'f3', l: 'مطلوبہ فنڈ و نامزد ورثاء تفصیل:', p: 'بینوولینٹ فنڈ / گروپ انشورنس / حتمی GP فنڈ ادائیگی' }
+            ]
+        },
+        {
+            id: 'customs_baggage_import', cat: 'undertakings', lang: 'en',
+            title: '۵۶۔ English Customs Baggage / Transfer of Residence Undertaking', sub: 'Pakistan Customs Personal Baggage / Gift / Vehicle Import',
+            keywords: 'customs baggage transfer of residence vehicle import english',
+            fields: [
+                { k: 'f1', l: 'Customs Collectorate / Port / Dry Port:', p: 'Collectorate of Customs Appraisement / Islamabad Airport' },
+                { k: 'f2', l: 'Goods / Vehicle / B/L or Airway Bill No.:', p: 'Personal Household Effects / Vehicle Chassis ______' },
+                { k: 'f3', l: 'Stay Abroad Duration & Scheme:', p: 'Transfer of Residence / Personal Baggage Rules' }
+            ]
+        },
+        {
+            id: 'press_media_declaration', cat: 'undertakings', lang: 'ur',
+            title: '۵۷۔ اخبار / رسالہ پبلشنگ، پیمرا و میڈیا ڈیکلریشن انڈرٹیکنگ', sub: 'پریس برانچ DC آفس و پریس رجسٹرار حلف نامہ',
+            keywords: 'اخبار پبلشنگ میڈیا پیمرا پریس برانچ press declaration media',
+            fields: [
+                { k: 'f1', l: 'اخبار / جریدہ / چینل یا پریس کا نام:', p: 'روزنامہ / ماہنامہ ______، پرنٹنگ پریس ______' },
+                { k: 'f2', l: 'پبلشر / ایڈیٹر حیثیت و پتہ دفتر:', p: 'پبلشر و ایڈیٹر، دفتر واقع ______' },
+                { k: 'f3', l: 'آئینی، ملکی سلامتی و کاپی رائٹ پابندی:', p: 'آئینِ پاکستان، پیمرا و پریس قوانین کی مکمل پابندی' }
+            ]
+        },
+        {
+            id: 'general_undertaking_custom', cat: 'undertakings', lang: 'ur',
+            title: '۵۸۔ عمومی جامع انڈرٹیکنگ (کسی بھی سرکاری یا نجی محکمے کے لیے)', sub: 'حسبِ ضرورت ہر محکمہ، دفتر، کمپنی یا ادارے کے لیے قابلِ ترمیم انڈرٹیکنگ',
+            keywords: 'عمومی انڈرٹیکنگ ہر محکمہ general undertaking custom department',
+            fields: [
+                { k: 'f1', l: 'مخاطب محکمہ / ادارہ / دفتر کا نام:', p: 'بخدمت مجاز افسر / متعلقہ محکمہ ______' },
+                { k: 'f2', l: 'انڈرٹیکنگ کا موضوع و حوالہ نمبر:', p: 'دستاویزات کی تکمیل / قواعد کی پابندی / ذمہ داری' },
+                { k: 'f3', l: 'مخصوص وعدہ و پابندی کا متن:', p: 'مطلوبہ تمام کاغذات مقررہ وقت کے اندر جمع کرانے اور قواعد کی پابندی کا پابند ہوں' }
+            ]
+        }
+    ];
+
+    let activeCategory = 'nadra';
+    let activeAffId = 'name_correction';
+    let extraInputs = {};
+    let isManualEdited = false;
+    let manualHtml = '';
+    let favoriteAffIds = loadFavoriteAffIds();
+
+    function loadFavoriteAffIds() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY_FAV_PA);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed.filter(x => typeof x === 'string') : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveFavoriteAffIds() {
+        try {
+            localStorage.setItem(STORAGE_KEY_FAV_PA, JSON.stringify(favoriteAffIds));
+        } catch (e) {}
+        updateFavoriteUiIndicators();
+        try {
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ action: 'FAVORITES_UPDATED', source: 'pakistan_affidavits.html' }, '*');
+            }
+        } catch (e) {}
+    }
+
+    function isAffidavitPinned(id) {
+        return favoriteAffIds.includes(id);
+    }
+
+    function updateFavoriteUiIndicators() {
+        const countEl = document.getElementById('favCatCount');
+        if (countEl) countEl.textContent = String(favoriteAffIds.length);
+        const btn = document.getElementById('activeFavBtn');
+        if (btn) {
+            const pinned = isAffidavitPinned(activeAffId);
+            btn.classList.toggle('pinned', pinned);
+            btn.textContent = pinned ? '★ پسندیدہ میں پن ہے' : '☆ پسندیدہ میں پن کریں';
+        }
+    }
+
+    function toggleFavoriteAffidavit(id, ev) {
+        if (ev) ev.stopPropagation();
+        if (!id) return;
+        const idx = favoriteAffIds.indexOf(id);
+        if (idx >= 0) {
+            favoriteAffIds.splice(idx, 1);
+            showToast('☆ بیانِ حلفی پسندیدہ فہرست سے ہٹا دیا گیا');
+        } else {
+            favoriteAffIds.unshift(id);
+            showToast('★ بیانِ حلفی پسندیدہ میں سب سے اوپر پن ہو گیا!');
+        }
+        saveFavoriteAffIds();
+        renderAffidavitSelector();
+    }
+
+    function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function valOrBlank(val, fallback = '_________________') {
+        const s = String(val || '').trim();
+        return s ? `<span class="user-data">${esc(s)}</span>` : `<span class="missing-text">${fallback}</span>`;
+    }
+
+    function formatCnicInput(el) {
+        let d = el.value.replace(/\D/g, '').slice(0, 13);
+        let out = '';
+        if (d.length > 0) out = d.slice(0, 5);
+        if (d.length > 5) out += '-' + d.slice(5, 12);
+        if (d.length > 12) out += '-' + d.slice(12, 13);
+        el.value = out;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+        const t = document.getElementById('toastNotice');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function toggleForm() {
+        document.getElementById('mainWorkspace')?.classList.toggle('form-hidden');
+    }
+
+    const PA_MARGIN_PRESETS = {
+        default: { top: 4.2, bottom: 1.5, right: 0.5, left: 0.5, page2TopMm: '16mm', page1TopMm: '8mm', sideMm: '8mm', bottomMm: '8mm' },
+        compact: { top: 3.5, bottom: 1.25, right: 0.45, left: 0.45, page2TopMm: '14mm', page1TopMm: '7mm', sideMm: '6mm', bottomMm: '7mm' },
+        estamp4: { top: 4.0, bottom: 1.5, right: 0.5, left: 0.5, page2TopMm: '16mm', page1TopMm: '8mm', sideMm: '8mm', bottomMm: '8mm' },
+        estamp5: { top: 5.0, bottom: 1.5, right: 0.5, left: 0.5, page2TopMm: '16mm', page1TopMm: '8mm', sideMm: '8mm', bottomMm: '8mm' },
+        plain:   { top: 0.5, bottom: 0.5, right: 0.5, left: 0.5, page2TopMm: '12mm', page1TopMm: '12mm', sideMm: '8mm', bottomMm: '8mm' }
+    };
+
+    function changePaperSize(shouldSave = true) {
+        const size = document.getElementById('paperSizeSelect')?.value || 'A4';
+        const presetKey = document.getElementById('headerMarginSelect')?.value || 'default';
+        const preset = PA_MARGIN_PRESETS[presetKey] || PA_MARGIN_PRESETS.default;
+        const on = document.getElementById('chkStampMode')?.checked ?? true;
+        const p2Top = preset.page2TopMm || '16mm';
+        const sideMm = preset.sideMm || '8mm';
+        const botMm = preset.bottomMm || '8mm';
+        const p1Top = on ? (preset.page1TopMm || '8mm') : p2Top;
+        document.getElementById('dynamic-print-style').textContent =
+            `@page { size: ${size} portrait; margin: ${p2Top} ${sideMm} ${botMm} ${sideMm}; }\n@page :first { margin-top: ${p1Top}; }`;
+        if (shouldSave) saveState();
+    }
+
+    function applyHeaderMarginPreset() {
+        const key = document.getElementById('headerMarginSelect')?.value;
+        const preset = PA_MARGIN_PRESETS[key];
+        if (!preset) {
+            changePaperSize(true);
+            return;
+        }
+        const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
+        setV('st_stampTop', preset.top);
+        setV('st_stampBottom', preset.bottom);
+        setV('st_stampRight', preset.right);
+        setV('st_stampLeft', preset.left);
+        updateStampMargins(false);
+        changePaperSize(true);
+    }
+
+    function syncHeaderMarginPreset(top, bottom, right, left) {
+        const sel = document.getElementById('headerMarginSelect');
+        if (!sel) return;
+        const matchKey = Object.keys(PA_MARGIN_PRESETS).find(k => {
+            const p = PA_MARGIN_PRESETS[k];
+            return Math.abs(p.top - top) < 0.01 &&
+                   Math.abs(p.bottom - bottom) < 0.01 &&
+                   Math.abs(p.right - right) < 0.01 &&
+                   Math.abs(p.left - left) < 0.01;
+        });
+        sel.value = matchKey || 'custom';
+    }
+
+    function readMarginIn(id, fallback, maxVal) {
+        const raw = document.getElementById(id)?.value;
+        const parsed = parseFloat(raw);
+        if (isNaN(parsed)) return fallback;
+        return Math.max(0, Math.min(maxVal, parsed));
+    }
+
+    function updateStampMargins(shouldSave = true) {
+        const top = readMarginIn('st_stampTop', 4.2, 7);
+        const bottom = readMarginIn('st_stampBottom', 1.5, 5);
+        const right = readMarginIn('st_stampRight', 0.5, 4);
+        const left = readMarginIn('st_stampLeft', 0.5, 4);
+        document.documentElement.style.setProperty('--stamp-top', top + 'in');
+        document.documentElement.style.setProperty('--stamp-bottom', bottom + 'in');
+        document.documentElement.style.setProperty('--stamp-right', right + 'in');
+        document.documentElement.style.setProperty('--stamp-left', left + 'in');
+        const topLbl = document.getElementById('paTopGuideVal');
+        if (topLbl) topLbl.textContent = `${top.toFixed(2).replace(/\.?0+$/, '')} in`;
+        const botLbl = document.getElementById('paBottomGuideVal');
+        if (botLbl) botLbl.textContent = `${bottom.toFixed(2).replace(/\.?0+$/, '')} in`;
+        syncHeaderMarginPreset(top, bottom, right, left);
+        changePaperSize(false);
+        if (shouldSave) saveState();
+    }
+
+    function updateStampTop(val) {
+        const el = document.getElementById('st_stampTop');
+        if (el && val !== undefined) el.value = val;
+        updateStampMargins(true);
+    }
+
+    function toggleStampMode() {
+        const on = document.getElementById('chkStampMode').checked;
+        document.getElementById('preview').classList.toggle('stamp-paper-active', on);
+        document.body.classList.toggle('stamp-mode-on', on);
+        document.getElementById('stampGuideZone').classList.toggle('hidden-zone', !on);
+        document.getElementById('stampSignGuideZone')?.classList.toggle('hidden-zone', !on);
+        changePaperSize(false);
+        saveState();
+    }
+
+    const AFF_SEARCH_SYNONYMS = {
+        education: ['education', 'edu', 'تعلیم', 'تعلیمی', 'bise', 'hec', 'ibcc', 'university', 'college', 'scholarship', 'اسکالرشپ', 'ہاسٹل', 'مائگریشن'],
+        'تعلیم': ['تعلیم', 'تعلیمی', 'education', 'bise', 'hec', 'ibcc', 'اسکالرشپ', 'ہاسٹل', 'مائگریشن'],
+        affidavit: ['affidavit', 'بیان', 'حلف', 'حلف نامہ'],
+        undertaking: ['undertaking', 'انڈرٹیکنگ', 'شورٹی', 'bond', 'surety'],
+        'انڈرٹیکنگ': ['انڈرٹیکنگ', 'undertaking', 'شورٹی', 'بانڈ'],
+        scholarship: ['scholarship', 'اسکالرشپ', 'فیس', 'stipend', 'peef', 'وظیفہ'],
+        'اسکالرشپ': ['اسکالرشپ', 'scholarship', 'فیس', 'وظیفہ'],
+        'بجلی': ['بجلی', 'میٹر', 'واپڈا', 'iesco', 'lesco', 'wapda', 'سولر', 'نیٹ میٹرنگ'],
+        'گیس': ['گیس', 'سوئی گیس', 'میٹر', 'sngpl', 'ssgc', 'کمپریسر'],
+        electricity: ['بجلی', 'میٹر', 'واپڈا', 'iesco', 'lesco', 'wapda'],
+        gas: ['گیس', 'سوئی گیس', 'sngpl', 'ssgc', 'میٹر']
+    };
+
+    function applyQuickTag(tag) {
+        const input = document.getElementById('affSearchInput');
+        if (!input) return;
+        const curr = input.value.trim().toLowerCase();
+        input.value = curr === tag.toLowerCase() ? '' : tag;
+        renderAffidavitSelector();
+    }
+
+    function scoreAffidavitItem(a, rawQ) {
+        const tokens = rawQ.split(/\s+/).filter(Boolean);
+        const kwTokens = a.keywords.toLowerCase().split(/\s+/).filter(Boolean);
+        const titleLower = a.title.toLowerCase();
+        const subLower = a.sub.toLowerCase();
+        const catLower = (CATEGORY_LABELS[a.cat] || a.cat).toLowerCase();
+        let score = 0;
+
+        for (const tok of tokens) {
+            const cands = AFF_SEARCH_SYNONYMS[tok] ? [tok, ...AFF_SEARCH_SYNONYMS[tok]] : [tok];
+            let matched = false;
+            let bestKw = 0;
+
+            for (const kw of kwTokens) {
+                for (const c of cands) {
+                    if (kw === c) { bestKw = Math.max(bestKw, 120); matched = true; }
+                    else if (kw.startsWith(c)) { bestKw = Math.max(bestKw, 85); matched = true; }
+                    else if (kw.includes(c)) { bestKw = Math.max(bestKw, 65); matched = true; }
+                }
+            }
+            score += bestKw;
+
+            for (const c of cands) {
+                if (titleLower.includes(c)) { score += 40; matched = true; break; }
+            }
+            for (const c of cands) {
+                if (subLower.includes(c)) { score += 22; matched = true; break; }
+            }
+            for (const c of cands) {
+                if (catLower.includes(c)) { score += 15; matched = true; break; }
+            }
+            if (!matched) return 0;
+        }
+        if (a.cat === activeCategory) score += 8;
+        return score;
+    }
+
+    function switchCategory(cat) {
+        activeCategory = cat;
+        document.getElementById('affSearchInput').value = '';
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+        if (cat === 'favorites') {
+            if (favoriteAffIds.length > 0 && !isAffidavitPinned(activeAffId)) {
+                const firstFav = AFFIDAVITS.find(a => a.id === favoriteAffIds[0]);
+                if (firstFav) {
+                    selectAffidavit(firstFav.id, true);
+                    return;
+                }
+            }
+            renderAffidavitSelector();
+            return;
+        }
+        const firstPinnedInCat = AFFIDAVITS.find(a => a.cat === cat && isAffidavitPinned(a.id));
+        const firstInCat = firstPinnedInCat || AFFIDAVITS.find(a => a.cat === cat);
+        if (firstInCat) selectAffidavit(firstInCat.id);
+        else renderAffidavitSelector();
+    }
+
+    function renderAffidavitSelector() {
+        const q = (document.getElementById('affSearchInput')?.value || '').trim().toLowerCase();
+        const scope = document.getElementById('affSearchScope')?.value || 'all';
+        const heading = document.getElementById('affListHeading');
+        const box = document.getElementById('affidavitSelectorList');
+
+        updateFavoriteUiIndicators();
+
+        document.querySelectorAll('.qtag-btn').forEach(btn => {
+            btn.classList.toggle('active', q !== '' && q === (btn.dataset.qtag || '').toLowerCase());
+        });
+
+        let list;
+        if (q) {
+            const pool =
+                scope === 'cat'
+                    ? (activeCategory === 'favorites'
+                        ? AFFIDAVITS.filter(a => isAffidavitPinned(a.id))
+                        : AFFIDAVITS.filter(a => a.cat === activeCategory))
+                    : AFFIDAVITS;
+            list = pool
+                .map((a, idx) => ({
+                    a,
+                    idx,
+                    isFav: isAffidavitPinned(a.id) ? 1 : 0,
+                    score: scoreAffidavitItem(a, q)
+                }))
+                .filter(row => row.score > 0)
+                .sort((x, y) => (y.isFav - x.isFav) || (y.score - x.score) || (x.idx - y.idx))
+                .map(row => row.a);
+        } else if (activeCategory === 'favorites') {
+            list = favoriteAffIds
+                .map(fid => AFFIDAVITS.find(a => a.id === fid))
+                .filter(Boolean);
+        } else {
+            list = AFFIDAVITS
+                .filter(a => a.cat === activeCategory)
+                .map((a, idx) => ({ a, idx, isFav: isAffidavitPinned(a.id) ? 1 : 0 }))
+                .sort((x, y) => (y.isFav - x.isFav) || (x.idx - y.idx))
+                .map(row => row.a);
+        }
+
+        if (heading) {
+            const hasPinned = list.some(a => isAffidavitPinned(a.id));
+            heading.textContent = q
+                ? `تلاش کے نتائج — ${hasPinned ? '★ پسندیدہ + ' : ''}ٹیگ ترجیح (${list.length})`
+                : (CATEGORY_LABELS[activeCategory] || 'مطلوبہ بیانِ حلفی منتخب کریں');
+        }
+
+        if (!list.length) {
+            box.innerHTML = activeCategory === 'favorites' && !q
+                ? '<div style="font-size:12.5px; color:#64748b; padding:6px;">ابھی کوئی بیانِ حلفی پسندیدہ میں پن نہیں کیا گیا — کسی بھی بیانِ حلفی کے ساتھ ☆ بٹن دبائیں۔</div>'
+                : '<div style="font-size:12.5px; color:#64748b; padding:6px;">کوئی بیانِ حلفی نہیں ملا — دیگر الفاظ سے تلاش کریں۔</div>';
+            return;
+        }
+
+        box.innerHTML = list.map(a => {
+            const pinned = isAffidavitPinned(a.id);
+            return `
+            <div class="aff-item-row">
+                <button type="button" class="aff-chip ${a.id === activeAffId ? 'active' : (pinned ? 'pinned' : '')}" onclick="selectAffidavit('${a.id}', ${activeCategory === 'favorites'})">
+                    <span>${pinned ? '★ ' : ''}${esc(a.title)}</span>
+                    <small>${a.lang === 'en' ? 'EN' : 'UR'}</small>
+                </button>
+                <button type="button" class="aff-pin-btn ${pinned ? 'pinned' : ''}" onclick="toggleFavoriteAffidavit('${a.id}', event)" title="${pinned ? 'پسندیدہ سے ہٹائیں' : 'پسندیدہ میں سب سے اوپر پن کریں'}" aria-label="${pinned ? 'پسندیدہ سے ہٹائیں' : 'پسندیدہ میں پن کریں'}">
+                    ${pinned ? '★' : '☆'}
+                </button>
+            </div>
+        `;
+        }).join('');
+    }
+
+    function selectAffidavit(id, keepFavoritesTab) {
+        const item = AFFIDAVITS.find(a => a.id === id);
+        if (!item) return;
+        activeAffId = id;
+        if (!keepFavoritesTab) {
+            activeCategory = item.cat;
+        }
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === activeCategory));
+        isManualEdited = false;
+        manualHtml = '';
+        renderAffidavitSelector();
+        renderDynamicFields();
+        renderDocument();
+        saveState();
+    }
+
+    function renderDynamicFields() {
+        const item = AFFIDAVITS.find(a => a.id === activeAffId) || AFFIDAVITS[0];
+        const container = document.getElementById('dynamicExtraFields');
+        const vals = extraInputs[item.id] || {};
+        container.innerHTML = `
+            <div class="section-title">۳۔ ${esc(item.title)} — مخصوص تفصیلات</div>
+            <div class="form-grid-2">
+                ${item.fields.map(f => `
+                    <div class="form-group full-width">
+                        <label>${esc(f.l)}</label>
+                        <input type="text" class="${item.lang === 'en' ? 'en-font' : ''}" dir="${item.lang === 'en' ? 'ltr' : 'rtl'}"
+                            value="${esc(vals[f.k] || '')}" placeholder="${esc(f.p)}"
+                            oninput="updateDynamicField('${item.id}', '${f.k}', this.value)">
+                    </div>
+                `).join('')}
+            </div>
+        `;
+        if (window.mrhInitAllInputs) window.mrhInitAllInputs(container);
+    }
+
+    function updateDynamicField(affId, key, val) {
+        if (!extraInputs[affId]) extraInputs[affId] = {};
+        extraInputs[affId][key] = val;
+        isManualEdited = false;
+        renderDocument();
+        saveState();
+    }
+
+    function onFormChange() {
+        isManualEdited = false;
+        renderDocument();
+        saveState();
+    }
+
+    function buildWitnessAndAttestHtml(isEn, place, dateVal, name, cnic, attestMode, showWitness) {
+        let witnessHtml = '';
+        if (showWitness) {
+            witnessHtml = isEn
+                ? `<div class="sig-block" style="margin-top:14px; font-size:13px;">
+                        <div><strong>WITNESS 1:</strong><br>Name: _______________________<br>CNIC: _______________________<br>Signature: ___________________</div>
+                        <div><strong>WITNESS 2:</strong><br>Name: _______________________<br>CNIC: _______________________<br>Signature: ___________________</div>
+                   </div>`
+                : `<div class="sig-block" style="margin-top:14px; font-size:14.5px;">
+                        <div><strong>گواہ شد (۱):</strong> ___________________<br>ولدیت: ___________________<br>شناختی کارڈ: <span class="num-font">________________</span></div>
+                        <div><strong>گواہ شد (۲):</strong> ___________________<br>ولدیت: ___________________<br>شناختی کارڈ: <span class="num-font">________________</span></div>
+                   </div>`;
+        }
+
+        let attestHtml = '';
+        if (attestMode === 'oath') {
+            attestHtml = isEn
+                ? `<div class="attest-box"><div><strong>VERIFIED &amp; ATTESTED BEFORE ME</strong><br>Identified by: _____________________</div><div style="text-align:right;"><strong>OATH COMMISSIONER / NOTARY PUBLIC</strong><br>${esc(place)} | Date: ${esc(dateVal || '________')}</div></div>`
+                : `<div class="attest-box"><div><strong>تصدیق کنندہ / شناخت کنندہ:</strong><br>نام و دستخط: _____________________</div><div style="text-align:left;"><strong>مہر و دستخط اوتھ کمشنر / نوٹری پبلک</strong><br>${esc(place)} | مورخہ: <span class="num-font">${esc(dateVal || '________')}</span></div></div>`;
+        } else if (attestMode === 'magistrate') {
+            attestHtml = isEn
+                ? `<div class="attest-box"><div><strong>ATTESTED ON OATH</strong></div><div style="text-align:right;"><strong>MAGISTRATE 1ST CLASS</strong><br>${esc(place)}</div></div>`
+                : `<div class="attest-box"><div><strong>حلفاً روبرو تصدیق شد</strong></div><div style="text-align:left;"><strong>مہر و دستخط مجسٹریٹ درجہ اول (1st Class)</strong><br>${esc(place)}</div></div>`;
+        }
+
+        const sigHtml = isEn
+            ? `<div class="sig-block">
+                    <div><strong>Place:</strong> ${esc(place)}<br><strong>Date:</strong> ${valOrBlank(dateVal, 'DD-MM-YYYY')}</div>
+                    <div style="text-align:center;">
+                        <strong>DEPONENT</strong><br>${valOrBlank(name)}<br>CNIC: ${valOrBlank(cnic)}
+                        <div class="thumb-box" style="margin:6px auto 0 auto;"></div>
+                    </div>
+               </div>`
+            : `<div class="sig-block">
+                    <div><strong>مقام:</strong> ${esc(place)}<br><strong>مورخہ:</strong> <bdi class="num-font">${valOrBlank(dateVal, 'DD-MM-YYYY')}</bdi></div>
+                    <div style="text-align:center;">
+                        <strong style="font-size:20px;">المحلف / المحلفہ</strong><br>${valOrBlank(name)}<br>CNIC: <bdi class="num-font">${valOrBlank(cnic)}</bdi>
+                        <div class="thumb-box" style="margin:6px auto 0 auto;"></div>
+                    </div>
+               </div>`;
+
+        return sigHtml + witnessHtml + attestHtml;
+    }
+
+    function renderDocument() {
+        const bodyEl = document.getElementById('p1-body');
+        if (isManualEdited && manualHtml) {
+            bodyEl.innerHTML = manualHtml;
+            return;
+        }
+
+        const item = AFFIDAVITS.find(a => a.id === activeAffId) || AFFIDAVITS[0];
+        const badge = document.getElementById('activeTypeBadge');
+        if (badge) badge.textContent = item.title;
+
+        const gender = document.getElementById('af_gender').value;
+        const isFemale = gender === 'مسماۃ';
+        const verb = isFemale ? 'حلفاً بیان کرتی ہوں' : 'حلفاً بیان کرتا ہوں';
+        const pron = isFemale ? 'من المحلفہ' : 'من المحلف';
+        const name = document.getElementById('af_name').value;
+        const cnic = document.getElementById('af_cnic').value;
+        const passport = document.getElementById('af_passport').value;
+        const address = document.getElementById('af_address').value;
+        const dateVal = document.getElementById('af_date').value;
+        const place = document.getElementById('af_place').value || 'تحصیل حضرو، ضلع اٹک';
+        const attestMode = document.getElementById('af_attest').value;
+        const showWitness = document.getElementById('chkWitnesses').checked;
+
+        const v = extraInputs[item.id] || {};
+        const f1 = valOrBlank(v.f1);
+        const f2 = valOrBlank(v.f2);
+        const f3 = valOrBlank(v.f3);
+
+        const isEn = item.lang === 'en';
+        bodyEl.classList.toggle('en-doc', isEn);
+
+        const introUr = `<p style="text-indent:28px;">منکہ ${esc(gender)} ${valOrBlank(name)}، شناختی کارڈ نمبر <bdi class="num-font">${valOrBlank(cnic)}</bdi>${passport ? ` (پاسپورٹ/فون: <bdi class="en-font">${esc(passport)}</bdi>)` : ''}، مستقل/موجودہ سکنہ ${valOrBlank(address)}، بقائمی ہوش و حواس خمسہ و بلا جبر و اکراہِ غیر ${verb} کہ:</p>`;
+        const verifUr = `<p style="margin-top:8px;"><strong>تصدیق:</strong> تصدیق کیا جاتا ہے کہ مندرجہ بالا بیانِ حلفی کے تمام کوائف میرے علم و یقین کے مطابق بالکل درست و برحق ہیں اور کوئی امر پوشیدہ نہیں رکھا گیا۔ غلط بیانی ثابت ہونے کی صورت میں ${pron} قانوناً و اخلاقاً تمام تر قانونی کارروائی کا ذمہ دار ہوگا۔</p>`;
+
+        const introEn = `<p>I, <strong>${valOrBlank(name)}</strong>, holding Pakistani CNIC / NICOP No. <strong>${valOrBlank(cnic)}</strong>${passport ? ` and Passport / Contact No. <strong>${esc(passport)}</strong>` : ''}, permanent resident of <strong>${valOrBlank(address)}</strong>, do hereby solemnly affirm and declare on oath as under:</p>`;
+        const verifEn = `<p style="margin-top:10px;"><strong>VERIFICATION:</strong> Verified on oath at <strong>${esc(place)}</strong> on this <strong>${valOrBlank(dateVal, 'DD-MM-YYYY')}</strong> that the contents of the above Affidavit are true and correct to the best of my knowledge and belief and nothing has been concealed therefrom.</p>`;
+
+        let title = '';
+        let sub = '';
+        let clauses = [];
+
+        if (!isEn) {
+            switch (item.id) {
+                case 'name_correction':
+                    title = '﴿ بیانِ حلفی برائے درستگی نام / ولدیت و ہجے ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} کا اصل و درست نام/ولدیت بمطابق بنیادی شناختی و خاندانی ریکارڈ <strong>"${f2}"</strong> ہے۔`,
+                        `یہ کہ متعلقہ دفتر/دستاویز (${f3}) میں سہواً/کتابت کی غلطی سے میرا نام/ولدیت <strong>"${f1}"</strong> درج ہو گیا ہے جو کہ کسی دوسرے شخص کا نام نہ ہے بلکہ ایک ہی شخص کے مختلف ہجے/نام ہیں۔`,
+                        `یہ کہ آئندہ جملہ سرکاری، تعلیمی و نجی ریکارڈ میں میرا درست نام <strong>"${f2}"</strong> تسلیم و درج کیا جائے۔`
+                    ];
+                    break;
+                case 'dob_correction':
+                    title = '﴿ بیانِ حلفی برائے درستگی تاریخِ پیدائش ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} کی اصل اور صحیح تاریخِ پیدائش بمطابق (${f3}) مورخہ <bdi class="num-font"><strong>${f2}</strong></bdi> ہے۔`,
+                        `یہ کہ ریکارڈ میں سہواً غلط تاریخِ پیدائش <bdi class="num-font"><strong>${f1}</strong></bdi> درج ہو گئی ہے جس کی درستگی مطلوب ہے۔`,
+                        `یہ کہ تاریخِ پیدائش کی تبدیلی سے کسی سرکاری عمر کی حد یا قانونی حق تلفی کا ناجائز فائدہ مقصود نہ ہے۔`
+                    ];
+                    break;
+                case 'address_change':
+                    title = '﴿ بیانِ حلفی برائے تبدیلیِ پتہ و تصدیقِ سکونت ﴾';
+                    clauses = [
+                        `یہ کہ سابقہ پتہ (${f1}) سے منتقل ہو کر اب ${pron} مستقل طور پر نئے پتہ (${f2}) پر رہائش پذیر ہے۔`,
+                        `یہ کہ رہائش کی تصدیق کے لیے (${f3}) بطور ثبوت پیش کیا جا رہا ہے جو کہ بالکل اصل و درست ہے۔`,
+                        `یہ کہ متعلقہ محکمہ/نادرا ریکارڈ میں میرا نیا پتہ درج فرمایا جائے۔`
+                    ];
+                    break;
+                case 'name_change_islam':
+                    title = '﴿ بیانِ حلفی برائے تبدیلیِ نام / قبولِ اسلام ﴾';
+                    clauses = [
+                        `یہ کہ میرا سابقہ نام <strong>"${f1}"</strong> تھا، تاہم اب میں نے اپنی آزاد مرضی و رضا مندی (${f3}) کے تحت اپنا نیا نام <strong>"${f2}"</strong> اختیار کر لیا ہے۔`,
+                        `یہ کہ آئندہ مجھے جملہ سرکاری کاغذات، شناختی کارڈ و تعلیمی اسناد میں نئے نام <strong>"${f2}"</strong> سے پکارا و لکھا جائے۔`,
+                        `یہ کہ نام کی تبدیلی کا مقصد کسی قرض، مقدمہ یا قانونی ذمہ داری سے بچنا ہرگز نہ ہے۔`
+                    ];
+                    break;
+                case 'lost_cnic':
+                    title = '﴿ بیانِ حلفی بابت گمشدگی اصل شناختی کارڈ / ب فارم ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} کی اصل دستاویز (${f1}) مورخہ/مقام (${f3}) پر گر کر گم ہو گئی ہے جو کہ باوجود تلاش بسیار دستیاب نہ ہو سکی۔`,
+                        `یہ کہ اس بابت متعلقہ تھانہ/ریکارڈ میں اطلاع (${f2}) درج کروائی گئی ہے اور دستاویز مذکورہ کسی کے پاس گروی یا ضمانت نہ رکھی گئی ہے۔`,
+                        `یہ کہ ڈپلیکیٹ/نئے شناختی کارڈ کے اجراء کے بعد اگر پرانی دستاویز مل جائے تو وہ دفتر میں جمع کرانے کا پابند ہوں گا۔`
+                    ];
+                    break;
+                case 'bise_lost_cert':
+                    title = '﴿ بیانِ حلفی برائے حصولِ ڈپلیکیٹ سند / رزلٹ کارڈ (BISE / یونیورسٹی) ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} نے امتحان (${f1}) رول نمبر و سال (${f2}) کے تحت پاس کیا تھا۔`,
+                        `یہ کہ اصل سند/رزلٹ کارڈ گھر سے/راستے میں گم ہو گئی ہے جس کی بابت تھانہ رپٹ و اخبار اشتہار (${f3}) شائع کروا دیا گیا ہے۔`,
+                        `یہ کہ اصل سند کسی ادارے یا بینک میں گروی/ضبط نہ ہے، لہٰذا بورڈ/یونیورسٹی قواعد کے تحت ڈپلیکیٹ سند جاری فرمائی جائے۔`
+                    ];
+                    break;
+                case 'edu_admission_gap':
+                    title = '﴿ بیانِ حلفی بابت تعلیمی گیپ ایئر (Gap Year) و نظم و ضبط ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} تعلیمی ادارہ (${f1}) میں داخلہ کا خواہشمند ہے۔`,
+                        `یہ کہ گزشتہ امتحان کے بعد دورانیہ (${f2}) کے دوران میں نے کسی دوسرے تعلیمی ادارے میں باقاعدہ داخلہ نہیں لیا بلکہ (${f3}) میں مصروف رہا۔`,
+                        `یہ کہ دورانِ تعلیم ادارے کے تمام قواعد و ضوابط کی مکمل پابندی کروں گا اور کسی غیر قانونی یا تخریبی سرگرمی میں حصہ نہیں لوں گا۔`
+                    ];
+                    break;
+                case 'fee_concession':
+                    title = '﴿ بیانِ حلفی برائے اسکالرشپ / فیس معافی و کم آمدنی ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} کا بیٹا/بیٹی/طالبعلم (${f1}) ادارہ ہذا میں زیرِ تعلیم ہے اور اسکالرشپ/فیس رعایت (${f3}) کا مستحق ہے۔`,
+                        `یہ کہ ${pron} کا ذریعہ معاش و کل ماہانہ آمدنی (${f2}) ہے جس سے بمشکل گھریلو اخراجات پورے ہوتے ہیں اور دیگر کوئی خفیہ آمدن یا کرایہ داری نہیں ہے۔`,
+                        `یہ کہ اگر کسی مرحلے پر آمدن سے متعلق بیان غلط ثابت ہوا تو ادارہ اسکالرشپ منسوخ و رقم وصول کرنے کا مجاز ہوگا۔`
+                    ];
+                    break;
+                case 'hostel_nonpolitical':
+                    title = '﴿ بیانِ حلفی برائے ہاسٹل داخلہ و عدمِ سیاسی سرگرمی ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} ادارہ/ہاسٹل (${f1})، کلاس و رول نمبر (${f2}) کا طالبعلم ہے۔`,
+                        `یہ کہ ہاسٹل میں قیام کے دوران کسی غیر متعلقہ فرد کو کمرے میں نہیں ٹھہراؤں گا، نہ ہی کسی سیاسی، لسانی یا ہڑتالی سرگرمی میں ملوث ہوں گا۔`,
+                        `یہ کہ ہنگامی صورت میں میرے والد/سرپرست (${f3}) سے رابطہ کیا جا سکتا ہے اور خلاف ورزی پر میرا داخلہ/ہاسٹل الاٹمنٹ منسوخ کی جا سکے گی۔`
+                    ];
+                    break;
+                case 'edu_migration_noc':
+                    title = '﴿ بیانِ حلفی و انڈرٹیکنگ برائے مائگریشن (ہجرت) و عدمِ دوہرا داخلہ ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} سابقہ بورڈ/یونیورسٹی (${f1}) سے باقاعدہ فارغ ہو کر اب ادارہ/بورڈ (${f2}) میں (${f3}) میں داخلہ لے رہا ہے۔`,
+                        `یہ کہ اس وقت میرا کسی دیگر تعلیمی بورڈ یا یونیورسٹی میں کوئی متوازی یا دوہرا باقاعدہ داخلہ موجود نہ ہے۔`,
+                        `یہ کہ مائگریشن سرٹیفکیٹ/NOC مقررہ مدت میں جمع کرانے کا پابند ہوں بصورت دیگر ادارہ میرا داخلہ منسوخ کرنے کا مجاز ہوگا۔`
+                    ];
+                    break;
+                case 'edu_surety_bond_medical':
+                    title = '﴿ شورٹی بانڈ انڈرٹیکنگ برائے میڈیکل / انجینئرنگ / سرکاری اسکالرشپ ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} ادارہ/اسکالرشپ (${f1}) میں منتخب/زیرِ تعلیم ہے اور اس ضمن میں شورٹی بانڈ (${f2}) کا پابند ہے۔`,
+                        `یہ کہ میں دورانِ تعلیم کورس ادھورا نہیں چھوڑوں گا اور ڈگری مکمل ہونے کے بعد مقررہ سرکاری سروس/پابندی کی شرط پوری کروں گا۔`,
+                        `یہ کہ شرائط کی خلاف ورزی کی صورت میں ضامن (${f3}) اور میں مشترکہ و منفرداً طے شدہ بانڈ رقم سرکاری خزانے میں جمع کرانے کے پابند ہوں گے۔`
+                    ];
+                    break;
+                case 'edu_original_docs_return':
+                    title = '﴿ انڈرٹیکنگ بابت تصدیقِ اسناد (IBCC / HEC) و اصلیتِ دستاویزات ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} کی جانب سے جمع کرائی گئی اصل تعلیمی اسناد (${f1}) بمطابق رول نمبر و سال (${f3}) بالکل اصلی اور مستند بورڈ/یونیورسٹی کی جاری کردہ ہیں۔`,
+                        `یہ کہ اسناد مذکورہ کی تصدیق (${f2}) سے کروانے کے دوران اگر کوئی سند جعلی، بوگس یا ٹیمپرڈ ثابت ہوئی تو تمام تعلیمی و قانونی کارروائی (بشمول داخلہ منسوخی و فوجداری مقدمہ) کا ذمہ دار میں خود ہوں گا۔`,
+                        `یہ کہ اصل اسناد کی واپسی یا تصدیقی ریکارڈ کے وقت رسید جمع کرانے کا پابند ہوں۔`
+                    ];
+                    break;
+                case 'edu_laptop_stipend_benazir':
+                    title = '﴿ انڈرٹیکنگ برائے لیپ ٹاپ اسکیم / تعلیمی وظائف و حاضری ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} طالبعلم (${f1}) اسکیم (${f2}) کے تحت سرکاری وظیفہ/لیپ ٹاپ حاصل کرنے کا اہل ہے۔`,
+                        `یہ کہ میں (${f3}) کی مکمل پابندی کروں گا اور حاصل کردہ سرکاری لیپ ٹاپ/وظیفہ کسی تیسرے شخص کو فروخت یا منتقل نہیں کروں گا۔`,
+                        `یہ کہ اگر کسی مرحلے پر حاضری کم ہوئی یا کوائف غلط نکلے تو ادارہ وظیفہ/لیپ ٹاپ واپس لینے کا مجاز ہوگا۔`
+                    ];
+                    break;
+                case 'seller_clear_title':
+                    title = '﴿ بیانِ حلفی منجانب بائع (فروخت کنندہ) بابت ملکیت و عدمِ بار ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} نے اپنی ملکیتی اراضی/پلاٹ تفصیل (${f2}) بحق مشتری (${f1}) بابت کل/بیعانہ رقم (${f3}) فروخت کر دی ہے۔`,
+                        `یہ کہ اراضی/پلاٹ مذکورہ ہر قسم کے بینک قرضہ، رہن، کفالت، سرکاری بقایاجات اور عدالتی حکمِ امتناعی (Stay Order) سے مکمل طور پر پاک ہے۔`,
+                        `یہ کہ اراضی کا قبضہ و انتقال مشتری کے نام کروانے کا پابند ہوں اور آئندہ کسی قانونی نقص یا دعویٰ داری کی صورت میں تمام نقصان پورا کرنے کا ذمہ دار ہوں گا۔`
+                    ];
+                    break;
+                case 'hiba_shufa_waiver':
+                    title = '﴿ بیانِ حلفی برائے قبولیتِ ہبہ / دستبرداری حقِ شفعہ ﴾';
+                    clauses = [
+                        `یہ کہ اراضی/جائیداد تفصیل (${f2}) بابت معاملہ فریق (${f1}) کے متعلق ${pron} کو مکمل علم و آگاہی ہے۔`,
+                        `یہ کہ ${pron} اپنی آزاد مرضی و رضا مندی سے (${f3}) کا اقرار کرتا ہے اور مذکورہ معاملہ میں آئندہ میرا یا میرے ورثاء کا کوئی اعتراض یا دعویٰ شفعہ باقی نہ رہے گا۔`,
+                        `یہ کہ یہ بیان بطور مستقل سند و قانونی ثبوت تحریر کر دیا ہے۔`
+                    ];
+                    break;
+                case 'wirasat_heirs_decl':
+                    title = '﴿ بیانِ حلفی برائے تصدیقِ کل ورثاء و شجرہ نسب ﴾';
+                    clauses = [
+                        `یہ کہ متوفی/متوفیہ (${f1}) وفات پا چکے ہیں اور ان کے ترکہ/جائیداد واقع (${f3}) پر حسبِ ذیل شرعی ورثاء حیات ہیں: <strong>${f2}</strong>۔`,
+                        `یہ کہ مذکورہ بالا ورثاء کے علاوہ متوفی کا کوئی اور بیٹا، بیٹی، بیوہ، شوہر یا والدین زندہ نہ ہیں اور نہ ہی کسی وارث کا نام دانستہ پوشیدہ رکھا گیا ہے۔`,
+                        `یہ کہ اگر مستقبل میں کوئی وارث محروم ثابت ہوا تو ${pron} تمام قانونی و شرعی ذمہ داری کا خود پابند ہوگا۔`
+                    ];
+                    break;
+                case 'utility_meter_noc':
+                    title = '﴿ بیانِ حلفی / این او سی برائے بجلی، گیس و پانی میٹر ﴾';
+                    clauses = [
+                        `یہ کہ مکان/پلاٹ واقع (${f2}) پر (${f1}) کا نیا میٹر کنکشن لگوانا یا نام تبدیلی کروانا مطلوب ہے، ملکیت/ریفرنس ثبوت (${f3}) ساتھ لف ہے۔`,
+                        `یہ کہ مذکورہ جائیداد پر محکمہ کے کوئی سابقہ بقایاجات یا چوری کا مقدمہ واجب الادا نہ ہے۔`,
+                        `یہ کہ میٹر کے اجراء پر کسی شریک کھاتہ یا وارث کو کوئی عذر نہ ہوگا اور تمام بلز کی ادائیگی کا ذمہ دار خود ہوں گا۔`
+                    ];
+                    break;
+                case 'utility_name_transfer_noc':
+                    title = '﴿ بیانِ حلفی و انڈیمنٹی بانڈ برائے تبدیلیِ نام بجلی / گیس میٹر ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} متعلقہ محکمہ/ریفرنس (${f1}) نصب بمقام (${f3}) پر سابقہ صارف (${f2}) کی جگہ میٹر اپنے نام ٹرانسفر کرانے کا درخواست گزار ہے۔`,
+                        `یہ کہ میٹر مذکورہ کی نام تبدیلی پر سابقہ مالک یا تمام شرعی ورثاء کی مکمل رضامندی و NOC حاصل ہے اور سیکیورٹی ڈپازٹ ٹرانسفر ہونے پر کوئی تنازعہ نہ ہوگا۔`,
+                        `یہ کہ میٹر ہذا سے متعلق اگر کوئی پرانا بقایا، آڈٹ رقم یا قانونی دعویٰ سامنے آیا تو ${pron} از خود تمام رقم ادا کرنے اور محکمہ کو مکمل بے ضرر (Indemnify) رکھنے کا پابند ہوگا۔`
+                    ];
+                    break;
+                case 'tenant_utility_bill_indemnity':
+                    title = '﴿ بیانِ حلفی برائے کرایہ دار بجلی و گیس بل ادائیگی و مالکِ مکان NOC ﴾';
+                    clauses = [
+                        `یہ کہ جائیداد واقع (${f3}) بابت فریق (${f1}) پر نصب شدہ میٹرز (${f2}) کرایہ داری/قبضہ کے تحت استعمال ہو رہے ہیں۔`,
+                        `یہ کہ دورانِ قیام تمام ماہانہ بجلی و سوئی گیس بل مقررہ تاریخ کے اندر مکمل ادا کیے جائیں گے اور کسی قسم کا کنڈا، میٹر بائی پاس یا گیس کمپریسر ہرگز استعمال نہیں کیا جائے گا۔`,
+                        `یہ کہ مکان/دکان خالی کرتے وقت تمام میٹرز کے بقایاجات کی بے باق رسید پیش کی جائے گی اور کسی بھی جرمانے یا نقصان کا ذمہ دار استعمال کنندہ خود ہوگا۔`
+                    ];
+                    break;
+                case 'society_plot_transfer':
+                    title = '﴿ بیانِ حلفی برائے پلاٹ ٹرانسفر / گمشدگی الاٹمنٹ لیٹر ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} سوسائٹی/اتھارٹی (${f1}) کے پلاٹ/فائل نمبر (${f2}) کا اصل الاٹی/مالک ہے۔`,
+                        `یہ کہ (${f3}) کے سلسلے میں پلاٹ ہذا کسی بینک، ادارے یا فرد کے پاس گروی/ضبط نہ ہے اور نہ ہی کوئی دوہری فائل یا تنازعہ زیرِ التواء ہے۔`,
+                        `یہ کہ سوسائٹی کے تمام ترقیاتی و ٹرانسفر واجبات ادا کر دیے گئے ہیں اور آئندہ کسی دعویٰ کی صورت میں سوسائٹی کو مکمل انڈیمنفائی کرتا ہوں۔`
+                    ];
+                    break;
+                case 'govt_job_joining':
+                    title = '﴿ بیانِ حلفی برائے سرکاری ملازمت تعیناتی و عدمِ سزا ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} کا تقرر بطور (${f1}) بمطابق آرڈر نمبر (${f2}) عمل میں آیا ہے۔`,
+                        `یہ کہ ${pron} پاکستان کا وفادار شہری ہے، کسی فوجداری یا اخلاقی مقدمہ میں سزا یافتہ نہ ہے اور نہ ہی کسی سابقہ سرکاری ادارے سے برطرف کیا گیا ہے۔`,
+                        `یہ کہ (${f3}) اور تمام جمع کرائی گئی تعلیمی اسناد و ڈومیسائل بالکل اصل و تصدیق شدہ ہیں۔`
+                    ];
+                    break;
+                case 'single_domicile':
+                    title = '﴿ بیانِ حلفی برائے اجراء ڈومیسائل و عدمِ دوہرا ڈومیسائل ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} ضلع (${f1}) کا مستقل و حقیقی رہائشی ہے اور (${f2}) ہے۔`,
+                        `یہ کہ اس سے قبل ${pron} نے پاکستان کے کسی اور ضلع سے کوئی ڈومیسائل سرٹیفکیٹ بنوایا نہ ہے اور نہ ہی دوہرا ڈومیسائل رکھتا ہے۔`,
+                        `یہ کہ ڈومیسائل (${f3}) کے لیے تمام پیش کردہ کاغذات بالکل درست ہیں۔`
+                    ];
+                    break;
+                case 'widow_pension_life':
+                    title = '﴿ بیانِ حلفی منجانب بیوہ پنشنر بابت حیات و عدمِ عقدِ ثانی ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} مرحوم (${f1}) کی شرعی و قانونی بیوہ ہے اور پنشن (${f2}) وصول کر رہی ہے۔`,
+                        `یہ کہ شوہر کی وفات کے بعد سے تا حال ${pron} نے عقدِ ثانی (دوسری شادی) نہیں کی ہے اور (${f3})۔`,
+                        `یہ کہ اگر آئندہ عقدِ ثانی کروں تو فوری طور پر متعلقہ بینک و اکاؤنٹس آفس کو مطلع کرنے کی پابند ہوں گی۔`
+                    ];
+                    break;
+                case 'unemployment_income':
+                    title = '﴿ بیانِ حلفی برائے بے روزگاری و ذرائع آمدن ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} کی موجودہ معاشی و پیشہ ورانہ کیفیت (${f1}) ہے۔`,
+                        `یہ کہ تمام ذرائع سے میری کل ماہانہ آمدنی (${f2}) ہے اور میرے نام کوئی مستقل کاروبار یا کمرشل جائیداد نہیں ہے۔`,
+                        `یہ کہ یہ بیانِ حلفی متعلقہ محکمہ/ادارہ (${f3}) میں مالی امداد/کارروائی کے لیے دیا جا رہا ہے۔`
+                    ];
+                    break;
+                case 'vehicle_sale_transfer':
+                    title = '﴿ بیانِ حلفی برائے فروخت، حوالگی و ٹرانسفرِ گاڑی / موٹر سائیکل ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} نے اپنی گاڑی/موٹر سائیکل تفصیل (${f2}) بحق مشتری (${f1}) بابت رقم و تاریخ (${f3}) فروخت کر کے قبضہ و کاغذات حوالے کر دیے ہیں۔`,
+                        `یہ کہ حوالگی کی تاریخ و وقت تک گاڑی ہر قسم کے ایکسیڈنٹ، چوری، فوجداری مقدمہ اور ایکسائز ٹوکن سے پاک تھی جس کا ذمہ دار فروخت کنندہ ہے، جبکہ حوالگی کے بعد تمام قانونی، ٹریفک چالان و ایکسائز ٹرانسفر کی ذمہ داری خریدار پر ہوگی۔`,
+                        `یہ کہ ایکسائز آفس میں بائیومیٹرک/ٹرانسفر کے لیے مکمل تعاون کا پابند ہوں۔`
+                    ];
+                    break;
+                case 'lost_excise_book':
+                    title = '﴿ بیانِ حلفی بابت گمشدگی رجسٹریشن بک / اسمارٹ کارڈ / نمبر پلیٹ ﴾';
+                    clauses = [
+                        `یہ کہ گاڑی تفصیل (${f1}) بحق ${pron} رجسٹرڈ و ملکیتی ہے۔`,
+                        `یہ کہ گاڑی مذکورہ کی (${f2}) گم ہو گئی ہے جس کی بابت تھانہ رپٹ (${f3}) درج کرا دی گئی ہے۔`,
+                        `یہ کہ گمشدہ دستاویز کسی بینک یا فنانس کمپنی کے پاس رہن نہ ہے، لہٰذا محکمہ ایکسائز سے ڈپلیکیٹ جاری فرمائی جائے۔`
+                    ];
+                    break;
+                case 'arms_driving_license':
+                    title = '﴿ بیانِ حلفی برائے اسلحہ / ڈرائیونگ لائسنس اجراء و گمشدگی ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} نے لائسنس (${f1}) متعلقہ محکمہ (${f3}) سے اجراء/تجدید یا ڈپلیکیٹ کے لیے درخواست دی ہے۔`,
+                        `یہ کہ (${f2}) اور لائسنس کے غیر قانونی استعمال سے مکمل اجتناب کا پابند ہوں گا۔`,
+                        `یہ کہ کسی اشتہاری یا مجرم کو ہرگز اپنا اسلحہ/گاڑی حوالے نہیں کروں گا۔`
+                    ];
+                    break;
+                case 'tenant_staff_police':
+                    title = '﴿ بیانِ حلفی برائے کرایہ دار / ملازم پولیس تصدیق ﴾';
+                    clauses = [
+                        `یہ کہ جائیداد واقع (${f2}) میں کرایہ دار/ملازم تفصیل (${f1}) بمطابق (${f3}) مقیم/ملازم ہے۔`,
+                        `یہ کہ کرایہ دار/ملازم کے شناختی کوائف حاصل کر لیے گئے ہیں اور وہ کسی مشکوک یا غیر قانونی سرگرمی میں ملوث نہ پایا گیا ہے۔`,
+                        `یہ کہ پنجاب انفارمیشن آف ٹیمپریری ریذیڈنٹس ایکٹ کے تحت پولیس اسٹیشن کو برقت اطلاع دی جا رہی ہے۔`
+                    ];
+                    break;
+                case 'bank_lost_instrument':
+                    title = '﴿ بیانِ حلفی و انڈیمنٹی بابت گمشدہ بینک چیک بک / سرٹیفکیٹ / اے ٹی ایم ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} برانچ/مرکز (${f1}) میں کھاتہ/سرٹیفکیٹ (${f2}) کا اصل مالک ہے۔`,
+                        `یہ کہ اصل چیک/اے ٹی ایم/بچت سرٹیفکیٹ گم ہو گیا ہے اور (${f3})۔`,
+                        `یہ کہ اگر مستقبل میں گمشدہ دستاویز کی وجہ سے بینک کو کوئی مالی نقصان ہوا تو ${pron} از خود تمام رقم بھرنے اور بینک کو بے ضرر (Indemnify) رکھنے کا پابند ہوگا۔`
+                    ];
+                    break;
+                case 'bank_deceased_claim':
+                    title = '﴿ بیانِ حلفی و انڈیمنٹی برائے حصولِ رقم متوفی بینک اکاؤنٹ / لاکر ﴾';
+                    clauses = [
+                        `یہ کہ کھاتہ دار مرحوم/مرحومہ (${f1}) کے بینک اکاؤنٹ (${f2}) میں موجود رقم کے حصول کے لیے دستاویزات/ورثاء تفصیل (${f3}) پیش کی جا رہی ہے۔`,
+                        `یہ کہ تمام شرعی ورثاء کی مرضی و قانونی جانشینی کے مطابق یہ دعویٰ پیش کیا جا رہا ہے اور کوئی وارث محروم نہیں رکھا گیا۔`,
+                        `یہ کہ بینک کی جانب سے رقم کی ادائیگی پر آئندہ کسی دعویٰ داری یا نقصان کی صورت میں ${pron} بینک کو مکمل قانونی تحفظ و نقصان کی تلافی کا ذمہ دار ہوگا۔`
+                    ];
+                    break;
+                case 'zakat_cz50':
+                    title = '﴿ بیانِ حلفی استثنیٰ زکوٰۃ — فارم CZ-50 ﴾';
+                    sub = '(زیر دفعہ 1(3) زکوٰۃ و عشر آرڈیننس 1980 و متعلقہ قواعد)';
+                    clauses = [
+                        `یہ کہ ${pron} متعلقہ بینک/ادارہ (${f1}) کے اکاؤنٹ/سرٹیفکیٹ نمبر (${f2}) کا کھاتہ دار/سرمایہ کار ہے۔`,
+                        `یہ کہ ${pron} کا مسلک و ایمان (${f3}) ہے جس کے مطابق میرے عقیدہ و فقہ کی رو سے بینک/سرکاری اداروں کے ذریعے جبری طور پر زکوٰۃ کی کٹوتی شرعاً جائز/نافذ نہ ہے، اور میں اپنے واجباتِ زکوٰۃ اپنی شریعت کے مطابق براہِ راست ادا کرنے کا پابند ہوں۔`,
+                        `یہ کہ زکوٰۃ و عشر آرڈیننس 1980 کی دفعہ 1(3) کے تحت میرے مذکورہ اکاؤنٹ/نفع/اثاثہ جات سے زکوٰۃ کی کٹوتی نہ کی جائے۔`
+                    ];
+                    break;
+                case 'loan_no_dues':
+                    title = '﴿ بیانِ حلفی برائے قرضہ واپسی، ضمانت و بے باق حساب ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} اور فریق ثانی (${f1}) کے مابین مالی معاملہ بابت رقم (${f2}) طے پایا ہے۔`,
+                        `یہ کہ ادائیگی/تصفیہ بمطابق (${f3}) طے شدہ ہے اور مکمل ادائیگی پر دونوں فریقین کا حساب بے باق تصور ہوگا۔`,
+                        `یہ کہ کسی بھی فریق کو آئندہ بلاوجہ کوئی ناجائز مطالبہ کرنے کا حق نہ ہوگا۔`
+                    ];
+                    break;
+                case 'bail_surety_affidavit':
+                    title = '﴿ بیانِ حلفی منجانب ضامن برائے ضمانت و حاضری ملزم ﴾';
+                    sub = '(زیر دفعہ 497 / 498 / 514 ضابطہ فوجداری)';
+                    clauses = [
+                        `یہ کہ ${pron} مقدمہ (${f1}) میں ملزم (${f2}) کا باقاعدہ ضامن بن رہا ہے۔`,
+                        `یہ کہ ${pron} ملزم کی ہر تاریخِ پیشی پر عدالت میں حاضری یقینی بنانے کا ذمہ دار ہے اور اس ضمن میں ضمانت/مچلکہ (${f3}) پیش کر رہا ہے۔`,
+                        `یہ کہ اگر ملزم عدالت سے غیر حاضر یا مفرور ہوا تو ضمانتی رقم/جائیداد سرکاری خزانے میں ضبط ہونے پر کوئی عذر نہ ہوگا اور پہلے کسی اور مقدمہ میں یہی اثاثہ بطور ضمانت استعمال نہیں ہوا۔`
+                    ];
+                    break;
+                case 'court_compromise':
+                    title = '﴿ بیانِ حلفی بابت راضی نامہ، صلح و دستبرداری مقدمہ ﴾';
+                    clauses = [
+                        `یہ کہ مقدمہ/دعویٰ (${f1}) بنام فریق ثانی (${f2}) میں فریقین کے مابین (${f3}) کے تحت باہمی صلح و راضی نامہ طے پا گیا ہے۔`,
+                        `یہ کہ ${pron} بغیر کسی خوف، دباؤ یا جبر کے فریق ثانی کو معاف کرتا ہے اور مقدمہ ہذا کی مزید پیروی نہیں کرنا چاہتا۔`,
+                        `یہ کہ اگر فریق ثانی کی ضمانت منظور یا مقدمہ خارج/بری کر دیا جائے تو ${pron} کو کوئی اعتراض نہ ہوگا۔`
+                    ];
+                    break;
+                case 'nikah_khula_iddat':
+                    title = '﴿ بیانِ حلفی برائے تصدیقِ نکاح / طلاق / خلع و تکمیلِ عدت ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} کی شادی/طلاق/خلع مع (${f1}) بمطابق (${f2}) عمل میں آئی۔`,
+                        `یہ کہ موجودہ شرعی و قانونی حیثیت کے مطابق (${f3})۔`,
+                        `یہ کہ یہ بیانِ حلفی یونین کونسل/عدالت یا پاسپورٹ و نادرا ریکارڈ میں رشتہ زوجیت کے اندراج/منسوخی کے لیے تحریر کیا جا رہا ہے۔`
+                    ];
+                    break;
+                case 'guardian_minor_welfare':
+                    title = '﴿ بیانِ حلفی برائے سرپرستی نابالغ و فلاحِ اطفال ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} نابالغ بچے/بچیوں (${f1}) کا حقیقی و قریبی سرپرست ہے، وجہ سرپرستی (${f2}) ہے۔`,
+                        `یہ کہ سرپرستی (${f3}) کے حصول میں نابالغ کے حق کے خلاف میرا کوئی ذاتی مفاد نہیں ہے بلکہ بچے کی تعلیم و بہبود مقصود ہے۔`,
+                        `یہ کہ نابالغ کے نام موصول ہونے والی تمام رقم اس کی پرورش و تعلیم پر ہی خرچ کی جائے گی۔`
+                    ];
+                    break;
+                case 'fbr_tax_nonfiler':
+                    title = '﴿ بیانِ حلفی بابت ایف بی آر (FBR) ٹیکس حیثیت / زرعی آمدن و استثنیٰ ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} کا ٹیکس/NTN حوالہ (${f1}) ہے اور سالِ متعلقہ (${f3}) کے لیے آمدن کی اصل کیفیت (${f2}) ہے۔`,
+                        `یہ کہ پیش کردہ تمام بینک اسٹیٹمنٹس، فردِ ملکیت یا زرعی ریکارڈ بالکل درست و حقائق پر مبنی ہے اور کوئی ٹیکس قابلِ ادائیگی رقم دانستہ نہیں چھپائی گئی۔`,
+                        `یہ کہ اگر آئندہ ایف بی آر آڈٹ میں کوئی فرق پایا گیا تو تمام واجب الادا ٹیکس و قانونی کارروائی کا ذمہ دار ${pron} خود ہوگا۔`
+                    ];
+                    break;
+                case 'tma_building_map':
+                    title = '﴿ انڈرٹیکنگ و بیانِ حلفی برائے نقشہ منظوری و عدمِ تجاوز (TMA / بلڈنگ اتھارٹی) ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} اپنی ملکیتی جگہ (${f2}) پر (${f3}) تعمیر کرنے کے لیے اتھارٹی (${f1}) سے نقشہ منظوری کا خواہشمند ہے۔`,
+                        `یہ کہ تعمیر مکمل طور پر منظور شدہ نقشے، سیٹ بیک (Setback) اور بائی لاز کے مطابق کی جائے گی اور سرکاری گلی، سڑک یا نالے پر کوئی تجاوز نہیں کیا جائے گا۔`,
+                        `یہ کہ خلاف ورزی کی صورت میں اتھارٹی کو بغیر نوٹس غیر قانونی حصہ مسمار کرنے اور جرمانہ عائد کرنے کا مکمل اختیار ہوگا۔`
+                    ];
+                    break;
+                case 'pta_mobile_imei':
+                    title = '﴿ بیانِ حلفی برائے پی ٹی اے (PTA) گمشدہ موبائل، IMEI بلاکنگ و سم ملکیت ﴾';
+                    clauses = [
+                        `یہ کہ موبائل فون (${f1}) مع سم نمبر (${f2}) ${pron} کے ذاتی و قانونی زیرِ استعمال تھا۔`,
+                        `یہ کہ (${f3}) کے سلسلے میں موبائل فون کی اصل ملکیت کی تصدیق کی جاتی ہے اور یہ فون کسی چوری یا غیر قانونی سرگرمی میں ملوث نہ ہے۔`,
+                        `یہ کہ گمشدگی کے بعد فون کے کسی بھی غلط استعمال کا ذمہ دار ${pron} نہ ہوگا، جبکہ غلط بیانی ثابت ہونے پر تمام قانونی کارروائی کا ذمہ دار خود ہوں گا۔`
+                    ];
+                    break;
+                case 'env_industry_noc':
+                    title = '﴿ انڈرٹیکنگ برائے ماحولیاتی تحفظ (EPA) / فوڈ اتھارٹی و سول ڈیفنس ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} کاروبار/یونٹ (${f2}) کا مالک/ذمہ دار ہے اور محکمہ (${f1}) سے NOC/لائسنس کے لیے درخواست گزار ہے۔`,
+                        `یہ کہ کاروبار/یونٹ میں (${f3}) کی مکمل پابندی کی جائے گی اور انسانی صحت، ماحول یا عوام کے لیے کوئی مضر سرگرمی عمل میں نہیں لائی جائے گی۔`,
+                        `یہ کہ خلاف ورزی پر محکمہ کو یونٹ سیل کرنے یا لائسنس منسوخ کرنے پر کوئی عذر نہ ہوگا۔`
+                    ];
+                    break;
+                case 'wapda_solar_netmeter':
+                    title = '﴿ انڈرٹیکنگ برائے واپڈا / DISCO سولر نیٹ میٹرنگ و لوڈ سیفٹی ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} محکمہ بجلی (${f1}) کے صارف کی حیثیت سے (${f2}) کے لیے درخواست گزار ہے۔`,
+                        `یہ کہ تنصیب میں (${f3}) کا مکمل خیال رکھا گیا ہے، غیر معیاری یا جعلی تار/بریکرز استعمال نہیں کیے جائیں گے اور لوڈ شیڈنگ/شٹ ڈاؤن کے دوران گرڈ پر ریورس کرنٹ نہیں چھوڑا جائے گا۔`,
+                        `یہ کہ کسی بھی فنی خرابی یا محکمانہ خلاف ورزی پر کنکشن منقطع ہونے کی صورت میں تمام ذمہ داری صارف پر ہوگی۔`
+                    ];
+                    break;
+                case 'wapda_new_meter_affidavit':
+                    title = '﴿ بیانِ حلفی و انڈرٹیکنگ برائے نیا بجلی میٹر کنکشن و عدمِ بقایا (WAPDA / DISCO) ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} جائیداد (${f2}) کا جائز مالک و قابض ہے اور محکمہ بجلی (${f1}) میں نیا میٹر (${f3}) لگوانے کے لیے درخواست گزار ہے۔`,
+                        `یہ کہ مذکورہ جگہ پر پہلے سے کوئی ڈیفالٹر، منقطع یا بقایاجات والا میٹر موجود نہیں ہے اور اگر سابقہ کوئی ریکوری نکلی تو ${pron} ادا کرنے کا پابند ہوگا۔`,
+                        `یہ کہ اندرونی وائرنگ معیاری رکھی جائے گی، میٹر سے چھیڑ چھاڑ یا کنڈا ہرگز نہیں لگایا جائے گا اور واپڈا/NEPRA کے تمام قواعد کی پابندی کی جائے گی۔`
+                    ];
+                    break;
+                case 'sngpl_new_gas_affidavit':
+                    title = '﴿ بیانِ حلفی و حفاظتی انڈرٹیکنگ برائے نیا سوئی گیس میٹر (SNGPL / SSGC) ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} بمطابق پتہ (${f2}) محکمہ سوئی گیس (${f1}) سے (${f3}) کنکشن کے اجراء کا خواہشمند ہے۔`,
+                        `یہ کہ مکان کی ہاؤس لائن پائپ فٹنگ منظور شدہ حفاظتی معیار کے مطابق کرائی گئی ہے اور مذکورہ احاطہ پر گیس کا کوئی سابقہ بقایا واجب الادا نہیں ہے۔`,
+                        `یہ کہ ${pron} حلفاً اقرار کرتا ہے کہ گیس کمپریسر، غیر قانونی بائی پاس یا میٹر ٹمپرنگ ہرگز نہیں کرے گا، ورنہ کمپنی کو فوری کنکشن منقطع و جرمانہ عائد کرنے کا مکمل اختیار ہوگا۔`
+                    ];
+                    break;
+                case 'damaged_stolen_meter_affidavit':
+                    title = '﴿ بیانِ حلفی بابت خراب / جلے یا چوری شدہ میٹر تبدیلی و عدمِ چوری ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} محکمہ (${f1}) کے صارف کی حیثیت سے واقعہ (${f2}) کے سلسلے میں (${f3}) کے لیے درخواست گزار ہے۔`,
+                        `یہ کہ میٹر کی خرابی، جلنے یا چوری میں ${pron} کی کوئی دانستہ شرارت، توڑ پھوڑ یا بجلی/گیس چوری شامل نہ ہے اور نہ ہی کوئی کنڈا/بائی پاس لگایا گیا۔`,
+                        `یہ کہ محکمانہ لیب (M&T) جانچ، نئے میٹر کی فیس یا بل درستگی/اقساط شیڈول کے مطابق تمام واجب الادا رقم بروقت جمع کرانے کا پابند ہوں۔`
+                    ];
+                    break;
+                case 'social_welfare_ngo':
+                    title = '﴿ بیانِ حلفی برائے سوشل ویلفیئر / فلاحی تنظیم (NGO) رجسٹریشن و عہدیدار ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} فلاحی تنظیم (${f1}) کا بطور (${f2}) نامزد عہدیدار ہے۔`,
+                        `یہ کہ تنظیم (${f3}) کے تحت مکمل طور پر فلاحِ عامہ کے لیے قائم کی گئی ہے، کسی کالعدم یا سیاسی سرگرمی سے اس کا کوئی تعلق نہیں ہے اور اس کا کوئی منافع عہدیداران میں تقسیم نہیں ہوگا۔`,
+                        `یہ کہ سالانہ آڈٹ رپورٹ و الیکشن ریکارڈ باقاعدگی سے متعلقہ سوشل ویلفیئر آفس میں جمع کرایا جائے گا۔`
+                    ];
+                    break;
+                case 'zakat_usher_baitulmal':
+                    title = '﴿ بیانِ حلفی برائے پاکستان بیت المال / ضلعی زکوٰۃ امداد و علاج ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} ادارہ (${f1}) سے (${f2}) کے سلسلے میں مالی تعاون کا مستحق سائل ہے۔`,
+                        `یہ کہ میرے گھرانے کی تفصیل (${f3}) بالکل درست ہے، میں صاحبِ نصاب نہ ہوں اور نہ ہی کسی سرکاری محکمہ کا مستقل ملازم ہوں۔`,
+                        `یہ کہ موصول ہونے والی امدادی رقم صرف بیان کردہ علاج/فلاحی مقصد کے لیے ہی استعمال کی جائے گی۔`
+                    ];
+                    break;
+                case 'labour_eobi_factory':
+                    title = '﴿ بیانِ حلفی برائے محکمہ لیبر، EOBI و سوشل سیکیورٹی (PESSI) ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} ادارہ (${f1}) میں بطور (${f2}) خدمات سرانجام دیتا رہا/رہی ہے۔`,
+                        `یہ کہ (${f3}) کے سلسلے میں پیش کردہ ملازمت، تنخواہ و شناختی کوائف بالکل اصل و درست ہیں۔`,
+                        `یہ کہ اس سے قبل کسی اور EOBI کارڈ یا اکاؤنٹ پر یہی فائدہ حاصل نہیں کیا گیا۔`
+                    ];
+                    break;
+                case 'tender_non_blacklist':
+                    title = '﴿ بیانِ حلفی عدمِ بلیک لسٹ (PPRA Non-Blacklisting Affidavit) ﴾';
+                    sub = '(سرکاری و نیم سرکاری ٹینڈر کے لیے معیاری و لازمی حلف نامہ)';
+                    clauses = [
+                        `یہ کہ ${pron} فرم/کمپنی (${f1}) رجسٹریشن (${f3}) کا مجاز نمائندہ/مالک ہے اور (${f2}) میں شرکت کر رہا ہے۔`,
+                        `یہ کہ ہماری فرم/کمپنی کو پاکستان کے کسی بھی وفاقی، صوبائی، خود مختار ادارے یا PPRA کی جانب سے کبھی بلیک لسٹ (Blacklist)، معطل یا نااہل قرار نہیں دیا گیا ہے اور نہ ہی کوئی بلیک لسٹنگ کی کارروائی زیرِ التواء ہے۔`,
+                        `یہ کہ ٹینڈر میں جمع کرائی گئی تمام مالی، فنی اور ٹیکس دستاویزات بالکل اصل و درست ہیں اور غلط بیانی پر فرم کو فوری بلیک لسٹ و زربیعانہ ضبط کرنے کا مکمل حق ہوگا۔`
+                    ];
+                    break;
+                case 'contractor_safety_undertaking':
+                    title = '﴿ انڈرٹیکنگ منجانب ٹھیکیدار بابت معیارِ تعمیر، سیفٹی و بروقت تکمیل ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} منصوبہ (${f1}) بمطابق (${f2}) کا ذمہ دار ٹھیکیدار ہے۔`,
+                        `یہ کہ کام میں منظور شدہ معیاری مٹیریل استعمال کروں گا، مزدوروں کی حفاظت (ہیلمٹ، سیفٹی بیلٹ و بیمہ) کو یقینی بناؤں گا اور (${f3}) کی مکمل پابندی کروں گا۔`,
+                        `یہ کہ دورانِ کام کسی غفلت سے مزدور یا عوامی نقصان ہونے کی صورت میں تمام مالی و قانونی تلافی کا ذمہ دار ٹھیکیدار خود ہوگا۔`
+                    ];
+                    break;
+                case 'medical_fitness_pmdc':
+                    title = '﴿ انڈرٹیکنگ برائے ہسپتال علاج معالجہ، سرجری و میڈیکل بورڈ ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} ہسپتال/میڈیکل بورڈ (${f1}) میں (${f2}) کے سلسلے میں حاضر ہے۔`,
+                        `یہ کہ ڈاکٹروں کی جانب سے تمام ممکنہ طبی پیچیدگیوں اور علاج کی نوعیت سے مکمل آگاہی کے بعد (${f3}) ظاہر کی جا رہی ہے۔`,
+                        `یہ کہ ہسپتال کے تمام قواعد و ضوابط اور طبی مشوروں کی مکمل پابندی کی جائے گی۔`
+                    ];
+                    break;
+                case 'govt_quarter_allotment':
+                    title = '﴿ بیانِ حلفی برائے سرکاری رہائش گاہ / کوارٹر الاٹمنٹ و عدمِ ذاتی مکان ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} محکمہ (${f1}) میں سروس تفصیل (${f2}) کے تحت مستقل سرکاری ملازم ہے اور (${f3}) کی الاٹمنٹ کا طلبگار ہے۔`,
+                        `یہ کہ اس شہر/ضلع کی حدود میں میرے یا میری اہلیہ/شوہر و زیرِ کفالت بچوں کے نام کوئی ذاتی رہائشی مکان یا فلیٹ موجود نہ ہے اور نہ ہی میں سرکاری مکان آگے کرائے پر دوں گا۔`,
+                        `یہ کہ تبادلہ، ریٹائرمنٹ یا مکان کی خریداری کی صورت میں مقررہ مدت کے اندر سرکاری کوارٹر خالی کر کے قبضہ حوالے کرنے کا پابند ہوں۔`
+                    ];
+                    break;
+                case 'pension_gp_fund_nomination':
+                    title = '﴿ انڈرٹیکنگ و بیانِ حلفی برائے GP فنڈ، بینوولینٹ فنڈ و گروپ انشورنس ﴾';
+                    clauses = [
+                        `یہ کہ ملازم تفصیل (${f1}) بمطابق ریکارڈ (${f2}) سے متعلق (${f3}) کے حصول کے لیے درخواست پیش کی جا رہی ہے۔`,
+                        `یہ کہ بیان کردہ نامزدگی/ورثاء کی فہرست بالکل مکمل ہے اور خاندان کے تمام مستحق افراد اس کلیم پر متفق ہیں۔`,
+                        `یہ کہ آئندہ اگر کوئی رقم زائد ادا ہوئی یا کوئی دیگر جائز دعویدار سامنے آیا تو ${pron} تمام رقم واپس/تصفیہ کرنے کا پابند ہوگا۔`
+                    ];
+                    break;
+                case 'press_media_declaration':
+                    title = '﴿ بیانِ حلفی و انڈرٹیکنگ برائے اخبار، پبلشنگ و میڈیا ڈیکلریشن ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} ادارہ/جریدہ (${f1}) سے بطور (${f2}) وابستہ ہے۔`,
+                        `یہ کہ اشاعت و نشریات میں (${f3}) کا مکمل لحاظ رکھا جائے گا اور کوئی نفرت انگیز، غیر اخلاقی، من گھڑت یا توہین آمیز مواد شائع نہیں کیا جائے گا۔`,
+                        `یہ کہ پریس قوانین کی خلاف ورزی پر ڈیکلریشن منسوخی و قانونی کارروائی کی تمام ذمہ داری مجھ پر عائد ہوگی۔`
+                    ];
+                    break;
+                case 'general_undertaking_custom':
+                    title = '﴿ جامع انڈرٹیکنگ (Undertaking) — برائے متعلقہ محکمہ / ادارہ ﴾';
+                    clauses = [
+                        `یہ کہ ${pron} مخاطب دفتر/ادارہ (${f1}) میں معاملہ (${f2}) کے سلسلے میں یہ تحریری انڈرٹیکنگ پیش کر رہا ہے۔`,
+                        `یہ کہ ${pron} مکمل سنجیدگی و ذمہ داری سے اقرار کرتا ہے کہ: <strong>${f3}</strong>۔`,
+                        `یہ کہ اگر کسی مرحلے پر وعدہ خلافی، تاخیر یا دستاویزات میں کمی ثابت ہوئی تو متعلقہ محکمہ/ادارہ ضابطے کے مطابق فیصلہ کرنے کا مکمل اختیار رکھتا ہے۔`
+                    ];
+                    break;
+            }
+
+            bodyEl.innerHTML = `
+                <div class="doc-title">${title}</div>
+                ${sub ? `<div class="doc-sub">${sub}</div>` : ''}
+                ${introUr}
+                <ol class="clause-list">${clauses.map(c => `<li>${c}</li>`).join('')}</ol>
+                ${verifUr}
+                ${buildWitnessAndAttestHtml(false, place, dateVal, name, cnic, attestMode, showWitness)}
+            `;
+        } else {
+            switch (item.id) {
+                case 'hec_same_person_en':
+                    title = 'AFFIDAVIT (ONE AND THE SAME PERSON)';
+                    sub = 'For HEC / BISE / University / Passport Verification';
+                    clauses = [
+                        `That in my educational certificates / transcripts issued by ${f3}, my name appears as <strong>"${f1}"</strong>.`,
+                        `That in my CNIC / Passport / official record, my name is recorded as <strong>"${f2}"</strong>.`,
+                        `That both names <strong>"${f1}"</strong> and <strong>"${f2}"</strong> belong to one and the same person (myself) and do not refer to two different individuals.`,
+                        `That this affidavit is executed for submission before ${f3} so that my documents are verified/attested without objection.`
+                    ];
+                    break;
+                case 'en_bachelorhood':
+                    title = 'AFFIDAVIT OF MARITAL / BACHELORHOOD STATUS';
+                    sub = 'For Embassy / Visa / MOFA / Marriage Registration';
+                    clauses = [
+                        `That my Date &amp; Place of Birth is <strong>${f2}</strong> and I am a permanent citizen of Pakistan.`,
+                        `That my present marital status is <strong>${f1}</strong> and no other marriage exists except as declared herein.`,
+                        `That this sworn affidavit is submitted before <strong>${f3}</strong> so that my marital status may be officially verified.`
+                    ];
+                    break;
+                case 'en_lost_passport':
+                    title = 'AFFIDAVIT FOR LOST PASSPORT';
+                    sub = 'Directorate General of Immigration & Passports / Embassy';
+                    clauses = [
+                        `That I was holding Pakistani Passport detailed as <strong>${f1}</strong>, which has been inadvertently lost/misplaced under the circumstances: <strong>${f3}</strong>.`,
+                        `That the matter was duly reported to the local Police Station vide Report <strong>${f2}</strong> and despite diligent search the passport could not be traced.`,
+                        `That the said passport has neither been pledged/confiscated nor handed over to any unauthorized person, and if ever recovered, I undertake to surrender it immediately to the Passport Office.`
+                    ];
+                    break;
+                case 'en_child_passport_noc':
+                    title = 'PARENTAL CONSENT & NO OBJECTION AFFIDAVIT (MINOR)';
+                    sub = 'For Issuance of Minor Child Passport & International Travel';
+                    clauses = [
+                        `That we/I am the lawful biological parent/guardian of minor child <strong>${f1}</strong>.`,
+                        `That I have <strong>No Objection (NOC)</strong> if the minor child is issued a Pakistani Passport and travels internationally under the supervision/companionship of <strong>${f2}</strong> for <strong>${f3}</strong>.`,
+                        `That this consent is given voluntarily without any coercion and in the best welfare of the minor.`
+                    ];
+                    break;
+                case 'en_visa_sponsorship':
+                    title = 'AFFIDAVIT OF FINANCIAL SPONSORSHIP & SUPPORT';
+                    sub = 'For Visa / Study / Visit Application';
+                    clauses = [
+                        `That I am sponsoring <strong>${f1}</strong> for travel/study/visit to <strong>${f3}</strong>.`,
+                        `That my verified monthly income and bank resources are <strong>${f2}</strong>, which are sufficient to cover all tuition, accommodation, medical, airfare, and living expenses of the applicant.`,
+                        `That I undertake full financial responsibility and also guarantee that the applicant shall comply with all immigration laws and return upon completion of the authorized stay.`
+                    ];
+                    break;
+                case 'en_dual_nationality':
+                    title = 'OVERSEAS IDENTITY & LIFE VERIFICATION AFFIDAVIT';
+                    sub = 'For Consulate / NADRA / Revenue / Attorney Verification';
+                    clauses = [
+                        `That I am currently residing abroad and holding foreign/overseas status: <strong>${f1}</strong>.`,
+                        `That I am alive, in sound health and disposing mind, and have duly authorized <strong>${f2}</strong> to act on my behalf where legally permitted.`,
+                        `That this affidavit is submitted to <strong>${f3}</strong> for official verification and record.`
+                    ];
+                    break;
+                case 'edu_result_awaiting_en':
+                    title = 'UNDERTAKING FOR RESULT AWAITING / PROVISIONAL ADMISSION';
+                    sub = 'For University / College / MDCAT / ECAT Conditional Enrollment';
+                    clauses = [
+                        `That I have been granted provisional admission in <strong>${f1}</strong> while my final result of <strong>${f2}</strong> is awaited.`,
+                        `That I undertake to submit my official passed Result Card / Transcript meeting the minimum criteria (<strong>${f3}</strong>) within the prescribed deadline.`,
+                        `That in case I fail to meet the minimum eligibility percentage or fail to pass the awaited examination, my provisional admission shall stand automatically cancelled without any claim of fee refund except as per policy.`
+                    ];
+                    break;
+                case 'edu_parents_undertaking_en':
+                    title = 'PARENTS / GUARDIAN FINANCIAL & CONDUCT UNDERTAKING';
+                    sub = 'For Cadet College / University / School Admission';
+                    clauses = [
+                        `That I am the parent / lawful guardian (<strong>${f3}</strong>) of student <strong>${f1}</strong> admitted in <strong>${f2}</strong>.`,
+                        `That I undertake full responsibility to pay all tuition, hostel, transport, and examination dues on time and ensure strict adherence by my ward to institutional discipline, anti-ragging, and attendance rules.`,
+                        `That the institution reserves the right to take disciplinary action or suspend enrollment in case of violation of rules or non-payment of dues.`
+                    ];
+                    break;
+                case 'customs_baggage_import':
+                    title = 'UNDERTAKING FOR CUSTOMS BAGGAGE / TRANSFER OF RESIDENCE';
+                    sub = 'Before Collectorate of Customs / Airport / Dry Port Pakistan';
+                    clauses = [
+                        `That I have arrived/am clearing consignment detailed as <strong>${f2}</strong> before <strong>${f1}</strong> under <strong>${f3}</strong>.`,
+                        `That the declared goods/items are strictly for bonafide personal/household use and are not meant for commercial sale or prohibited import.`,
+                        `That all information provided in the Customs Declaration / GD is true and I shall abide by all provisions of the Customs Act, 1969.`
+                    ];
+                    break;
+            }
+
+            bodyEl.innerHTML = `
+                <div class="doc-title">${title}</div>
+                ${sub ? `<div class="doc-sub">${sub}</div>` : ''}
+                ${introEn}
+                <ol class="clause-list">${clauses.map(c => `<li>${c}</li>`).join('')}</ol>
+                ${verifEn}
+                ${buildWitnessAndAttestHtml(true, place, dateVal, name, cnic, attestMode, showWitness)}
+            `;
+        }
+    }
+
+    function onManualDocEdit() {
+        isManualEdited = true;
+        manualHtml = document.getElementById('p1-body')?.innerHTML || '';
+        saveState();
+    }
+
+    window.saveEditedText = function () {
+        onManualDocEdit();
+        showToast('💾 بیانِ حلفی کی ترمیم محفوظ ہو گئی!');
+    };
+
+    function copyCurrentDoc() {
+        const el = document.getElementById('p1-body');
+        if (!el) return;
+        navigator.clipboard.writeText(el.innerText).then(() => showToast('✔ بیانِ حلفی کاپی ہو گیا!'));
+    }
+
+    function renderCompanyFooter() {
+        const show = document.getElementById('chkShowFooter')?.checked ?? false;
+        document.body.classList.toggle('no-print-footer', !show);
+        const brand = (localStorage.getItem('hub_company_name') || localStorage.getItem('hub_subtitle') || 'MUJAHID REVENUE HUB').trim();
+        const phone = (localStorage.getItem('hub_company_phone') || '').trim();
+        const storedAddr = localStorage.getItem('hub_company_address');
+        const addr = storedAddr !== null ? storedAddr.trim() : 'Tehsil Hazro, District Attock';
+        const html = `
+            <div class="company-footer ${show ? '' : 'cf-hidden'}">
+                <div><strong class="en-font">${esc(brand)}</strong> — <span class="en-font">${esc(addr)}</span></div>
+                <div class="cf-contact">Contact: ${phone ? esc(phone) : '__________________'}</div>
+            </div>
+        `;
+        document.querySelectorAll('.company-footer-slot').forEach(el => { el.innerHTML = html; });
+    }
+
+    function saveState() {
+        try {
+            const data = {
+                marginVersion: 2,
+                activeCategory,
+                activeAffId,
+                extraInputs,
+                isManualEdited,
+                manualHtml,
+                af_gender: document.getElementById('af_gender').value,
+                af_date: document.getElementById('af_date').value,
+                af_name: document.getElementById('af_name').value,
+                af_cnic: document.getElementById('af_cnic').value,
+                af_passport: document.getElementById('af_passport').value,
+                af_address: document.getElementById('af_address').value,
+                af_place: document.getElementById('af_place').value,
+                af_attest: document.getElementById('af_attest').value,
+                paperSize: document.getElementById('paperSizeSelect').value,
+                headerMarginPreset: document.getElementById('headerMarginSelect')?.value || 'default',
+                chkStampMode: document.getElementById('chkStampMode').checked,
+                chkWitnesses: document.getElementById('chkWitnesses').checked,
+                chkShowFooter: document.getElementById('chkShowFooter').checked,
+                st_stampTop: document.getElementById('st_stampTop').value,
+                st_stampBottom: document.getElementById('st_stampBottom').value,
+                st_stampRight: document.getElementById('st_stampRight').value,
+                st_stampLeft: document.getElementById('st_stampLeft').value,
+                updatedAt: Date.now()
+            };
+            localStorage.setItem(STORAGE_KEY_PA, JSON.stringify(data));
+        } catch (e) {}
+    }
+
+    function restoreState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY_PA);
+            if (!raw) return false;
+            const d = JSON.parse(raw);
+            if (d.activeCategory) activeCategory = d.activeCategory;
+            if (d.activeAffId) activeAffId = d.activeAffId;
+            if (d.extraInputs) extraInputs = d.extraInputs;
+            if (d.isManualEdited && d.manualHtml) {
+                isManualEdited = true;
+                manualHtml = d.manualHtml;
+            }
+            ['af_gender', 'af_date', 'af_name', 'af_cnic', 'af_passport', 'af_address', 'af_place', 'af_attest'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && d[id] !== undefined) el.value = d[id];
+            });
+            if (d.paperSize) {
+                document.getElementById('paperSizeSelect').value = d.paperSize;
+            }
+            if (d.headerMarginPreset && document.getElementById('headerMarginSelect')) {
+                document.getElementById('headerMarginSelect').value = d.headerMarginPreset;
+            }
+            if (typeof d.chkStampMode === 'boolean') document.getElementById('chkStampMode').checked = d.chkStampMode;
+            if (typeof d.chkWitnesses === 'boolean') document.getElementById('chkWitnesses').checked = d.chkWitnesses;
+            if (typeof d.chkShowFooter === 'boolean') document.getElementById('chkShowFooter').checked = d.chkShowFooter;
+            let nextBottom = d.st_stampBottom;
+            if ((!d.marginVersion || Number(d.marginVersion) < 2) && (parseFloat(d.st_stampBottom) || 0) < 1.0 && d.headerMarginPreset !== 'plain' && d.headerMarginPreset !== 'custom') {
+                nextBottom = '1.5';
+            }
+            const mapVals = { st_stampTop: d.st_stampTop, st_stampBottom: nextBottom, st_stampRight: d.st_stampRight, st_stampLeft: d.st_stampLeft };
+            Object.keys(mapVals).forEach(id => {
+                const el = document.getElementById(id);
+                if (el && mapVals[id] !== undefined && mapVals[id] !== '') el.value = mapVals[id];
+            });
+            updateStampMargins(false);
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function openResetModal() { document.getElementById('resetConfirmModal')?.classList.add('open'); }
+    function closeResetModal() { document.getElementById('resetConfirmModal')?.classList.remove('open'); }
+
+    function confirmResetAll() {
+        closeResetModal();
+        localStorage.removeItem(STORAGE_KEY_PA);
+        extraInputs = {};
+        isManualEdited = false;
+        manualHtml = '';
+        ['af_name', 'af_cnic', 'af_passport', 'af_address', 'af_date'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+        document.getElementById('st_stampTop').value = '4.2';
+        document.getElementById('st_stampBottom').value = '1.5';
+        document.getElementById('st_stampRight').value = '0.5';
+        document.getElementById('st_stampLeft').value = '0.5';
+        updateStampMargins(false);
+        if (window.mrhFillAllDatesWithToday) {
+            window.mrhFillAllDatesWithToday(document, { silent: true });
+        }
+        renderDynamicFields();
+        renderDocument();
+        toggleStampMode();
+        renderCompanyFooter();
+        showToast('🔄 نیا بیانِ حلفی آج کی تاریخ کے ساتھ تیار ہے!');
+    }
+
+    window.__mrhOnNewCase = function () {
+        confirmResetAll();
+    };
+
+    window.addEventListener('load', function () {
+        const restored = restoreState();
+        favoriteAffIds = loadFavoriteAffIds();
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === activeCategory));
+        renderAffidavitSelector();
+        renderDynamicFields();
+        if (!restored && window.mrhFillAllDatesWithToday) {
+            window.mrhFillAllDatesWithToday(document, { silent: true, onlyIfEmpty: true });
+        }
+        toggleStampMode();
+        renderDocument();
+        renderCompanyFooter();
+        window.addEventListener('storage', (e) => {
+            if (e.key === STORAGE_KEY_FAV_PA) {
+                favoriteAffIds = loadFavoriteAffIds();
+                renderAffidavitSelector();
+            }
+            if (e.key && e.key.startsWith('hub_')) renderCompanyFooter();
+        });
+        window.addEventListener('message', (e) => {
+            if (!e.data) return;
+            if (e.data.action === 'SYNC_COMPANY_CONTACT') renderCompanyFooter();
+            if (e.data.action === 'PRINT') window.print();
+            if (e.data.action === 'SAVE_TEXT') saveEditedText();
+            if (e.data.action === 'FILL_CLIENT_PROFILE' && e.data.client) {
+                const c = e.data.client;
+                const fullName = [c.name, c.fatherName ? 'ولد ' + c.fatherName : ''].filter(Boolean).join(' ');
+                if (fullName) document.getElementById('af_name').value = fullName;
+                if (c.cnic) document.getElementById('af_cnic').value = c.cnic;
+                if (c.phone) document.getElementById('af_passport').value = c.phone;
+                if (c.address) document.getElementById('af_address').value = c.address;
+                onFormChange();
+            }
+            if (e.data.action === 'LOAD_TEMPLATE' && e.data.content) {
+                isManualEdited = true;
+                manualHtml = e.data.content;
+                const bodyEl = document.getElementById('p1-body');
+                if (bodyEl) bodyEl.innerHTML = manualHtml;
+                saveState();
+            }
+        });
+    });
+</script>
+<script src="assets/smart-urdu.js"></script>
+</body>
+</html>

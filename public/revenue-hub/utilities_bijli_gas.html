@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بجلی و سوئی گیس فارمز، میٹر NOC و بیاناتِ حلفی (WAPDA / IESCO / SNGPL) - Mujahid Revenue Hub</title>
+    <link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #b45309;
+            --primary-dark: #78350f;
+            --accent: #0f766e;
+            --bg-main: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --border: #cbd5e1;
+            --p2-stamp-top: 4.3in;
+            --p2-stamp-right: 0.5in;
+            --p2-stamp-bottom: 1.5in;
+            --p2-stamp-left: 0.5in;
+            --p2-page-top-offset: 16mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif !important;
+        }
+
+        html, body {
+            min-height: 100vh;
+            background: var(--bg-main);
+            color: var(--text-main);
+            direction: rtl;
+        }
+
+        .en-font, .num-font {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif !important;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: linear-gradient(135deg, #0f172a 0%, #92400e 100%);
+            color: #ffffff;
+            padding: 7px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+        }
+
+        .header-brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .header-brand h1 { font-size: 17px; font-weight: 700; }
+        .header-sub { font-size: 11.5px; color: #fde68a; }
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding-top: 5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .header-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .header-setup-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 7px;
+            padding: 2px 7px;
+            flex-shrink: 0;
+        }
+        .header-setup-label { color: #fde68a; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+        .paper-select,
+        .margin-select {
+            width: auto !important;
+            min-width: 94px;
+            max-width: 118px;
+            height: 26px;
+            padding: 1px 6px !important;
+            border-radius: 5px;
+            border: 1px solid #475569;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 11.5px !important;
+            font-weight: 700;
+            cursor: pointer;
+            flex: 0 0 auto;
+        }
+
+        .btn {
+            padding: 5px 11px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .btn-primary { background: #10b981; color: #ffffff; }
+        .btn-print { background: #f59e0b; color: #0f172a; }
+        .btn-outline { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
+        .btn-danger-soft { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
+
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 6px;
+            padding: 7px 14px;
+            background: #0f172a;
+            border-bottom: 2px solid #d97706;
+            align-items: stretch;
+        }
+        .mode-tab {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            min-height: 32px;
+            padding: 4px 8px;
+            border-radius: 7px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.35 !important;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .mode-tab:hover { background: #334155; color: #ffffff; }
+        .mode-tab.active {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-color: #fbbf24;
+            color: #0f172a;
+            box-shadow: 0 3px 8px rgba(245, 158, 11, 0.25);
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 445px 1fr;
+            gap: 14px;
+            padding: 10px 14px 28px 14px;
+            align-items: start;
+        }
+        .workspace.form-hidden { grid-template-columns: 1fr; }
+        .workspace.form-hidden .form-card { display: none; }
+
+        .form-card {
+            position: sticky;
+            top: 56px;
+            max-height: calc(100vh - 68px);
+            overflow-y: auto;
+            background: var(--card-bg);
+            padding: 12px 13px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        .section-title {
+            font-size: 14.5px;
+            color: var(--primary);
+            margin: 10px 0 6px 0;
+            border-bottom: 2px solid #fef3c7;
+            padding-bottom: 3px;
+            font-weight: 700;
+        }
+        .section-title:first-child { margin-top: 0; }
+
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 9px; }
+        .form-group { margin-bottom: 5px; }
+        .full-width { grid-column: 1 / -1; }
+        label { display: block; font-weight: 700; font-size: 12px; color: #334155; margin-bottom: 2px; }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1.5px solid var(--border);
+            border-radius: 7px;
+            font-size: 13px;
+            outline: none;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        textarea { resize: vertical; min-height: 46px; }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); background: #ffffff; }
+
+        .settings-panel {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 8px 10px;
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .check-row label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+        .check-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
+        .stamp-margins-box { font-size: 11.5px; color: #334155; margin-top: 3px; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
+        .stamp-margins-title { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 5px; font-size: 11.5px; color: #0f172a; }
+        .stamp-margins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 7px; }
+        .stamp-margin-tab { display: flex; align-items: center; justify-content: space-between; gap: 4px; background: #ffffff; border: 1.5px solid var(--border); border-radius: 7px; padding: 2px 6px; min-height: 29px; line-height: 1.3 !important; transition: border-color 0.15s ease; }
+        .stamp-margin-tab:focus-within { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.12); }
+        .stamp-margin-tab label { margin: 0; font-size: 11px; font-weight: 700; color: #334155; white-space: nowrap; line-height: 1.25 !important; }
+        .stamp-margin-input-wrap { display: flex; align-items: center; gap: 3px; direction: ltr; }
+        .stamp-margin-tab input[type="number"] {
+            width: 52px; padding: 2px 3px; border: 1px solid #cbd5e1; border-radius: 5px;
+            background: #f8fafc; color: #0f172a; font-size: 12px; font-weight: 700;
+            text-align: center; direction: ltr; font-family: 'Segoe UI', Tahoma, sans-serif !important;
+            font-variant-numeric: tabular-nums; outline: none;
+        }
+        .stamp-margin-tab input[type="number"]:focus { border-color: var(--primary); background: #ffffff; }
+        .stamp-margin-unit { font-size: 10.5px; font-weight: 700; color: #64748b; font-family: 'Segoe UI', Tahoma, sans-serif !important; }
+
+        .pages-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .doc-page {
+            background: #fffdf5;
+            width: 100%;
+            max-width: 210mm;
+            min-height: 268mm;
+            padding: 15mm 17mm 13mm 17mm;
+            border: 2px solid #000000;
+            outline: 2px dashed #f59e0b;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 17.5px;
+            line-height: 1.88;
+            text-align: justify;
+            cursor: text;
+        }
+        .doc-page.excluded { opacity: 0.45; filter: grayscale(0.4); }
+
+        .page-toolbar {
+            margin: -6mm -8mm 10px -8mm;
+            padding: 5px 10px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .stamp-guide-zone {
+            border: 1.5px dashed #d97706;
+            background: repeating-linear-gradient(45deg, #fffbeb, #fffbeb 8px, #fef3c7 8px, #fef3c7 16px);
+            border-radius: 6px;
+            padding: 8px 12px;
+            text-align: center;
+            color: #92400e;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .stamp-guide-zone.hidden-zone { display: none; }
+
+        .doc-body { flex: 1; outline: none; }
+        .doc-center-title { text-align: center; font-weight: 700; font-size: 21px; margin-bottom: 6px; }
+        .doc-sub-title { text-align: center; font-weight: 700; font-size: 16px; margin-bottom: 10px; border-bottom: 1.5px solid #000; padding-bottom: 4px; }
+        .user-data { font-weight: 700; color: #000; }
+        .missing-text { color: #64748b; }
+
+        .legal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 9px 0;
+            font-size: 15px;
+            line-height: 1.65;
+        }
+        .legal-table th, .legal-table td {
+            border: 1.3px solid #000000;
+            padding: 5px 8px;
+            text-align: right;
+            vertical-align: middle;
+        }
+        .legal-table th { background: #f1f5f9; font-weight: 700; width: 32%; }
+
+        .checklist-table th, .checklist-table td {
+            text-align: center;
+        }
+        .checklist-table td:nth-child(2) { text-align: right; }
+
+        .clause-list { margin: 8px 24px 8px 0; padding-right: 6px; }
+        .clause-list li { margin-bottom: 6px; }
+
+        .affidavit-top-space { padding-top: 0; }
+        .doc-page.stamp-paper-active {
+            padding: 14mm var(--p2-stamp-right, 0.5in) 12mm var(--p2-stamp-left, 0.5in);
+        }
+        .doc-page.stamp-paper-active .page-toolbar {
+            margin: -5mm 0 10px 0;
+        }
+        .doc-page.stamp-paper-active .affidavit-top-space { padding-top: 10px; }
+        .stamp-sign-guide-zone {
+            border: 1.5px dashed #0284c7;
+            background: repeating-linear-gradient(45deg, #f0f9ff, #f0f9ff 8px, #e0f2fe 8px, #e0f2fe 16px);
+            border-radius: 6px;
+            padding: 7px 12px;
+            text-align: center;
+            color: #075985;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-top: 14px;
+            min-height: 22mm;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .stamp-sign-guide-zone.hidden-zone { display: none; }
+        table.print-frame-table { width: 100%; border-collapse: collapse; }
+        table.print-frame-table > tbody > tr > td { padding: 0; border: none; vertical-align: top; }
+        table.print-frame-table > tfoot { display: none; }
+        .thumb-box { display: inline-block; width: 110px; height: 46px; border: 1.5px dashed #334155; margin-top: 6px; }
+        .report-box { border: 1.4px solid #000000; padding: 9px 12px; margin-top: 10px; min-height: 88px; }
+
+        .sig-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 8px;
+            border-top: 1px dashed #64748b;
+            font-size: 15.5px;
+        }
+
+        .attest-box {
+            margin-top: 14px;
+            border: 1.3px solid #000000;
+            padding: 7px 11px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .company-footer {
+            margin-top: 14px;
+            padding-top: 6px;
+            border-top: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            color: #334155;
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            text-align: left;
+        }
+        .company-footer > div { direction: ltr; unicode-bidi: isolate; text-align: left; }
+        .company-footer strong, .company-footer .cf-brand, .company-footer .cf-address { unicode-bidi: isolate; }
+        .company-footer .cf-contact { direction: ltr; unicode-bidi: embed; font-weight: 700; font-family: 'Segoe UI', Tahoma, sans-serif !important; }
+        .cf-hidden { display: none !important; }
+
+        .toast-notice {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #fde68a;
+            border: 1px solid #f59e0b;
+            padding: 8px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 9999;
+        }
+        .toast-notice.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 9998;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 420px;
+            width: 100%;
+            padding: 16px 18px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        @media (max-width: 1050px) {
+            .workspace { grid-template-columns: 1fr; }
+            .form-card { position: static; max-height: none; }
+        }
+
+        @media print {
+            html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .no-print, .stamp-sign-guide-zone { display: none !important; }
+            .workspace { display: block !important; padding: 0 !important; }
+            .pages-stack { display: block !important; }
+            .doc-page {
+                background: #ffffff !important;
+                border: none !important;
+                outline: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-height: auto !important;
+                padding: 0 12mm 10mm 12mm !important;
+                margin: 0 !important;
+                display: block !important;
+                page-break-after: always;
+                break-after: page;
+            }
+            #preview-page-2 {
+                padding: 0 var(--p2-stamp-right, 0.5in) 0 var(--p2-stamp-left, 0.5in) !important;
+            }
+            #preview-page-2.stamp-paper-active #stampZone2 {
+                display: block !important;
+                height: max(0px, calc(var(--p2-stamp-top, 4.3in) - var(--p2-page-top-offset, 16mm))) !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                background: transparent !important;
+                color: transparent !important;
+                font-size: 0 !important;
+                line-height: 0 !important;
+                overflow: hidden !important;
+            }
+            #preview-page-2:not(.stamp-paper-active) #stampZone2 { display: none !important; }
+            #preview-page-2 .affidavit-top-space { padding-top: 0 !important; }
+            table.print-frame-table { width: 100% !important; border-collapse: collapse !important; }
+            #preview-page-2 table.print-frame-table > tfoot { display: table-footer-group !important; }
+            #preview-page-2.stamp-paper-active .print-footer-spacer { height: var(--p2-stamp-bottom, 1.5in) !important; }
+            #preview-page-2:not(.stamp-paper-active) .print-footer-spacer { height: 8mm !important; }
+            table.print-frame-table > tfoot td { padding: 0 !important; border: none !important; background: transparent !important; }
+            .doc-page.excluded { display: none !important; }
+            .doc-page.last-print { page-break-after: auto !important; break-after: auto !important; }
+            body.single-print-active .doc-page:not(.single-print-target) { display: none !important; }
+            body.single-print-active .doc-page.single-print-target { page-break-after: auto !important; break-after: auto !important; }
+            .thumb-box { border: 1.5px solid #000000 !important; }
+        }
+    </style>
+    <style id="dynamic-print-style">@page { size: A4 portrait; margin: 16mm 8mm 8mm 8mm; }</style>
+  <style id="mae-jameel-local-font">@font-face{font-family:'Jameel Noori Nastaleeq';src:local('Jameel Noori Nastaleeq'),url('/fonts/Jameel-Noori-Nastaleeq.ttf') format('truetype');font-weight:400 700;font-style:normal;font-display:swap;}html,body{font-variant-numeric:lining-nums tabular-nums;}</style>
+</head>
+<body>
+
+<header class="app-header no-print">
+    <div class="header-brand">
+        <h1>⚡🔥 بجلی و سوئی گیس فارمز، میٹر NOC و بیاناتِ حلفی سینٹر</h1>
+        <span class="header-sub">WAPDA / IESCO / LESCO / KE اور SNGPL / SSGC — ۳ صفحات فی فائل (درخواست فارم + بیانِ حلفی + NOC و چیک لسٹ)</span>
+    </div>
+    <div class="header-actions">
+        <div class="header-setup-group">
+            <label class="header-setup-label" for="ug_paperSize">پیپر:</label>
+            <select id="ug_paperSize" class="paper-select" onchange="changePaperSize()">
+                <option value="A4" selected>A4 سائز</option>
+                <option value="legal">Legal (اسٹامپ)</option>
+                <option value="folio">Folio (سرکاری)</option>
+            </select>
+            <label class="header-setup-label" for="headerMarginSelect">مارجن:</label>
+            <select id="headerMarginSelect" class="margin-select" onchange="applyHeaderMarginPreset()">
+                <option value="default" selected>معیاری (4.3" + 1.5" دستخط)</option>
+                <option value="compact">کم مارجن (3.5")</option>
+                <option value="estamp4">اسٹامپ 4.0"</option>
+                <option value="estamp5">اسٹامپ 5.0"</option>
+                <option value="plain">سادہ صفحہ (0.5")</option>
+                <option value="custom">کسٹم</option>
+            </select>
+        </div>
+        <div class="header-btn-row">
+            <button type="button" class="btn btn-outline" onclick="toggleForm()">👁️ فارم</button>
+            <button type="button" class="btn btn-primary" onclick="saveEditedText(true)">💾 محفوظ</button>
+            <button type="button" class="btn btn-print" onclick="printIncludedPages()">🖨️ تمام صفحات پرنٹ</button>
+            <button type="button" class="btn btn-danger-soft" onclick="openResetModal()">🔄 نیا کیس</button>
+        </div>
+    </div>
+</header>
+
+<nav class="mode-tabs no-print" id="modeTabs">
+    <button type="button" class="mode-tab active" data-mode="new_elec" onclick="setMode('new_elec')">۱۔ نیا بجلی میٹر فارم و بیانِ حلفی (WAPDA/DISCO)</button>
+    <button type="button" class="mode-tab" data-mode="new_gas" onclick="setMode('new_gas')">۲۔ نیا سوئی گیس میٹر فارم و انڈرٹیکنگ (SNGPL/SSGC)</button>
+    <button type="button" class="mode-tab" data-mode="meter_transfer" onclick="setMode('meter_transfer')">۳۔ میٹر نام تبدیلی / وراثتی ٹرانسفر و NOC</button>
+    <button type="button" class="mode-tab" data-mode="solar_load" onclick="setMode('solar_load')">۴۔ سولر نیٹ میٹرنگ، تھری فیز و لوڈ توسیع</button>
+    <button type="button" class="mode-tab" data-mode="bill_repair" onclick="setMode('bill_repair')">۵۔ بل درستگی، اقساط، جلا/گمشدہ میٹر و ری کنکشن</button>
+    <button type="button" class="mode-tab" data-mode="tenant_noc" onclick="setMode('tenant_noc')">۶۔ مالکِ مکان / مشترکہ کھاتہ NOC و کرایہ دار اقرار نامہ</button>
+</nav>
+
+<div class="workspace" id="mainWorkspace">
+    <aside class="form-card no-print">
+        <div class="section-title">۱۔ سائل / صارف (Applicant) کا بنیادی ریکارڈ</div>
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label for="ug_gender">صنف / خطاب:</label>
+                <select id="ug_gender" onchange="onInputUpdate()">
+                    <option value="مسمی">مسمی (مرد)</option>
+                    <option value="مسماۃ">مسماۃ (خاتون)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="ug_date">تاریخِ تحریر (DD-MM-YYYY):</label>
+                <input type="text" id="ug_date" class="date-auto num-font" dir="ltr" placeholder="DD-MM-YYYY" oninput="onInputUpdate()" onchange="onInputUpdate()">
+            </div>
+            <div class="form-group full-width">
+                <label for="ug_name">نام سائل مع ولدیت / زوجیت:</label>
+                <input type="text" id="ug_name" placeholder="مثلاً: محمد اسلم ولد محمد اکرم" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="ug_cnic">شناختی کارڈ نمبر:</label>
+                <input type="text" id="ug_cnic" class="num-font" dir="ltr" placeholder="37104-XXXXXXX-X" maxlength="15" oninput="formatCnicInput(this); onInputUpdate();">
+            </div>
+            <div class="form-group">
+                <label for="ug_phone">موبائل نمبر (SMS الرٹ):</label>
+                <input type="text" id="ug_phone" class="num-font" dir="ltr" placeholder="03XX-XXXXXXX" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group full-width">
+                <label for="ug_address">مکمل پتہ مقامِ تنصیب (مکان/پلاٹ، محلہ/موضع، تحصیل):</label>
+                <input type="text" id="ug_address" placeholder="مکان/پلاٹ نمبر ... محلہ/موضع ... تحصیل حضرو، ضلع اٹک" oninput="onInputUpdate()">
+            </div>
+            <div class="form-group">
+                <label for="ug_ownership">ملکیت / قبضہ کا ثبوت:</label>
+                <select id="ug_ownership" onchange="onInputUpdate()">
+                    <option value="رجسٹری / بیع نامہ و انتقال">رجسٹری / بیع نامہ و انتقال</option>
+                    <option value="فردِ ملکیت اراضی">فردِ ملکیت اراضی</option>
+                    <option value="اقرار نامہ / پاور آف اٹارنی">اقرار نامہ / پاور آف اٹارنی</option>
+                    <option value="کرایہ نامہ مع مالک NOC">کرایہ نامہ مع مالک NOC</option>
+                    <option value="الاٹمنٹ لیٹر (سوسائٹی)">الاٹمنٹ لیٹر (سوسائٹی)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="ug_place">مقامِ تصدیق (شہر / تحصیل):</label>
+                <input type="text" id="ug_place" value="تحصیل حضرو، ضلع اٹک" oninput="onInputUpdate()">
+            </div>
+        </div>
+
+        <div id="modeSpecificFields"></div>
+
+        <div class="section-title">۳۔ صفحات، ای-اسٹامپ و گواہان سیٹنگز</div>
+        <div class="settings-panel">
+            <div class="check-row"><label><input type="checkbox" id="chkPage1" checked onchange="updateVisibility()"> صفحہ ۱: باقاعدہ محکمانہ درخواست فارم (Application Form)</label></div>
+            <div class="check-row"><label><input type="checkbox" id="chkPage2" checked onchange="updateVisibility()"> صفحہ ۲: بیانِ حلفی / انڈرٹیکنگ (ای-اسٹامپ پیپر)</label></div>
+            <div class="check-row"><label><input type="checkbox" id="chkPage3" checked onchange="updateVisibility()"> صفحہ ۳: NOC مالک/ورثاء، وائرنگ/پائپ رپورٹ و چیک لسٹ</label></div>
+            <div class="check-row"><label><input type="checkbox" id="ug_stampMode" checked onchange="toggleStampMode()"> صفحہ ۲ پر ای-اسٹامپ کے لیے اوپری خالی جگہ فعال کریں</label></div>
+            <div class="check-row"><label><input type="checkbox" id="ug_witnesses" checked onchange="onInputUpdate()"> گواہان (۱ و ۲) اور اوتھ کمشنر تصدیق شامل کریں</label></div>
+            <div class="check-row"><label><input type="checkbox" id="ug_showFooter" checked onchange="renderCompanyFooter(); saveState();"> کمپنی فوٹر دکھائیں (صفحہ ۱ و ۳)</label></div>
+            <div class="stamp-margins-box">
+                <div class="stamp-margins-title">
+                    <span>اسٹامپ پیپر مارجنز (صفحہ ۲ — انچ میں):</span>
+                    <span class="num-font" style="font-size:10.5px; color:#64748b;">Inches (in)</span>
+                </div>
+                <div class="stamp-margins-grid">
+                    <div class="stamp-margin-tab">
+                        <label for="ug_stampTop">اوپر:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="ug_stampTop" min="0" max="7" step="0.05" value="4.3" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="ug_stampBottom">نیچے:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="ug_stampBottom" min="0" max="5" step="0.05" value="1.5" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="ug_stampRight">دائیں:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="ug_stampRight" min="0" max="4" step="0.05" value="0.5" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                    <div class="stamp-margin-tab">
+                        <label for="ug_stampLeft">بائیں:</label>
+                        <div class="stamp-margin-input-wrap">
+                            <input type="number" id="ug_stampLeft" min="0" max="4" step="0.05" value="0.5" oninput="updateStampMargins()">
+                            <span class="stamp-margin-unit">in</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="preview-column">
+        <div class="pages-stack">
+            <section class="doc-page" id="preview-page-1">
+                <div>
+                    <div class="page-toolbar no-print">
+                        <strong id="p1-label">صفحہ ۱: درخواست فارم</strong>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11.5px;" onclick="copyPage('p1-body')">📋 کاپی</button>
+                            <button type="button" class="btn btn-print" style="padding:2px 8px; font-size:11.5px;" onclick="printSingle('preview-page-1')">🖨️ پرنٹ</button>
+                        </div>
+                    </div>
+                    <div class="doc-body" id="p1-body" contenteditable="true" oninput="onManualDocEdit()"></div>
+                </div>
+                <div class="company-footer-slot"></div>
+            </section>
+
+            <section class="doc-page stamp-paper-active" id="preview-page-2">
+                <div>
+                    <div class="page-toolbar no-print">
+                        <strong id="p2-label">صفحہ ۲: بیانِ حلفی / انڈرٹیکنگ (اسٹامپ پیپر)</strong>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11.5px;" onclick="copyPage('p2-body')">📋 کاپی</button>
+                            <button type="button" class="btn btn-print" style="padding:2px 8px; font-size:11.5px;" onclick="printSingle('preview-page-2')">🖨️ پرنٹ</button>
+                        </div>
+                    </div>
+                    <div class="stamp-guide-zone" id="stampZone2">
+                        ▲ یہاں ای-اسٹامپ پیپر کا اوپری سرکاری حصہ و بارکوڈ آئے گا (<bdi id="ugTopGuideVal" class="en-font">4.3 in</bdi> — بوقتِ پرنٹ خودکار خالی جگہ رہے گی) ▲
+                    </div>
+                    <table class="print-frame-table">
+                        <tbody>
+                            <tr><td><div class="doc-body affidavit-top-space" id="p2-body" contenteditable="true" oninput="onManualDocEdit()"></div></td></tr>
+                        </tbody>
+                        <tfoot><tr><td><div class="print-footer-spacer"></div></td></tr></tfoot>
+                    </table>
+                    <div class="stamp-sign-guide-zone no-print" id="stampSignGuideZone2">✍️ فریقین و گواہان کے دستخط / انگوٹھے کے لیے نچلی محفوظ جگہ (<bdi id="ugBottomGuideVal" class="en-font">1.5 in</bdi> — ہر پرنٹ صفحے پر خودکار خالی رہے گی)</div>
+                </div>
+            </section>
+
+            <section class="doc-page" id="preview-page-3">
+                <div>
+                    <div class="page-toolbar no-print">
+                        <strong id="p3-label">صفحہ ۳: عدمِ اعتراض (NOC)، تصدیقی رپورٹ و چیک لسٹ</strong>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11.5px;" onclick="copyPage('p3-body')">📋 کاپی</button>
+                            <button type="button" class="btn btn-print" style="padding:2px 8px; font-size:11.5px;" onclick="printSingle('preview-page-3')">🖨️ پرنٹ</button>
+                        </div>
+                    </div>
+                    <div class="doc-body" id="p3-body" contenteditable="true" oninput="onManualDocEdit()"></div>
+                </div>
+                <div class="company-footer-slot"></div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<div class="modal-backdrop no-print" id="resetConfirmModal">
+    <div class="modal-box">
+        <h3 style="font-size:17px; color:#b45309; margin-bottom:6px;">🔄 نیا بجلی / گیس کیس شروع کریں</h3>
+        <p style="font-size:13.5px; color:#334155; margin-bottom:14px;">کیا آپ موجودہ محفوظ شدہ کوائف صاف کر کے آج کی تاریخ کے ساتھ نیا فارم و بیانِ حلفی شروع کرنا چاہتے ہیں؟</p>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-outline" onclick="closeResetModal()">منسوخ</button>
+            <button type="button" class="btn btn-danger-soft" onclick="confirmResetAll()">ہاں، نیا کیس شروع کریں</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-notice no-print" id="toastNotice"></div>
+
+<script>
+    const STORAGE_KEY_UG = 'saved_utilities_bijli_gas_v1';
+    let currentMode = 'new_elec';
+    let isManualEdited = false;
+    let manualPages = { p1: '', p2: '', p3: '' };
+
+    function defaultExtraState() {
+        return {
+            // 1. New Electricity Meter
+            ne_disco: 'IESCO (اسلام آباد الیکٹرک سپلائی کمپنی)',
+            ne_subdiv: 'سب ڈویژن حضرو / سرکل اٹک',
+            ne_tariff: 'گھریلو (Domestic - Single Phase A-1)',
+            ne_load: '2 کلوواٹ (2 kW / 1-Phase)',
+            ne_property: 'رہائشی مکان رقبہ 5 مرلہ (کھیوٹ / پلاٹ نمبر ______)',
+            ne_neighborRef: '01-14132-XXXXXXX-U (ہمسایہ ریفرنس نمبر)',
+            ne_wiringContractor: 'لائسنس یافتہ وائرنگ کنٹریکٹر / مقامی الیکٹریشن',
+
+            // 2. New Gas Meter
+            ng_company: 'SNGPL (سوئی ناردرن گیس پائپ لائنز لمیٹڈ)',
+            ng_region: 'ریجنل آفس راولپنڈی / سب آفس اٹک / حضرو',
+            ng_category: 'گھریلو نارمل / ڈومیسٹک کنکشن',
+            ng_appliances: '۱ عدد چولہا (Stove)، ۱ عدد گیزر و ۱ عدد ہیٹر',
+            ng_neighborAcct: 'ہمسایہ گیس اکاؤنٹ نمبر ______________',
+            ng_lineDist: 'مین گیس لائن سے تقریباً 25 فٹ اندرونی ہاؤس لائن',
+
+            // 3. Meter Name Transfer
+            mt_utility: 'بجلی میٹر (IESCO / WAPDA)',
+            mt_office: 'بخدمت جناب SDO / ریونیو آفیسر (RO) متعلقہ سب ڈویژن',
+            mt_refNo: 'ریفرنس / کنزیومر / اکاؤنٹ نمبر ______________',
+            mt_prevOwner: 'نام سابقہ مالک / مرحوم والد مع شناختی کارڈ',
+            mt_reason: 'بذریعہ خرید و فروخت (رجسٹری / انتقال نمبر ______)',
+            mt_lastBill: 'آخری بل مبلغ _______ روپے مکمل ادا شدہ (کوئی بقایا نہیں)',
+
+            // 4. Solar Net Metering / Load Extension
+            sl_disco: 'IESCO / WAPDA سب ڈویژن حضرو',
+            sl_reqType: 'سولر گرین نیٹ میٹرنگ (Bi-Directional Green Meter)',
+            sl_refNo: 'موجودہ ریفرنس نمبر ______________',
+            sl_existLoad: '2 kW (Single Phase)',
+            sl_newLoad: '10 kW آن گرڈ سولر سسٹم (Three Phase)',
+            sl_inverter: 'NEPRA / AEDB منظور شدہ انورٹر مع ڈبل ارتھنگ',
+
+            // 5. Bill Correction / Installments / Damaged / Reconnection
+            br_utility: 'IESCO / WAPDA بجلی',
+            br_issue: 'اوسط سے زائد غلط بل درستگی / میٹر چیکنگ (M&T)',
+            br_refNo: 'ریفرنس / اکاؤنٹ نمبر ______________',
+            br_billMonth: 'ماہِ ______، بل رقم مبلغ _______ روپے، ریڈنگ ______',
+            br_firOrReason: 'میٹر خودکار خرابی / جلا ہوا یا چوری شدہ (رپٹ نمبر ______)',
+            br_demand: 'بل کی درستگی بذریعہ ایم اینڈ ٹی / ۳ آسان اقساط / نیا میٹر تنصیب',
+
+            // 6. Tenant / Joint Owner Utility NOC
+            tn_utility: 'بجلی (WAPDA/IESCO) و سوئی گیس (SNGPL) دونوں میٹرز',
+            tn_role: 'مالکِ مکان / مشترکہ کھاتہ دار کی طرف سے کرایہ دار / شریک کو NOC',
+            tn_otherName: 'نام کرایہ دار / مالک مع ولدیت و شناختی کارڈ',
+            tn_refNo: 'میٹر ریفرنس / اکاؤنٹ نمبر ______________',
+            tn_readings: 'بجلی ریڈنگ: ______ یونٹس | گیس ریڈنگ: ______ HM3',
+            tn_tenure: 'معاہدہ کرایہ داری / مدت ______ تا ______'
+        };
+    }
+
+    let extraState = defaultExtraState();
+
+    function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function valSpan(val, fallback = '_________________') {
+        const s = String(val || '').trim();
+        return s ? `<span class="user-data">${esc(s)}</span>` : `<span class="missing-text">${fallback}</span>`;
+    }
+
+    function formatCnicInput(el) {
+        let d = el.value.replace(/\D/g, '').slice(0, 13);
+        let out = '';
+        if (d.length > 0) out = d.slice(0, 5);
+        if (d.length > 5) out += '-' + d.slice(5, 12);
+        if (d.length > 12) out += '-' + d.slice(12, 13);
+        el.value = out;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+        const t = document.getElementById('toastNotice');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function toggleForm() {
+        document.getElementById('mainWorkspace')?.classList.toggle('form-hidden');
+    }
+
+    const UG_MARGIN_PRESETS = {
+        default: { top: 4.3, bottom: 1.5, right: 0.5, left: 0.5, p2TopMm: '16mm', sideMm: '8mm', botMm: '8mm' },
+        compact: { top: 3.5, bottom: 1.25, right: 0.4, left: 0.4, p2TopMm: '16mm', sideMm: '6mm', botMm: '8mm' },
+        estamp4: { top: 4.0, bottom: 1.5, right: 0.5, left: 0.5, p2TopMm: '16mm', sideMm: '8mm', botMm: '8mm' },
+        estamp5: { top: 5.0, bottom: 1.5, right: 0.5, left: 0.5, p2TopMm: '16mm', sideMm: '8mm', botMm: '8mm' },
+        plain:   { top: 0.5, bottom: 0.5, right: 0.5, left: 0.5, p2TopMm: '16mm', sideMm: '8mm', botMm: '8mm' }
+    };
+
+    function changePaperSize(shouldSave = true) {
+        const rawSize = document.getElementById('ug_paperSize')?.value || 'A4';
+        const sizeCss = rawSize === 'folio' ? '216mm 330mm' : rawSize;
+        const presetKey = document.getElementById('headerMarginSelect')?.value || 'default';
+        const p = UG_MARGIN_PRESETS[presetKey] || UG_MARGIN_PRESETS.default;
+        const singleTargetId = document.body?.dataset?.singlePageId || '';
+        const chk1 = document.getElementById('chkPage1')?.checked ?? true;
+        const stampOn = document.getElementById('ug_stampMode')?.checked ?? true;
+        const isP2First = stampOn && ((singleTargetId === 'preview-page-2') || (!singleTargetId && !chk1));
+        document.documentElement.style.setProperty('--p2-page-top-offset', isP2First ? '8mm' : p.p2TopMm);
+        const firstRule = isP2First ? '\n@page :first { margin-top: 8mm; }' : '';
+        document.getElementById('dynamic-print-style').textContent = `@page { size: ${sizeCss} portrait; margin: ${p.p2TopMm} ${p.sideMm} ${p.botMm} ${p.sideMm}; }${firstRule}`;
+        if (shouldSave) saveState();
+    }
+
+    function applyHeaderMarginPreset() {
+        const key = document.getElementById('headerMarginSelect')?.value;
+        const preset = UG_MARGIN_PRESETS[key];
+        if (!preset) {
+            changePaperSize(true);
+            return;
+        }
+        const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
+        setV('ug_stampTop', preset.top);
+        setV('ug_stampBottom', preset.bottom);
+        setV('ug_stampRight', preset.right);
+        setV('ug_stampLeft', preset.left);
+        updateStampMargins(false);
+        changePaperSize(true);
+    }
+
+    function syncUgHeaderMarginPreset(top, bottom, right, left) {
+        const sel = document.getElementById('headerMarginSelect');
+        if (!sel) return;
+        const matchKey = Object.keys(UG_MARGIN_PRESETS).find(k => {
+            const p = UG_MARGIN_PRESETS[k];
+            return Math.abs(p.top - top) < 0.01 &&
+                   Math.abs(p.bottom - bottom) < 0.01 &&
+                   Math.abs(p.right - right) < 0.01 &&
+                   Math.abs(p.left - left) < 0.01;
+        });
+        sel.value = matchKey || 'custom';
+    }
+
+    function readMarginIn(id, fallback, maxVal) {
+        const raw = document.getElementById(id)?.value;
+        const parsed = parseFloat(raw);
+        if (isNaN(parsed)) return fallback;
+        return Math.max(0, Math.min(maxVal, parsed));
+    }
+
+    function updateStampMargins(shouldSave = true) {
+        const top = readMarginIn('ug_stampTop', 4.3, 7);
+        const bottom = readMarginIn('ug_stampBottom', 1.5, 5);
+        const right = readMarginIn('ug_stampRight', 0.5, 4);
+        const left = readMarginIn('ug_stampLeft', 0.5, 4);
+        document.documentElement.style.setProperty('--p2-stamp-top', top + 'in');
+        document.documentElement.style.setProperty('--p2-stamp-bottom', bottom + 'in');
+        document.documentElement.style.setProperty('--p2-stamp-right', right + 'in');
+        document.documentElement.style.setProperty('--p2-stamp-left', left + 'in');
+        const topBadge = document.getElementById('ugTopGuideVal');
+        if (topBadge) topBadge.textContent = top + ' in';
+        const botBadge = document.getElementById('ugBottomGuideVal');
+        if (botBadge) botBadge.textContent = bottom + ' in';
+        syncUgHeaderMarginPreset(top, bottom, right, left);
+        changePaperSize(false);
+        if (shouldSave) saveState();
+    }
+
+    function updateStampTop(val) {
+        const el = document.getElementById('ug_stampTop');
+        if (el && val !== undefined) el.value = val;
+        updateStampMargins(true);
+    }
+
+    function toggleStampMode() {
+        const on = document.getElementById('ug_stampMode')?.checked ?? true;
+        document.getElementById('preview-page-2')?.classList.toggle('stamp-paper-active', on);
+        document.getElementById('stampZone2')?.classList.toggle('hidden-zone', !on);
+        document.getElementById('stampSignGuideZone2')?.classList.toggle('hidden-zone', !on);
+        changePaperSize(false);
+        saveState();
+    }
+
+    function setMode(mode) {
+        currentMode = mode;
+        isManualEdited = false;
+        manualPages = { p1: '', p2: '', p3: '' };
+        document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+        renderModeFields();
+        renderDocs();
+        saveState();
+    }
+
+    function setExtra(key, val) {
+        extraState[key] = val;
+        isManualEdited = false;
+        renderDocs();
+        saveState();
+    }
+
+    function inputField(label, key, value, full = true, cls = '') {
+        return `
+            <div class="form-group ${full ? 'full-width' : ''}">
+                <label>${esc(label)}</label>
+                <input type="text" class="${cls}" value="${esc(value || '')}" oninput="setExtra('${key}', this.value)">
+            </div>
+        `;
+    }
+
+    function selectField(label, key, value, options, full = true) {
+        return `
+            <div class="form-group ${full ? 'full-width' : ''}">
+                <label>${esc(label)}</label>
+                <select onchange="setExtra('${key}', this.value)">
+                    ${options.map(opt => `<option value="${esc(opt)}" ${opt === value ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
+                </select>
+            </div>
+        `;
+    }
+
+    function renderModeFields() {
+        const box = document.getElementById('modeSpecificFields');
+        if (!box) return;
+        let html = '<div class="section-title">۲۔ منتخب بجلی / گیس فارم کی مخصوص تفصیلات</div><div class="form-grid-2">';
+        if (currentMode === 'new_elec') {
+            html += selectField('بجلی سپلائی کمپنی (DISCO / WAPDA):', 'ne_disco', extraState.ne_disco, [
+                'IESCO (اسلام آباد الیکٹرک سپلائی کمپنی)',
+                'LESCO (لاہور الیکٹرک سپلائی کمپنی)',
+                'GEPCO (گوجرانوالہ الیکٹرک پاور کمپنی)',
+                'FESCO (فیصل آباد الیکٹرک سپلائی کمپنی)',
+                'MEPCO (ملتان الیکٹرک پاور کمپنی)',
+                'PESCO (پشاور الیکٹرک سپلائی کمپنی)',
+                'HESCO / SEPCO / QESCO / TESCO',
+                'K-Electric (کے الیکٹرک کراچی)'
+            ], true);
+            html += inputField('متعلقہ سب ڈویژن / سرکل (SDO آفس):', 'ne_subdiv', extraState.ne_subdiv, true);
+            html += selectField('کنکشن کی قسم و ٹیرف (Tariff):', 'ne_tariff', extraState.ne_tariff, [
+                'گھریلو (Domestic - Single Phase A-1)',
+                'گھریلو تھری فیز (Domestic - 3-Phase)',
+                'کمرشل / دکان (Commercial - A-2)',
+                'زرعی ٹیوب ویل (Agricultural Tubewell - D)',
+                'عارضی تعمیراتی کنکشن (Temporary)',
+                'صنعتی کنکشن (Industrial B-1 / B-2)'
+            ], false);
+            html += inputField('مطلوبہ لوڈ (kW / ہارس پاور):', 'ne_load', extraState.ne_load, false);
+            html += inputField('مکان / پلاٹ / کھیوٹ و رقبہ تفصیل:', 'ne_property', extraState.ne_property, true);
+            html += inputField('ہمسایہ میٹر ریفرنس نمبر (Neighbor Ref):', 'ne_neighborRef', extraState.ne_neighborRef, true, 'num-font');
+            html += inputField('وائرنگ ٹیسٹ فارم کنٹریکٹر:', 'ne_wiringContractor', extraState.ne_wiringContractor, true);
+        } else if (currentMode === 'new_gas') {
+            html += selectField('سوئی گیس کمپنی:', 'ng_company', extraState.ng_company, [
+                'SNGPL (سوئی ناردرن گیس پائپ لائنز لمیٹڈ)',
+                'SSGC (سوئی سدرن گیس کمپنی لمیٹڈ)'
+            ], true);
+            html += inputField('ریجنل آفس / زون / سب آفس:', 'ng_region', extraState.ng_region, true);
+            html += selectField('کنکشن کی قسم / اسکیم:', 'ng_category', extraState.ng_category, [
+                'گھریلو نارمل / ڈومیسٹک کنکشن',
+                'گھریلو ارجنٹ / فاسٹ ٹریک فیس اسکیم',
+                'کمرشل / ہوٹل / تندور کنکشن',
+                'اضافی / دوسرا میٹر (جداگانہ پورشن)'
+            ], false);
+            html += inputField('ہمسایہ گیس اکاؤنٹ / ریفرنس نمبر:', 'ng_neighborAcct', extraState.ng_neighborAcct, false, 'num-font');
+            html += inputField('گھریلو / کمرشل آلات (چولہے، گیزر وغیرہ):', 'ng_appliances', extraState.ng_appliances, true);
+            html += inputField('مین پائپ لائن سے فاصلہ / ہاؤس لائن تفصیل:', 'ng_lineDist', extraState.ng_lineDist, true);
+        } else if (currentMode === 'meter_transfer') {
+            html += selectField('متعلقہ محکمہ / میٹر کی قسم:', 'mt_utility', extraState.mt_utility, [
+                'بجلی میٹر (IESCO / WAPDA / DISCO)',
+                'سوئی گیس میٹر (SNGPL / SSGC)',
+                'بجلی و سوئی گیس دونوں میٹرز'
+            ], false);
+            html += inputField('ریفرنس / کنزیومر / اکاؤنٹ نمبر:', 'mt_refNo', extraState.mt_refNo, false, 'num-font');
+            html += inputField('بخدمت مجاز افسر (SDO / RO / GM):', 'mt_office', extraState.mt_office, true);
+            html += inputField('سابقہ مالک / مرحوم صارف کا نام مع CNIC:', 'mt_prevOwner', extraState.mt_prevOwner, true);
+            html += selectField('نام تبدیلی / ٹرانسفر کی بنیاد:', 'mt_reason', extraState.mt_reason, [
+                'بذریعہ خرید و فروخت (رجسٹری / انتقال نمبر ______)',
+                'بذریعہ انتقالِ وراثت (مرحوم والد / والدہ کی جگہ بطور وارث)',
+                'بذریعہ ہبہ / خاندانی تقسیم (فیملی سیٹلمنٹ)',
+                'سہواً غلط نام کی درستگی (Name Correction)'
+            ], true);
+            html += inputField('آخری بل ادائیگی و عدمِ بقایا کیفیت:', 'mt_lastBill', extraState.mt_lastBill, true);
+        } else if (currentMode === 'solar_load') {
+            html += inputField('کمپنی و سب ڈویژن (IESCO / LESCO وغیرہ):', 'sl_disco', extraState.sl_disco, true);
+            html += selectField('مطلوبہ کارروائی کی نوعیت:', 'sl_reqType', extraState.sl_reqType, [
+                'سولر گرین نیٹ میٹرنگ (Bi-Directional Green Meter)',
+                'موجودہ کنکشن میں لوڈ توسیع (Extension of Load)',
+                'سنگل فیز سے تھری فیز میں تبدیلی (1-Phase to 3-Phase)',
+                'ٹیرف تبدیلی (گھریلو سے کمرشل یا کمرشل سے گھریلو)'
+            ], true);
+            html += inputField('موجودہ میٹر ریفرنس نمبر:', 'sl_refNo', extraState.sl_refNo, true, 'num-font');
+            html += inputField('موجودہ منظور شدہ لوڈ:', 'sl_existLoad', extraState.sl_existLoad, false);
+            html += inputField('نیا مطلوبہ لوڈ / سولر گنجائش:', 'sl_newLoad', extraState.sl_newLoad, false);
+            html += inputField('انورٹر / ارتھنگ / ٹیسٹ رپورٹ تفصیل:', 'sl_inverter', extraState.sl_inverter, true);
+        } else if (currentMode === 'bill_repair') {
+            html += selectField('متعلقہ محکمہ:', 'br_utility', extraState.br_utility, [
+                'IESCO / WAPDA بجلی',
+                'SNGPL / SSGC سوئی گیس'
+            ], false);
+            html += selectField('درخواست کا موضوع:', 'br_issue', extraState.br_issue, [
+                'اوسط سے زائد غلط بل درستگی / میٹر چیکنگ (M&T)',
+                'بھاری بل / بقایاجات کی آسان اقساط (Installments)',
+                'خراب / بند یا جل جانے والے میٹر کی تبدیلی',
+                'چوری شدہ / گمشدہ میٹر کی دوبارہ تنصیب',
+                'منقطع میٹر کی بحالی (Reconnection Order - RCO)'
+            ], false);
+            html += inputField('ریفرنس / کنزیومر / اکاؤنٹ نمبر:', 'br_refNo', extraState.br_refNo, true, 'num-font');
+            html += inputField('بل ماہ، رقم و موجودہ ریڈنگ:', 'br_billMonth', extraState.br_billMonth, true);
+            html += inputField('خرابی / جلا میٹر یا تھانہ رپٹ تفصیل:', 'br_firOrReason', extraState.br_firOrReason, true);
+            html += inputField('مطلوبہ محکمانہ ریلیف (درستگی / اقساط / تبدیلی):', 'br_demand', extraState.br_demand, true);
+        } else if (currentMode === 'tenant_noc') {
+            html += selectField('میٹر کی نوعیت:', 'tn_utility', extraState.tn_utility, [
+                'بجلی (WAPDA/IESCO) و سوئی گیس (SNGPL) دونوں میٹرز',
+                'صرف بجلی میٹر (WAPDA / DISCO)',
+                'صرف سوئی گیس میٹر (SNGPL / SSGC)'
+            ], true);
+            html += selectField('دستاویز کی حیثیت:', 'tn_role', extraState.tn_role, [
+                'مالکِ مکان / مشترکہ کھاتہ دار کی طرف سے کرایہ دار / شریک کو NOC',
+                'کرایہ دار کا بجلی و گیس بل ادائیگی و میٹر حفاظت انڈرٹیکنگ',
+                'مشترکہ بھائیوں / ورثاء کا جداگانہ میٹر تنصیب NOC'
+            ], true);
+            html += inputField('فریق ثانی (کرایہ دار / مالک / شریک) کا نام و CNIC:', 'tn_otherName', extraState.tn_otherName, true);
+            html += inputField('میٹر ریفرنس / اکاؤنٹ نمبر:', 'tn_refNo', extraState.tn_refNo, false, 'num-font');
+            html += inputField('مدتِ معاہدہ / تاریخ حوالگی:', 'tn_tenure', extraState.tn_tenure, false);
+            html += inputField('موجودہ میٹر ریڈنگ (بوقتِ قبضہ):', 'tn_readings', extraState.tn_readings, true);
+        }
+        html += '</div>';
+        box.innerHTML = html;
+        if (window.mrhInitAllInputs) window.mrhInitAllInputs(box);
+    }
+
+    function buildWitnessBlock(showWitness, attestPlace, dateVal, applicantName, cnic) {
+        if (!showWitness) {
+            return `
+                <div class="sig-row">
+                    <div><strong>مقام:</strong> ${esc(attestPlace)}<br><strong>مورخہ:</strong> <bdi class="num-font">${valSpan(dateVal, 'DD-MM-YYYY')}</bdi></div>
+                    <div style="text-align:center;">
+                        <strong style="font-size:19px;">المحلف / المحلفہ</strong><br>${valSpan(applicantName)}<br>CNIC: <bdi class="num-font">${valSpan(cnic)}</bdi>
+                        <div class="thumb-box" style="display:block; margin:6px auto 0 auto;"></div>
+                    </div>
+                </div>
+            `;
+        }
+        return `
+            <div class="sig-row">
+                <div><strong>مقام:</strong> ${esc(attestPlace)}<br><strong>مورخہ:</strong> <bdi class="num-font">${valSpan(dateVal, 'DD-MM-YYYY')}</bdi></div>
+                <div style="text-align:center;">
+                    <strong style="font-size:19px;">المحلف / المحلفہ</strong><br>${valSpan(applicantName)}<br>CNIC: <bdi class="num-font">${valSpan(cnic)}</bdi>
+                    <div class="thumb-box" style="display:block; margin:6px auto 0 auto;"></div>
+                </div>
+            </div>
+            <div class="sig-row" style="margin-top:12px; font-size:14.5px; border-top:none;">
+                <div><strong>گواہ شد (۱):</strong> ___________________<br>ولدیت: ___________________<br>شناختی کارڈ: <span class="num-font">________________</span></div>
+                <div><strong>گواہ شد (۲):</strong> ___________________<br>ولدیت: ___________________<br>شناختی کارڈ: <span class="num-font">________________</span></div>
+            </div>
+            <div class="attest-box">
+                <div><strong>تصدیق کنندہ / شناخت کنندہ:</strong><br>نام و دستخط: _____________________</div>
+                <div style="text-align:left;"><strong>مہر و دستخط اوتھ کمشنر / نوٹری پبلک</strong><br>${esc(attestPlace)} | مورخہ: <span class="num-font">${esc(dateVal || '________')}</span></div>
+            </div>
+        `;
+    }
+
+    function renderDocs() {
+        if (isManualEdited && (manualPages.p1 || manualPages.p2 || manualPages.p3)) {
+            if (manualPages.p1) document.getElementById('p1-body').innerHTML = manualPages.p1;
+            if (manualPages.p2) document.getElementById('p2-body').innerHTML = manualPages.p2;
+            if (manualPages.p3) document.getElementById('p3-body').innerHTML = manualPages.p3;
+            return;
+        }
+
+        const gender = document.getElementById('ug_gender').value;
+        const isFemale = gender === 'مسماۃ';
+        const verb = isFemale ? 'حلفاً بیان کرتی ہوں' : 'حلفاً بیان کرتا ہوں';
+        const pron = isFemale ? 'من المحلفہ' : 'من المحلف';
+        const refWord = isFemale ? 'سائلہ / درخواست گزار' : 'سائل / درخواست گزار';
+        const name = document.getElementById('ug_name').value;
+        const cnic = document.getElementById('ug_cnic').value;
+        const phone = document.getElementById('ug_phone').value;
+        const address = document.getElementById('ug_address').value;
+        const dateVal = document.getElementById('ug_date').value;
+        const ownership = document.getElementById('ug_ownership').value;
+        const place = document.getElementById('ug_place').value || 'تحصیل حضرو، ضلع اٹک';
+        const showWitness = document.getElementById('ug_witnesses').checked;
+
+        const introUr = `<p style="text-indent:26px; margin-top:6px;">منکہ ${esc(gender)} ${valSpan(name)}، شناختی کارڈ نمبر <bdi class="num-font">${valSpan(cnic)}</bdi>${phone ? ` (موبائل: <bdi class="num-font">${esc(phone)}</bdi>)` : ''}، سکنہ ${valSpan(address)}، بقائمی ہوش و حواس خمسہ و بلا جبر و اکراہِ غیر ${verb} کہ:</p>`;
+        const verifUr = `<p style="margin-top:8px;"><strong>تصدیق:</strong> تصدیق کیا جاتا ہے کہ مندرجہ بالا بیانِ حلفی کے تمام کوائف میرے علم و یقین کے مطابق بالکل درست و برحق ہیں اور کوئی امر پوشیدہ نہیں رکھا گیا۔ غلط بیانی یا خلاف ورزی ثابت ہونے پر محکمہ کو قانونی کارروائی و کنکشن منقطع کرنے کا مکمل اختیار ہوگا۔</p>`;
+
+        let p1 = '';
+        let p2 = '';
+        let p3 = '';
+
+        const commonHeaderSigP1 = `
+            <div class="sig-row">
+                <div>مورخہ: <bdi class="num-font">${valSpan(dateVal, 'DD-MM-YYYY')}</bdi><br>مقام: ${esc(place)}</div>
+                <div style="text-align:left;">
+                    <div><strong>العارض (${refWord}):</strong> ${valSpan(name)}</div>
+                    <div>پتہ: ${valSpan(address)}</div>
+                    <div>شناختی کارڈ: <bdi class="num-font">${valSpan(cnic)}</bdi> ${phone ? '· فون: <bdi class="num-font">' + esc(phone) + '</bdi>' : ''}</div>
+                    <div style="margin-top:12px;">دستخط / نشان انگوٹھا: _____________________</div>
+                </div>
+            </div>
+        `;
+
+        if (currentMode === 'new_elec') {
+            p1 = `
+                <div class="doc-center-title">﴿ درخواست فارم برائے اجراء نیا بجلی میٹر کنکشن ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.ne_disco)} — ${esc(extraState.ne_subdiv)}</div>
+                <p><strong>بخدمت جناب سب ڈویژنل آفیسر (SDO) / ایگزیکٹو انجینئر (XEN) صاحب، ${esc(extraState.ne_subdiv)}</strong></p>
+                <p style="margin-top:6px;"><strong>عنوان:</strong> درخواست برائے اجراء نیا بجلی میٹر کنکشن (${esc(extraState.ne_tariff)})۔</p>
+                <p style="text-indent:26px; margin-top:4px;">جناب عالی! گزارش ہے کہ ${refWord} ${valSpan(address)} کا قانونی مالک و قابض ہے بمطابق ${esc(ownership)}، جہاں بجلی کی اشد ضرورت ہے۔ لہٰذا برائے کرم درج ذیل کوائف کی روشنی میں نیا بجلی میٹر کنکشن منظور فرما کر ڈیمانڈ نوٹس جاری فرمایا جائے۔</p>
+                <table class="legal-table">
+                    <tr><th>نام صارف مع ولدیت</th><td>${valSpan(name)} (${esc(gender)})</td></tr>
+                    <tr><th>شناختی کارڈ و موبائل نمبر</th><td><bdi class="num-font">${valSpan(cnic)}</bdi> | <bdi class="num-font">${valSpan(phone, '03XX-XXXXXXX')}</bdi></td></tr>
+                    <tr><th>مقامِ تنصیب و پراپرٹی تفصیل</th><td>${valSpan(address)} (${valSpan(extraState.ne_property)})</td></tr>
+                    <tr><th>مطلوبہ ٹیرف و لوڈ</th><td>${esc(extraState.ne_tariff)} — <strong>${valSpan(extraState.ne_load)}</strong></td></tr>
+                    <tr><th>ہمسایہ میٹر ریفرنس نمبر</th><td class="num-font">${valSpan(extraState.ne_neighborRef)}</td></tr>
+                    <tr><th>وائرنگ ٹیسٹ سرٹیفکیٹ</th><td>${valSpan(extraState.ne_wiringContractor)}</td></tr>
+                </table>
+                <p style="font-size:16px;">${refWord} محکمہ واپڈا/ڈیسکو و NEPRA کے تمام قوانین، ڈیمانڈ نوٹس فیس و سیکیورٹی ڈپازٹ کی ادائیگی اور میٹر کی حفاظت کا مکمل پابند ہوگا۔</p>
+                ${commonHeaderSigP1}
+            `;
+            p2 = `
+                <div class="doc-center-title">﴿ بیانِ حلفی و انڈرٹیکنگ برائے نیا بجلی میٹر و عدمِ بقایاجات ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.ne_disco)}</div>
+                ${introUr}
+                <ol class="clause-list">
+                    <li>یہ کہ ${pron} مکان/پلاٹ/دکان واقع ${valSpan(address)} (${valSpan(extraState.ne_property)}) کا بمطابق ${esc(ownership)} جائز و قانونی مالک/قابض ہے اور اس پراپرٹی پر نیا بجلی میٹر (${esc(extraState.ne_tariff)}، لوڈ ${valSpan(extraState.ne_load)}) لگوانے کے لیے درخواست گزار ہے۔</li>
+                    <li>یہ کہ مذکورہ جگہ پر اس سے قبل کوئی ڈیفالٹر، کٹا ہوا یا بقایاجات والا بجلی میٹر نصب نہیں رہا ہے، اور اگر ماضی کا کوئی بقایا یا ریکوری نکلی تو ${pron} از خود مکمل رقم ادا کرنے کا ذمہ دار ہوگا۔</li>
+                    <li>یہ کہ ${pron} واپڈا/ڈیسکو و NEPRA کے جملہ ضوابط کی پابندی کرے گا، میٹر سے کسی قسم کی چھیڑ چھاڑ، کنڈا یا بائی پاس نہیں کرے گا اور اندرونی وائرنگ معیاری رکھے گا۔</li>
+                    <li>یہ کہ اگر کسی شریک/مالک یا قانونی دعویدار کا کوئی اعتراض سامنے آیا یا جائیداد پر حکمِ امتناعی (Stay Order) پایا گیا تو محکمہ بغیر پیشگی نوٹس میٹر منقطع کرنے کا مکمل اختیار رکھتا ہے۔</li>
+                </ol>
+                ${verifUr}
+                ${buildWitnessBlock(showWitness, place, dateVal, name, cnic)}
+            `;
+            p3 = `
+                <div class="doc-center-title">﴿ وائرنگ ٹیسٹ، مالک/شریکِ کھاتہ NOC و چیک لسٹ کاغذات ﴾</div>
+                <div class="doc-sub-title">فائل تکمیل برائے نیا بجلی میٹر — ${esc(extraState.ne_subdiv)}</div>
+                <table class="legal-table checklist-table">
+                    <thead><tr><th style="width:8%;">نمبر</th><th>مطلوبہ لازمی کاغذات (نیا بجلی میٹر فائل)</th><th style="width:18%;">حالت</th></tr></thead>
+                    <tbody>
+                        <tr><td>۱</td><td>مصدقہ نقل شناختی کارڈ سائل (دونوں اطراف واضح)</td><td>☐ منسلک</td></tr>
+                        <tr><td>۲</td><td>ثبوتِ ملکیت (${esc(ownership)}) / فرد / رجسٹری</td><td>☐ منسلک</td></tr>
+                        <tr><td>۳</td><td>ہمسایہ کے بجلی بل کی مصدقہ کاپی (<bdi class="num-font">${valSpan(extraState.ne_neighborRef, 'ریفرنس')}</bdi>)</td><td>☐ منسلک</td></tr>
+                        <tr><td>۴</td><td>اصل بیانِ حلفی (ای-اسٹامپ پیپر) عدمِ بقایاجات و ذمہ داری</td><td>☐ منسلک</td></tr>
+                        <tr><td>۵</td><td>لائسنس یافتہ الیکٹریشن وائرنگ ٹیسٹ رپورٹ (Wiring Test Report)</td><td>☐ منسلک</td></tr>
+                    </tbody>
+                </table>
+                <div class="report-box">
+                    <strong>عدمِ اعتراض سرٹیفکیٹ (NOC منجانب مالکِ مکان / شریکِ کھاتہ / وارثان — اگر قابلِ اطلاق ہو):</strong>
+                    <p style="margin-top:4px; font-size:16px;">تصدیق کی جاتی ہے کہ ہمیں سائل ${valSpan(name)} کے نام مذکورہ جگہ واقع ${valSpan(address)} پر نیا بجلی میٹر لگوانے پر کوئی شرعی یا قانونی اعتراض نہ ہے۔</p>
+                    <div style="display:flex; justify-content:space-between; margin-top:16px; font-size:15px;">
+                        <span>نام و دستخط NOC دہندہ: _____________________</span>
+                        <span>CNIC: <span class="num-font">______________________</span></span>
+                    </div>
+                </div>
+                <div class="report-box">
+                    <strong>محکمانہ موقع معائنہ رپورٹ (برائے لائن سپرنٹنڈنٹ / SDO واپڈا):</strong>
+                    <p style="margin-top:4px; font-size:15px;">موقع کا معائنہ کیا گیا۔ مطلوبہ فاصلہ تار/پول ________ فٹ، ہمسایہ ریفرنس درست و احاطہ پر کوئی بقایا نہیں پایا گیا۔</p>
+                    <div style="display:flex; justify-content:space-between; margin-top:18px; font-size:15px;">
+                        <span>رپورٹ و دستخط میٹر انسپکٹر / LS: _______________</span>
+                        <span>منظوری و مہر SDO: _______________</span>
+                    </div>
+                </div>
+            `;
+        } else if (currentMode === 'new_gas') {
+            p1 = `
+                <div class="doc-center-title">﴿ درخواست فارم برائے اجراء نیا سوئی گیس میٹر کنکشن ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.ng_company)} — ${esc(extraState.ng_region)}</div>
+                <p><strong>بخدمت جناب جنرل منیجر / ریجنل منیجر / انچارج کسٹمر سروسز، ${esc(extraState.ng_company)}، ${esc(extraState.ng_region)}</strong></p>
+                <p style="margin-top:6px;"><strong>عنوان:</strong> درخواست برائے منظوری و تنصیب نیا سوئی گیس کنکشن (${esc(extraState.ng_category)})۔</p>
+                <p style="text-indent:26px; margin-top:4px;">جناب عالی! مؤدبانہ گزارش ہے کہ ${refWord} مکان/رہائش گاہ واقع ${valSpan(address)} کا مستقل مالک و رہائشی ہے بمطابق ${esc(ownership)}۔ ہمارے مکان کے نزدیک مین گیس لائن گزر رہی ہے۔ لہٰذا برائے کرم درج ذیل کوائف کے مطابق نیا سوئی گیس میٹر کنکشن منظور فرمایا جائے۔</p>
+                <table class="legal-table">
+                    <tr><th>نام درخواست گزار مع ولدیت</th><td>${valSpan(name)} (${esc(gender)})</td></tr>
+                    <tr><th>شناختی کارڈ و موبائل نمبر</th><td><bdi class="num-font">${valSpan(cnic)}</bdi> | <bdi class="num-font">${valSpan(phone, '03XX-XXXXXXX')}</bdi></td></tr>
+                    <tr><th>مقامِ تنصیب (مکمل پتہ)</th><td>${valSpan(address)}</td></tr>
+                    <tr><th>کنکشن کی قسم / اسکیم</th><td>${esc(extraState.ng_category)}</td></tr>
+                    <tr><th>مجوزہ گیس آلات و لوڈ</th><td>${valSpan(extraState.ng_appliances)}</td></tr>
+                    <tr><th>ہمسایہ گیس اکاؤنٹ و پائپ لائن</th><td>${valSpan(extraState.ng_neighborAcct)} — ${valSpan(extraState.ng_lineDist)}</td></tr>
+                </table>
+                <p style="font-size:16px;">${refWord} ڈیمانڈ نوٹس، سیکیورٹی فیس کی بروقت ادائیگی، معیاری ہاؤس لائن فٹنگ اور کمپنی کے تمام حفاظتی قوانین پر عملدرآمد کا پابند ہوگا۔</p>
+                ${commonHeaderSigP1}
+            `;
+            p2 = `
+                <div class="doc-center-title">﴿ بیانِ حلفی و انڈرٹیکنگ برائے نیا سوئی گیس کنکشن و حفاظتی پابندی ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.ng_company)}</div>
+                ${introUr}
+                <ol class="clause-list">
+                    <li>یہ کہ ${pron} جائیداد واقع ${valSpan(address)} کا بمطابق ${esc(ownership)} مالک و قابض قانونی ہے اور نئے سوئی گیس میٹر (${esc(extraState.ng_category)}) کا درخواست گزار ہے۔</li>
+                    <li>یہ کہ مذکورہ احاطہ پر اس سے قبل کوئی گیس کنکشن، ڈیفالٹ شدہ میٹر یا بقایاجات نہیں ہیں؛ اگر کوئی پرانا بقایا ثابت ہوا تو ${pron} مکمل ادائیگی کا ذمہ دار ہوگا۔</li>
+                    <li>یہ کہ مکان کی اندرونی پائپ لائن (House Line) کمپنی کے منظور شدہ معیار اور پریشر ٹیسٹ کے مطابق نصب کرائی جائے گی اور کوئی غیر معیاری جوائنٹ یا لیکج نہیں چھوڑی جائے گی۔</li>
+                    <li>یہ کہ ${pron} حلفاً اقرار کرتا ہے کہ گیس کمپریسر (Gas Compressor)، ربڑ پائپ کا غیر محفوظ استعمال، میٹر ٹمپرنگ یا غیر قانونی بائی پاس ہرگز نہیں کرے گا، ورنہ کمپنی کو فوری میٹر منقطع و جرمانہ عائد کرنے کا مکمل حق ہوگا۔</li>
+                </ol>
+                ${verifUr}
+                ${buildWitnessBlock(showWitness, place, dateVal, name, cnic)}
+            `;
+            p3 = `
+                <div class="doc-center-title">﴿ ہاؤس لائن فٹنس، NOC و چیک لسٹ کاغذات (سوئی گیس) ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.ng_company)} — ${esc(extraState.ng_region)}</div>
+                <table class="legal-table checklist-table">
+                    <thead><tr><th style="width:8%;">نمبر</th><th>مطلوبہ دستاویزات برائے نیا سوئی گیس کنکشن</th><th style="width:18%;">حالت</th></tr></thead>
+                    <tbody>
+                        <tr><td>۱</td><td>درخواست فارم و کاپی شناختی کارڈ سائل</td><td>☐ منسلک</td></tr>
+                        <tr><td>۲</td><td>ثبوتِ ملکیت (${esc(ownership)}) / فرد یا رجسٹری</td><td>☐ منسلک</td></tr>
+                        <tr><td>۳</td><td>ہمسایہ کے سوئی گیس بل کی کاپی (${valSpan(extraState.ng_neighborAcct, 'اکاؤنٹ')})</td><td>☐ منسلک</td></tr>
+                        <tr><td>۴</td><td>بیانِ حلفی (اسٹامپ پیپر) عدمِ کمپریسر، حفاظتی پائپ و عدمِ بقایا</td><td>☐ منسلک</td></tr>
+                        <tr><td>۵</td><td>کچن/جائے تنصیب و ہاؤس لائن مکمل ہونے کی تصدیق / NOC</td><td>☐ منسلک</td></tr>
+                    </tbody>
+                </table>
+                <div class="report-box">
+                    <strong>مالکِ مکان / شریکِ کھاتہ کا عدمِ اعتراض سرٹیفکیٹ (NOC):</strong>
+                    <p style="margin-top:4px; font-size:16px;">میں بحیثیت مالک/مشترکہ شریک تصدیق کرتا ہوں کہ سائل ${valSpan(name)} کو پتہ ${valSpan(address)} پر نیا سوئی گیس کنکشن لگوانے پر مجھے کوئی اعتراض نہیں ہے۔</p>
+                    <div style="display:flex; justify-content:space-between; margin-top:16px; font-size:15px;">
+                        <span>نام و دستخط NOC دہندہ: _____________________</span>
+                        <span>CNIC: <span class="num-font">______________________</span></span>
+                    </div>
+                </div>
+                <div class="report-box">
+                    <strong>سروے و ہاؤس لائن پریشر ٹیسٹ رپورٹ (برائے SNGPL/SSGC سروے افسر):</strong>
+                    <p style="margin-top:4px; font-size:15px;">سائٹ سروے کیا گیا، ہاؤس لائن و ریگولیٹر پوائنٹ درست و محفوظ پایا گیا، مین لائن سے فاصلہ: ${valSpan(extraState.ng_lineDist)}۔</p>
+                    <div style="display:flex; justify-content:space-between; margin-top:18px; font-size:15px;">
+                        <span>رپورٹ و دستخط سروے ٹیکنیشن: _______________</span>
+                        <span>منظوری مجاز افسر: _______________</span>
+                    </div>
+                </div>
+            `;
+        } else if (currentMode === 'meter_transfer') {
+            p1 = `
+                <div class="doc-center-title">﴿ درخواست برائے تبدیلیِ نام / ٹرانسفر میٹر (Change of Name) ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.mt_utility)} — ${valSpan(extraState.mt_refNo)}</div>
+                <p><strong>${esc(extraState.mt_office)}</strong></p>
+                <p style="margin-top:6px;"><strong>عنوان:</strong> درخواست برائے تبدیلیِ نام و ٹرانسفر میٹر ریفرنس / اکاؤنٹ نمبر <bdi class="num-font">${valSpan(extraState.mt_refNo)}</bdi>۔</p>
+                <p style="text-indent:26px; margin-top:4px;">جناب عالی! مؤدبانہ گزارش ہے کہ ${esc(extraState.mt_utility)} ریفرنس/اکاؤنٹ نمبر <bdi class="num-font">${valSpan(extraState.mt_refNo)}</bdi> بمقام ${valSpan(address)} فی الوقت بنام <strong>${valSpan(extraState.mt_prevOwner)}</strong> نصب و چالو ہے۔ اب ${refWord} مذکورہ جائیداد کا قانونی مالک ہے (${esc(extraState.mt_reason)})۔ لہٰذا میٹر مذکورہ کا نام سابقہ صارف سے تبدیل کر کے بنام ${valSpan(name)} درج فرمایا جائے۔</p>
+                <table class="legal-table">
+                    <tr><th>موجودہ / سابقہ صارف کا نام</th><td>${valSpan(extraState.mt_prevOwner)}</td></tr>
+                    <tr><th>نیا صارف (درخواست گزار)</th><td>${valSpan(name)} — CNIC: <bdi class="num-font">${valSpan(cnic)}</bdi></td></tr>
+                    <tr><th>ریفرنس / اکاؤنٹ نمبر</th><td class="num-font">${valSpan(extraState.mt_refNo)}</td></tr>
+                    <tr><th>مقامِ تنصیب</th><td>${valSpan(address)}</td></tr>
+                    <tr><th>ٹرانسفر کی قانونی بنیاد</th><td>${esc(extraState.mt_reason)}</td></tr>
+                    <tr><th>بل ادائیگی و بقایا کی صورتحال</th><td>${valSpan(extraState.mt_lastBill)}</td></tr>
+                </table>
+                <p style="font-size:16px;">تمام سابقہ و آئندہ بلوں، میٹر ٹرانسفر فیس اور سیکیورٹی ایڈجسٹمنٹ کی ذمہ داری ${refWord} قبول کرتا ہے۔</p>
+                ${commonHeaderSigP1}
+            `;
+            p2 = `
+                <div class="doc-center-title">﴿ بیانِ حلفی و انڈیمنٹی بانڈ برائے تبدیلیِ نام بجلی / گیس میٹر ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.mt_utility)} — ریفرنس/اکاؤنٹ: ${valSpan(extraState.mt_refNo)}</div>
+                ${introUr}
+                <ol class="clause-list">
+                    <li>یہ کہ ${pron} نے جائیداد واقع ${valSpan(address)} (${esc(extraState.mt_reason)}) کے تحت حاصل کی ہے، جہاں ${esc(extraState.mt_utility)} میٹر ریفرنس/اکاؤنٹ نمبر <bdi class="num-font">${valSpan(extraState.mt_refNo)}</bdi> بنام <strong>${valSpan(extraState.mt_prevOwner)}</strong> نصب ہے۔</li>
+                    <li>یہ کہ میٹر مذکورہ کا نام تبدیل کر کے ${pron} کے نام کرنے پر سابقہ مالک یا کسی شرعی وارث کو کوئی اعتراض نہ ہے (بمطابق منسلکہ NOC)۔</li>
+                    <li>یہ کہ میٹر ہذا سے متعلق تمام گذشتہ، موجودہ یا آئندہ نکلنے والے بل، آڈٹ ایڈجسٹمنٹ یا بقایاجات ادا کرنے کا مکمل ذمہ دار ${pron} خود ہوگا، اور سیکیورٹی ڈپازٹ ٹرانسفر ہونے پر کوئی تنازعہ نہ ہوگا۔</li>
+                    <li>یہ کہ اگر آئندہ سابقہ مالک یا کسی وارث کی طرف سے میٹر ٹرانسفر پر کوئی دعویٰ یا نقصان ہوا تو ${pron} محکمہ کو ہر طرح کے مالی و قانونی نقصان سے بے ضرر (Indemnify) رکھنے کا پابند ہوگا۔</li>
+                </ol>
+                ${verifUr}
+                ${buildWitnessBlock(showWitness, place, dateVal, name, cnic)}
+            `;
+            p3 = `
+                <div class="doc-center-title">﴿ عدمِ اعتراض (NOC) منجانب سابقہ مالک / تمام ورثاء و چیک لسٹ ﴾</div>
+                <div class="doc-sub-title">میٹر ٹرانسفر ریفرنس: ${valSpan(extraState.mt_refNo)}</div>
+                <div class="report-box">
+                    <strong>اقرار نامہ و عدمِ اعتراض (سابقہ صارف / قانونی ورثاء):</strong>
+                    <p style="margin-top:5px; font-size:16.5px;">ہم/منکہ (${valSpan(extraState.mt_prevOwner)} / قانونی ورثاء) بلا کسی دباؤ کے اقرار و تصدیق کرتے ہیں کہ ${esc(extraState.mt_utility)} میٹر ریفرنس/اکاؤنٹ نمبر <bdi class="num-font">${valSpan(extraState.mt_refNo)}</bdi> مع جمع شدہ سیکیورٹی ڈپازٹ بنام ${valSpan(name)} (CNIC: <bdi class="num-font">${valSpan(cnic)}</bdi>) ٹرانسفر / نام تبدیل کر دیا جائے، ہمیں ہرگز کوئی اعتراض نہ ہے اور نہ ہی آئندہ سیکیورٹی رقم کا کوئی دعویٰ ہوگا۔</p>
+                    <table class="legal-table checklist-table" style="margin-top:10px;">
+                        <thead><tr><th style="width:10%;">شمار</th><th>نام سابقہ مالک / وارث</th><th>شناختی کارڈ نمبر</th><th>رشتہ</th><th>دستخط / انگوٹھا</th></tr></thead>
+                        <tbody>
+                            <tr><td>۱</td><td></td><td></td><td></td><td></td></tr>
+                            <tr><td>۲</td><td></td><td></td><td></td><td></td></tr>
+                            <tr><td>۳</td><td></td><td></td><td></td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <table class="legal-table checklist-table" style="margin-top:12px;">
+                    <thead><tr><th style="width:8%;">نمبر</th><th>مطلوبہ کاغذات برائے نام تبدیلی</th><th style="width:18%;">حالت</th></tr></thead>
+                    <tbody>
+                        <tr><td>۱</td><td>کاپی شناختی کارڈ جدید صارف و سابقہ مالک/ڈیتھ سرٹیفکیٹ (وفات پر)</td><td>☐ منسلک</td></tr>
+                        <tr><td>۲</td><td>ثبوتِ ملکیت (${esc(extraState.mt_reason)}) / فردِ ملکیت / رجسٹری</td><td>☐ منسلک</td></tr>
+                        <tr><td>۳</td><td>آخری ادا شدہ بل کی کاپی (${valSpan(extraState.mt_lastBill)})</td><td>☐ منسلک</td></tr>
+                        <tr><td>۴</td><td>انڈیمنٹی بیانِ حلفی و منسلکہ NOC</td><td>☐ منسلک</td></tr>
+                    </tbody>
+                </table>
+            `;
+        } else if (currentMode === 'solar_load') {
+            p1 = `
+                <div class="doc-center-title">﴿ درخواست برائے ${esc(extraState.sl_reqType)} ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.sl_disco)} — ریفرنس نمبر: ${valSpan(extraState.sl_refNo)}</div>
+                <p><strong>بخدمت جناب XEN / SDO صاحب، ${esc(extraState.sl_disco)}</strong></p>
+                <p style="margin-top:6px;"><strong>عنوان:</strong> درخواست برائے ${esc(extraState.sl_reqType)} بمطابق NEPRA قواعد۔</p>
+                <p style="text-indent:26px; margin-top:4px;">جناب عالی! گزارش ہے کہ ${refWord} بمقام ${valSpan(address)} کا باقاعدہ بجلی صارف ہے جس کا میٹر ریفرنس نمبر <bdi class="num-font">${valSpan(extraState.sl_refNo)}</bdi> ہے۔ موجودہ لوڈ (${valSpan(extraState.sl_existLoad)}) ناکافی ہونے یا ماحول دوست شمسی توانائی کی تنصیب کے پیش نظر برائے کرم <strong>${valSpan(extraState.sl_newLoad)}</strong> کی منظوری و گرین میٹر / تھری فیز تنصیب کے احکامات جاری فرمائے جائیں۔</p>
+                <table class="legal-table">
+                    <tr><th>نام صارف و شناختی کارڈ</th><td>${valSpan(name)} — <bdi class="num-font">${valSpan(cnic)}</bdi></td></tr>
+                    <tr><th>موجودہ میٹر ریفرنس نمبر</th><td class="num-font">${valSpan(extraState.sl_refNo)}</td></tr>
+                    <tr><th>مقامِ تنصیب و ملکیت</th><td>${valSpan(address)} (${esc(ownership)})</td></tr>
+                    <tr><th>موجودہ منظور شدہ لوڈ</th><td>${valSpan(extraState.sl_existLoad)}</td></tr>
+                    <tr><th>نیا مطلوبہ لوڈ / سولر گنجائش</th><td><strong>${valSpan(extraState.sl_newLoad)}</strong></td></tr>
+                    <tr><th>تکنیکی آلات و انورٹر معیار</th><td>${valSpan(extraState.sl_inverter)}</td></tr>
+                </table>
+                ${commonHeaderSigP1}
+            `;
+            p2 = `
+                <div class="doc-center-title">﴿ انڈرٹیکنگ و بیانِ حلفی برائے سولر نیٹ میٹرنگ، تھری فیز و لوڈ سیفٹی ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.sl_disco)} (بمطابق NEPRA Distributed Generation Regulations)</div>
+                ${introUr}
+                <ol class="clause-list">
+                    <li>یہ کہ ${pron} محکمہ بجلی (${esc(extraState.sl_disco)}) کے ریفرنس نمبر <bdi class="num-font">${valSpan(extraState.sl_refNo)}</bdi> کا اصل مالک و صارف ہے اور <strong>${esc(extraState.sl_reqType)}</strong> (${valSpan(extraState.sl_newLoad)}) کے لیے درخواست گزار ہے۔</li>
+                    <li>یہ کہ سولر سسٹم و انورٹر (${valSpan(extraState.sl_inverter)}) NEPRA اور AEDB کے منظور شدہ حفاظتی معیار (Anti-Islanding Protection) کے عین مطابق نصب کیا گیا ہے۔</li>
+                    <li>یہ کہ گرڈ شٹ ڈاؤن، مرمت یا لوڈ شیڈنگ کے دوران مین لائن پر ریورس کرنٹ (Back-Feed) نہیں چھوڑا جائے گا تاکہ لائن مین اور محکمانہ عملے کی جان مکمل محفوظ رہے۔</li>
+                    <li>یہ کہ لوڈ توسیع/تھری فیز کی مقررہ ڈیمانڈ نوٹس فیس، اضافی سیکیورٹی و ٹرانسفارمر شیئر چارجز حسبِ ضابطہ ادا کیے جائیں گے اور منظور شدہ لوڈ سے تجاوز نہیں کیا جائے گا۔</li>
+                </ol>
+                ${verifUr}
+                ${buildWitnessBlock(showWitness, place, dateVal, name, cnic)}
+            `;
+            p3 = `
+                <div class="doc-center-title">﴿ سولر / لوڈ توسیع تکنیکی سرٹیفکیٹ و چیک لسٹ ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.sl_disco)}</div>
+                <table class="legal-table checklist-table">
+                    <thead><tr><th style="width:8%;">نمبر</th><th>لازمی منسلکہ دستاویزات</th><th style="width:18%;">حالت</th></tr></thead>
+                    <tbody>
+                        <tr><td>۱</td><td>کاپی شناختی کارڈ صارف و آخری ادا شدہ بجلی بل</td><td>☐ منسلک</td></tr>
+                        <tr><td>۲</td><td>ثبوتِ ملکیت (${esc(ownership)}) / سوسائٹی NOC</td><td>☐ منسلک</td></tr>
+                        <tr><td>۳</td><td>انورٹر و سولر پینلز کی ڈیٹا شیٹ، AEDB سرٹیفکیٹ و ارتھنگ رپورٹ</td><td>☐ منسلک</td></tr>
+                        <tr><td>۴</td><td>سنگل لائن ڈایاگرام (SLD) و وائرنگ ٹیسٹ فارم</td><td>☐ منسلک</td></tr>
+                        <tr><td>۵</td><td>اسٹامپ پیپر انڈرٹیکنگ (نیٹ میٹرنگ / سیفٹی)</td><td>☐ منسلک</td></tr>
+                    </tbody>
+                </table>
+                <div class="report-box">
+                    <strong>الیکٹریکل انسپکٹر / AEDB منظور شدہ انسٹالر و SDO تصدیقی رپورٹ:</strong>
+                    <p style="margin-top:4px; font-size:15.5px;">تصدیق کی جاتی ہے کہ سولر/تھری فیز وائرنگ (${valSpan(extraState.sl_newLoad)}) میں AC/DC بریکرز، SPD اور علیحدہ ارتھنگ معیار کے مطابق نصب ہے اور فیز/ٹرانسفارمر پر گنجائش موجود ہے۔</p>
+                    <div style="display:flex; justify-content:space-between; margin-top:18px; font-size:15px;">
+                        <span>مہر و دستخط انسٹالر / LS: _______________</span>
+                        <span>منظوری SDO / XEN: _______________</span>
+                    </div>
+                </div>
+            `;
+        } else if (currentMode === 'bill_repair') {
+            p1 = `
+                <div class="doc-center-title">﴿ درخواست برائے ${esc(extraState.br_issue)} ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.br_utility)} — ریفرنس/اکاؤنٹ: ${valSpan(extraState.br_refNo)}</div>
+                <p><strong>بخدمت جناب SDO / ریونیو آفیسر (RO) / منیجر کسٹمر سروسز، ${esc(extraState.br_utility)} (${esc(place)})</strong></p>
+                <p style="margin-top:6px;"><strong>عنوان:</strong> درخواست برائے ${esc(extraState.br_issue)} — ریفرنس نمبر <bdi class="num-font">${valSpan(extraState.br_refNo)}</bdi>۔</p>
+                <p style="text-indent:26px; margin-top:4px;">جناب عالی! مؤدبانہ گزارش ہے کہ ${refWord} بمقام ${valSpan(address)} کا باقاعدہ صارف ہے اور ہمیشہ بروقت بل ادا کرتا رہا ہے۔ موجودہ معاملہ (${esc(extraState.br_issue)}) کی تفصیل (${valSpan(extraState.br_billMonth)}) ہے۔ بابت وجہ: ${valSpan(extraState.br_firOrReason)}۔ لہٰذا از راہِ ہمدردی و انصاف درخواست منظور فرما کر <strong>${valSpan(extraState.br_demand)}</strong> کے احکامات صادر فرمائے جائیں۔</p>
+                <table class="legal-table">
+                    <tr><th>نام صارف و شناختی کارڈ</th><td>${valSpan(name)} — <bdi class="num-font">${valSpan(cnic)}</bdi></td></tr>
+                    <tr><th>ریفرنس / اکاؤنٹ نمبر</th><td class="num-font">${valSpan(extraState.br_refNo)}</td></tr>
+                    <tr><th>بل ماہ، رقم و موجودہ ریڈنگ</th><td>${valSpan(extraState.br_billMonth)}</td></tr>
+                    <tr><th>واقعہ / خرابی / رپٹ تفصیل</th><td>${valSpan(extraState.br_firOrReason)}</td></tr>
+                    <tr><th>مطلوبہ ریلیف</th><td><strong>${valSpan(extraState.br_demand)}</strong></td></tr>
+                </table>
+                ${commonHeaderSigP1}
+            `;
+            p2 = `
+                <div class="doc-center-title">﴿ بیانِ حلفی بابت ${esc(extraState.br_issue)} و عدمِ چوری ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.br_utility)} — ریفرنس نمبر: ${valSpan(extraState.br_refNo)}</div>
+                ${introUr}
+                <ol class="clause-list">
+                    <li>یہ کہ ${pron} صارف ریفرنس/اکاؤنٹ نمبر <bdi class="num-font">${valSpan(extraState.br_refNo)}</bdi> نصب بمقام ${valSpan(address)} کا اصل ذمہ دار و قابض ہے۔</li>
+                    <li>یہ کہ معاملہ (${esc(extraState.br_issue)}) بابت ${valSpan(extraState.br_billMonth)} / ${valSpan(extraState.br_firOrReason)} بالکل سچ اور حقیقی صورتحال پر مبنی ہے۔</li>
+                    <li>یہ کہ ${pron} نے میٹر میں کبھی کوئی دانستہ توڑ پھوڑ، ٹمپرنگ، کنڈا یا ڈائریکٹ بائی پاس نہیں کیا اور نہ ہی کسی غیر قانونی استعمال میں ملوث رہا ہے۔</li>
+                    <li>یہ کہ اگر محکمانہ لیبارٹری (M&T Lab) جانچ، ریڈنگ ویریفیکیشن یا اقساط شیڈول کے مطابق کوئی رقم یا فیس واجب الادا قرار پائی تو ${pron} مقررہ تاریخ کے اندر ادا کرنے کا مکمل پابند ہوگا۔</li>
+                </ol>
+                ${verifUr}
+                ${buildWitnessBlock(showWitness, place, dateVal, name, cnic)}
+            `;
+            p3 = `
+                <div class="doc-center-title">﴿ میٹر جانچ، ریڈنگ ویریفیکیشن رپورٹ و چیک لسٹ ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.br_utility)} — ریفرنس: ${valSpan(extraState.br_refNo)}</div>
+                <table class="legal-table checklist-table">
+                    <thead><tr><th style="width:8%;">نمبر</th><th>لازمی منسلکہ کاغذات</th><th style="width:18%;">حالت</th></tr></thead>
+                    <tbody>
+                        <tr><td>۱</td><td>کاپی شناختی کارڈ صارف و متنازعہ/حالیہ بل کی کاپی</td><td>☐ منسلک</td></tr>
+                        <tr><td>۲</td><td>میٹر کی موجودہ واضح تصویر بمعہ ریڈنگ (Snapshot)</td><td>☐ منسلک</td></tr>
+                        <tr><td>۳</td><td>چوری شدہ میٹر کی صورت میں مصدقہ تھانہ رپٹ (DD Report)</td><td>☐ منسلک</td></tr>
+                        <tr><td>۴</td><td>سابقہ تمام ادا شدہ بلوں کی رسیدات / بیانِ حلفی</td><td>☐ منسلک</td></tr>
+                    </tbody>
+                </table>
+                <div class="report-box">
+                    <strong>رپورٹ میٹر ریڈر / میٹر انسپکٹر / M&T ٹیم:</strong>
+                    <p style="margin-top:4px; font-size:15.5px;">موقع پر موجودہ ریڈنگ: ___________ | میٹر سیل کی حالت: ☐ درست ☐ جلا/خراب ☐ غائب۔ سفارش بابت درستگی / اقساط / تبدیلی میٹر: ______________________________________________</p>
+                    <div style="display:flex; justify-content:space-between; margin-top:20px; font-size:15px;">
+                        <span>دستخط میٹر انسپکٹر / LS: _______________</span>
+                        <span>آرڈر SDO / RO: _______________</span>
+                    </div>
+                </div>
+            `;
+        } else {
+            // tenant_noc
+            p1 = `
+                <div class="doc-center-title">﴿ عدمِ اعتراض سرٹیفکیٹ (NOC) برائے بجلی و گیس میٹر ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.tn_utility)} — ${esc(extraState.tn_role)}</div>
+                <p><strong>بخدمت مجاز افسر، متعلقہ محکمہ بجلی / سوئی گیس و جملہ متعلقه حکام</strong></p>
+                <p style="text-indent:26px; margin-top:8px;">تصدیق و اقرار کیا جاتا ہے کہ منکہ ${esc(gender)} ${valSpan(name)}، شناختی کارڈ نمبر <bdi class="num-font">${valSpan(cnic)}</bdi>، سکنہ ${valSpan(address)}، بحیثیت (${esc(extraState.tn_role)}) بلا کسی دباؤ کے یہ تحریری عدمِ اعتراض (NOC) جاری کرتا ہوں کہ:</p>
+                <table class="legal-table">
+                    <tr><th>میٹرز کی تفصیل</th><td>${esc(extraState.tn_utility)}</td></tr>
+                    <tr><th>میٹر ریفرنس / اکاؤنٹ نمبر</th><td class="num-font">${valSpan(extraState.tn_refNo)}</td></tr>
+                    <tr><th>جائیداد / مکان / دکان کا پتہ</th><td>${valSpan(address)}</td></tr>
+                    <tr><th>فریق ثانی (کرایہ دار / مالک / شریک)</th><td>${valSpan(extraState.tn_otherName)}</td></tr>
+                    <tr><th>ابتدائی ریڈنگ و مدتِ معاہدہ</th><td>${valSpan(extraState.tn_readings)} | ${valSpan(extraState.tn_tenure)}</td></tr>
+                </table>
+                <p style="margin-top:6px;">فریق ثانی (${valSpan(extraState.tn_otherName)}) کو مذکورہ پتہ پر بجلی/گیس میٹر استعمال کرنے یا علیحدہ میٹر لگوانے پر مجھے کوئی اعتراض نہیں ہے، بشرطیکہ تمام بل بروقت ادا کیے جائیں۔</p>
+                ${commonHeaderSigP1}
+            `;
+            p2 = `
+                <div class="doc-center-title">﴿ اقرار نامہ و بیانِ حلفی بابت ادائیگی بجلی و گیس بل و حفاظتِ میٹر ﴾</div>
+                <div class="doc-sub-title">${esc(extraState.tn_utility)} — ریفرنس: ${valSpan(extraState.tn_refNo)}</div>
+                ${introUr}
+                <ol class="clause-list">
+                    <li>یہ کہ جائیداد واقع ${valSpan(address)} پر نصب شدہ / مطلوبہ ${esc(extraState.tn_utility)} (حوالہ نمبر <bdi class="num-font">${valSpan(extraState.tn_refNo)}</bdi>) بوقتِ قبضہ ابتدائی ریڈنگ <strong>${valSpan(extraState.tn_readings)}</strong> کے ساتھ حوالہ کیا گیا ہے، متعلقہ فریق: ${valSpan(extraState.tn_otherName)}۔</li>
+                    <li>یہ کہ کرایہ دار / قابض اپنی مدتِ سکونت (${valSpan(extraState.tn_tenure)}) کے دوران آنے والے تمام ماہانہ بجلی و سوئی گیس بل مقررہ تاریخ سے قبل ادا کر کے اصل رسید مالکِ مکان کو دکھانے کا پابند ہوگا۔</li>
+                    <li>یہ کہ میٹر کی کسی بھی ٹوٹ پھوٹ، چوری، کنڈا/بائی پاس، کمپریسر یا اوور بلنگ جرمانے کی تمام تر مالی و فوجداری ذمہ داری صرف قابض/استعمال کنندہ پر ہوگی اور مالکِ مکان یا اصل میٹر ہولڈر اس سے بری الذمہ ہوگا۔</li>
+                    <li>یہ کہ مکان یا دکان خالی کرتے وقت میٹرز کی حتمی ریڈنگ تک کا کل بقایا بل مکمل ادا کر کے بے باق رسید (Clearance) پیش کرنے کے بعد ہی سیکیورٹی رقم واپس لی جائے گی۔</li>
+                </ol>
+                ${verifUr}
+                ${buildWitnessBlock(showWitness, place, dateVal, name, cnic)}
+            `;
+            p3 = `
+                <div class="doc-center-title">﴿ بوقتِ حوالگی و واپسی میٹر ریڈنگ و بل کلیئرنس شیٹ ﴾</div>
+                <div class="doc-sub-title">${valSpan(address)} — فریق ثانی: ${valSpan(extraState.tn_otherName)}</div>
+                <table class="legal-table checklist-table">
+                    <thead><tr><th>میٹر کی قسم</th><th>ریفرنس / اکاؤنٹ نمبر</th><th>ابتدائی ریڈنگ</th><th>اختتامی ریڈنگ</th><th>بقایا کلیئرنس</th></tr></thead>
+                    <tbody>
+                        <tr><td>بجلی میٹر (WAPDA/DISCO)</td><td class="num-font"></td><td></td><td></td><td>☐ بے باق</td></tr>
+                        <tr><td>سوئی گیس میٹر (SNGPL/SSGC)</td><td class="num-font"></td><td></td><td></td><td>☐ بے باق</td></tr>
+                        <tr><td>پانی / سوسائٹی مینٹیننس</td><td></td><td></td><td></td><td>☐ بے باق</td></tr>
+                    </tbody>
+                </table>
+                <div class="report-box">
+                    <strong>تصدیق حوالگی دستاویزات و گواہان:</strong>
+                    <p style="margin-top:5px; font-size:15.5px;">فریقین نے درج بالا ابتدائی ریڈنگ و شرائط پڑھ کر اور سمجھ کر روبرو گواہان دستخط ثبت کر دیے ہیں۔</p>
+                    <div style="display:flex; justify-content:space-between; margin-top:24px; font-size:15px;">
+                        <span>دستخط سائل / مالک: ___________________</span>
+                        <span>دستخط کرایہ دار / فریق ثانی: ___________________</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-top:16px; font-size:15px;">
+                        <span>گواہ (۱) مع CNIC: ___________________</span>
+                        <span>گواہ (۲) مع CNIC: ___________________</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.getElementById('p1-body').innerHTML = p1;
+        document.getElementById('p2-body').innerHTML = p2;
+        document.getElementById('p3-body').innerHTML = p3;
+    }
+
+    function onInputUpdate() {
+        isManualEdited = false;
+        renderDocs();
+        saveState();
+    }
+
+    function onManualDocEdit() {
+        isManualEdited = true;
+        manualPages = {
+            p1: document.getElementById('p1-body')?.innerHTML || '',
+            p2: document.getElementById('p2-body')?.innerHTML || '',
+            p3: document.getElementById('p3-body')?.innerHTML || ''
+        };
+        saveState();
+    }
+
+    window.saveEditedText = function () {
+        onManualDocEdit();
+        showToast('💾 بجلی / گیس فارم اور بیانِ حلفی محفوظ ہو گئے!');
+    };
+
+    function updateVisibility() {
+        let lastPg = null;
+        for (let i = 1; i <= 3; i++) {
+            const chk = document.getElementById(`chkPage${i}`);
+            const pg = document.getElementById(`preview-page-${i}`);
+            if (chk && pg) {
+                pg.classList.toggle('excluded', !chk.checked);
+                pg.classList.remove('last-print');
+                if (chk.checked) lastPg = pg;
+            }
+        }
+        if (lastPg) lastPg.classList.add('last-print');
+        saveState();
+    }
+
+    function renderCompanyFooter() {
+        const show = document.getElementById('ug_showFooter')?.checked ?? true;
+        const brand = (localStorage.getItem('hub_company_name') || localStorage.getItem('hub_subtitle') || 'MUJAHID REVENUE HUB').trim();
+        const phone = (localStorage.getItem('hub_company_phone') || '').trim();
+        const storedAddr = localStorage.getItem('hub_company_address');
+        const addr = storedAddr !== null ? storedAddr.trim() : 'Tehsil Hazro, District Attock';
+        const html = `
+            <div class="company-footer ${show ? '' : 'cf-hidden'}">
+                <div><strong class="en-font">${esc(brand)}</strong> — <span class="en-font">${esc(addr)}</span></div>
+                <div class="cf-contact">Contact: ${phone ? esc(phone) : '__________________'}</div>
+            </div>
+        `;
+        document.querySelectorAll('.company-footer-slot').forEach(el => { el.innerHTML = html; });
+    }
+
+    function printIncludedPages() {
+        delete document.body.dataset.singlePageId;
+        document.body.classList.remove('single-print-active');
+        document.querySelectorAll('.doc-page').forEach(p => p.classList.remove('single-print-target'));
+        changePaperSize(false);
+        window.print();
+    }
+
+    function printSingle(pageId) {
+        const pg = document.getElementById(pageId);
+        if (!pg) return;
+        document.querySelectorAll('.doc-page').forEach(p => p.classList.remove('single-print-target'));
+        pg.classList.add('single-print-target');
+        document.body.dataset.singlePageId = pageId;
+        document.body.classList.add('single-print-active');
+        changePaperSize(false);
+        if (typeof window.mrhSyncScreenMargins === 'function') window.mrhSyncScreenMargins();
+        let __cleaned = false;
+        const __cleanup = () => {
+            if (__cleaned) return;
+            __cleaned = true;
+            delete document.body.dataset.singlePageId;
+            document.body.classList.remove('single-print-active');
+            pg.classList.remove('single-print-target');
+            changePaperSize(false);
+            window.removeEventListener('afterprint', __cleanup);
+        };
+        window.addEventListener('afterprint', __cleanup, { once: true });
+        setTimeout(() => {
+            window.print();
+            setTimeout(__cleanup, 4000);
+        }, 40);
+    }
+
+    function copyPage(bodyId) {
+        const el = document.getElementById(bodyId);
+        if (!el) return;
+        navigator.clipboard.writeText(el.innerText).then(() => showToast('✔ صفحہ کاپی ہو گیا!'));
+    }
+
+    function saveState() {
+        try {
+            const ids = ['ug_gender', 'ug_date', 'ug_name', 'ug_cnic', 'ug_phone', 'ug_address', 'ug_ownership', 'ug_place', 'ug_paperSize', 'headerMarginSelect', 'ug_stampTop', 'ug_stampBottom', 'ug_stampRight', 'ug_stampLeft'];
+            const data = {
+                marginVersion: 2,
+                currentMode,
+                extraState,
+                isManualEdited,
+                manualPages,
+                ug_stampMode: document.getElementById('ug_stampMode')?.checked ?? true,
+                ug_witnesses: document.getElementById('ug_witnesses')?.checked ?? true,
+                ug_showFooter: document.getElementById('ug_showFooter')?.checked ?? true,
+                updatedAt: Date.now()
+            };
+            ids.forEach(id => { data[id] = document.getElementById(id)?.value || ''; });
+            [1, 2, 3].forEach(i => { data[`chkPage${i}`] = document.getElementById(`chkPage${i}`)?.checked ?? true; });
+            localStorage.setItem(STORAGE_KEY_UG, JSON.stringify(data));
+        } catch (e) {}
+    }
+
+    function restoreState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY_UG);
+            if (!raw) return false;
+            const d = JSON.parse(raw);
+            if (d.currentMode) currentMode = d.currentMode;
+            if (d.extraState) extraState = Object.assign({}, extraState, d.extraState);
+            if (d.isManualEdited && d.manualPages) {
+                isManualEdited = true;
+                manualPages = d.manualPages;
+            }
+            const ids = ['ug_gender', 'ug_date', 'ug_name', 'ug_cnic', 'ug_phone', 'ug_address', 'ug_ownership', 'ug_place', 'ug_paperSize', 'headerMarginSelect', 'ug_stampTop', 'ug_stampBottom', 'ug_stampRight', 'ug_stampLeft'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && d[id] !== undefined) el.value = d[id];
+            });
+            if (d.marginVersion !== 2 && d.headerMarginSelect !== 'plain') {
+                const botEl = document.getElementById('ug_stampBottom');
+                const oldBot = parseFloat(botEl?.value || '');
+                if (botEl && (isNaN(oldBot) || oldBot <= 0.6)) {
+                    botEl.value = '1.5';
+                }
+            }
+            [1, 2, 3].forEach(i => {
+                const el = document.getElementById(`chkPage${i}`);
+                if (el && typeof d[`chkPage${i}`] === 'boolean') el.checked = d[`chkPage${i}`];
+            });
+            if (typeof d.ug_stampMode === 'boolean') document.getElementById('ug_stampMode').checked = d.ug_stampMode;
+            if (typeof d.ug_witnesses === 'boolean') document.getElementById('ug_witnesses').checked = d.ug_witnesses;
+            if (typeof d.ug_showFooter === 'boolean') document.getElementById('ug_showFooter').checked = d.ug_showFooter;
+            updateStampMargins(false);
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function openResetModal() { document.getElementById('resetConfirmModal')?.classList.add('open'); }
+    function closeResetModal() { document.getElementById('resetConfirmModal')?.classList.remove('open'); }
+
+    function confirmResetAll() {
+        closeResetModal();
+        localStorage.removeItem(STORAGE_KEY_UG);
+        document.getElementById('ug_gender').value = 'مسمی';
+        ['ug_name', 'ug_cnic', 'ug_phone', 'ug_address', 'ug_date'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+        document.getElementById('ug_place').value = 'تحصیل حضرو، ضلع اٹک';
+        document.getElementById('ug_paperSize').value = 'A4';
+        document.getElementById('headerMarginSelect').value = 'default';
+        document.getElementById('ug_stampTop').value = '4.3';
+        document.getElementById('ug_stampBottom').value = '1.5';
+        document.getElementById('ug_stampRight').value = '0.5';
+        document.getElementById('ug_stampLeft').value = '0.5';
+        updateStampMargins(false);
+        extraState = defaultExtraState();
+        isManualEdited = false;
+        manualPages = { p1: '', p2: '', p3: '' };
+        renderModeFields();
+        if (window.mrhFillAllDatesWithToday) {
+            window.mrhFillAllDatesWithToday(document, { silent: true });
+        }
+        renderDocs();
+        updateVisibility();
+        toggleStampMode();
+        renderCompanyFooter();
+        showToast('🔄 نیا بجلی / گیس کیس آج کی تاریخ کے ساتھ تیار ہے!');
+    }
+
+    window.__mrhOnNewCase = function () {
+        confirmResetAll();
+    };
+
+    window.addEventListener('load', function () {
+        const restored = restoreState();
+        document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === currentMode));
+        renderModeFields();
+        if (!restored && window.mrhFillAllDatesWithToday) {
+            window.mrhFillAllDatesWithToday(document, { silent: true, onlyIfEmpty: true });
+        }
+        renderDocs();
+        updateVisibility();
+        toggleStampMode();
+        renderCompanyFooter();
+        window.addEventListener('storage', (e) => {
+            if (e.key && e.key.startsWith('hub_')) renderCompanyFooter();
+        });
+        window.addEventListener('message', (e) => {
+            if (!e.data) return;
+            if (e.data.action === 'SYNC_COMPANY_CONTACT') renderCompanyFooter();
+            if (e.data.action === 'PRINT') printIncludedPages();
+            if (e.data.action === 'SAVE_TEXT') saveEditedText();
+            if (e.data.action === 'FILL_CLIENT_PROFILE' && e.data.client) {
+                const c = e.data.client;
+                const fullName = [c.name, c.fatherName ? 'ولد ' + c.fatherName : ''].filter(Boolean).join(' ');
+                if (fullName) document.getElementById('ug_name').value = fullName;
+                if (c.cnic) document.getElementById('ug_cnic').value = c.cnic;
+                if (c.phone) document.getElementById('ug_phone').value = c.phone;
+                if (c.address) document.getElementById('ug_address').value = c.address;
+                onInputUpdate();
+            }
+            if (e.data.action === 'LOAD_TEMPLATE' && e.data.content) {
+                isManualEdited = true;
+                const targetId = e.data.targetDoc === 'affidavit' ? 'p2-body' : 'p1-body';
+                const el = document.getElementById(targetId);
+                if (el) el.innerHTML = e.data.content;
+                manualPages = {
+                    p1: document.getElementById('p1-body')?.innerHTML || '',
+                    p2: document.getElementById('p2-body')?.innerHTML || '',
+                    p3: document.getElementById('p3-body')?.innerHTML || ''
+                };
+                saveState();
+            }
+        });
+    });
+</script>
+<script src="assets/smart-urdu.js"></script>
+</body>
+</html>
